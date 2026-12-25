@@ -382,10 +382,6 @@ export default function App() {
           : detail?.meta || selected,
       )
     : null;
-  const selectedThinking =
-    selectedInference?.entries?.length === 1
-      ? selectedInference.entries[0].thinking
-      : null;
   const verdict = detail?.report?.verification?.verdict;
   const runStatus = detail?.report?.lifecycle?.stopped_reason;
   const runActive = Boolean(
@@ -562,15 +558,9 @@ export default function App() {
                 {selectedInference && selectedInference.principal !== '—' ? (
                   <div
                     className="dim selected-run-inference"
-                    title={
-                      selectedInference.detail || selectedInference.principal
-                    }
+                    title={selectedInference?.principal || ''}
                   >
                     réglages : {selectedInference.principal}
-                    {selectedInference.additional > 0
-                      ? ` +${selectedInference.additional}`
-                      : ''}
-                    {selectedThinking ? ` · thinking ${selectedThinking}` : ''}
                   </div>
                 ) : null}
                 {selected.verdict ? (

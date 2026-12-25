@@ -153,35 +153,12 @@ export function runAgentsDetail(run, scenario = null) {
     .join('\n');
 }
 
-/** Résumé provider/modèle d'un run (principal + détail par agent pour infobulle). */
+/** Provider/modèle sélectionné au niveau de l'app pour un run. */
 export function runInferenceSummary(run) {
-  const agents = run?.inference?.agents || {};
-  const entries = Object.entries(agents).map(([handle, info]) => ({
-    handle,
-    provider: info?.provider || '',
-    model: info?.model || '',
-    requested_model: info?.requested_model || '',
-    thinking: info?.thinking ?? null,
-  }));
-  const pairs = [
-    ...new Set(
-      entries
-        .map((entry) => `${entry.provider}/${entry.model}`)
-        .filter((pair) => pair !== '/'),
-    ),
-  ];
-  const principal =
-    run?.provider && run?.model
-      ? `${run.provider}/${run.model}`
-      : run?.model || run?.provider || '—';
-  const additional = Math.max(
-    0,
-    pairs.length - (pairs.includes(principal) ? 1 : 0),
-  );
-  const detail = entries
-    .map((entry) => `${entry.handle}: ${inferenceLabel(entry)}`)
-    .join('\n');
-  return { principal, additional, detail, entries };
+  const principal = run?.provider && run?.model
+    ? `${run.provider}/${run.model}`
+    : run?.model || run?.provider || '—';
+  return { principal };
 }
 
 export function formatDuration(seconds) {

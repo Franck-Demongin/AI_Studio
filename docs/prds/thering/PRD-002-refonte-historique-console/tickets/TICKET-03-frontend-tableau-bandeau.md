@@ -135,3 +135,12 @@ Hors périmètre : API (T01), navigation/bottom bar (T02), replay/restauration (
   de la règle fiche → `Défaut`. Vérifié Playwright : TEST-001 → Agents
   `alpha: Défaut`, Provider `polystrata/qwen4-…` + `alpha: … · thinking high`.
   Gate `./check.sh` vert.
+- **Correction (2026-12-25, colonne Provider / modèle)** : la colonne ne
+  représente que le provider/modèle sélectionné au niveau de l'app au moment
+  du run (`meta.provider`/`meta.model`) — retrait du `+N` et de toute info
+  agents de la cellule/des infobulles ; la sidebar Run affiche aussi uniquement
+  ce couple. Les infos par agent restent portées par la colonne `Agents`
+  (`handle: provider/modèle` ou `Défaut` selon la fiche) et les vues Console.
+  Vérifié Playwright : cellule et infobulle `Provider / modèle` =
+  `polystrata/qwen4-35b-a3b-ud-iq4_xs` seul, pas de `+N`, Agents =
+  `alpha: Défaut`. Gate `./check.sh` vert.

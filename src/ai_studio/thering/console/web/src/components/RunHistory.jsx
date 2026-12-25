@@ -166,26 +166,12 @@ export default function RunHistory({
                     <span className="chip">{run.dry_run ? 'dry-run' : 'live'}</span>
                   </td>
                   <td className="history-provider">
-                    <div className="provider-cell">
-                      <span
-                        className="provider-name"
-                        title={
-                          inference.detail
-                            ? `${inference.principal}\n${inference.detail}`
-                            : inference.principal
-                        }
-                      >
-                        {inference.principal}
-                      </span>
-                      {inference.additional > 0 ? (
-                        <span
-                          className="provider-more dim"
-                          title={inference.detail || undefined}
-                        >
-                          +{inference.additional}
-                        </span>
-                      ) : null}
-                    </div>
+                    <span
+                      className="provider-name"
+                      title={inference.principal}
+                    >
+                      {inference.principal}
+                    </span>
                   </td>
                   <td>
                     {running ? (

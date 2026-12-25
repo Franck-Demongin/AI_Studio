@@ -108,7 +108,7 @@ describe('RunHistory', () => {
     expect(onOpen).toHaveBeenCalledWith(runs[1]);
   });
 
-  it('affiche provider/modèle principal, +N et la date issue de started_at', () => {
+  it('affiche provider/modèle de l’app et la date issue de started_at', () => {
     const richRuns = [
       {
         ...runs[0],
@@ -147,13 +147,11 @@ describe('RunHistory', () => {
     );
     const principal = screen.getByText('polystrata/qwen4-35b-a3b-ud-iq4_xs');
     expect(principal).toBeTruthy();
-    expect(principal.getAttribute('title')).toContain(
-      'worker: polystrata/qwen4-35b-a3b-ud-iq4_xs · thinking high',
+    expect(principal.getAttribute('title')).toBe(
+      'polystrata/qwen4-35b-a3b-ud-iq4_xs',
     );
-    expect(principal.getAttribute('title')).toContain(
-      'ghost: ollama/deepseek-v4.1-flash:1214-cloud',
-    );
-    expect(principal.getAttribute('title')).not.toContain('orphelin');
+    // La colonne Provider / modèle ne montre que le provider/modèle de l'app.
+    expect(screen.queryByText('+1')).toBeNull();
     const agentsCell = container.querySelector('.history-agents');
     expect(agentsCell.getAttribute('title')).toContain(
       'orphelin: Défaut',
@@ -161,7 +159,9 @@ describe('RunHistory', () => {
     expect(agentsCell.getAttribute('title')).toContain(
       'worker: polystrata/qwen4-35b-a3b-ud-iq4_xs',
     );
-    expect(screen.getByText('+1')).toBeTruthy();
+    expect(agentsCell.getAttribute('title')).toContain(
+      'ghost: ollama/deepseek-v4.1-flash:1214-cloud',
+    );
     expect(screen.getByText('21/12 10:05')).toBeTruthy();
     const cells = Array.from(
       container.querySelectorAll('.provider-name'),
@@ -180,6 +180,8 @@ describe('RunHistory', () => {
       agents: ['alpha', 'beta'],
       report: true,
       test_file_sha256: 'hash-1',
+      provider: 'polystrata',
+      model: 'modele-defaut',
       inference: {
         default_provider: 'polystrata',
         agents: {
@@ -215,11 +217,8 @@ describe('RunHistory', () => {
       'alpha: Défaut\nbeta: ollama/modele-b',
     );
     const providerName = container.querySelector('.provider-name');
-    expect(providerName.getAttribute('title')).toContain(
-      'alpha: polystrata/modele-defaut',
-    );
-    expect(providerName.getAttribute('title')).toContain(
-      'beta: ollama/modele-b',
+    expect(providerName.getAttribute('title')).toBe(
+      'polystrata/modele-defaut',
     );
   });
 });
