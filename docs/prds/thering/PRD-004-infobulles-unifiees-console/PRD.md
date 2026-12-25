@@ -19,7 +19,7 @@ charte.
 **Constats vérifiés** (grep `title=` dans
 `src/ai_studio/thering/console/web/src`, 2026-12-25) :
 
-- **33 usages `title=`** dans **12 fichiers** (hors tests) : `RunHistory.jsx`,
+- **35 usages `title=`** dans **12 fichiers** (hors tests) : `RunHistory.jsx`,
   `AgentPanel.jsx`, `ConsoleRecap.jsx`, `Scene2D.jsx`, `Select.jsx`,
   `RunSummaryCard.jsx`, `AgentHistoryModal.jsx`, `ScenarioDetail.jsx`,
   `ProviderMenu.jsx`, `SidebarBottomBar.jsx`, `ModelSettings.jsx`, `App.jsx` —
@@ -40,7 +40,7 @@ charte.
 
 **Objectif unique et vérifiable** : un composant `Tooltip` dédié rend toutes les
 infobulles de la Console dans un portail stylé par les variables du thème
-(viewport-safe, focus clavier, Échap, accessible) ; les 33 `title` natifs sont
+(viewport-safe, focus clavier, Échap, accessible) ; les 35 `title` natifs sont
 migrés vers ce composant (plus aucun `title` natif d'infobulle dans la Console) ;
 le défaut de rendu observé disparaît ; couvert par Vitest, `./check.sh` au vert,
 vérifié visuellement (dont 100/133/166 %).
@@ -74,7 +74,7 @@ vérifié visuellement (dont 100/133/166 %).
      position clampée aux 4 bords, portail hors conteneur, `aria-describedby`
      présent/retiré, aucun `title` natif résiduel sur le trigger.
 
-2. **Migration des 33 `title` de la Console**
+2. **Migration des 35 `title` de la Console**
    - Remplacer tous les `title=` natifs d'infobulles inventoriés (12 fichiers)
      par `<Tooltip content={...}>` en conservant le texte et le déclencheur
      actuels ; retirer l'attribut `title` natif correspondant.
@@ -117,7 +117,7 @@ vérifié visuellement (dont 100/133/166 %).
 - **Architecture** : `docs/ARCHITECTURE.md` / `tests/test_architecture.py` ;
   aucun nom/chemin legacy (`docs/LEGACY.md`, C-012).
 - **C-001/C-006** : inventorier la forme réelle des appelants (déjà fait :
-  33 `title` / 12 fichiers) et réutiliser le patron portail/clamp de
+  35 `title` / 12 fichiers) et réutiliser le patron portail/clamp de
   `Select.jsx`.
 - **C-013** : aucun ticket avant validation du présent PRD.
 - **Gouvernance** : un ticket = un commit `[PRD-004/TICKET-NN]`, `STATUS.md` à
@@ -143,7 +143,7 @@ vérifié visuellement (dont 100/133/166 %).
    (`content` + unique enfant cloné, aucun wrapper DOM), portail `fixed` +
    clamp 4 marges, bascule au-dessus, survol + focus + Échap, `aria-describedby`,
    variables CSS du thème. À confirmer (structure d'API retenue).
-2. **Périmètre de migration** — proposition : migrer les **33 usages `title`
+2. **Périmètre de migration** — proposition : migrer les **35 usages `title`
    des 12 fichiers** en une seule initiative (pas de migration partielle
    laissant des `title` natifs), et faire passer le prop `title` de `Select` par
    le composant unifié. À confirmer.

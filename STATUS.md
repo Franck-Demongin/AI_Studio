@@ -84,7 +84,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-004 en cours** — T01 validé, enchaînement T02 sur la branche
+1. **PRD-004 en cours** — T01–T02 validés, enchaînement T03 sur la branche
    `feat/infobulles-unifiees-console` (mode autonomie acté, arrêt après T03 pour
    tests IRL utilisateur).
 2. Vivier : lint/format JS Console (nouvelle entrée), renommage des skills

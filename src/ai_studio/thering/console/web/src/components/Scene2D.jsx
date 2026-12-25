@@ -4,6 +4,7 @@ import { Bot, Brain, MessageSquare, Search, Skull, Wrench } from '../icons.js';
 import { missionIcon, stateIcon } from '../icons.js';
 import { useWakeClock } from '../useWakeClock.js';
 import AgentHistoryModal from './AgentHistoryModal.jsx';
+import Tooltip from './Tooltip.jsx';
 import {
   useMessageTransition,
   usePrefersReducedMotion,
@@ -287,72 +288,78 @@ function SceneAgentCard({
       : historyRefreshKey;
   return (
     <>
-      <article
-        className={`scene-agent ${agent.state === 'active' ? 'active' : ''} ${
-          dead ? 'dead' : ''
-        } ${flowMode ? `flow-${flowMode}` : ''}`}
-        style={{
-          left: `${slot.x}%`,
-          top: `${slot.y}%`,
-          '--accent': agent.color || '#22d3ee',
-        }}
-        title={`${handle}${agent.role ? ` — ${agent.role}` : ''}`}
-      >
+      <Tooltip content={`${handle}${agent.role ? ` — ${agent.role}` : ''}`}>
+        <article
+          className={`scene-agent ${agent.state === 'active' ? 'active' : ''} ${
+            dead ? 'dead' : ''
+          } ${flowMode ? `flow-${flowMode}` : ''}`}
+          style={{
+            left: `${slot.x}%`,
+            top: `${slot.y}%`,
+            '--accent': agent.color || '#22d3ee',
+          }}
+        >
         <header className="scene-agent-head">
           <span className="scene-avatar">
             <Bot size={14} aria-hidden="true" />
           </span>
-          <div
-            className="scene-identity"
-            title={`${handle}${agent.role ? ` — ${agent.role}` : ''}`}
-          >
+          <div className="scene-identity">
             <span className="scene-name">{handle}</span>
             {agent.role ? (
               <span className="scene-role"> · {agent.role}</span>
             ) : null}
           </div>
-          <button
-            type="button"
-            className="icon-btn scene-history-toggle"
-            aria-label={`Historique de ${handle}`}
-            title={
+          <Tooltip
+            content={
               canHistory
                 ? 'Historique complet de l’agent'
                 : 'Historique indisponible (run non sélectionné)'
             }
-            disabled={!canHistory}
-            onClick={() => setHistoryOpen(true)}
           >
-            <Search size={12} aria-hidden="true" />
-          </button>
+            <button
+              type="button"
+              className="icon-btn scene-history-toggle"
+              aria-label={`Historique de ${handle}`}
+              disabled={!canHistory}
+              onClick={() => setHistoryOpen(true)}
+            >
+              <Search size={12} aria-hidden="true" />
+            </button>
+          </Tooltip>
         </header>
         <div className="scene-badges">
-          <span
-            className={`scene-badge tier-${tier.toLowerCase()}`}
-            title={`Palier d'occupation du contexte : ${tier} (${agent.occupancy} tokens)`}
+          <Tooltip
+            content={`Palier d'occupation du contexte : ${tier} (${agent.occupancy} tokens)`}
           >
-            <span className="scene-badge-label">{tier}</span>
-          </span>
-          <span className="scene-badge" title={stateTitle(agent, remaining)}>
-            <StateIcon size={12} aria-hidden="true" />
-            <span className="scene-badge-label">
-              {sceneStateLabel(agent)}
-              {remaining != null ? (
-                <>
-                  {' '}
-                  <span className="scene-countdown">{remaining}</span>
-                  {' s'}
-                </>
-              ) : null}
+            <span className={`scene-badge tier-${tier.toLowerCase()}`}>
+              <span className="scene-badge-label">{tier}</span>
             </span>
-          </span>
-          <span
-            className={`scene-badge ${agent.mission_satisfied ? 'ok' : 'warn'}`}
-            title={missionTitle(agent)}
-          >
-            <MissionIcon size={12} aria-hidden="true" />
-            <span className="scene-badge-label">{shortMissionLabel(agent)}</span>
-          </span>
+          </Tooltip>
+          <Tooltip content={stateTitle(agent, remaining)}>
+            <span className="scene-badge">
+            <StateIcon size={12} aria-hidden="true" />
+              <span className="scene-badge-label">
+                {sceneStateLabel(agent)}
+                {remaining != null ? (
+                  <>
+                    {' '}
+                    <span className="scene-countdown">{remaining}</span>
+                    {' s'}
+                  </>
+                ) : null}
+              </span>
+            </span>
+          </Tooltip>
+          <Tooltip content={missionTitle(agent)}>
+            <span
+              className={`scene-badge ${agent.mission_satisfied ? 'ok' : 'warn'}`}
+            >
+              <MissionIcon size={12} aria-hidden="true" />
+              <span className="scene-badge-label">
+                {shortMissionLabel(agent)}
+              </span>
+            </span>
+          </Tooltip>
         </div>
         <div className="scene-resources">
           <span>
@@ -427,6 +434,7 @@ function SceneAgentCard({
           </div>
         ) : null}
       </article>
+      </Tooltip>
       {historyOpen ? (
         <AgentHistoryModal
           key={`${testId}/${runName}/${handle}`}

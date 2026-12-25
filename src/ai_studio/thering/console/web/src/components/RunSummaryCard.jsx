@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { runStateIcon } from '../icons.js';
+import Tooltip from './Tooltip.jsx';
 import {
   fmtNumber,
   formatDuration,
@@ -131,13 +132,14 @@ export default function RunSummaryCard({ meta, report, events, active }) {
             <div className="summary-predicates dim">
               <span>prédicats :</span>
               {predicates.map((predicate, index) => (
-                <span
+                <Tooltip
                   key={`${predicate.kind}-${index}`}
-                  className={`tag ${predicateTag(predicate.status)}`}
-                  title={predicate.reason}
+                  content={predicate.reason}
                 >
-                  {predicate.kind} · {predicate.status}
-                </span>
+                  <span className={`tag ${predicateTag(predicate.status)}`}>
+                    {predicate.kind} · {predicate.status}
+                  </span>
+                </Tooltip>
               ))}
             </div>
           ) : null}

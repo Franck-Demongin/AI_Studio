@@ -485,6 +485,7 @@ main { display: flex; flex-direction: column; overflow: hidden; min-height: 0; }
   white-space: nowrap;
 }
 .pill-default svg { margin-right: 0; vertical-align: 0; }
+.pill-info { display: inline-flex; align-items: center; gap: 6px; }
 .pill-default .pill-sep { margin: 0 2px; opacity: 0.6; }
 .pill-active { white-space: nowrap; }
 .server-dot {

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Tooltip from './Tooltip.jsx';
 import { inferenceLabel, fmtNumber, formatDuration, latestEventTs, short } from '../lib.js';
 
 export { formatDuration } from '../lib.js';
@@ -59,9 +60,9 @@ export default function ConsoleRecap({
     <section className="console-recap" aria-label="Récapitulatif du run">
       <div className="recap-main">
         <strong>{testId}</strong>
-        <span className="recap-name" title={name}>
-          {short(name, 90)}
-        </span>
+        <Tooltip content={name}>
+          <span className="recap-name">{short(name, 90)}</span>
+        </Tooltip>
         {dryRun != null ? (
           <span className="chip">{dryRun ? 'dry-run' : 'live'}</span>
         ) : null}
@@ -73,9 +74,11 @@ export default function ConsoleRecap({
       </div>
       <div className="recap-sub dim">
         {objective ? (
-          <span className="recap-objective" title={objective}>
-            objectif : {short(objective, 120)}
-          </span>
+          <Tooltip content={objective}>
+            <span className="recap-objective">
+              objectif : {short(objective, 120)}
+            </span>
+          </Tooltip>
         ) : null}
         <span>agents : {agents.length > 0 ? agents.join(', ') : '—'}</span>
         {inferenceEntries.length > 0 ? (

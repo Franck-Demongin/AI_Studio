@@ -11,6 +11,7 @@ import {
   TriangleAlert,
 } from 'lucide-react';
 import Select from './Select.jsx';
+import Tooltip from './Tooltip.jsx';
 import {
   runAgentsDetail,
   runDate,
@@ -101,21 +102,21 @@ export default function RunHistory({
           <Select
             value={testFilter}
             onChange={setTestFilter}
-            title="Filtrer par test"
+            tooltip="Filtrer par test"
             ariaLabel="Filtrer par test"
             options={testOptions}
           />
           <Select
             value={modeFilter}
             onChange={setModeFilter}
-            title="Filtrer par mode"
+            tooltip="Filtrer par mode"
             ariaLabel="Filtrer par mode"
             options={modeOptions}
           />
           <Select
             value={verdictFilter}
             onChange={setVerdictFilter}
-            title="Filtrer par verdict"
+            tooltip="Filtrer par verdict"
             ariaLabel="Filtrer par verdict"
             options={verdictOptions}
           />
@@ -166,12 +167,11 @@ export default function RunHistory({
                     <span className="chip">{run.dry_run ? 'dry-run' : 'live'}</span>
                   </td>
                   <td className="history-provider">
-                    <span
-                      className="provider-name"
-                      title={inference.principal}
-                    >
-                      {inference.principal}
-                    </span>
+                    <Tooltip content={inference.principal}>
+                      <span className="provider-name">
+                        {inference.principal}
+                      </span>
+                    </Tooltip>
                   </td>
                   <td>
                     {running ? (
@@ -185,38 +185,37 @@ export default function RunHistory({
                     )}
                   </td>
                   <td className="dim">{run.stopped_reason || '—'}</td>
-                  <td className="dim history-agents" title={agentsDetail || undefined}>
-                    {short((run.agents || []).join(', '), 36) || '—'}
+                  <td className="dim history-agents">
+                    <Tooltip content={agentsDetail}>
+                      <span>{short((run.agents || []).join(', '), 36) || '—'}</span>
+                    </Tooltip>
                   </td>
                   <td className="history-actions-cell">
                     <div className="history-actions">
                       {running ? (
-                        <button
-                          type="button"
-                          onClick={() => onLive(run)}
-                          title="Suivre le flux SSE (run en cours)"
-                        >
-                          <Play size={13} aria-hidden="true" /> Live
-                        </button>
+                        <Tooltip content="Suivre le flux SSE (run en cours)">
+                          <button type="button" onClick={() => onLive(run)}>
+                            <Play size={13} aria-hidden="true" /> Live
+                          </button>
+                        </Tooltip>
                       ) : (
-                        <button
-                          type="button"
-                          onClick={() => onOpen(run)}
-                          title="Ouvrir (replay)"
-                        >
-                          <Eye size={13} aria-hidden="true" /> Ouvrir
-                        </button>
+                        <Tooltip content="Ouvrir (replay)">
+                          <button type="button" onClick={() => onOpen(run)}>
+                            <Eye size={13} aria-hidden="true" /> Ouvrir
+                          </button>
+                        </Tooltip>
                       )}
                       {activeRow ? (
-                        <button
-                          type="button"
-                          className="danger history-action-icon"
-                          aria-label="Arrêter"
-                          title="Arrêter ce run"
-                          onClick={() => onStop(run)}
-                        >
-                          <Square size={13} aria-hidden="true" />
-                        </button>
+                        <Tooltip content="Arrêter ce run">
+                          <button
+                            type="button"
+                            className="danger history-action-icon"
+                            aria-label="Arrêter"
+                            onClick={() => onStop(run)}
+                          >
+                            <Square size={13} aria-hidden="true" />
+                          </button>
+                        </Tooltip>
                       ) : null}
                     </div>
                   </td>

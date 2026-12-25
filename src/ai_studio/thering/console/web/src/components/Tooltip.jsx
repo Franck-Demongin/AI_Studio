@@ -10,6 +10,10 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 
+// Une seule infobulle ouverte à la fois (évite les doublons des triggers
+// imbriqués, ex. pastille serveur + pastille provider).
+let activeTooltipClose = null;
+
 /**
  * Infobulle unifiée de la Console — PRD-004.
  *
@@ -63,6 +67,17 @@ export default function Tooltip({
   }, [delay, hasContent, open]);
 
   useEffect(() => clearTimer, [clearTimer]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    if (activeTooltipClose && activeTooltipClose !== close) {
+      activeTooltipClose();
+    }
+    activeTooltipClose = close;
+    return () => {
+      if (activeTooltipClose === close) activeTooltipClose = null;
+    };
+  }, [open, close]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -135,8 +150,12 @@ export default function Tooltip({
     'aria-describedby': mergedDescribedBy || undefined,
     onMouseEnter: compose(child.props.onMouseEnter, openDelayed),
     onMouseLeave: compose(child.props.onMouseLeave, close),
-    onFocus: compose(child.props.onFocus, openNow),
-    onBlur: compose(child.props.onBlur, close),
+    onFocus: compose(child.props.onFocus, (event) => {
+      if (event.target === event.currentTarget) openNow();
+    }),
+    onBlur: compose(child.props.onBlur, (event) => {
+      if (event.target === event.currentTarget) close();
+    }),
   });
 
   return (

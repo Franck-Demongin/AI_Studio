@@ -150,7 +150,10 @@ describe('ProviderMenu', () => {
       name: /Changer le serveur et le modèle/,
     });
     expect(toggle.disabled).toBe(true);
-    expect(toggle.getAttribute('title')).toContain('verrouillés');
+    expect(toggle.hasAttribute('title')).toBe(false);
+    fireEvent.focus(toggle);
+    expect(screen.getByRole('tooltip').textContent).toContain('verrouillés');
+    fireEvent.keyDown(document, { key: 'Escape' });
   });
 
   it('demande confirmation (modal) pour fermer un Polystrata préexistant', async () => {

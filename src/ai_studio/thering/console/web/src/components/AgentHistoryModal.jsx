@@ -13,6 +13,7 @@ import {
 import { getJson } from '../api.js';
 import { short } from '../lib.js';
 import Select from './Select.jsx';
+import Tooltip from './Tooltip.jsx';
 
 const ENTRY_META = {
   brief: { label: 'Brief', Icon: FileText },
@@ -234,16 +235,17 @@ export default function AgentHistoryModal({
             <h3>Historique · {activeHandle}</h3>
             {activeRole ? <div className="dim">{activeRole}</div> : null}
           </div>
-          <button
-            type="button"
-            className="icon-btn history-close"
-            aria-label="Fermer l'historique"
-            title="Fermer"
-            onClick={() => onClose?.()}
-            autoFocus
-          >
-            <X size={15} aria-hidden="true" />
-          </button>
+          <Tooltip content="Fermer">
+            <button
+              type="button"
+              className="icon-btn history-close"
+              aria-label="Fermer l'historique"
+              onClick={() => onClose?.()}
+              autoFocus
+            >
+              <X size={15} aria-hidden="true" />
+            </button>
+          </Tooltip>
         </header>
         <div className="agent-history-switcher">
           {options.length < 5 ? (
@@ -255,21 +257,24 @@ export default function AgentHistoryModal({
               {options.map((agent) => {
                 const isActive = agent.handle === activeHandle;
                 return (
-                  <button
+                  <Tooltip
                     key={agent.handle}
-                    type="button"
-                    className={`agent-history-badge ${isActive ? 'on' : ''}`}
-                    aria-pressed={isActive}
-                    title={agent.role || agent.handle}
-                    onClick={() => setSelectedHandle(agent.handle)}
+                    content={agent.role || agent.handle}
                   >
-                    <span
-                      className="agent-history-badge-dot"
-                      style={{ background: agent.color || 'var(--accent)' }}
-                      aria-hidden="true"
-                    />
-                    {agent.handle}
-                  </button>
+                    <button
+                      type="button"
+                      className={`agent-history-badge ${isActive ? 'on' : ''}`}
+                      aria-pressed={isActive}
+                      onClick={() => setSelectedHandle(agent.handle)}
+                    >
+                      <span
+                        className="agent-history-badge-dot"
+                        style={{ background: agent.color || 'var(--accent)' }}
+                        aria-hidden="true"
+                      />
+                      {agent.handle}
+                    </button>
+                  </Tooltip>
                 );
               })}
             </div>

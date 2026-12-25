@@ -1,4 +1,5 @@
 import { History } from '../icons.js';
+import Tooltip from './Tooltip.jsx';
 
 /**
  * Bottom bar sticky de la sidebar : icônes d'action transverses (PRD-002/T02).
@@ -8,16 +9,17 @@ import { History } from '../icons.js';
 export default function SidebarBottomBar({ historyActive = false, onHistory }) {
   return (
     <nav className="sidebar-bottom-bar" aria-label="Actions de la barre latérale">
-      <button
-        type="button"
-        className={`sidebar-bar-btn ${historyActive ? 'on' : ''}`}
-        aria-label="Historique"
-        title="Historique des runs"
-        aria-current={historyActive ? 'page' : undefined}
-        onClick={onHistory}
-      >
-        <History size={16} aria-hidden="true" />
-      </button>
+      <Tooltip content="Historique des runs">
+        <button
+          type="button"
+          className={`sidebar-bar-btn ${historyActive ? 'on' : ''}`}
+          aria-label="Historique"
+          aria-current={historyActive ? 'page' : undefined}
+          onClick={onHistory}
+        >
+          <History size={16} aria-hidden="true" />
+        </button>
+      </Tooltip>
     </nav>
   );
 }

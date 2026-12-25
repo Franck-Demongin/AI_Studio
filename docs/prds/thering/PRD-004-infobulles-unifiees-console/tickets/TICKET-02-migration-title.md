@@ -1,14 +1,14 @@
-# TICKET-02 — Migration des 33 `title` natifs vers `Tooltip`
+# TICKET-02 — Migration des 35 `title` natifs vers `Tooltip`
 
 - PRD : PRD-004-infobulles-unifiees-console
 - App / périmètre : TheRing / Console (frontend)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-01
 - Dernière maj : 2026-12-25
 
 ## Objectif (atomique)
 
-Remplacer tous les `title` natifs d'infobulles de la Console (33 usages,
+Remplacer tous les `title` natifs d'infobulles de la Console (35 usages,
 12 fichiers) par le composant `Tooltip`, sans régression de texte ni de
 déclencheur.
 
@@ -40,7 +40,7 @@ libellés/textes.
 
 ## Plan d'attaque
 
-- Partir de l'inventaire `grep -rn "title=" ...` (33 usages) ; traiter fichier
+- Partir de l'inventaire `grep -rn "title=" ...` (35 usages) ; traiter fichier
   par fichier, en vérifiant les usages passés en prop (`ProviderMenu`,
   `Select`, `ModelSettings`, `App`).
 - Pour chaque `title` sur un élément déjà focusable (bouton, lien), `Tooltip`
@@ -53,4 +53,18 @@ libellés/textes.
 
 - PRD §2.2 et §5 : migration complète en une fois validée par le demandeur.
 - Vérifier aussi les `title` posés dynamiquement dans les props passées entre
-  composants (ex. `title={...}` sur `Select`, `AgentPanel`). 
+  composants (ex. `title={...}` sur `Select`, `AgentPanel`).
+- **Journal (2026-12-25)** : inventaire exact avant migration **35 occurrences
+  `title=` dans 12 fichiers** (le PRD indiquait 33 ; comptage `git grep` sur
+  `adf068f`). Migration vers `<Tooltip content>` terminée ; le prop `title` de
+  `Select` est renommé **`tooltip`** (appelants `RunHistory`, `ModelSettings`)
+  pour retirer toute confusion avec l'attribut natif ; `.pill-info` ajouté
+  dans `styles.css` pour isoler l'infobulle provider/modèle de la pastille
+  serveur. Doublon du titre de carte Scène 2D (article + `scene-identity`)
+  supprimé : déclencheur conservé sur l'article (portée d'origine la plus
+  large) ; `Tooltip` applique un singleton global (une seule infobulle ouverte)
+  et n'ouvre au focus que si `event.target === event.currentTarget` (évite
+  l'ouverture des ancêtres sur focus d'un descendant). Vérifié :
+  `grep title=` → aucun hors tests ; tests adaptés (infobulles lues via focus +
+  `role="tooltip"`, plus d'assertion sur `title` natif) ; **99 Vitest verts**.
+

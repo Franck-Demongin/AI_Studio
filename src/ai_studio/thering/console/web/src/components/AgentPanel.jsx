@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Bot, Brain, MessageSquare, Search, Skull, Wrench } from '../icons.js';
 import { feedIcon, feedText, missionIcon, stateIcon } from '../icons.js';
 import AgentHistoryModal from './AgentHistoryModal.jsx';
+import Tooltip from './Tooltip.jsx';
 import { useMessageTransition, usePrefersReducedMotion } from '../useMessageTransition.js';
 import {
   inferenceLabel,
@@ -62,43 +63,50 @@ export default function AgentPanel({
           <Bot size={15} aria-hidden="true" />
           {agent.handle}
           {agent.role ? <span className="dim"> · {agent.role}</span> : null}
-          <button
-            type="button"
-            className="icon-btn agent-history-toggle"
-            aria-label={`Historique de ${agent.handle}`}
-            title={
+          <Tooltip
+            content={
               testId && runName
                 ? 'Historique complet de l’agent'
                 : 'Historique indisponible (run non sélectionné)'
             }
-            disabled={!testId || !runName}
-            onClick={() => setHistoryOpen(true)}
           >
-            <Search size={14} aria-hidden="true" />
-          </button>
+            <button
+              type="button"
+              className="icon-btn agent-history-toggle"
+              aria-label={`Historique de ${agent.handle}`}
+              disabled={!testId || !runName}
+              onClick={() => setHistoryOpen(true)}
+            >
+              <Search size={14} aria-hidden="true" />
+            </button>
+          </Tooltip>
         </h3>
       {agent.provider || agent.model ? (
         <div className="row">
           <span className="k">infér.</span>
-          <span title={inferenceLabel(agent)}>{inferenceLabel(agent)}</span>
+          <Tooltip content={inferenceLabel(agent)}>
+            <span>{inferenceLabel(agent)}</span>
+          </Tooltip>
         </div>
       ) : null}
       <div className="row">
         <span className="k">état</span>
-        <span title={stateTitle(agent, remaining)}>
-          <StateIcon size={14} className="icon" aria-hidden="true" />
-          {stateLabel[agent.state] || agent.state}
-          {remaining != null ? (
-            <>
-              {' '}
-              · <span className="agent-countdown">{remaining} s</span>
-            </>
-          ) : null}
-          {' · '}
-          <MissionIcon size={14} className="icon" aria-hidden="true" />
-          mission {missionLabel(agent)}
-          {artefact}
-        </span>
+        <Tooltip content={stateTitle(agent, remaining)}>
+          <span>
+            <StateIcon size={14} className="icon" aria-hidden="true" />
+            {stateLabel[agent.state] || agent.state}
+            {remaining != null ? (
+              <>
+                {' '}
+                · <span className="agent-countdown">{remaining} s</span>
+              </>
+            ) : null}
+            {' · '}
+            <MissionIcon size={14} className="icon" aria-hidden="true" />
+            mission {missionLabel(agent)}
+            {artefact}
+          </span>
+        </Tooltip>
       </div>
       <div className="row">
         <span className="k">ress.</span>

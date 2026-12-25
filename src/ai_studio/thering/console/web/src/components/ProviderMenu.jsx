@@ -10,6 +10,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { getJson, postJson } from '../api.js';
+import Tooltip from './Tooltip.jsx';
 
 const CAP_ICONS = [
   ['tools', Wrench, 'tools'],
@@ -165,40 +166,51 @@ export default function ProviderMenu({ defaults, locked = false, onChanged }) {
         aria-label={`Serveur ${current.default_provider}, modèle ${
           current.default_model || 'chargé par le serveur'
         }`}
-        title={currentTitle(current)}
       >
         {current.server_state ? (
-          <span
-            className={`server-dot ${current.server_state}`}
-            title={
+          <Tooltip
+            content={
               current.server_state === 'ready' ? 'Serveur prêt' : 'Serveur arrêté'
             }
-            aria-label={
-              current.server_state === 'ready' ? 'Serveur prêt' : 'Serveur arrêté'
-            }
-          />
+          >
+            <span
+              className={`server-dot ${current.server_state}`}
+              aria-label={
+                current.server_state === 'ready'
+                  ? 'Serveur prêt'
+                  : 'Serveur arrêté'
+              }
+            />
+          </Tooltip>
         ) : null}
-        <Server size={12} aria-hidden="true" />
-        {current.default_provider}
-        <span className="pill-sep">·</span>
-        <Cpu size={12} aria-hidden="true" />
-        {current.default_model || 'chargé par le serveur'}
+        <Tooltip content={currentTitle(current)}>
+          <span className="pill-info">
+            <Server size={12} aria-hidden="true" />
+            {current.default_provider}
+            <span className="pill-sep">·</span>
+            <Cpu size={12} aria-hidden="true" />
+            {current.default_model || 'chargé par le serveur'}
+          </span>
+        </Tooltip>
       </span>
-      <button
-        type="button"
-        className="provider-menu-toggle"
-        onClick={() => setOpen((value) => !value)}
-        disabled={locked}
-        aria-label="Changer le serveur et le modèle par défaut"
-        aria-expanded={open}
-        title={
+      <Tooltip
+        content={
           locked
             ? 'Run en cours — paramètres verrouillés'
             : 'Changer le serveur et le modèle par défaut'
         }
       >
-        <ChevronDown size={14} aria-hidden="true" />
-      </button>
+        <button
+          type="button"
+          className="provider-menu-toggle"
+          onClick={() => setOpen((value) => !value)}
+          disabled={locked}
+          aria-label="Changer le serveur et le modèle par défaut"
+          aria-expanded={open}
+        >
+          <ChevronDown size={14} aria-hidden="true" />
+        </button>
+      </Tooltip>
       {open ? (
         <div
           className="provider-popup"
@@ -276,14 +288,11 @@ export default function ProviderMenu({ defaults, locked = false, onChanged }) {
                         <span className="cap-icons">
                           {CAP_ICONS.filter(([key]) => caps[key]).map(
                             ([key, Icon, label]) => (
-                              <span
-                                key={key}
-                                className="cap-icon"
-                                aria-label={label}
-                                title={label}
-                              >
-                                <Icon size={12} aria-hidden="true" />
-                              </span>
+                              <Tooltip key={key} content={label}>
+                                <span className="cap-icon" aria-label={label}>
+                                  <Icon size={12} aria-hidden="true" />
+                                </span>
+                              </Tooltip>
                             ),
                           )}
                           {isCurrent ? (
