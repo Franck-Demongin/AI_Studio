@@ -2,7 +2,7 @@
 
 - PRD : PRD-002-refonte-historique-console
 - App / périmètre : TheRing / Console (frontend)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-02
 - Dernière maj : 2026-12-25
 
@@ -66,3 +66,14 @@ Hors périmètre : API (T01), navigation/bottom bar (T02), replay/restauration (
 - Mesures Playwright 2026-12-25 à l'appui (PRD §1) : avant correctif, 3 lignes
   même à 1600 px ; causes `.ghost` + filtres.
 - Décisions D1a/D4/D5/D6/D7/D8 (PRD §5).
+- **Journal (2026-12-25)** : `runInferenceSummary` et `runDate` (priorité
+  `started_at`, format `JJ/MM HH:MM` local) dans `lib.js` ; colonne
+  `Provider / modèle` (principal ellipsé, `+N` + infobulle par agent avec
+  `requested_model`/`thinking`, fallback « — ») ; bandeau corrigé
+  (`.history-toolbar > button.ghost` largeur auto/sans marge, toolbar/filtres
+  `nowrap` + selects compressibles `min-width: 110px`, wrap ≤ 900 px) ; header
+  `run(s)` harmonisé. Vitest ajoutés (provider/modèle multi + infobulle, date
+  `started_at`, fallback). Playwright/Firefox : **1 ligne visuelle** de 1600 à
+  1024 px (toolbar 34 px), wrap 3 lignes à 900 et 4 à 800 sans débordement ;
+  capture 1440 px OK. Gate : `./check.sh` vert (913 pytest / 1 skipped,
+  87 Vitest, ruff/format/mypy ✓).
