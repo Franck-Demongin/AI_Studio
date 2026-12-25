@@ -1134,3 +1134,23 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 .select-option.selected .select-icon { color: var(--accent); }
 .select-check { color: var(--accent); flex: none; }
 
+
+/* Infobulles unifiées — PRD-004 (portail, clamp viewport, thème). */
+.tooltip {
+  position: fixed;
+  z-index: 300;
+  top: 0;
+  left: 0;
+  max-width: min(300px, calc(100vw - 16px));
+  padding: 6px 8px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .45);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}

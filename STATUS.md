@@ -25,10 +25,9 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 - **PRD-004 — Infobulles unifiées de la Console TheRing**
   (`docs/prds/thering/PRD-004-infobulles-unifiees-console/`, nature `feat`) :
   **validé** (2026-12-25, branche `feat/infobulles-unifiees-console`) — points
-  §5 confirmés par le demandeur, **T01–T03 à faire** : composant `Tooltip` dédié
-  (portail, clamp viewport, survol/focus/Échap, thème via variables CSS),
-  migration des 33 `title` natifs (12 fichiers), vérification visuelle
-  `console-ui-check` + clôture.
+  §5 confirmés par le demandeur, **T01 validé** (composant `Tooltip` + styles +
+  6 tests Vitest) ; **T02–T03 à faire** : migration des 33 `title` natifs
+  (12 fichiers), vérification visuelle `console-ui-check` + clôture.
 - **PRD-002 — Refonte de l'Historique de la Console TheRing**
   (`docs/prds/thering/PRD-002-refonte-historique-console/`, nature `feat`) :
   **clôturé 5/5 (2026-12-25)**, validé IRL, **mergé sur `main`** (merge
@@ -85,9 +84,9 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-004 validé — prêt pour T01** (`tickets/TICKET-01-composant-tooltip.md`)
-   sur la branche `feat/infobulles-unifiees-console` (attente feu vert travaux/
-   mode autonomie, C-003).
+1. **PRD-004 en cours** — T01 validé, enchaînement T02 sur la branche
+   `feat/infobulles-unifiees-console` (mode autonomie acté, arrêt après T03 pour
+   tests IRL utilisateur).
 2. Vivier : lint/format JS Console (nouvelle entrée), renommage des skills
    existants en anglais explicite, UI Console Scène 2D, performance des agents
    parallèles — étude puis PRD, UI Web de KatIA étage 2, capture des marqueurs

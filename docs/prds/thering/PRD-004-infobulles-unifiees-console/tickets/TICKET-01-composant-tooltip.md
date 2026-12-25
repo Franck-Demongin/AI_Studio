@@ -2,7 +2,7 @@
 
 - PRD : PRD-004-infobulles-unifiees-console
 - App / périmètre : TheRing / Console (frontend)
-- Statut : à faire
+- Statut : validé
 - Dépend de : —
 - Dernière maj : 2026-12-25
 
@@ -52,3 +52,11 @@ Hors périmètre : migration des usages existants (T02), vérification visuelle
 
 - PRD §5 : API et défauts non bloquants validés (2026-12-25).
 - Pas de `title` natif jamais posé par le composant (pas de double rendu).
+- **Journal (2026-12-25)** : `Tooltip.jsx` créé (clone de l'enfant, `content`
+  texte/nœud, vide → aucun rendu, délai 200 ms au survol, focus immédiat,
+  fermeture `mouseleave`/blur/Échap, `role="tooltip"` + `aria-describedby`
+  dynamique, portail `document.body`, clamp 4 bords + bascule au-dessus,
+  repositionnement resize/scroll). Styles `.tooltip` dans `styles.css`
+  (variables du thème, `z-index: 300`, `pointer-events: none`).
+  `Tooltip.test.jsx` : 6 tests verts (survol/délai, focus/Échap/blur, contenu
+  vide, portail sans `title`, clamp/bascule, composition des handlers).
