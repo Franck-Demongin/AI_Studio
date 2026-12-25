@@ -8,6 +8,7 @@ default = "ollama"
 [providers.ollama]
 kind = "ollama-native"
 default_model = "gemma4:e4b"
+max_concurrent = 3
 
 [providers.polystrata]
 kind = "polystrata"
@@ -22,6 +23,7 @@ kind = "opencode"
 base_url = "https://opencode.ai/inference/go/openai/v1"
 api_key_env = "OPENCODE_API_KEY"
 default_model = "deepseek-v4.1-flash-fast"
+max_concurrent = 2
 
 [sandbox]
 root = "~/Bureau/sandbox_ai_studio"
