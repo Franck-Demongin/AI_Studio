@@ -2,7 +2,7 @@
 
 - PRD : PRD-002-refonte-historique-console
 - App / périmètre : TheRing / Console (frontend)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-01
 - Dernière maj : 2026-12-25
 
@@ -58,3 +58,12 @@ Hors périmètre : contenu/refonte du tableau (T03), replay (T04), icônes setti
 
 - Décision D2 : l'Historique ne concerne pas le run en cours (contrairement aux
   onglets) ; bottom bar prévue pour des icônes d'action (settings à terme).
+- **Journal (2026-12-25)** : `SidebarBottomBar.jsx` créé (icône `History`,
+  `aria-label`/`title` Historique, état actif `aria-current=page`) ; `TABS` sans
+  `Historique`, bouton de la section Run retiré ; sidebar restructurée
+  (`aside` flex colonne, `.sidebar-scroll` défilant, bottom bar `flex:none` +
+  `sticky bottom:0`). Vérifié Playwright/Firefox : 1440×900, 1440×480
+  (sidebar scrollable) et 1024×600 → barre à `bottom = hauteur viewport` (47 px)
+  avant/après scroll, onglets `Test/Console/Scène/Timeline/Forum`, clic icône →
+  vue Historique + état actif. Gate : `./check.sh` vert (913 pytest / 1 skipped,
+  86 Vitest, ruff/format/mypy ✓).

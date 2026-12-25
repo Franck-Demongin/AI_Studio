@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   FileText,
-  History,
   Play,
   RefreshCw,
   Square,
@@ -19,12 +18,12 @@ import RunSummaryCard from './components/RunSummaryCard.jsx';
 import ScenarioDetail from './components/ScenarioDetail.jsx';
 import Select from './components/Select.jsx';
 import Scene2D from './components/Scene2D.jsx';
+import SidebarBottomBar from './components/SidebarBottomBar.jsx';
 import { formatLaunchElapsed, runDate, short, shortName } from './lib.js';
 import { useWakeClock } from './useWakeClock.js';
 
 const TABS = [
   ['test', 'Test'],
-  ['history', 'Historique'],
   ['console', 'Console'],
   ['scene', 'Scène'],
   ['timeline', 'Timeline'],
@@ -409,7 +408,8 @@ export default function App() {
 
       <div className="body">
         <aside>
-          <section className="pilot">
+          <div className="sidebar-scroll">
+            <section className="pilot">
             <h2>Piloter</h2>
             {running ? (
               <div className="pilot-locked dim">
@@ -510,13 +510,6 @@ export default function App() {
           <section className="selected-run">
             <div className="section-head">
               <h2>Run</h2>
-              <button
-                className="ghost small"
-                onClick={() => setTab('history')}
-                title="Historique des runs"
-              >
-                <History size={13} aria-hidden="true" /> Historique
-              </button>
             </div>
             {active ? (
               <div className="pill">
@@ -554,6 +547,11 @@ export default function App() {
               <div className="dim">Aucun run sélectionné.</div>
             )}
           </section>
+          </div>
+          <SidebarBottomBar
+            historyActive={historyView}
+            onHistory={() => setTab('history')}
+          />
         </aside>
 
         <main>

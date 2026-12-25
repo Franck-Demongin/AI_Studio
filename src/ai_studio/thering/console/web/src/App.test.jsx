@@ -70,14 +70,27 @@ describe('App', () => {
         return Promise.resolve({ ok: true, json: async () => [] });
     });
     vi.stubGlobal('fetch', fetchMock);
-    render(<App />);
+    const { container } = render(<App />);
     await waitFor(() =>
       expect(screen.getAllByText('TEST-001').length).toBeGreaterThan(0),
     );
-    fireEvent.click(screen.getAllByRole('button', { name: 'Historique' })[0]);
+    // PRD-002/T02 : Historique n'est plus un onglet ni un bouton de la section Run.
+    const tabLabels = Array.from(
+      container.querySelectorAll('.toolbar > button'),
+      (button) => button.textContent.trim(),
+    );
+    expect(tabLabels).not.toContain('Historique');
+    expect(container.querySelector('.selected-run button')).toBeNull();
+    const historyButton = container.querySelector(
+      '.sidebar-bottom-bar button[aria-label="Historique"]',
+    );
+    expect(historyButton).toBeTruthy();
+    fireEvent.click(historyButton);
     await waitFor(() =>
       expect(screen.getByText(/1 exécution/)).toBeTruthy(),
     );
+    expect(historyButton.className).toContain('on');
+    expect(historyButton.getAttribute('aria-current')).toBe('page');
     await waitFor(() =>
       expect(screen.getByRole('button', { name: /Ouvrir/ })).toBeTruthy(),
     );
@@ -85,6 +98,7 @@ describe('App', () => {
     await waitFor(() =>
       expect(screen.getAllByText(/Ancien scénario/).length).toBeGreaterThan(0),
     );
+    expect(container.querySelector('.toolbar button.on').textContent).toBe('Console');
     fireEvent.click(screen.getAllByRole('button', { name: 'Test' })[0]);
     expect(screen.getByText('définition introuvable')).toBeTruthy();
     expect(screen.getByText('Fiche du run')).toBeTruthy();
