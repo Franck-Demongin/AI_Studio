@@ -106,41 +106,41 @@ Hors périmètre : API (T01), navigation/bottom bar (T02), replay/restauration (
   insécables (`white-space: nowrap` — un seul rect de texte même en 1024 px),
   badge `Mode` aligné à gauche (`text-align: left`, offset 10 px = padding
   cellule, `dry-run` sur une ligne) ; infobulle provider/modèle (et libellé
-  d'inférence) : `Défaut` quand l'agent ne précise ni provider ni modèle
+  d'inférence) : `défaut` quand l'agent ne précise ni provider ni modèle
   (agents absents de `inference.agents` inclus dans l'infobulle via
-  `run.agents`) ; `ScenarioDetail` affiche aussi `Défaut` (majuscule) par
+  `run.agents`) ; `ScenarioDetail` affiche aussi `défaut` (minuscule) par
   défaut. Vérifié Playwright 1440/1024 (date 1 ligne, chip 1 ligne, title
-  `orphelin: Défaut`) ; Vitest 92 ; gate `./check.sh` vert.
+  `orphelin: défaut`) ; Vitest 92 ; gate `./check.sh` vert.
 - **Retouche IRL (2026-12-25, infobulle Agents + en-tête)** : l'infobulle de
-  la colonne `Agents` liste `handle: provider/modèle` (ou `handle: Défaut` si
+  la colonne `Agents` liste `handle: provider/modèle` (ou `handle: défaut` si
   la fiche de l'agent ne mentionne ni provider ni modèle — specs exposées par
   `/api/scenarios` avec `test_file_sha256`, comparées au
   `test_file_sha256` du run exposé par `/api/runs` ; fallback meta si hash
   divergent/absent) ; en-tête `Verdict / état` → `Verdict` (1 ligne, 34 px).
-  Vérifié Playwright : TEST-001 → `alpha: Défaut` (fiche sans provider/modèle),
+  Vérifié Playwright : TEST-001 → `alpha: défaut` (fiche sans provider/modèle),
   en-tête `Verdict` sur 1 ligne ; Vitest 93, pytest 21 console ; gate
   `./check.sh` vert.
 - **Retouche IRL (2026-12-25, infobulle provider)** : l'infobulle de la colonne
   `Provider / modèle` (et celle de la sidebar Run) utilise désormais le même
   détail « uniquement agents » que la colonne `Agents` (provider/modèle de la
-  fiche ou `Défaut`, sans thinking) — vérifié Playwright sur TEST-001 : les deux
-  infobulles affichent `alpha: Défaut`. Gate `./check.sh` vert.
+  fiche ou `défaut`, sans thinking) — vérifié Playwright sur TEST-001 : les deux
+  infobulles affichent `alpha: défaut`. Gate `./check.sh` vert.
 - **Correction (2026-12-25, infobulle Provider/modèle)** : la retouche précédente
   avait par erreur remplacé l'infobulle `Provider / modèle` par celle des
-  `Agents` (fiche → `alpha: Défaut`), en perdant le provider/modèle résolu, le
+  `Agents` (fiche → `alpha: défaut`), en perdant le provider/modèle résolu, le
   `requested_model` et le `thinking` archivés (contradiction avec la cellule
   affichée). Restauré : l'infobulle `Provider / modèle` (et celle de la sidebar
   Run) affiche le couple principal + le détail par agent issu de
   `meta.inference` (avec thinking) ; l'infobulle `Agents` reste seule porteuse
-  de la règle fiche → `Défaut`. Vérifié Playwright : TEST-001 → Agents
-  `alpha: Défaut`, Provider `polystrata/qwen4-…` + `alpha: … · thinking high`.
+  de la règle fiche → `défaut`. Vérifié Playwright : TEST-001 → Agents
+  `alpha: défaut`, Provider `polystrata/qwen4-…` + `alpha: … · thinking high`.
   Gate `./check.sh` vert.
 - **Correction (2026-12-25, colonne Provider / modèle)** : la colonne ne
   représente que le provider/modèle sélectionné au niveau de l'app au moment
   du run (`meta.provider`/`meta.model`) — retrait du `+N` et de toute info
   agents de la cellule/des infobulles ; la sidebar Run affiche aussi uniquement
   ce couple. Les infos par agent restent portées par la colonne `Agents`
-  (`handle: provider/modèle` ou `Défaut` selon la fiche) et les vues Console.
+  (`handle: provider/modèle` ou `défaut` selon la fiche) et les vues Console.
   Vérifié Playwright : cellule et infobulle `Provider / modèle` =
   `polystrata/qwen4-35b-a3b-ud-iq4_xs` seul, pas de `+N`, Agents =
-  `alpha: Défaut`. Gate `./check.sh` vert.
+  `alpha: défaut`. Gate `./check.sh` vert.

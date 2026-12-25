@@ -126,7 +126,7 @@ export function inferenceLabel(info) {
   return `${provider}${model}${requested}${thinking}`;
 }
 
-/** Infobulle de la colonne Agents : ``handle: provider/modèle`` ou ``Défaut``. */
+/** Infobulle de la colonne Agents : ``handle: provider/modèle`` ou ``défaut``. */
 export function runAgentsDetail(run, scenario = null) {
   const agents = run?.inference?.agents || {};
   const handles = [
@@ -144,11 +144,11 @@ export function runAgentsDetail(run, scenario = null) {
     .map((handle) => {
       const info = agents[handle] || {};
       const spec = hashMatches ? specs[handle] : null;
-      if (spec && !spec.provider && !spec.model) return `${handle}: Défaut`;
+      if (spec && !spec.provider && !spec.model) return `${handle}: défaut`;
       const provider = info?.provider || spec?.provider || '';
       const model = info?.model || spec?.model || '';
-      if (!provider && !model) return `${handle}: Défaut`;
-      return `${handle}: ${provider || 'Défaut'}/${model || 'Défaut'}`;
+      if (!provider && !model) return `${handle}: défaut`;
+      return `${handle}: ${provider || 'défaut'}/${model || 'défaut'}`;
     })
     .join('\n');
 }

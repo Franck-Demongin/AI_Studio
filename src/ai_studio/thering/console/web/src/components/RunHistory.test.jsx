@@ -154,7 +154,7 @@ describe('RunHistory', () => {
     expect(screen.queryByText('+1')).toBeNull();
     const agentsCell = container.querySelector('.history-agents');
     expect(agentsCell.getAttribute('title')).toContain(
-      'orphelin: Défaut',
+      'orphelin: défaut',
     );
     expect(agentsCell.getAttribute('title')).toContain(
       'worker: polystrata/qwen4-35b-a3b-ud-iq4_xs',
@@ -170,7 +170,7 @@ describe('RunHistory', () => {
     expect(cells).toContain('—');
   });
 
-  it('infobulle Agents : « Défaut » si la fiche de l’agent ne mentionne rien', () => {
+  it('infobulle Agents : « défaut » si la fiche de l’agent ne mentionne rien', () => {
     const run = {
       test_id: 'TEST-003',
       run: '20261225-1700_x',
@@ -214,7 +214,7 @@ describe('RunHistory', () => {
       />,
     );
     expect(container.querySelector('.history-agents').getAttribute('title')).toBe(
-      'alpha: Défaut\nbeta: ollama/modele-b',
+      'alpha: défaut\nbeta: ollama/modele-b',
     );
     const providerName = container.querySelector('.provider-name');
     expect(providerName.getAttribute('title')).toBe(
