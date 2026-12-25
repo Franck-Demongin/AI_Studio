@@ -28,7 +28,7 @@ versionnage : [SemVer](https://semver.org/lang/fr/).
   + gate pytest) ; procédure de lancement PRD corrigée (cadrage → PRD brouillon
   → validation → tickets) ; snapshot temporaire
   `_pending/conventions-avant-refonte.md`.
-- **Outillage — skill `console-ui-check` (PRD-003)** : vérification
+- **Outillage — skill `console-ui-check` (PRD-003, T01–T03)** : vérification
   visuelle de la Console via Playwright/Firefox global — fixtures déterministes
   (scénarios TOML, runs, settings isolé), orchestrateur Python (Console isolée
   sur port libre, build frontend par défaut, nettoyage/arrêt propre), probe Node

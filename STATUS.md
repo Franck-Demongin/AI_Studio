@@ -31,11 +31,13 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 - **PRD-003 — Skill de vérification visuelle de la Console
   (`console-ui-check`)**
   (`docs/prds/process/PRD-003-skill-verification-visuelle-console/`, nature
-  `process`) : **terminé 4/4 (2026-12-25)**, validé IRL par l'agent sur
-  délégation du demandeur — fixtures, orchestrateur isolé + probe
-  Playwright/Firefox, recettes `smoke`/`history`, `SKILL.md` ; branche
-  `feat/skill-console-ui-check` prête pour merge (**accord explicite requis,
-  C-003**).
+  `process`) : **en cours (2026-12-25)** — T01–T03 validés (fixtures,
+  orchestrateur + probe, recettes `smoke`/`history`, `SKILL.md`) ; scripts
+  validés par l'agent (`history` PASS 7 largeurs/28 checks, `smoke` PASS, échec
+  FAIL code 1, cleanup OK) ; **T04 en attente de confirmation IRL en session Pi
+  vierge** (invocation du skill + capture pop-up via le skill ; la session
+  courante précède la découverte du skill) ; branche `feat/skill-console-ui-check`
+  (aucun merge sans accord explicite, C-003).
 - **Dépôt AI Studio** (`/home/franck/Dev/python/AI_Studio`, paquet `ai-studio`) :
   structure cible remplie — `core/`, `katia/`, `thering/` (`runtime/`,
   `scenarios/`, `console/{api,web}/`), dispatcher `ai-studio`, `check.sh`
@@ -78,9 +80,12 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-003 clôturé 4/4** (validé IRL par l'agent, gate vert) — branche
-   `feat/skill-console-ui-check` prête ; **en attente de l'accord explicite de
-   l'utilisateur pour le merge sur `main`** (C-003).
+1. **PRD-003 — T04 en attente de confirmation IRL** : lancer une nouvelle
+   session Pi (le skill n'était pas encore découvert dans la session courante)
+   et invoquer le skill (`/skill:console-ui-check ...` en explicite ou demande
+   naturelle « capture le pop-up providers/modèles ») ; refaire la capture du
+   pop-up via le skill, puis clôturer PRD-003 et demander l'accord de merge
+   (C-003).
 2. Sinon, vivier `BACKLOG.md` : « Console — Infobulles unifiées », renommage des
    skills existants en anglais explicite, UI Console Scène 2D, performance des
    agents parallèles — étude puis PRD, UI Web de KatIA étage 2, capture des
@@ -97,7 +102,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | Post-cutover : gate, traçabilité legacy, carte providers, tag `v0.1.0` | **terminé** (commit + tag annoté) |
 | Refonte `CONVENTIONS.md` + procédure PRD (C-013 et gate) | **terminé** (2026-12-25) |
 | PRD-002 refonte Historique Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
-| PRD-003 skill vérification visuelle Console | **clôturé 4/4** (2026-12-25, validé IRL par l'agent) — branche en attente d'accord de merge |
+| PRD-003 skill vérification visuelle Console | **en cours** (2026-12-25) — T01–T03 validés ; T04 en attente de confirmation IRL (session Pi vierge) |
 
 ## Comment reprendre
 
