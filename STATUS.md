@@ -24,7 +24,8 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 - **Console — désélection du test depuis la fiche Test** (branche
   `feat/deselection-test`) : icône discrète à droite du titre (`X`, tooltip,
   sans fond ni bordure), désélectionne test + run archivé et revient au Hero ;
-  verrouillée pendant un run (`running`) ; tests DeselectTestButton/
+  verrouillée pendant un run (`running`) ; placeholders Console/Scène/Timeline/
+  Forum sans run mis à jour (Historique/accueil) ; tests DeselectTestButton/
   ScenarioDetail/App, recette ponctuelle 12 checks PASS 1440/1024/900, gate
   vert (127 Vitest, 914 pytest / 1 skipped) — **validation IRL demandeur
   attendue**, aucun merge.

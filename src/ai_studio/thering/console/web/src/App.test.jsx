@@ -711,6 +711,15 @@ describe('App', () => {
     await waitFor(() => expect(first.container.querySelector('.toolbar')).toBeTruthy());
     expect(first.container.querySelector('.hero')).toBeNull();
     expect(historyButton.className).toContain('on');
+    // Placeholder adapté au flux actuel sur les onglets sans run.
+    for (const label of ['Console', 'Scène', 'Timeline', 'Forum']) {
+      fireEvent.click(screen.getByRole('button', { name: label }));
+      expect(
+        screen.getByText(
+          /Aucun run à afficher — ouvre un run depuis l'Historique ou lance un test depuis l'accueil\./,
+        ),
+      ).toBeTruthy();
+    }
     // Retour au Hero via Test sans test sélectionné (toolbar masquée).
     fireEvent.click(first.container.querySelector('.toolbar > button:first-child'));
     await waitFor(() => expect(first.container.querySelector('.hero')).toBeTruthy());
