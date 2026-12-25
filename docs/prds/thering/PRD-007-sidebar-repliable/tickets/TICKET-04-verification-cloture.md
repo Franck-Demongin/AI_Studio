@@ -93,3 +93,16 @@ mobile complète.
   - **en attente** : validation IRL du demandeur (C-003), clôture `PRD.md`
     `terminé`, `CHANGELOG.md`/`STATUS.md`/`docs/prds/README.md` finaux, merge
     `main` interdit sans accord explicite.
+  - **Retours IRL (2026-12-25)** — « Très bon boulot ! Reste à corriger » :
+    (1) icône d'ouverture/fermeture trop présente → intégrée au fond via
+    `color: var(--muted)` + `opacity: 0.55` (opacité 1 au hover/`focus-visible`,
+    couleur accent au hover) ; (2) en position ouverte, icône de fermeture
+    alignée à droite (`.sidebar-head { justify-content: flex-end }`) ; (3) en
+    position ouverte, icône Historique alignée à gauche
+    (`.sidebar:not(.collapsed) .sidebar-bottom-bar { align-items: flex-start;
+    padding-left: 14px }`, centrée repliée). Vérifié par recette ponctuelle
+    `sidebar-irl` (supprimée) : **13 checks PASS** en 1440/1024/900 (toggle
+    right=285 pour aside.right=300, history left=14, couleur
+    `rgb(139,149,181)`, opacité 0.55, centrage replié, ≤ 900 px bouton masqué
+    + History left=14) ; `smoke` 21 checks et `history` 28 checks PASS ;
+    captures `/tmp/console-ui-prd007-irl/sidebar-irl-{1440,1024,900}-*.png`.

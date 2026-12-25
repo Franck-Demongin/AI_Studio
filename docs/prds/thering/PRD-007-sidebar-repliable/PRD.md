@@ -288,5 +288,10 @@ conservé (bouton de repli masqué) ; `./check.sh` vert + vérification visuelle
   re-vérifié PASS.
 - **Gate final** : `./check.sh` vert (lint Biome, build Vite, 117 Vitest,
   ruff/format, mypy `--strict`, 914 pytest / 1 skipped).
+- **Retours IRL (2026-12-25)** : icône d'ouverture/fermeture adoucie
+  (`--muted`, opacité 0.55, hover/focus accent+opacité 1) ; dépliée, icône de
+  fermeture alignée à droite et icône Historique alignée à gauche (centrées
+  repliées) — vérifié `sidebar-irl` 13 checks PASS (1440/1024/900) + `smoke` /
+  `history` PASS, captures `/tmp/console-ui-prd007-irl/`.
 - **Validation IRL** : **en attente du retour du demandeur** (C-003) ; aucun
   merge vers `main` sans accord explicite.
