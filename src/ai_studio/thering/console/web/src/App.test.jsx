@@ -843,4 +843,73 @@ describe('App', () => {
       sidebar: { collapsed: true },
     });
   });
+
+  it('rail replié : icônes Modèle/Run, pop-up équivalentes et fermetures', async () => {
+    const defaults = {
+      default_provider: 'polystrata',
+      default_model: 'modele-x',
+      effective_thinking: 'high',
+      thinking: {
+        supported: true,
+        values: ['off', 'high'],
+        default: 'high',
+      },
+    };
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url) => {
+        const target = String(url);
+        if (target.endsWith('/api/scenarios')) return respond([]);
+        if (target.endsWith('/api/runs')) return respond([]);
+        if (target.endsWith('/api/active')) return respond(null);
+        if (target.endsWith('/api/defaults')) return respond(defaults);
+        return respond([]);
+      }),
+    );
+    window.localStorage.setItem(
+      UI_PREFS_STORAGE_KEY,
+      JSON.stringify({ sidebar: { collapsed: true } }),
+    );
+    const { container } = render(<App />);
+    const modelBtn = await screen.findByRole('button', { name: 'Modèle' });
+    const runBtn = screen.getByRole('button', { name: 'Run' });
+    expect(screen.queryByRole('button', { name: /Replier|Déplier/ })).toBeTruthy();
+    // Widgets retirés du flux replié.
+    expect(container.querySelector('.sidebar-scroll .model-settings')).toBeNull();
+    expect(container.querySelector('.sidebar-scroll .selected-run')).toBeNull();
+    // Pop-up Modèle.
+    fireEvent.click(modelBtn);
+    const modelDialog = screen.getByRole('dialog', { name: 'Modèle' });
+    expect(modelDialog.querySelector('.model-settings')).toBeTruthy();
+    expect(screen.getByRole('combobox', { name: 'thinking' })).toBeTruthy();
+    expect(modelBtn.getAttribute('aria-expanded')).toBe('true');
+    // Une seule pop-up à la fois : clic Run remplace Modèle.
+    fireEvent.click(runBtn);
+    expect(screen.queryByRole('dialog', { name: 'Modèle' })).toBeNull();
+    expect(screen.getByRole('dialog', { name: 'Run' }).textContent).toContain(
+      'Aucun run sélectionné',
+    );
+    // Échap ferme.
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    // Clic extérieur ferme.
+    fireEvent.click(runBtn);
+    expect(screen.getByRole('dialog', { name: 'Run' })).toBeTruthy();
+    fireEvent.mouseDown(document.body);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    // Re-clic sur l'icône ferme.
+    fireEvent.click(runBtn);
+    expect(screen.getByRole('dialog', { name: 'Run' })).toBeTruthy();
+    fireEvent.click(runBtn);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    // Dépliage : pop-up fermée, widgets de retour dans le flux.
+    fireEvent.click(modelBtn);
+    expect(screen.getByRole('dialog', { name: 'Modèle' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Déplier la barre latérale' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(container.querySelector('.sidebar-scroll .model-settings')).toBeTruthy();
+    expect(container.querySelector('.sidebar-scroll .selected-run')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Modèle' })).toBeNull();
+  });
 });

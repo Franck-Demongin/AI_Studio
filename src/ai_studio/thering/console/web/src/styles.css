@@ -385,6 +385,49 @@ aside {
   height: 34px;
   padding: 0;
 }
+.sidebar-rail {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+}
+.sidebar-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+.sidebar-icon-btn.on { color: var(--accent); }
+.sidebar-popover {
+  position: fixed;
+  z-index: 30;
+  width: 320px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  padding: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+.sidebar-popover h2 {
+  font-size: 13px;
+  margin: 0 0 8px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.sidebar-popover .model-settings,
+.sidebar-popover .selected-run {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
 .sidebar.collapsed .sidebar-scroll { display: none; }
 @media (max-width: 900px) {
   .body, .body.sidebar-collapsed { grid-template-columns: 1fr; }
