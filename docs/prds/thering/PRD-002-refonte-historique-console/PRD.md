@@ -1,8 +1,9 @@
 # PRD-002 — Refonte de l'Historique de la Console TheRing
 
-> Exigences d'une initiative `feat` (`docs/prds/thering/`). Dossier : `PRD.md`
-> (tickets à créer après validation, C-013).
-> État : **brouillon — en attente de validation par le demandeur**.
+> Exigences d'une initiative `feat` (`docs/prds/thering/`). Dossier : `PRD.md` +
+> `tickets/TICKET-NN-*.md`.
+> État : **validé (2026-12-25)** — décisions D1–D8/A1–A3 et §5.1 confirmées ;
+> tickets T01–T05 créés (C-013).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Branche prévue : `feat/refonte-historique-console`.
 > Origine : vivier `BACKLOG.md` (« Console — refonte de l'onglet Historique —
@@ -192,11 +193,11 @@ validé IRL.
 - **A1–A3** : exclusions du §2 et §4 ; PRD direct sans étude UX préalable ;
   vérification UI adossée à des mesures Playwright aux largeurs de référence.
 
-### Décision à confirmer à la validation du PRD
+### Décision confirmée à la validation (2026-12-25)
 
-1. **« Réglages restaurés en replay »** — interprétation proposée : restitution
+1. **« Réglages restaurés en replay »** — confirmé par le demandeur : restitution
    **en lecture seule** des réglages archivés du run depuis `meta.json` (dont
    `thinking` et les modèles disparus du catalogue), sans modifier la config
-   globale et sans relance. Si une ré-application effective à la config globale
-   ou une relance avec les réglages du run est attendue, le préciser avant
-   validation : ce serait un autre périmètre (la Console est en lecture seule).
+   globale et sans relance. La ré-application effective à la config globale ou
+   une relance avec les réglages du run reste hors périmètre (Console en lecture
+   seule ; relance dans « Piloter »).

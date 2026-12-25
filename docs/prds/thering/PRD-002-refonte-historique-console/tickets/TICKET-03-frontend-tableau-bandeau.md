@@ -1,0 +1,68 @@
+# TICKET-03 — Frontend : tableau, bandeau et libellés de l'Historique
+
+- PRD : PRD-002-refonte-historique-console
+- App / périmètre : TheRing / Console (frontend)
+- Statut : à faire
+- Dépend de : TICKET-02
+- Dernière maj : 2026-12-25
+
+## Objectif (atomique)
+
+Refondre `RunHistory.jsx` : colonnes exactes (provider/modèle principal ellipsé,
+`Quand` issu de `started_at`, ordre chronologique de l'API), bandeau de filtres sur
+une ligne aux largeurs usuelles, libellés cohérents et actions.
+
+## Périmètre
+
+- `RunHistory.jsx` : afficher provider/modèle principal du run (`provider`/`model`
+  de `/api/runs`) avec ellipsis ; plusieurs couples → principal + `+N`/`N modèles`
+  + infobulle détail par agent (`inference.agents`) ; fallback « — » ; `Quand`
+  depuis `started_at` (format court `JJ/MM HH:MM`, locale) avec fallback nom de
+  dossier ; compteur et libellés français ; badges d'état/verdict alignés sur
+  l'existant ; actions `Ouvrir`/`Live` (run actif sans rapport)/`Arrêter` (run
+  actif) + `Rafraîchir` global ; compteur `run(s)`.
+- `lib.js` : `runDate` (ou helper dédié) privilégie `started_at` avant la regex du
+  nom de dossier.
+- `styles.css` : corriger le bandeau (cause 1 `.ghost { width: 100%;
+  margin-bottom: 8px }` appliqué au bouton `Rafraîchir` → largeur auto/sans marge
+  dans la toolbar ; cause 2 `.history-filters` `flex-wrap` + `.select { flex: 0 1
+  230px }` → `nowrap` toolbar/filtres aux largeurs usuelles, selects
+  compressibles) ; une ligne de 1600 à 1024 px, wrap assumé sous ~900 px ;
+  ellipsis colonne provider/modèle.
+- Tests Vitest (`RunHistory.test.jsx`) : provider/modèle réel affiché/ellipsé +
+  fallback « — » ; `Quand` depuis `started_at` ; ordre reçu de l'API ; filtres
+  test/mode/verdict + compteur ; actions Ouvrir/Live/Arrêter et états vides ;
+  libellés.
+- Vérification Playwright/Firefox : bandeau sur une ligne à 1600/1440/1280/1157/
+  1024 px ; wrap propre à 900/800 px.
+
+Hors périmètre : API (T01), navigation/bottom bar (T02), replay/restauration (T04).
+
+## Critères d'acceptation
+
+- [ ] Colonne provider/modèle : principal du run + ellipsis, `+N`/infobulle si
+      multi, « — » si absent ; tests dédiés.
+- [ ] `Quand` dérivé de `started_at` (fallback nom de dossier).
+- [ ] Bandeau sur une seule ligne ≥ 1024 px (mesure Playwright), wrap sous
+      ~900 px ; 3 filtres + compteur + Rafraîchir.
+- [ ] Actions et libellés conformes (D7/D8) ; tests Vitest verts ; `./check.sh`
+      au vert ; commit référencé `[PRD-002/TICKET-03]`.
+- [ ] `STATUS.md` mis à jour (C-009).
+
+## Plan d'attaque
+
+- `RunHistory.jsx` reçoit déjà `runs` depuis `/api/runs` (T01 ajoute
+  `provider`/`model`/`inference`).
+- Pour l'infobulle multi-modèles : construire la liste `handle: provider/model`
+  depuis `run.inference?.agents` ; afficher le couple principal
+  (`run.provider`/`run.model`) + `+N` si d'autres couples.
+- CSS : cibler `.history-toolbar > button.ghost` (ne pas casser les autres
+  `.ghost` de la sidebar) ; tester avec Playwright aux largeurs de référence
+  (cf. PRD §2.5).
+- Vérifier que `runDate` reste compatible avec les tests App/RunHistory existants.
+
+## Notes / décisions
+
+- Mesures Playwright 2026-12-25 à l'appui (PRD §1) : avant correctif, 3 lignes
+  même à 1600 px ; causes `.ghost` + filtres.
+- Décisions D1a/D4/D5/D6/D7/D8 (PRD §5).

@@ -64,6 +64,6 @@ de périmètre** (C-008) :
   - **PRD-002-refonte-historique-console** — Refonte de l'Historique de la
     Console TheRing (nature `feat`) : sortie des onglets + bottom bar sticky de la
     sidebar, données exactes (provider/modèle réel, ordre chronologique), bandeau
-    de filtres, replay des réglages archivés. **Brouillon** (2026-12-25) — en
-    attente de validation ; tickets après validation (C-013).
+    de filtres, replay des réglages archivés — **validé (2026-12-25)**, 5 tickets
+    T01–T05 (branche `feat/refonte-historique-console`).
 - **`process/`** — _aucune initiative au 2026-12-25._
