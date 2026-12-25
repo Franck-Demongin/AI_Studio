@@ -169,3 +169,18 @@ sans raison, et manque globalement de cohérence et de clarté. Remettre à plat
 l'UI** (sa place comme onglet est à réinterroger).
 **Suite suggérée** : étude UX courte (besoins, modèle de données, intégration)
 puis PRD console.
+
+### Vérification visuelle de l'UI Console via Playwright (skill) — process — 2026-12-25
+
+Constat (cadrage PRD-002, 2026-12-25) : Playwright et Firefox sont disponibles sur
+le poste (`/home/franck/.hermes/hermes-agent/node_modules/playwright`, binaire
+`~/.cache/ms-playwright/firefox-1572/firefox/firefox` — à passer explicitement via
+`executablePath`, le package 1.64 attendant `firefox-1555` par défaut). Utilisé
+pour mesurer le layout réel de l'onglet Historique (bounding boxes, retours à la
+ligne aux largeurs/zooms de référence, captures) au lieu de supposer le CSS
+(C-001). Idée : automatiser/simplifier via un **skill** (lancer la Console sur un
+port isolé avec fixtures de runs, charger l'UI, mesurer/capturer aux largeurs de
+référence, arrêter proprement) et définir le format de preuve réutilisable dans
+les critères d'acceptation UI.
+**Suite suggérée** : PRD `process` court (ou skill direct si le périmètre se
+stabilise).
