@@ -65,9 +65,9 @@ de périmètre** (C-008) :
     (nature `feat`) : bascule dépliée/repliée animée ease-out, persistance
     `localStorage` (JSON extensible), poussée du contenu, rail d'icônes
     Modèle/Run avec pop-up équivalentes, bottom bar verticale sticky, icônes
-    sans background ni border, ≤ 900 px bouton masqué/repli ignoré — **en
-    cours** (2026-12-25) : 4/4 tickets techniques, vérifications/gate verts,
-    validation IRL attendue.
+    sans background ni border, ≤ 900 px bouton masqué/repli ignoré — **clos
+    4/4 le 2026-12-25**, validé IRL ; branche `feat/sidebar-repliable` en
+    attente d'accord de merge.
   - **PRD-002-refonte-historique-console** — Refonte de l'Historique de la
     Console TheRing (nature `feat`) : sortie des onglets + bottom bar sticky de la
     sidebar, données exactes (provider/modèle réel, ordre chronologique), bandeau

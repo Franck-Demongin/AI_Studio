@@ -2,7 +2,7 @@
 
 - PRD : PRD-007-sidebar-repliable
 - App / périmètre : TheRing / Console (transverse)
-- Statut : en cours (vérifications/gate faits, validation IRL demandeur attendue)
+- Statut : validé
 - Dépend de : TICKET-01, TICKET-02, TICKET-03
 - Dernière maj : 2026-12-25
 
@@ -117,3 +117,6 @@ mobile complète.
     recette ponctuelle (supprimée) : **15 checks PASS** en 1440/1024/900 ;
     `smoke` 21 checks et `history` 28 checks PASS ; captures
     `/tmp/console-ui-prd007-final/measure-{1440,1024,900}-detail-visible.png`.
+  - **Validation IRL (2026-12-25)** : « Tests IRL au vert, PRD validé. » —
+    clôture effectuée sur la branche ; merge vers `main` en attente d'accord
+    explicite (C-003).

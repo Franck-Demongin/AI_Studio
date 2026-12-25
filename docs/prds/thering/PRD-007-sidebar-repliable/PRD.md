@@ -2,9 +2,9 @@
 
 > Exigences d'une initiative `feat` (`docs/prds/thering/`). Dossier : `PRD.md` +
 > `tickets/TICKET-NN-*.md`.
-> État : **en cours** (2026-12-25 — 4/4 tickets techniques validés :
-> vérifications visuelles et gate verts ; **validation IRL demandeur en attente**,
-> C-003).
+> État : **terminé** (2026-12-25 — 4/4 tickets validés, validé IRL ; branche
+> `feat/sidebar-repliable`, **en attente d'accord explicite de merge vers
+> `main`**, C-003).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Origine : vivier `BACKLOG.md` — « Console — sidebar repliable » (2026-12-25,
 > demande explicite du demandeur) ; cadrage 2026-12-25.
@@ -300,5 +300,6 @@ conservé (bouton de repli masqué) ; `./check.sh` vert + vérification visuelle
   global (`.scenario-head { padding: 0; border-bottom: 0 }`) — recette
   ponctuelle 15 checks PASS (1440/1024/900) + `smoke`/`history` PASS, captures
   `/tmp/console-ui-prd007-final/`.
-- **Validation IRL** : **en attente du retour du demandeur** (C-003) ; aucun
-  merge vers `main` sans accord explicite.
+- **Validation IRL** : **validée par le demandeur (2026-12-25)** — « Tests IRL
+  au vert, PRD validé. » Clôture effectuée sur la branche ; **merge vers `main`
+  en attente d'accord explicite** (C-003).
