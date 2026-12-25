@@ -2,7 +2,7 @@
 
 > Exigences d'une initiative `process` (`docs/prds/process/`). Dossier : `PRD.md`
 > + `tickets/TICKET-NN-*.md`.
-> État : **brouillon** (aucun ticket avant validation, C-013).
+> État : **en cours** (2026-12-25 — T01 validé, T02–T03 à faire).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Origine : vivier `BACKLOG.md` (« Lint/format JS de la Console — process —
 > 2026-12-25 »), outil **Biome** choisi par le demandeur (2026-12-25),
@@ -14,8 +14,12 @@ Le gate frontend de `check.sh` exécute `npm ci`, `npm run build` et
 `npm test` (Vitest) : **aucun lint ni formatter JS**. `ruff` est Python-only
 et ignore les `.jsx`. Constats vérifiés (2026-12-25) :
 
-- 34 fichiers JS/JSX dans `src/ai_studio/thering/console/web/src` ; ligne la
-  plus longue : 158 caractères ; 77 lignes > 88 caractères ; 0 tabulation.
+- 34 fichiers JS/JSX dans `src/ai_studio/thering/console/web/src` + 
+  `vite.config.js` ; ligne la plus longue : 158 caractères ; 77 lignes > 88
+  caractères ; 0 tabulation.
+- 6 scripts JS/CJS de vérification dans `.agents/skills/console-ui-check/scripts/`
+  (`probe.cjs` + 5 recettes, 1 308 lignes) — **inclus dans le périmètre**
+  (demande demandeur 2026-12-25) et à amender (lint/format + docs du skill).
 - `package.json` : devDependencies limitées à testing-library, plugin-react,
   jsdom, vite, vitest ; aucun script `lint`.
 - Aucune config ESLint/Prettier/Biome ni référence dans le dépôt.
@@ -33,22 +37,31 @@ l'existant formaté/corrigé ; scripts npm `lint` / `lint:fix` disponibles ;
 1. **Installation et configuration**
    - Ajouter `@biomejs/biome` (^2.6.12) aux devDependencies du paquet Vite
      (`npm install -D @biomejs/biome`, `package-lock.json` mis à jour).
-   - Créer `src/ai_studio/thering/console/web/biome.json` : périmètre
-     **JS/JSX** (`src/**/*.{js,jsx}`), formatage conforme au style existant
+   - Créer `biome.json` **à la racine du dépôt** (le périmètre couvre le
+     frontend Console **et** les scripts des skills) : `files.includes` =
+     `src/ai_studio/thering/console/web/src/**/*.{js,jsx}`,
+     `src/ai_studio/thering/console/web/vite.config.js`,
+     `.agents/skills/**/*.{js,cjs}` ; formatage conforme au style existant
      (indent 2 espaces, quotes simples JS / doubles JSX, point-virgules,
-     virgules finales, `lineWidth` 88) et règles recommandées + hooks React
-     (`useExhaustiveDeps`). `vcs.useIgnoreFile: true` (exclut `node_modules/`,
-     `dist/`, `.vite/`).
-   - Scripts npm dans `package.json` : `"lint": "biome check ."`,
-     `"lint:fix": "biome check --write ."`.
+     virgules finales, `lineWidth` 88) et règles recommandées (`preset:
+     recommended`) + hooks React (`useExhaustiveDeps`). `vcs.useIgnoreFile:
+     true` (exclut `node_modules/`, `dist/`, `.vite/`).
+   - Scripts npm dans `package.json` : `"lint"` = `biome check` sur les sources
+     JS/JSX de la Console + `vite.config.js` + `.agents/skills` (config racine
+     via `--config-path`) ; `"lint:fix"` = idem avec `--write`.
 
-2. **Rattrapage de l'existant**
-   - Appliquer `biome check --write .` sur les 34 fichiers JS/JSX (formatage +
-     auto-fixes) puis corriger manuellement les diagnostics restants (règles
-     non auto-fixables : hooks, accessibilité, imports morts…) sans changer le
-     comportement.
-   - Critère observable : `npm run lint` passe sans erreur ; `npm test` et
-     `npm run build` restent verts ; diff de formatage assumé.
+2. **Rattrapage de l'existant et amendement des scripts/skills**
+   - Appliquer `biome check --write` sur les 34 fichiers JS/JSX + `vite.config.js`
+     et les 6 scripts `.cjs` du skill `console-ui-check` (formatage +
+     auto-fixes : imports `node:`, variables inutilisées, chaînes optionnelles…)
+     puis corriger manuellement les diagnostics restants (hooks, accessibilité,
+     clés de listes…) sans changer le comportement.
+   - Amender `.agents/skills/console-ui-check/SKILL.md` : conformité Biome des
+     scripts/recettes (modèle de recette formaté, commande de vérification
+     `npm run lint`) — les scripts de vérification JS sont couverts par le gate.
+   - Critère observable : `npm run lint` passe sans erreur sur Console +
+     skills ; `npm test`, `npm run build` et les recettes `console-ui-check`
+     restent fonctionnels ; diff de formatage assumé.
 
 3. **Branchement au gate**
    - Dans `check.sh`, bloc frontend : ajouter `npm run lint` avant le build et
@@ -60,6 +73,8 @@ l'existant formaté/corrigé ; scripts npm `lint` / `lint:fix` disponibles ;
 
 - Formatage/lint CSS, JSON, HTML (`styles.css` aux règles compactes serait
   churné ; à réévaluer plus tard) et `package-lock.json`.
+- Autres scripts Python/TOML des skills (déjà couverts par ruff/mypy ou hors
+  outillage JS).
 - ESLint/Prettier ou coexistence d'outils ; intégration éditeur/hooks Git.
 - CI distante, règles personnalisées inventées, refactor fonctionnel des
   composants au-delà des corrections de lint.
@@ -74,6 +89,8 @@ l'existant formaté/corrigé ; scripts npm `lint` / `lint:fix` disponibles ;
 - **Gouvernance** : un ticket = un commit `[PRD-005/TICKET-NN]`, `STATUS.md` à
   jour (C-009), aucun merge vers `main` sans accord explicite (C-003).
 - **C-013** : aucun ticket avant validation du présent PRD.
+- **Skills** : les scripts JS de vérification (`.agents/skills/**/*.{js,cjs}`)
+  sont dans le périmètre Biome ; `SKILL.md` amendé en conséquence.
 
 ## 4. Backlog
 
@@ -88,12 +105,13 @@ l'existant formaté/corrigé ; scripts npm `lint` / `lint:fix` disponibles ;
 
 ### Bloquants
 
-1. **Périmètre** — proposition : lint + format **JS/JSX uniquement**
-   (`src/**/*.{js,jsx}`), CSS/JSON exclus ; `biome.json`,
-   `package.json`/`package-lock.json`, `check.sh`. À confirmer.
-2. **Rattrapage dans le même PRD** — proposition : reformater/corriger les
-   34 fichiers JS/JSX existants dans ce PRD (grosses lignes de diff, mais
-   gate vert derrière) plutôt qu'en différé. À confirmer.
+1. **Périmètre** — confirmé par le demandeur : lint + format **JS/JSX uniquement**
+   (`web/src/**/*.{js,jsx}`, `web/vite.config.js`) **+ scripts/skills de
+   vérification JS** (`.agents/skills/**/*.{js,cjs}`), CSS/JSON exclus ;
+   `biome.json` racine, `package.json`/`package-lock.json`, `check.sh`.
+2. **Rattrapage dans le même PRD** — confirmé par le demandeur : reformater/
+   corriger les 34 fichiers JS/JSX + `vite.config.js` + 6 scripts `.cjs` des
+   skills dans ce PRD (grosses lignes de diff, gate vert derrière).
 
 ### Non bloquants (défauts proposés, veto-ables)
 
@@ -106,6 +124,15 @@ l'existant formaté/corrigé ; scripts npm `lint` / `lint:fix` disponibles ;
 
 ### Arbitrage (tranché par l'agent, signalé)
 
-- Config à la racine du paquet Vite (`console/web/biome.json`), pas à la racine
-  du dépôt (le frontend est le seul périmètre JS).
+- **Config `biome.json` à la racine du dépôt** (amendé 2026-12-25 : le périmètre
+  inclut `.agents/skills/` hors du paquet Vite) ; scripts npm de `console/web`
+  pointent la config racine via `--config-path`.
 - `@biomejs/biome` en devDependency stricte (`^2.6.12`), aucun binaire commité.
+- Règle Biome v2 : `linter.rules.preset: "recommended"` (le champ `recommended`
+  booléen est déprécié en 2.6).
+
+### Validation (2026-12-25)
+
+- Points 1 et 2 confirmés (« ok ») et défauts non bloquants validés ; demande
+  additionnelle : **les skills et scripts chargés des vérifications JS sont
+  amendés** (`.agents/skills/console-ui-check/scripts/**` + `SKILL.md`).

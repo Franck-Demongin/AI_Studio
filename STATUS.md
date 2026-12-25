@@ -24,10 +24,11 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 - **PRD-005 — Lint et format JS de la Console avec Biome**
   (`docs/prds/process/PRD-005-lint-format-js-biome/`, nature `process`) :
-  **brouillon** (2026-12-25, branche `feat/lint-format-js-biome`, sans ticket —
-  C-013) — `@biomejs/biome` en devDependency du paquet Vite, `biome.json`
-  JS/JSX, scripts `lint`/`lint:fix`, rattrapage des 34 fichiers, branchement au
-  gate `check.sh` ; en attente de validation du demandeur (§5).
+  **en cours** (2026-12-25, branche `feat/lint-format-js-biome`) — **T01
+  validé** (`@biomejs/biome` 2.6.12 installé, `biome.json` racine couvrant
+  Console + scripts `.cjs` des skills, scripts `lint`/`lint:fix`) ; **T02–T03 à
+  faire** : rattrapage JS/JSX + amendement skill `console-ui-check`, branchement
+  `check.sh`.
 - **PRD-004 — Infobulles unifiées de la Console TheRing**
   (`docs/prds/thering/PRD-004-infobulles-unifiees-console/`, nature `feat`) :
   **clôturé 3/3 (2026-12-25)**, validé IRL — composant `Tooltip` dédié
@@ -91,9 +92,8 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-005 brouillon à valider** (branche `feat/lint-format-js-biome`) :
-   points bloquants §5 (périmètre JS/JSX, rattrapage existant dans le même PRD)
-   à confirmer avant création des tickets (C-003/C-013).
+1. **PRD-005 en cours** (branche `feat/lint-format-js-biome`, T01 validé) :
+   T02 rattrapage JS/JSX + scripts/skills, T03 gate `check.sh` + clôture.
 2. Sinon piocher au vivier : renommage des skills existants en anglais explicite,
    UI Console Scène 2D, performance des agents parallèles — étude puis PRD,
    UI Web de KatIA étage 2, capture des marqueurs de session, outils shell
@@ -112,7 +112,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | PRD-002 refonte Historique Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-003 skill vérification visuelle Console | **clôturé 6/6** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-004 infobulles unifiées Console | **clôturé 3/3** (2026-12-25, validé IRL) — mergé sur `main` |
-| PRD-005 lint/format JS Biome | **brouillon** (2026-12-25) — en attente de validation, sans tickets |
+| PRD-005 lint/format JS Biome | **en cours** (2026-12-25) — T01 validé, T02–T03 à faire |
 
 ## Comment reprendre
 
