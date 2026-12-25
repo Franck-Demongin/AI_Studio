@@ -3,10 +3,11 @@
 > Exigences d'une initiative `process` (outillage transverse). Dossier : `PRD.md`
 > + `tickets/TICKET-NN-*.md` (aucun ticket avant validation, C-013).
 > Emplacement : `docs/prds/process/PRD-003-skill-verification-visuelle-console/`.
-> État : **en cours (2026-12-25)** — T01–T03 validés ; T04 en attente de
-> confirmation IRL en session Pi vierge (invocation du skill + capture du
-> pop-up) ; branche `feat/skill-console-ui-check` (aucun merge sans accord
-> explicite, C-003).
+> État : **en cours (2026-12-25)** — T01–T03 validés ; amendement
+> « captures ciblées/DPR + recette `provider-menu` » validé (T05–T06) ; T04 en
+> attente de confirmation IRL en session Pi vierge (invocation du skill +
+> capture du pop-up) ; branche `feat/skill-console-ui-check` (aucun merge sans
+> accord explicite, C-003).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Branche : `feat/skill-console-ui-check`.
 > Origine : vivier `BACKLOG.md` (« Vérification visuelle de l'UI Console via
@@ -86,25 +87,35 @@ sortie) exploitable dans un journal de ticket/PRD, sans fichier annexe imposé.
      global), résolution Playwright/Firefox avec erreur explicite si absents,
      lancement Firefox headless sans `executablePath`, boucle de largeurs de
      référence (défaut `1600,1440,1280,1024,900,800,700`, hauteur 900,
-     surchargables), recettes pré-écrites, captures d'écran, collecte des
-     erreurs console, **sortie standard lisible directement** (mesures + checks
-     + chemins captures) ; `--json` optionnel pour debug uniquement ;
+     surchargables), recettes pré-écrites, **captures génériques** : capture
+     viewport par défaut (compatibilité) ou multiples ciblées demandées par la
+     recette (`captures: [{name, selector? | clip?, padding?}]` — cadrage d'un
+     élément ou d'une zone), `--device-scale-factor` (netteté/DPR, défaut 1),
+     collecte des erreurs console, **sortie standard lisible directement**
+     (mesures + checks + chemins captures) ; `--json` optionnel pour debug
+     uniquement ;
    - **recettes initiales** : `history` (référence PRD-002 : bandeau sur une ligne
      ≥ 1024 px, wrap ≤ 900 px, bottom bar sticky, scroll interne du tableau,
-     zéro erreur console) et `smoke` (chargement Console, absence de débordement
-     horizontal global, zéro erreur console). Extensibles par ajout d'un petit
-     module de recette, sans modifier le probe.
+     zéro erreur console), `smoke` (chargement Console, absence de débordement
+     horizontal global, zéro erreur console) et `provider-menu` (pop-up de
+     sélection providers/modèles : ouverture, deux colonnes, liste providers,
+     modèles mockés par routes, changement de provider, capacités, captures
+     viewport + pop-up ciblé). Extensibles par ajout d'un petit module de
+     recette, sans modifier le probe.
 3. **Contrat de réponse** (B2) : sortie standard lisible directement (largeurs,
-   mesures, vérifications PASS/FAIL, chemins des captures, erreurs console) +
-   captures dans un dossier de sortie (`/tmp/console-ui-probe/<horodatage>/` par
-   défaut, `--out` surchargeable, rien de versionné) ; code de sortie `0` si
-   toutes les vérifications passent, `1` sinon ; **aucun `report.json` imposé**
-   (`--json` optionnel pour debug/automatisation future) ; le résumé stdout est
-   copiable tel quel dans le journal du ticket.
+   mesures, vérifications PASS/FAIL, chemins des captures — viewport et
+   captures ciblées nommées —, erreurs console) + captures dans un dossier de
+   sortie (`/tmp/console-ui-probe/<horodatage>/` par défaut, `--out`
+   surchargeable, rien de versionné) ; code de sortie `0` si toutes les
+   vérifications passent, `1` sinon ; **aucun `report.json` imposé** (`--json`
+   optionnel pour debug/automatisation future) ; le résumé stdout est copiable
+   tel quel dans le journal du ticket.
 4. **Vérification d'acceptation** de l'outil : exécution réelle sur la Console
-   actuelle (recette `history` conforme aux mesures PRD-002), cas d'échec
-   volontaire (code de sortie non nul), absence de fuite de processus/port, non
-   modification de `~/thering-runs` et `~/.config/ai-studio`, message clair si
+   actuelle (recette `history` conforme aux mesures PRD-002), recette
+   `provider-menu` (ouverture/action/capture ciblée du pop-up), capture
+   ciblée/DPR (`--device-scale-factor`), cas d'échec volontaire (code de sortie
+   non nul), absence de fuite de processus/port, non modification de
+   `~/thering-runs` et `~/.config/ai-studio`, message clair si
    Playwright/Firefox manquant (C-001).
 5. **Documentation** : `AGENTS.md`, `CHANGELOG.md` (`[Unreleased]`), retrait de
    l'entrée du vivier `BACKLOG.md` au lancement (déjà fait ici), `STATUS.md`.
@@ -119,7 +130,11 @@ sortie) exploitable dans un journal de ticket/PRD, sans fichier annexe imposé.
 - Tests E2E fonctionnels complets, comparaison pixel à pixel / baseline visuelle,
   tests d'accessibilité automatisés, tests de performance/charge.
 - Vérification d'autres applications (KatIA) ou d'autres écrans tant que non
-  demandés (Piloter, Scène 2D, Test, modales, AgentPanel) : recettes différées.
+  demandés (Piloter, Scène 2D, Test, modales hors ProviderMenu, AgentPanel) :
+  recettes différées.
+- Mini-framework/DSL de scénarios JSON dans le probe : les interactions restent
+  dans des recettes JS courtes ; pas de zoom navigateur réel (largeurs/DPR
+  suffisent).
 - Navigateurs autres que Firefox (Chromium/WebKit) : pas de besoin identifié.
 - Lancers réels/inférences, contact provider/serveur moteur, écriture dans les
   runs/config utilisateur, mutation de la config globale, pilotage d'un run.
@@ -153,7 +168,8 @@ sortie) exploitable dans un journal de ticket/PRD, sans fichier annexe imposé.
 
 | Proposition | Statut | Note |
 | --- | --- | --- |
-| Recettes pour les autres écrans (Piloter, Scène 2D, Test, modales, pop-up ProviderMenu, AgentPanel) | différé | à ajouter au fil des besoins UI ; le mécanisme de recettes est prévu |
+| Recettes pour les autres écrans (Piloter, Scène 2D, Test, modales, AgentPanel) | différé | à ajouter au fil des besoins UI ; le mécanisme de recettes est prévu |
+| DSL de scénarios JSON / zoom navigateur réel | écarté | le probe reste générique (largeurs + DPR + captures ciblées) ; les interactions vivent dans des recettes JS |
 | Tests Playwright versionnés / CI (E2E) | écarté pour ce PRD | exigerait devDependency npm + navigateurs en CI ; Vitest/pytest restent la référence |
 | Comparaison de captures / baseline pixel | différé | utile si les régressions visuelles deviennent fréquentes |
 | Vérification d'accessibilité automatisée | différé | hors outil de mesure layout/captures |
@@ -191,7 +207,22 @@ sortie) exploitable dans un journal de ticket/PRD, sans fichier annexe imposé.
   `/tmp/console-ui-probe/<horodatage>/` (`--out` surchargeable), aucun artefact
   versionné, aucun `.gitignore` à modifier.
 
-Les tickets T01–T04 sont créés dans `tickets/` (C-013).
+### Amendement validé par le demandeur (2026-12-25)
+
+- **A1 — Primitives de capture génériques** : validé — le contrat de recette
+  accepte `captures: [{name?, selector? | clip?, padding?}]` (défaut : capture
+  viewport unique, compatibilité ascendante) + `--device-scale-factor` (DPR,
+  défaut 1) ; captures multiples/nommées, cadrage élément ou zone ; aucun
+  sélecteur ni option spécifique à un écran dans le probe, pas de DSL.
+- **A2 — Recette `provider-menu`** : validée — recette courte dédiée au pop-up
+  ProviderMenu (routes `/api/providers` et `/api/providers/*/models` mockées
+  dans la recette pour rester hors ligne), ouverture du pop-up, vérification
+  des deux colonnes/modèles/capacités, action de changement de provider,
+  captures viewport + pop-up ciblé (`selector: .provider-popup`) ; tickets T05
+  (primitives probe) et T06 (recette + docs), T04 dépend de T03/T05/T06 et
+  reste en attente de la confirmation IRL en session Pi vierge.
+
+Les tickets T01–T06 sont créés dans `tickets/` (C-013).
 
 ## 6. Journal de validation (T04 en attente de confirmation IRL)
 
@@ -199,6 +230,10 @@ Les tickets T01–T04 sont créés dans `tickets/` (C-013).
   fixtures déterministes (2 scénarios, 17 runs, settings `remote` sans sonde),
   orchestrateur isolé + probe Playwright/Firefox (sortie directe, code 0/1),
   recettes `smoke`/`history`, `SKILL.md`, pointage `AGENTS.md`/`CHANGELOG.md`.
+- **Amendement (2026-12-25)** : à la demande du demandeur, ajout des primitives
+  génériques de capture ciblée/DPR et de la recette `provider-menu` (T05–T06) —
+  le skill reste un socle générique + recettes courtes, sans DSL ; validation
+  IRL finale (T04) toujours en attente en session Pi vierge.
 - **Validation des scripts par l'agent (2026-12-25)** :
   - `--recipe history` (largeurs par défaut, build par défaut) : **PASS 7
     largeurs / 28 checks / 0 échec** — bandeau 1 ligne à 1600→1024 (34 px),
