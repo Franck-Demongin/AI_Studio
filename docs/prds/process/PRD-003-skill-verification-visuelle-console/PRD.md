@@ -3,10 +3,9 @@
 > Exigences d'une initiative `process` (outillage transverse). Dossier : `PRD.md`
 > + `tickets/TICKET-NN-*.md` (aucun ticket avant validation, C-013).
 > Emplacement : `docs/prds/process/PRD-003-skill-verification-visuelle-console/`.
-> État : **en cours (2026-12-25)** — T01–T03 et T05–T06 validés ; T04 en
-> attente de confirmation IRL en session Pi vierge (invocation du skill +
-> capture du pop-up) ; branche `feat/skill-console-ui-check` (aucun merge sans
-> accord explicite, C-003).
+> État : **terminé (2026-12-25)** — T01–T06 validés, validation IRL acquise en
+> session Pi vierge ; branche `feat/skill-console-ui-check` prête, **merge sur
+> `main` en attente de l'accord explicite du demandeur (C-003)**.
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Branche : `feat/skill-console-ui-check`.
 > Origine : vivier `BACKLOG.md` (« Vérification visuelle de l'UI Console via
@@ -221,9 +220,18 @@ sortie) exploitable dans un journal de ticket/PRD, sans fichier annexe imposé.
   (primitives probe) et T06 (recette + docs), T04 dépend de T03/T05/T06 et
   reste en attente de la confirmation IRL en session Pi vierge.
 
+### Compléments validés pendant la validation IRL (2026-12-25)
+
+- **A3 — Données réelles et recettes complémentaires** : `--real-config` (copie
+  lecture seule de `settings.toml` + runs utilisateur dans le bac à sable),
+  recette `provider-menu-live` (pop-up sur catalogue réel, GET uniquement),
+  recette `history-run-tabs` (`UI_CHECK_TEST_ID`, défaut `TEST-015` : ouverture
+  du premier run ciblé + captures Console/Scène) et hook optionnel `prepare`
+  par capture dans le probe (sélection d'onglet/attente avant prise de vue).
+
 Les tickets T01–T06 sont créés dans `tickets/` (C-013).
 
-## 6. Journal de validation (T04 en attente de confirmation IRL)
+## 6. Journal de validation et de clôture
 
 - **T01–T03** implémentés et validés (`8cb1c28`, `8b20251`, `ac9f179`) :
   fixtures déterministes (2 scénarios, 17 runs, settings `remote` sans sonde),
@@ -258,18 +266,28 @@ Les tickets T01–T06 sont créés dans `tickets/` (C-013).
     (`ollama`, `opencode-go`, `polystrata défaut`), 1 modèle polystrata / 29
     modèles ollama chargés, zéro erreur console — captures
     `/tmp/provider-menu-1440.png` et `/tmp/provider-menu-ollama-1440.png`.
-- **T04 — en attente de confirmation IRL en session Pi vierge** : dans la
-  session courante, démarrée avant la création du skill, seule l'exécution
-  directe des scripts a été vérifiée — le skill n'a **pas** été découvert ni
-  invoqué par Pi, et la capture du pop-up n'a pas été faite via le skill.
-  À confirmer dans une nouvelle session : chargement du skill (implicite via sa
-  description ou explicite via `/skill:console-ui-check`), exécution de la
-  recette `history` et capture du pop-up. Tant que ce n'est pas fait : PRD
-  `en cours`, T04 `à faire`, aucun merge.
+- **T04 — validé et PRD-003 clôturé (2026-12-25, session Pi vierge)** :
+  - skill découvert et invoqué en nouvelle session Pi ; validation IRL du
+    demandeur acquise (« ce dernier termine la série de vérifications IRL ») ;
+  - cas d'échec Playwright absent vérifié (`PLAYWRIGHT_GLOBAL_ROOT=/tmp/nonexistent`,
+    `smoke --no-build`) : message explicite, code de sortie `1`, aucun
+    processus/fixture résiduel ;
+  - `provider-menu-live --real-config` (providers/modèles réels, GET seulement,
+    zéro mutation) PASS, captures `/tmp/console-ui-probe/provider-menu-live-1440/` ;
+  - `history --real-config` sur runs réels en lecture seule ;
+  - `history-run-tabs --real-config --widths 1440 --height 900
+    --device-scale-factor 2` : premier `TEST-015` de l'Historique (ligne 11/16,
+    run `20261225-1344_017304`) ouvert, onglets Console et Scène capturés
+    (`/tmp/console-ui-probe/test-015-tabs/history-run-tabs-1440-{console,scene}.png`),
+    checks `run_opened`/`no_console_errors` PASS, code `0` ;
+  - compléments livrés et documentés (A3) : `--real-config`,
+    `provider-menu-live`, `history-run-tabs`, hook `prepare` par capture ;
+  - `PRD.md` `terminé`, `STATUS.md`/`CHANGELOG.md`/`docs/prds/README.md` à jour,
+    tickets T01–T06 validés, gate `./check.sh` vert.
 - **Limites reportées** : recettes autres écrans/pop-ups (backlog §4), renommage
   des skills existants (`documentaliste`, `relecteur` → anglais explicite,
   vivier `BACKLOG.md`), pas de CI/Playwright dans le dépôt.
 - **Gate actuel** : `./check.sh` vert (914 pytest / 1 skipped, 93 Vitest,
   ruff/format/mypy ✓).
 - **Merge** : non effectué — en attente de l'accord explicite de l'utilisateur
-  (C-003).
+  (C-003) ; branche `feat/skill-console-ui-check`.

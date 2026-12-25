@@ -2,7 +2,7 @@
 
 - PRD : prd-003-skill-verification-visuelle-console
 - App / périmètre : transverse (skill process `console-ui-check`)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-03, TICKET-05, TICKET-06
 - Dernière maj : 2026-12-25
 
@@ -29,13 +29,13 @@ dépôt.
 
 ## Critères d'acceptation
 
-- [ ] Validation IRL consignée (session Pi vierge : invocation du skill
+- [x] Validation IRL consignée (session Pi vierge : invocation du skill
       `console-ui-check` + capture du pop-up provider/modèle via le skill/
       recette `provider-menu`, date, points vérifiés, retours).
-- [ ] `PRD.md` en état `terminé` ; tickets T01–T03, T05–T06 validés ;
+- [x] `PRD.md` en état `terminé` ; tickets T01–T03, T05–T06 validés ;
       `STATUS.md`, `CHANGELOG.md` et `docs/prds/README.md` à jour.
-- [ ] `./check.sh` au vert ; commit référencé `[PRD-003/TICKET-04]`.
-- [ ] Aucun merge vers `main` sans accord explicite de l'utilisateur (C-003).
+- [x] `./check.sh` au vert ; commit référencé `[PRD-003/TICKET-04]`.
+- [x] Aucun merge vers `main` sans accord explicite de l'utilisateur (C-003).
 
 ## Plan d'attaque
 
@@ -67,3 +67,29 @@ dépôt.
 - **Amendement (2026-12-25)** : ajout de T05 (captures génériques ciblées +
   `--device-scale-factor`) et T06 (recette `provider-menu` + docs) ; T04 dépend
   désormais aussi de T05/T06 et vérifie la capture du pop-up via le skill.
+- **Journal IRL (2026-12-25, session Pi vierge)** : skill `console-ui-check`
+  découvert et invoqué dans une nouvelle session ; validation IRL du demandeur
+  acquise (« ce dernier termine la série de vérifications IRL »). Points
+  vérifiés en session :
+  - échec propre si Playwright manque (`PLAYWRIGHT_GLOBAL_ROOT=/tmp/nonexistent`,
+    recette `smoke --no-build`) → message explicite (installation globale npm,
+    `playwright install firefox`, surcharges) + `Cannot find module` et code de
+    sortie `1`, aucun processus/fixture résiduel ;
+  - `provider-menu-live --real-config` sur providers/modèles réels (aucun mock,
+    GET uniquement, zéro mutation d'API) → PASS, captures viewport + pop-up
+    (`/tmp/console-ui-probe/provider-menu-live-1440/`) ;
+  - `history --real-config` sur runs réels (lecture seule, copie bac à sable) ;
+  - `history-run-tabs --real-config --widths 1440 --height 900
+    --device-scale-factor 2` → premier `TEST-015` de l'Historique (ligne 11/16,
+    run `20261225-1344_017304`) ouvert, onglets Console et Scène capturés
+    (`/tmp/console-ui-probe/test-015-tabs/history-run-tabs-1440-{console,scene}.png`),
+    `run_opened` et `no_console_errors` PASS, code `0`.
+- **Compléments livrés pendant la validation IRL (2026-12-25)** :
+  `--real-config` (copie lecture seule de `settings.toml` + runs utilisateur
+  dans le bac à sable), recettes `provider-menu-live` et `history-run-tabs`
+  (`UI_CHECK_TEST_ID`, défaut `TEST-015`), hook optionnel `prepare` par capture
+  dans le probe (changement d'onglet + attente de transition avant prise de
+  vue), documentés dans `SKILL.md`.
+- **Clôture (2026-12-25)** : T01–T06 validés, PRD-003 `terminé` ; gate
+  `./check.sh` vert ; branche `feat/skill-console-ui-check` prête, **merge sur
+  `main` en attente de l'accord explicite du demandeur (C-003)**.

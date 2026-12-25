@@ -33,7 +33,13 @@ module.exports = async ({ page, width, height }) => {
     .locator('.sidebar-bottom-bar button[aria-label="Historique"]')
     .click();
   await page.waitForSelector('.history', { timeout: 10000 });
-  await page.waitForSelector('.history-table tbody tr', { timeout: 10000 });
+  try {
+    await page.waitForSelector('.history-table tbody tr', { timeout: 10000 });
+  } catch (err) {
+    throw new Error(
+      "aucun run affiché dans l'Historique (vérifier AI_STUDIO_RUNS_DIR / --real-config)",
+    );
+  }
 
   const info = await page.evaluate(() => {
     const round = (value) => Math.round(value);

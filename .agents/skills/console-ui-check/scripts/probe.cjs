@@ -223,6 +223,9 @@ async function captureScreenshots(page, recipeName, width, outputDir, rawCapture
       : `${recipeName}-${width}.png`;
     const filePath = path.join(outputDir, filename);
     try {
+      if (typeof target.prepare === 'function') {
+        await target.prepare(page);
+      }
       let clip = null;
       if (selector) {
         const locator = page.locator(selector).first();
@@ -365,17 +368,6 @@ async function main() {
         });
       }
 
-      checks.push({
-        name: 'no_console_errors',
-        ok: consoleErrors.length === 0,
-        detail:
-          consoleErrors.length === 0
-            ? '0 erreur(s) console'
-            : `${consoleErrors.length} erreur(s) console : ${consoleErrors
-                .slice(0, 2)
-                .join(' | ')}`,
-      });
-
       const captured = await captureScreenshots(
         page,
         args.recipe,
@@ -386,6 +378,17 @@ async function main() {
       for (const error of captured.errors) {
         checks.push({ name: error.name, ok: false, detail: error.message });
       }
+
+      checks.push({
+        name: 'no_console_errors',
+        ok: consoleErrors.length === 0,
+        detail:
+          consoleErrors.length === 0
+            ? '0 erreur(s) console'
+            : `${consoleErrors.length} erreur(s) console : ${consoleErrors
+                .slice(0, 2)
+                .join(' | ')}`,
+      });
       const screenshots = captured.shots;
       const screenshot = screenshots.length > 0 ? screenshots[0].path : null;
 

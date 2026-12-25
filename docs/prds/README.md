@@ -68,8 +68,7 @@ de périmètre** (C-008) :
     IRL, mergé sur `main` (branche `feat/refonte-historique-console`).
 - **`process/`**
   - **PRD-003-skill-verification-visuelle-console** — Skill `console-ui-check`
-    (Playwright global/Firefox, Console isolée + fixtures, probe mesures/captures,
-    réponse directe sans `report.json`) — **en cours (2026-12-25)** : T01–T03,
-    T05–T06 validés (dont captures ciblées/DPR et recette `provider-menu`) ; T04
-    en attente de confirmation IRL en session Pi vierge (invocation du skill +
-    capture pop-up) ; branche `feat/skill-console-ui-check`.
+    (Playwright global/Firefox, Console isolée + fixtures ou données réelles en
+    copie lecture seule, probe mesures/captures, réponse directe sans
+    `report.json`) — **clos 6/6 le 2026-12-25**, validé IRL en session Pi vierge,
+    branche `feat/skill-console-ui-check` en attente d'accord de merge.

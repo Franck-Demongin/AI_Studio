@@ -4,11 +4,13 @@ Usage :
     uv run python .agents/skills/console-ui-check/scripts/run_check.py \\
         --recipe history [--widths 1600,1440,...] [--height 900] [--out DIR]
 
-Lance une Console **isolée** (fixtures déterministes, port libre, variables
-``AI_STUDIO_RUNS_DIR``, ``AI_STUDIO_SCENARIOS_DIR``, ``XDG_CONFIG_HOME``,
-``XDG_DATA_HOME`` temporaires), exécute le probe Playwright/Firefox puis arrête
-proprement la Console et supprime les fixtures temporaires. Les captures et la
-sortie du probe restent dans le dossier ``--out``.
+Lance une Console **isolée** (fixtures déterministes, ou avec
+``--real-config`` une copie lecture seule des données réelles : settings et
+runs utilisateur — port libre, variables ``AI_STUDIO_RUNS_DIR``,
+``AI_STUDIO_SCENARIOS_DIR``, ``XDG_CONFIG_HOME``, ``XDG_DATA_HOME``
+temporaires), exécute le probe Playwright/Firefox puis arrête proprement la
+Console et supprime les fixtures temporaires. Les captures et la sortie du
+probe restent dans le dossier ``--out``.
 """
 
 from __future__ import annotations
@@ -150,19 +152,68 @@ def _wait_health(port: int, proc: subprocess.Popen[bytes]) -> dict[str, Any]:
     )
 
 
-def _isolated_env(fixture_dir: Path) -> dict[str, str]:
-    """Environnement du sous-processus Console, isolé des dossiers utilisateur."""
+def _isolated_env(fixture_dir: Path, *, real_data: bool = False) -> dict[str, str]:
+    """Environnement du sous-processus Console, isolé des dossiers utilisateur.
+
+    Args:
+        fixture_dir: bac à sable contenant les dossiers isolés.
+        real_data: ``True`` → les scénarios du paquet sont utilisés (aucune
+            surcharge ``AI_STUDIO_SCENARIOS_DIR``) ; ``False`` → scénarios de
+            fixture.
+    """
     env = os.environ.copy()
     env.update(
         {
             "AI_STUDIO_RUNS_DIR": str(fixture_dir / "runs"),
-            "AI_STUDIO_SCENARIOS_DIR": str(fixture_dir / "scenarios"),
             "XDG_CONFIG_HOME": str(fixture_dir / "config"),
             "XDG_DATA_HOME": str(fixture_dir / "data"),
             "PYTHONUNBUFFERED": "1",
         }
     )
+    if real_data:
+        env.pop("AI_STUDIO_SCENARIOS_DIR", None)
+    else:
+        env["AI_STUDIO_SCENARIOS_DIR"] = str(fixture_dir / "scenarios")
     return env
+
+
+def _apply_real_data(fixture_dir: Path) -> tuple[Path, int]:
+    """Remplace les fixtures par une copie lecture seule des données réelles.
+
+    Copie le ``settings.toml`` utilisateur dans le ``XDG_CONFIG_HOME`` isolé et
+    le dossier de runs réel (``AI_STUDIO_RUNS_DIR`` ou ``~/thering-runs``) dans
+    le bac à sable ; le dossier réel n'est jamais modifié. Les scénarios de
+    fixture sont supprimés (les scénarios du paquet sont utilisés).
+
+    Args:
+        fixture_dir: bac à sable généré par les fixtures.
+
+    Returns:
+        ``(source_runs, nombre_de_runs_copiés)``.
+
+    Raises:
+        RuntimeError: settings ou dossier de runs utilisateur introuvable.
+    """
+    settings_source = Path.home() / ".config" / "ai-studio" / "settings.toml"
+    if not settings_source.is_file():
+        raise RuntimeError(f"settings.toml utilisateur introuvable : {settings_source}")
+    runs_source = Path(
+        os.environ.get("AI_STUDIO_RUNS_DIR") or (Path.home() / "thering-runs")
+    ).expanduser()
+    if not runs_source.is_dir():
+        raise RuntimeError(
+            f"dossier de runs réel introuvable : {runs_source} "
+            "(AI_STUDIO_RUNS_DIR ou ~/thering-runs)"
+        )
+    shutil.copyfile(
+        settings_source, fixture_dir / "config" / "ai-studio" / "settings.toml"
+    )
+    sandbox_runs = fixture_dir / "runs"
+    shutil.rmtree(sandbox_runs)
+    shutil.copytree(runs_source, sandbox_runs, symlinks=True)
+    shutil.rmtree(fixture_dir / "scenarios", ignore_errors=True)
+    run_count = sum(1 for meta in sandbox_runs.glob("*/*/meta.json"))
+    return runs_source, run_count
 
 
 def _parse_args(argv: list[str] | None) -> argparse.Namespace:
@@ -208,6 +259,17 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         action="store_true",
         help="sortie JSON du probe (debug uniquement, hors contrat de preuve)",
     )
+    parser.add_argument(
+        "--real-config",
+        action="store_true",
+        help=(
+            "utiliser les données réelles de la machine (lecture seule) : "
+            "copie du settings.toml utilisateur et du dossier de runs réel "
+            "(AI_STUDIO_RUNS_DIR ou ~/thering-runs) dans le bac à sable, "
+            "scénarios du paquet — au lieu des fixtures déterministes ; "
+            "requis pour provider-menu-live"
+        ),
+    )
     return parser.parse_args(argv)
 
 
@@ -237,6 +299,15 @@ def main(argv: list[str] | None = None) -> int:
         if not args.no_build:
             _build_frontend(repo_root)
         _generate_fixtures(fixture_dir)
+        if args.real_config:
+            runs_source, run_count = _apply_real_data(fixture_dir)
+            print(
+                "console-ui-check — données réelles (copie lecture seule) : "
+                f"runs={runs_source} ({run_count} run(s)), "
+                "settings=~/.config/ai-studio/settings.toml, "
+                "scénarios=paquet",
+                flush=True,
+            )
         port = _free_port()
         with open(log_path, "wb") as log_file:
             proc = subprocess.Popen(
@@ -252,7 +323,7 @@ def main(argv: list[str] | None = None) -> int:
                     str(port),
                 ],
                 cwd=repo_root,
-                env=_isolated_env(fixture_dir),
+                env=_isolated_env(fixture_dir, real_data=args.real_config),
                 stdout=log_file,
                 stderr=subprocess.STDOUT,
             )
