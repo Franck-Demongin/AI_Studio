@@ -2,7 +2,7 @@
 
 - PRD : PRD-007-sidebar-repliable
 - App / périmètre : TheRing / Console
-- Statut : à faire
+- Statut : validé
 - Dépend de : —
 - Dernière maj : 2026-12-25
 
@@ -85,3 +85,15 @@ style sans background/border (T03), vérification visuelle/clôture (T04).
   repli masqué.
 - Défauts validés : rail ~52 px, animation ~200 ms ease-out, toggle
   `PanelLeftClose`/`PanelLeftOpen`, `prefers-reduced-motion`.
+- **Journal (2026-12-25)** : `uiPrefs.js` créé (clé `ai-studio.console.ui`,
+  défauts `{sidebar:{collapsed:false}}`, lecture/écriture sûres et fusion
+  préservant les clés inconnues) + `uiPrefs.test.js` (5 tests) ; `App.jsx` :
+  état `sidebarCollapsed` initialisé depuis `readUiPrefs`, bouton toggle en
+  `sidebar-head` (`aria-expanded`, libellés replier/déplier), hook
+  `useNarrowViewport` (`matchMedia` ≤ 900 px → rendu déplié, bouton masqué,
+  préférence persistée intacte) ; `styles.css` : `.body.sidebar-collapsed`
+  (52 px) + transition `grid-template-columns` 0.2s ease-out, `sidebar-head`,
+  `.sidebar-toggle`, masquage `.sidebar-scroll` replié, media query ≤ 900 px
+  prioritaire, `prefers-reduced-motion` désactive la transition. Tests App :
+  bascule + persistance/rechargement, JSON corrompu → dépliée, ≤ 900 px.
+  116 Vitest verts, lint Biome 0 diagnostic.

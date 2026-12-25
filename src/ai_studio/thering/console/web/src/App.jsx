@@ -18,16 +18,19 @@ import RunSummaryCard from './components/RunSummaryCard.jsx';
 import ScenarioDetail from './components/ScenarioDetail.jsx';
 import Scene2D from './components/Scene2D.jsx';
 import SidebarBottomBar from './components/SidebarBottomBar.jsx';
+import SidebarPopover from './components/SidebarPopover.jsx';
+import SidebarRunSection from './components/SidebarRunSection.jsx';
 import TestSelectionBar from './components/TestSelectionBar.jsx';
 import Tooltip from './components/Tooltip.jsx';
+import { Brain, PanelLeftClose, PanelLeftOpen } from './icons.js';
 import {
   formatLaunchElapsed,
   inferenceLabel,
-  runDate,
   runInferenceSummary,
   short,
   shortName,
 } from './lib.js';
+import { readUiPrefs, writeUiPrefs } from './uiPrefs.js';
 import { useWakeClock } from './useWakeClock.js';
 
 const TABS = [
@@ -37,6 +40,28 @@ const TABS = [
   ['timeline', 'Timeline'],
   ['forum', 'Forum'],
 ];
+
+function useNarrowViewport() {
+  const query = '(max-width: 900px)';
+  const matches = () => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return false;
+    }
+    return window.matchMedia(query).matches;
+  };
+  const [narrow, setNarrow] = useState(matches);
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return undefined;
+    }
+    const media = window.matchMedia(query);
+    const onChange = (event) => setNarrow(event.matches);
+    setNarrow(media.matches);
+    media.addEventListener?.('change', onChange);
+    return () => media.removeEventListener?.('change', onChange);
+  }, []);
+  return narrow;
+}
 
 function LaunchingPanel({ launching }) {
   return (
@@ -66,6 +91,15 @@ export default function App() {
   const [events, setEvents] = useState([]);
   const [forum, setForum] = useState([]);
   const [tab, setTab] = useState('test');
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(
+    () => readUiPrefs().sidebar.collapsed,
+  );
+  const [openPopover, setOpenPopover] = useState(null);
+  const isNarrow = useNarrowViewport();
+  const collapsed = sidebarCollapsed && !isNarrow;
+  const modelAnchorRef = useRef(null);
+  const runAnchorRef = useRef(null);
+  const closePopover = useCallback(() => setOpenPopover(null), []);
   const [scenarioDetail, setScenarioDetail] = useState(null);
   const [scenarioLoading, setScenarioLoading] = useState(false);
   const [scenarioMissing, setScenarioMissing] = useState(false);
@@ -308,6 +342,18 @@ export default function App() {
     }
   };
 
+  useEffect(() => {
+    if (!collapsed) setOpenPopover(null);
+  }, [collapsed]);
+
+  const toggleSidebar = () => {
+    setSidebarCollapsed((previous) => {
+      const next = !previous;
+      writeUiPrefs({ sidebar: { collapsed: next } });
+      return next;
+    });
+  };
+
   // Le CLI peut se terminer seul (all_dead, timebox, tokens) : la console sonde l'état
   // actif et récupère la main dès que le run n'est plus en cours (PRD-021/T27).
   const activeKey = active ? `${active.test_id}/${active.run}` : null;
@@ -427,10 +473,73 @@ export default function App() {
 
       {error ? <div className="error">{error}</div> : null}
 
-      <div className="body">
-        <aside>
+      <div className={`body ${collapsed ? 'sidebar-collapsed' : ''}`}>
+        <aside className={`sidebar ${collapsed ? 'collapsed' : ''}`}>
+          {!isNarrow ? (
+            <div className="sidebar-head">
+              <Tooltip
+                content={
+                  collapsed ? 'Déplier la barre latérale' : 'Replier la barre latérale'
+                }
+              >
+                <button
+                  type="button"
+                  className="sidebar-toggle"
+                  aria-label={
+                    collapsed
+                      ? 'Déplier la barre latérale'
+                      : 'Replier la barre latérale'
+                  }
+                  aria-expanded={!collapsed}
+                  onClick={toggleSidebar}
+                >
+                  {collapsed ? (
+                    <PanelLeftOpen size={18} aria-hidden="true" />
+                  ) : (
+                    <PanelLeftClose size={18} aria-hidden="true" />
+                  )}
+                </button>
+              </Tooltip>
+            </div>
+          ) : null}
+          {collapsed ? (
+            <nav className="sidebar-rail" aria-label="Actions rapides">
+              <Tooltip content="Modèle">
+                <button
+                  ref={modelAnchorRef}
+                  type="button"
+                  className={`sidebar-icon-btn ${openPopover === 'model' ? 'on' : ''}`}
+                  aria-label="Modèle"
+                  aria-haspopup="dialog"
+                  aria-expanded={openPopover === 'model'}
+                  onClick={() =>
+                    setOpenPopover((current) => (current === 'model' ? null : 'model'))
+                  }
+                >
+                  <Brain size={18} aria-hidden="true" />
+                </button>
+              </Tooltip>
+              <Tooltip content="Run">
+                <button
+                  ref={runAnchorRef}
+                  type="button"
+                  className={`sidebar-icon-btn ${openPopover === 'run' ? 'on' : ''}`}
+                  aria-label="Run"
+                  aria-haspopup="dialog"
+                  aria-expanded={openPopover === 'run'}
+                  onClick={() =>
+                    setOpenPopover((current) => (current === 'run' ? null : 'run'))
+                  }
+                >
+                  <Activity size={18} aria-hidden="true" />
+                </button>
+              </Tooltip>
+            </nav>
+          ) : null}
           <div className="sidebar-scroll">
-            {/* PRD-006/T04 : carte « Piloter » mise en commentaire (sans suppression) — le formulaire vit dans le Hero et la ligne d'options de la fiche Test.
+            {!collapsed ? (
+              <>
+                {/* PRD-006/T04 : carte « Piloter » mise en commentaire (sans suppression) — le formulaire vit dans le Hero et la ligne d'options de la fiche Test.
             <section className="pilot">
               <h2>Piloter</h2>
               {running ? (
@@ -533,64 +642,50 @@ export default function App() {
 
             */}
 
-            <ModelSettings
-              defaults={defaults}
-              locked={running}
-              onChanged={setDefaults}
-            />
+                <ModelSettings
+                  defaults={defaults}
+                  locked={running}
+                  onChanged={setDefaults}
+                />
 
-            <section className="selected-run">
-              <div className="section-head">
-                <h2>Run</h2>
-              </div>
-              {active ? (
-                <div className="pill">
-                  <Activity size={12} aria-hidden="true" /> en cours {active.test_id}/
-                  {active.run}
-                </div>
-              ) : null}
-              {selected ? (
-                <div className="selected-run-info">
-                  <div>
-                    <strong>{selected.test_id}</strong>{' '}
-                    <span className="dim">
-                      ·{' '}
-                      {selectedScenario
-                        ? shortName(selectedScenario.name)
-                        : selected.test_name
-                          ? shortName(selected.test_name)
-                          : ''}
-                    </span>
-                  </div>
-                  <div className="dim">
-                    {runDate(selected)}
-                    {selected.dry_run != null
-                      ? ` · ${selected.dry_run ? 'dry-run' : 'live'}`
-                      : ''}
-                  </div>
-                  <div className="dim selected-run-id">{selected.run}</div>
-                  {selectedInference && selectedInference.principal !== '—' ? (
-                    <Tooltip content={selectedInference.principal}>
-                      <div className="dim selected-run-inference">
-                        réglages : {selectedInference.principal}
-                      </div>
-                    </Tooltip>
-                  ) : null}
-                  {selected.verdict ? (
-                    <span className={`tag ${selected.verdict}`}>
-                      {selected.verdict}
-                    </span>
-                  ) : null}
-                </div>
-              ) : (
-                <div className="dim">Aucun run sélectionné.</div>
-              )}
-            </section>
+                <SidebarRunSection
+                  active={active}
+                  selected={selected}
+                  selectedScenario={selectedScenario}
+                  selectedInference={selectedInference}
+                />
+              </>
+            ) : null}
           </div>
           <SidebarBottomBar
             historyActive={historyView}
             onHistory={() => setTab('history')}
           />
+          <SidebarPopover
+            open={collapsed && openPopover === 'model'}
+            anchorRef={modelAnchorRef}
+            label="Modèle"
+            onClose={closePopover}
+          >
+            <ModelSettings
+              defaults={defaults}
+              locked={running}
+              onChanged={setDefaults}
+            />
+          </SidebarPopover>
+          <SidebarPopover
+            open={collapsed && openPopover === 'run'}
+            anchorRef={runAnchorRef}
+            label="Run"
+            onClose={closePopover}
+          >
+            <SidebarRunSection
+              active={active}
+              selected={selected}
+              selectedScenario={selectedScenario}
+              selectedInference={selectedInference}
+            />
+          </SidebarPopover>
         </aside>
 
         <main>

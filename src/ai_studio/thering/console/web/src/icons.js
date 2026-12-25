@@ -94,6 +94,8 @@ export {
   FileText,
   History,
   MessageSquare,
+  PanelLeftClose,
+  PanelLeftOpen,
   Radio,
   Search,
   Skull,

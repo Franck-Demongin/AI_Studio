@@ -8,6 +8,20 @@ versionnage : [SemVer](https://semver.org/lang/fr/).
 
 ### Ajouté
 
+- **Console — sidebar repliable (PRD-007, T01–T04)** : sidebar escamotable
+  (300 px ↔ rail 52 px) animée en ease-out (désactivée en
+  `prefers-reduced-motion`), poussant le contenu ; état persisté dans
+  `localStorage` (`ai-studio.console.ui`, objet JSON extensible
+  `{"sidebar":{"collapsed":bool}}`, dépliée par défaut, fallback sûr) ;
+  rail replié avec icônes `Modèle` (`Brain`) et `Run` (`Activity`) ouvrant des
+  pop-up portail non modales (`ModelSettings` et section Run extraite
+  `SidebarRunSection`), une seule à la fois, fermeture clic extérieur/`Échap`/
+  re-clic/dépliage ; bottom bar verticale sticky en bas ; icônes
+  ouverture/fermeture, Modèle, Run et Historique sans fond ni bordure (zone
+  34×34, hover couleur, `focus-visible`) ; ≤ 900 px : bouton de repli masqué,
+  sidebar dépliée, préférence persistée conservée ; icônes `Brain`/`Activity`
+  reprises dans les cartes Modèle/Run, Hero tab Test recentré sur le contenu,
+  en-tête de fiche Test sans padding hérité.
 - **Console — réorganisation UI (PRD-006, T01–T05)** : tab Test point d'entrée
   avec Hero modernisé (objectif TheRing, sélecteur pill, réglages avec stepper
   −/+, `Lancer` centré) ; plus de présélection auto ; sidebar allégée (carte

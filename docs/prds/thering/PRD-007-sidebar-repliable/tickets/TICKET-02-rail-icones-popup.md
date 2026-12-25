@@ -2,7 +2,7 @@
 
 - PRD : PRD-007-sidebar-repliable
 - App / périmètre : TheRing / Console
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-01
 - Dernière maj : 2026-12-25
 
@@ -77,3 +77,14 @@ style des icônes sans background/border (T03), vérification visuelle/clôture
   la fois, fermeture clic extérieur/`Échap`/re-clic/dépliage.
 - Défauts validés : `Brain` pour Modèle, `Activity` pour Run, pop-up ~320 px
   ancrée à droite du rail en portail.
+- **Journal (2026-12-25)** : `SidebarRunSection.jsx` extrait (markup/classes
+  `.selected-run*` conservés) ; `SidebarPopover.jsx` créé (portail
+  `position: fixed`, ancrage à droite du bouton, clamp viewport, fermeture clic
+  extérieur/Échap) ; `App.jsx` : rail `sidebar-rail` (nav, `Brain`/`Activity`,
+  `aria-label` + `aria-expanded` + Tooltip), état `openPopover`
+  (`model`/`run`/`null`), fermeture au dépliage, widgets du flux conditionnels
+  à `!collapsed` (pas de doublon DOM dans les pop-up) ; styles
+  `.sidebar-rail`/`.sidebar-icon-btn`/`.sidebar-popover`. Tests App : rail
+  replié, pop-up Modèle (thinking) et Run (aucun run), une seule à la fois,
+  Échap, clic extérieur, re-clic, dépliage. 117 Vitest verts, lint 0
+  diagnostic.
