@@ -6,6 +6,17 @@ afterEach(() => {
   cleanup();
 });
 
+function tooltipText(element) {
+  fireEvent.focus(element);
+  const tooltip = screen.getByRole('tooltip');
+  const lines = [...tooltip.querySelectorAll('.tooltip-line')];
+  const text = lines.length
+    ? lines.map((line) => line.textContent).join('\n')
+    : tooltip.textContent;
+  fireEvent.keyDown(document, { key: 'Escape' });
+  return text;
+}
+
 const runs = [
   {
     test_id: 'TEST-003',
@@ -147,19 +158,16 @@ describe('RunHistory', () => {
     );
     const principal = screen.getByText('polystrata/qwen4-35b-a3b-ud-iq4_xs');
     expect(principal).toBeTruthy();
-    expect(principal.getAttribute('title')).toBe(
-      'polystrata/qwen4-35b-a3b-ud-iq4_xs',
-    );
+    expect(principal.hasAttribute('title')).toBe(false);
+    expect(tooltipText(principal)).toBe('polystrata/qwen4-35b-a3b-ud-iq4_xs');
     // La colonne Provider / modèle ne montre que le provider/modèle de l'app.
     expect(screen.queryByText('+1')).toBeNull();
-    const agentsCell = container.querySelector('.history-agents');
-    expect(agentsCell.getAttribute('title')).toContain(
-      'orphelin: défaut',
-    );
-    expect(agentsCell.getAttribute('title')).toContain(
-      'worker: polystrata/qwen4-35b-a3b-ud-iq4_xs',
-    );
-    expect(agentsCell.getAttribute('title')).toContain(
+    const agentsTrigger = container.querySelector('.history-agents span');
+    expect(agentsTrigger.hasAttribute('title')).toBe(false);
+    const agentsTooltip = tooltipText(agentsTrigger);
+    expect(agentsTooltip).toContain('orphelin: défaut');
+    expect(agentsTooltip).toContain('worker: polystrata/qwen4-35b-a3b-ud-iq4_xs');
+    expect(agentsTooltip).toContain(
       'ghost: ollama/deepseek-v4.1-flash:1214-cloud',
     );
     expect(screen.getByText('21/12 10:05')).toBeTruthy();
@@ -213,12 +221,11 @@ describe('RunHistory', () => {
         onRefresh={vi.fn()}
       />,
     );
-    expect(container.querySelector('.history-agents').getAttribute('title')).toBe(
-      'alpha: défaut\nbeta: ollama/modele-b',
-    );
+    expect(
+      tooltipText(container.querySelector('.history-agents span')),
+    ).toBe('alpha: défaut\nbeta: ollama/modele-b');
     const providerName = container.querySelector('.provider-name');
-    expect(providerName.getAttribute('title')).toBe(
-      'polystrata/modele-defaut',
-    );
+    expect(providerName.hasAttribute('title')).toBe(false);
+    expect(tooltipText(providerName)).toBe('polystrata/modele-defaut');
   });
 });

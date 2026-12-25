@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Check, ChevronDown } from '../icons.js';
+import Tooltip from './Tooltip.jsx';
 
 /**
  * Select custom accessible (déclencheur + popup listbox) — PRD-029 review IRL.
@@ -18,7 +19,7 @@ export default function Select({
   options = [],
   onChange,
   disabled = false,
-  title = '',
+  tooltip = '',
   ariaLabel = '',
   placeholder = 'Sélectionner…',
   className = '',
@@ -183,8 +184,9 @@ export default function Select({
   const hasIcons = normalized.some((option) => option.icon || option.color);
 
   return (
-    <div className={`select ${className}`} ref={rootRef} title={title || undefined}>
-      <button
+    <Tooltip content={tooltip}>
+      <div className={`select ${className}`} ref={rootRef}>
+        <button
         ref={triggerRef}
         id={selectId}
         type="button"
@@ -281,7 +283,8 @@ export default function Select({
             </div>,
             document.body,
           )
-        : null}
-    </div>
+          : null}
+      </div>
+    </Tooltip>
   );
 }

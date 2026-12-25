@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { postJson } from '../api.js';
 import { Brain, CircleCheck, Square } from '../icons.js';
 import Select from './Select.jsx';
+import Tooltip from './Tooltip.jsx';
 
 function optionLabel(value) {
   if (value === 'off') return 'désactivé';
@@ -96,7 +97,7 @@ export default function ModelSettings({ defaults, locked = false, onChanged }) {
             id="model-thinking"
             value={current}
             disabled={locked || pending || !canChange}
-            title={
+            tooltip={
               locked
                 ? 'Run en cours — paramètres verrouillés'
                 : !model
@@ -108,16 +109,17 @@ export default function ModelSettings({ defaults, locked = false, onChanged }) {
             ariaLabel="thinking"
           />
         ) : (
-          <span
-            className="dim"
-            title={
+          <Tooltip
+            content={
               reasoning
                 ? 'Raisonnement par défaut, aucun niveau déclaré par le modèle'
                 : 'Thinking non supporté par le modèle'
             }
           >
-            {reasoning ? 'non réglable' : 'non supporté'}
-          </span>
+            <span className="dim">
+              {reasoning ? 'non réglable' : 'non supporté'}
+            </span>
+          </Tooltip>
         )}
       </div>
       {selectable ? (

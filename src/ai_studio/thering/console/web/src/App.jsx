@@ -17,6 +17,7 @@ import RunStatusStrip from './components/RunStatusStrip.jsx';
 import RunSummaryCard from './components/RunSummaryCard.jsx';
 import ScenarioDetail from './components/ScenarioDetail.jsx';
 import Select from './components/Select.jsx';
+import Tooltip from './components/Tooltip.jsx';
 import Scene2D from './components/Scene2D.jsx';
 import SidebarBottomBar from './components/SidebarBottomBar.jsx';
 import {
@@ -556,12 +557,11 @@ export default function App() {
                 </div>
                 <div className="dim selected-run-id">{selected.run}</div>
                 {selectedInference && selectedInference.principal !== '—' ? (
-                  <div
-                    className="dim selected-run-inference"
-                    title={selectedInference?.principal || ''}
-                  >
-                    réglages : {selectedInference.principal}
-                  </div>
+                  <Tooltip content={selectedInference.principal}>
+                    <div className="dim selected-run-inference">
+                      réglages : {selectedInference.principal}
+                    </div>
+                  </Tooltip>
                 ) : null}
                 {selected.verdict ? (
                   <span className={`tag ${selected.verdict}`}>
@@ -593,17 +593,17 @@ export default function App() {
             ))}
             <span className="spacer" />
             {active ? (
-              <button
-                onClick={startLive}
-                disabled={live}
-                title={
+              <Tooltip
+                content={
                   live
                     ? 'Flux déjà suivi en direct'
                     : 'Recharger le flux du run en cours (se rattacher au live)'
                 }
               >
-                <RefreshCw size={14} aria-hidden="true" /> Reload
-              </button>
+                <button onClick={startLive} disabled={live}>
+                  <RefreshCw size={14} aria-hidden="true" /> Reload
+                </button>
+              </Tooltip>
             ) : null}
             {launching || active || verdict || runStatus ? (
               <div className="toolbar-lifecycle" aria-label="Cycle de vie du test">
@@ -614,12 +614,13 @@ export default function App() {
                   </span>
                 ) : null}
                 {active ? (
-                  <span
-                    className="pill pill-active"
-                    title={`Run actif : ${active.test_id}/${active.run}`}
+                  <Tooltip
+                    content={`Run actif : ${active.test_id}/${active.run}`}
                   >
-                    <Activity size={12} aria-hidden="true" /> actif {active.run}
-                  </span>
+                    <span className="pill pill-active">
+                      <Activity size={12} aria-hidden="true" /> actif {active.run}
+                    </span>
+                  </Tooltip>
                 ) : null}
                 {verdict ? <span className={`tag ${verdict}`}>{verdict}</span> : null}
                 {runStatus ? <span className="dim">{runStatus}</span> : null}

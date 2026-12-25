@@ -401,7 +401,13 @@ describe('App', () => {
     await waitFor(() => {
       const pill = container.querySelector('.pill-default');
       expect(pill?.textContent).toContain('ancien-modele');
-      expect(pill?.getAttribute('title')).toContain('serveur éteint');
+      expect(pill?.getAttribute('title')).toBeNull();
+      const info = pill?.querySelector('.pill-info');
+      fireEvent.focus(info);
+      expect(screen.getByRole('tooltip').textContent).toContain(
+        'serveur éteint',
+      );
+      fireEvent.keyDown(document, { key: 'Escape' });
     });
     await waitFor(() =>
       expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),
@@ -410,7 +416,12 @@ describe('App', () => {
     await waitFor(() => {
       const pill = container.querySelector('.pill-default');
       expect(pill?.textContent).toContain('qwen4-35b-a3b-ud-iq4_xs');
-      expect(pill?.getAttribute('title')).not.toContain('serveur éteint');
+      const info = pill?.querySelector('.pill-info');
+      fireEvent.focus(info);
+      expect(screen.getByRole('tooltip').textContent).not.toContain(
+        'serveur éteint',
+      );
+      fireEvent.keyDown(document, { key: 'Escape' });
     });
     expect(defaultsCalls).toBeGreaterThanOrEqual(2);
   });
@@ -472,7 +483,10 @@ describe('App', () => {
       expect(text).not.toMatch(/serveur|modèle/);
       expect(pill?.getAttribute('aria-label')).toContain('Serveur ollama');
       expect(pill?.querySelector('.server-dot.ready')).toBeTruthy();
-      expect(pill?.getAttribute('title')).toContain('serveur prêt');
+      expect(pill?.getAttribute('title')).toBeNull();
+      fireEvent.focus(pill?.querySelector('.pill-info'));
+      expect(screen.getByRole('tooltip').textContent).toContain('serveur prêt');
+      fireEvent.keyDown(document, { key: 'Escape' });
     });
     await waitFor(() =>
       expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),

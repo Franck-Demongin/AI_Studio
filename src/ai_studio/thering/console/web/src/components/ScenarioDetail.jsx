@@ -1,3 +1,5 @@
+import Tooltip from './Tooltip.jsx';
+
 function Kv({ label, value }) {
   return (
     <div className="kv">
@@ -138,20 +140,16 @@ export default function ScenarioDetail({ scenario, runMeta = null }) {
             {agents.length} agent(s) · timebox {bounds.timebox_s ?? '—'} s
           </span>
           {runMeta ? (
-            <span
-              className="tag"
-              title="Réglages résolus du run archivé (meta.json)"
-            >
-              réglages du run archivé
-            </span>
+            <Tooltip content="Réglages résolus du run archivé (meta.json)">
+              <span className="tag">réglages du run archivé</span>
+            </Tooltip>
           ) : null}
           {modified ? (
-            <span
-              className="tag interrupted"
-              title="La définition TOML courante diffère de celle du run"
-            >
-              définition TOML modifiée depuis le run
-            </span>
+            <Tooltip content="La définition TOML courante diffère de celle du run">
+              <span className="tag interrupted">
+                définition TOML modifiée depuis le run
+              </span>
+            </Tooltip>
           ) : null}
         </div>
       </header>

@@ -308,7 +308,10 @@ describe('Scene2D — badges d’agent', () => {
     };
     const { container } = render(<Scene2D view={view} forum={[]} />);
     const article = container.querySelector('.scene-agent');
-    expect(article.getAttribute('title')).toBe('worker — Exécutant');
+    expect(article.hasAttribute('title')).toBe(false);
+    fireEvent.focus(article);
+    expect(screen.getByRole('tooltip').textContent).toBe('worker — Exécutant');
+    fireEvent.keyDown(document, { key: 'Escape' });
     const badges = [...container.querySelectorAll('.scene-badge')];
     expect(badges.map((badge) => badge.textContent)).toEqual([
       'NORMAL',
@@ -316,7 +319,12 @@ describe('Scene2D — badges d’agent', () => {
       'non ok',
     ]);
     expect(container.querySelectorAll('.scene-badge-label')).toHaveLength(3);
-    const titles = badges.map((badge) => badge.getAttribute('title'));
+    const titles = badges.map((badge) => {
+      fireEvent.focus(badge);
+      const text = screen.getByRole('tooltip').textContent;
+      fireEvent.keyDown(document, { key: 'Escape' });
+      return text;
+    });
     expect(new Set(titles).size).toBe(3);
     expect(titles[0]).toContain("Palier d'occupation");
     expect(titles[0]).toContain('12345');
@@ -365,8 +373,14 @@ describe('Scene2D — compte à rebours du réveil', () => {
       <Scene2D view={view} forum={[]} active />,
     );
     const stateBadge = () => container.querySelectorAll('.scene-badge')[1];
+    const stateTooltip = () => {
+      fireEvent.focus(stateBadge());
+      const text = screen.getByRole('tooltip').textContent;
+      fireEvent.keyDown(document, { key: 'Escape' });
+      return text;
+    };
     expect(stateBadge().textContent).toBe('réveil 25 s');
-    expect(stateBadge().getAttribute('title')).toBe(
+    expect(stateTooltip()).toBe(
       'État : réveil programmé — arrêt yield — prochain réveil prévu dans 25 s',
     );
     act(() => {
@@ -386,7 +400,7 @@ describe('Scene2D — compte à rebours du réveil', () => {
       vi.advanceTimersByTime(16000);
     });
     expect(stateBadge().textContent).toBe('réveil 0 s');
-    expect(stateBadge().getAttribute('title')).toContain('réveil imminent');
+    expect(stateTooltip()).toContain('réveil imminent');
     unmount();
   });
 
@@ -395,15 +409,21 @@ describe('Scene2D — compte à rebours du réveil', () => {
     vi.setSystemTime(new Date('2026-12-20T10:16:44+00:00'));
     const { container } = render(<Scene2D view={view} forum={[]} />);
     const stateBadge = () => container.querySelectorAll('.scene-badge')[1];
+    const stateTooltip = () => {
+      fireEvent.focus(stateBadge());
+      const text = screen.getByRole('tooltip').textContent;
+      fireEvent.keyDown(document, { key: 'Escape' });
+      return text;
+    };
     expect(stateBadge().textContent).toBe('réveil');
-    expect(stateBadge().getAttribute('title')).toBe(
+    expect(stateTooltip()).toBe(
       'État : réveil programmé — arrêt yield — prochain réveil dans 25 s',
     );
     act(() => {
       vi.advanceTimersByTime(5000);
     });
     expect(stateBadge().textContent).toBe('réveil');
-    expect(stateBadge().getAttribute('title')).toBe(
+    expect(stateTooltip()).toBe(
       'État : réveil programmé — arrêt yield — prochain réveil dans 25 s',
     );
   });

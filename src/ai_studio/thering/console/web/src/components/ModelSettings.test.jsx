@@ -192,7 +192,12 @@ describe('ModelSettings', () => {
       />,
     );
     const label = screen.getByText('non réglable');
-    expect(label.getAttribute('title')).toContain('Raisonnement par défaut');
+    expect(label.hasAttribute('title')).toBe(false);
+    fireEvent.focus(label);
+    expect(screen.getByRole('tooltip').textContent).toContain(
+      'Raisonnement par défaut',
+    );
+    fireEvent.keyDown(document, { key: 'Escape' });
     rerender(
       <ModelSettings
         defaults={{ ...defaults, thinking: { supported: false, values: [] } }}
