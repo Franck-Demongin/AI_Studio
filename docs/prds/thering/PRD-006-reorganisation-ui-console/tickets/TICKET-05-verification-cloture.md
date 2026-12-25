@@ -2,7 +2,7 @@
 
 - PRD : PRD-006-reorganisation-ui-console
 - App / périmètre : TheRing / Console (transverse)
-- Statut : à faire
+- Statut : en cours
 - Dépend de : TICKET-01, TICKET-02, TICKET-03, TICKET-04
 - Dernière maj : 2026-12-25
 
@@ -56,3 +56,24 @@ option « onglet de destination » (reportée au vivier).
 
 - Skill : `.agents/skills/console-ui-check/SKILL.md` ; scripts `.cjs` couverts
   par Biome (`npm run lint`).
+- **Journal (2026-12-25)** : vérification visuelle sur Console isolée (fixtures),
+  largeurs 1440/1024/900, sortie `/tmp/console-ui-prd006/` :
+  - recettes standard `smoke` (9 checks), `history` (12), `provider-menu` (14) :
+    PASS, 0 erreur console ;
+  - recette ponctuelle `ui-reorg-check` (supprimée après exécution) : **39
+    checks PASS** (13 × 3 largeurs) — Hero par défaut sans présélection
+    (`testValue=""`), sidebar sans `.pilot`, switch `Lancer` seul sans
+    lifecycle/Reload ; Hero conserve la sélection (`TEST-101`) avec `Lancer`
+    actif + `durée dry-run` conditionnelle ; fiche : `.test-selection-bar`
+    entre `.scenario-head` et contenu, pop-up `dialog` « Options du test »
+    (réveil/dry-run/durée conditionnelle, dans le viewport, Échap ferme) ;
+    `RunInfoBar` : tons `interrupted`/`paused`/`pass`/`fail`/`interrupted`
+    constatés sur 5 runs, variante Console avec objectif+metrics, variantes
+    compactes Scène/Timeline/Forum sans objectif/metrics ; run actif mocké
+    (`/api/active`) : `.run-info-bar.console.running` « en cours », switch
+    `Arrêter`, `Reload` présent, combobox + bouton `option` désactivés ;
+    - captures : `ui-reorg-check-{1440,1024,900}-{hero,fiche-options}.png`.
+  - **Reste à faire** : validation IRL utilisateur (parcours Hero → sélection →
+    Lancer → Console/onglets → fiche/pop-up/verrouillage), puis journal de
+    clôture, `PRD.md` `terminé`, `CHANGELOG.md`/`STATUS.md` et accord merge
+    explicite (C-003).

@@ -2,8 +2,8 @@
 
 > Exigences d'une initiative `feat` (`docs/prds/thering/`). Dossier : `PRD.md` +
 > `tickets/TICKET-NN-*.md`.
-> État : **validé** (2026-12-25 — points bloquants §5 tranchés par le
-> demandeur ; tickets T01–T05 créés).
+> État : **en cours** (2026-12-25 — T01–T04 validés, T05 en cours : vérification
+> visuelle faite, validation IRL utilisateur en attente).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Origine : vivier `BACKLOG.md` — entrée prioritaire « Réorganisation de l'UI
 > Console » (2026-12-25, demande explicite du demandeur) ; cadrage 2026-12-25.
