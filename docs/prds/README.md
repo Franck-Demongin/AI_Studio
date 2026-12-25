@@ -29,14 +29,26 @@ de périmètre** (C-008) :
 
 ## Procédure de lancement
 
-1. Vérifier le prochain `PRD-NNN` libre : max des dossiers des **4 sous-dossiers**
-   de `docs/prds/` + 1 (numéros non réutilisables — compteur global, C-008).
-2. Choisir le **périmètre** (`core` | `katia` | `thering` | `process`) selon les
-   règles ci-dessus et créer le dossier
-   `docs/prds/<périmètre>/PRD-NNN-<slug>/` depuis `docs/prds/templates/PRD.md`
-   (+ `tickets/TICKET-NN-<slug>.md`).
-3. Retirer l'entrée correspondante du vivier `BACKLOG.md`.
-4. Mettre à jour `STATUS.md` (C-009).
+1. **Cadrage préalable** (avant toute rédaction) — analyser la demande et les
+   faits (C-001/C-006 : forme réelle, inventaire de l'existant), identifier les
+   **besoins** et le problème, puis formuler les **questions/décisions** avec les
+   propositions de l'agent, triées bloquant / non bloquant / arbitrage (en-tête
+   de `CONVENTIONS.md`). Les décisions **bloquantes** attendent la réponse du
+   demandeur. Une demande vague ou exploratoire peut d'abord passer par une
+   **étude** (`docs/etudes/README.md`).
+2. **Numéro** — vérifier le prochain `PRD-NNN` libre : max des dossiers des
+   **4 sous-dossiers** de `docs/prds/` + 1 (numéros non réutilisables — compteur
+   global, C-008).
+3. **Rédaction du PRD** — choisir le **périmètre** (`core` | `katia` |
+   `thering` | `process`) et créer le dossier `docs/prds/<périmètre>/PRD-NNN-<slug>/`
+   avec `PRD.md` depuis `docs/prds/templates/PRD.md`, **état `brouillon`, sans
+   dossier `tickets/`** (C-013). Retirer l'entrée correspondante du vivier
+   `BACKLOG.md` et mettre `STATUS.md` à jour (C-009).
+4. **Validation** — le demandeur valide le PRD (points ouverts §5 tranchés) :
+   état **`validé`** (C-003). Aucun ticket avant cette validation (C-013).
+5. **Tickets** — créer les tickets `tickets/TICKET-NN-<slug>.md` depuis
+   `docs/prds/templates/TICKET.md`, atomiques et conformes aux décisions
+   validées (« rien ne doit rester flou à l'ouverture d'un ticket »).
 
 **Templates** : `docs/prds/templates/PRD.md` et `docs/prds/templates/TICKET.md`
 (consommés ici ; les études ont les leurs dans `docs/etudes/templates/`).

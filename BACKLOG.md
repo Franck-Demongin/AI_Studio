@@ -35,18 +35,24 @@ implémentée telle quelle. Noter la suite suggérée au corps de l'entrée.
 > Procédure pour un **PRD**. Le lancement d'une **étude** suit
 > `docs/etudes/README.md` (compteur `ETUDE-NNN` propre, distinct du `PRD-NNN`).
 
-1. Vérifier le prochain `PRD-NNN` libre : max des dossiers des **4 sous-dossiers**
+1. **Cadrage préalable** : analyse, besoins, questions/décisions avec le
+   demandeur (cf. `docs/prds/README.md` et le triage en en-tête de
+   `CONVENTIONS.md`) — une demande vague ou exploratoire peut passer par une
+   **étude** (`docs/etudes/README.md`).
+2. Vérifier le prochain `PRD-NNN` libre : max des dossiers des **4 sous-dossiers**
    `core/`, `katia/`, `thering/`, `process/` de `docs/prds/` + 1 (les numéros ne
    se réutilisent pas — numérotation globale partagée, cf. C-008).
-2. Choisir le **périmètre** (C-008, `docs/prds/README.md`) et créer le dossier
-   depuis `docs/prds/templates/` (PRD + tickets atomiques) :
-   `docs/prds/core|katia|thering|process/PRD-NNN-<slug>/` — `core/` pour le socle
-   partagé et le transverse/multi-apps (doute → `core/`), `katia/` et
-   `thering/` (Console incluse) pour les apps, `process/` pour la méthode et
+3. Choisir le **périmètre** (C-008, `docs/prds/README.md`) et créer le dossier
+   depuis `docs/prds/templates/PRD.md`, **état `brouillon`, sans `tickets/`**
+   (C-013) : `docs/prds/core|katia|thering|process/PRD-NNN-<slug>/` — `core/`
+   pour le socle partagé et le transverse/multi-apps (doute → `core/`), `katia/`
+   et `thering/` (Console incluse) pour les apps, `process/` pour la méthode et
    l'outillage transverse (y compris skills, `AGENTS.md`, `STATUS.md`). La nature
    (`feat`/`tech`/`docs`/`process`) reste une métadonnée du PRD, pas un dossier.
-3. Retirer l'entrée de ce fichier.
-4. Mettre à jour `STATUS.md`.
+   Retirer l'entrée de ce fichier et mettre `STATUS.md` à jour (C-009).
+4. Après **validation du PRD** par le demandeur (état `validé`, C-003), créer les
+   tickets `tickets/TICKET-NN-<slug>.md` depuis `docs/prds/templates/TICKET.md`
+   (C-013).
 
 ## Entrées
 

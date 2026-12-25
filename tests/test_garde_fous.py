@@ -114,6 +114,21 @@ def test_ressources_resolues_depuis_file() -> None:
     assert (scenarios.scenarios_dir() / "scenario_a.toml").is_file()
 
 
+def test_prd_brouillon_sans_tickets() -> None:
+    """C-013 : un PRD en état brouillon ne porte ni dossier ni ticket."""
+    prds = sorted((ROOT / "docs" / "prds").glob("*/*/PRD.md"))
+    assert prds, "aucun PRD trouvé"
+    for prd_path in prds:
+        text = prd_path.read_text(encoding="utf-8")
+        state_line = next((line for line in text.splitlines() if "État :" in line), "")
+        if "brouillon" not in state_line.lower():
+            continue
+        tickets_dir = prd_path.parent / "tickets"
+        assert not tickets_dir.exists(), (
+            f"PRD brouillon avec dossier tickets (C-013) : {prd_path}"
+        )
+
+
 def test_wheel_contient_les_ressources_sans_node_modules(tmp_path: Path) -> None:
     """Le wheel embarque `scenarios/` et `console/web/` (sources + dist), pas node_modules."""
     if shutil.which("uv") is None:

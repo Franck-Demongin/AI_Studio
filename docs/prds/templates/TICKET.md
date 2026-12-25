@@ -22,6 +22,11 @@ Hors périmètre : <ce que le ticket exclut explicitement>
 - [ ] `./check.sh` au vert (ruff + format + mypy `--strict` + pytest) ; commit
       référencé `[PRD-NNN/TICKET-NN]`.
 
+## Plan d'attaque
+
+<Pour un ticket non trivial (C-004/C-006) : plan validé avant code — étapes,
+options retenues, vérification prévue. « — » pour un ticket trivial.>
+
 ## Notes / décisions
 
 <journal de reprise : arbitres, choix techniques, ce qui reste à faire si

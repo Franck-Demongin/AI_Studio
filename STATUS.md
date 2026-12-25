@@ -6,7 +6,7 @@
 >
 > **Historique** : jalons dans `git log STATUS.md`, les dossiers `docs/prds/` et
 > `CHANGELOG.md`. Legacy gelé : `docs/LEGACY.md`.
-> Gates `main` : **verts** — 910 pytest / 1 skipped, ruff/format/mypy ✓, 84 Vitest
+> Gates `main` : **verts** — 911 pytest / 1 skipped, ruff/format/mypy ✓, 84 Vitest
 > + build Vite ✓ ; version `0.1.0` **tagguée `v0.1.0`** (annoté, `main`).
 
 ## État courant
@@ -29,12 +29,19 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 - **Packaging** : wheel `ai-studio` (~0,5 Mo) embarque `scenarios/` (16 TOML)
   et `console/web/` (sources + `dist/`, sans `node_modules`) via
   `source-include`/`source-exclude` (`tests/test_garde_fous.py`).
-- **Procédures et savoir transportés** : `AGENTS.md`, `CONVENTIONS.md` (C-001…C-012
-  adaptées), `GLOSSARY.md` (refondu : AI Studio, KatIA, TheRing, Console = UI de
+- **Procédures et savoir transportés** : `AGENTS.md`, `CONVENTIONS.md` (C-001…C-013
+  adaptées) — **refonte 2026-12-25** : format d'entrée borné (déclencheur, règle,
+  bornes, vérification), triage des décisions en en-tête (bloquant / non bloquant
+  / arbitrage), **C-013** (un PRD brouillon ne porte pas de tickets) + gate
+  pytest ; procédure de lancement PRD corrigée (cadrage → PRD brouillon →
+  validation → tickets) dans `docs/prds/README.md`, `BACKLOG.md` et les templates
+  (snapshot temporaire avant refonte : `_pending/conventions-avant-refonte.md`),
+  `GLOSSARY.md` (refondu : AI Studio, KatIA, TheRing, Console = UI de
   TheRing, Core, Process = transverse), templates PRD/TICKET
   (`docs/prds/templates/`) et ETUDE (`docs/etudes/templates/`),
   `docs/etudes/README.md`, `docs/ARCHITECTURE.md`, `docs/LEGACY.md`,
-  `docs/CONFIG.md` + exemple, `_pending/` (README + 2 brouillons),
+  `docs/CONFIG.md` + exemple, `_pending/` (README + 2 brouillons + snapshot
+  temporaire des conventions),
   `.githooks/pre-commit` (actif via `core.hooksPath`), `LICENSE`, `README.md`,
   `CHANGELOG.md`, `BACKLOG.md` (curé).
 - **Brain** : `SCHEMA.md`, skills `documentaliste` + `relecteur` (adaptés),
@@ -56,11 +63,12 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **Rien d'engagé** — PRD-001 clos, `main` à jour. Suite possible : piocher
-   dans `BACKLOG.md` (lancement d'un PRD ou d'une étude) — UI Console Scène 2D /
-   Historique, performance des agents parallèles (étude puis PRD), UI Web de
-   KatIA (étage 2), capture/pérennisation des marqueurs de session, outils shell
-   sandbox, etc.
+1. **Cadrage de la refonte de l'onglet Historique (Console)** — analyse, besoins
+   et questions/décisions à soumettre au demandeur avant rédaction du PRD-002
+   `brouillon` (procédure corrigée, C-013) ; entrée encore au vivier
+   `BACKLOG.md`. Sinon, piocher dans `BACKLOG.md` (UI Console Scène 2D,
+   performance des agents parallèles — étude puis PRD, UI Web de KatIA étage 2,
+   capture des marqueurs de session, outils shell sandbox, etc.).
 
 ## Situation des chantiers
 
@@ -71,6 +79,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | Config utilisateur AI Studio | **en place** (settings XDG + `.env`) — 3 providers validés IRL |
 | Legacy PolyStrata | **gelé** (`legacy-final`, 2026-12-25) |
 | Post-cutover : gate, traçabilité legacy, carte providers, tag `v0.1.0` | **terminé** (commit + tag annoté) |
+| Refonte `CONVENTIONS.md` + procédure PRD (C-013 et gate) | **terminé** (2026-12-25) |
 
 ## Comment reprendre
 

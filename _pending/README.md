@@ -27,3 +27,10 @@ porte un pointeur vers le brouillon. Le lien est **bidirectionnel** :
 
 **Règle** : ne pas laisser `_pending/` devenir un dossier mystère — toute entrée
 ici doit être référencée par une entrée du vivier, et réciproquement.
+
+## Snapshot temporaire (refonte des conventions)
+
+`conventions-avant-refonte.md` — copie **non normative** de `CONVENTIONS.md`
+avant sa refonte (snapshot du commit `b6aba39`, 2026-12-25), conservée pour
+référence/rollback pendant la refonte. Exception temporaire à la règle
+« toute entrée liée au vivier » ; à supprimer à la clôture de la refonte.

@@ -98,13 +98,17 @@ Détail de la cible : `docs/ARCHITECTURE.md`. Legacy gelé : `docs/LEGACY.md`.
   commit) — règles de classement, périmètres et numérotation partagée : C-008
   et `docs/prds/README.md`.
 - PRD et tickets se rédigent depuis `docs/prds/templates/` (templates consommés
-  par `docs/prds/` ; ceux des études vivent dans `docs/etudes/templates/`).
+  par `docs/prds/` ; ceux des études vivent dans `docs/etudes/templates/`). Un
+  PRD `brouillon` ne porte pas de `tickets/` avant validation par le demandeur
+  (C-013, procédure : `docs/prds/README.md`).
 - Les initiatives non lancées vivent dans `BACKLOG.md` (racine), **anonymes** :
   le numéro `PRD-NNN` est attribué **au lancement**, jamais à l'idéation. Une
   entrée peut déboucher sur une **étude** préalable (`docs/etudes/`) si l'idée
   exige un creusement avant PRD.
 - Conventions et leçons de code : `CONVENTIONS.md` (racine) — **lire avant toute
-  modification de code** ; chaque entrée y déclare son mode d'application.
+  modification de code** ; document normatif : chaque entrée déclare son mode
+  d'application et son déclencheur, le triage des décisions (bloquant / non
+  bloquant / arbitrage) est en en-tête.
 - Connaissances du projet : consulter **d'abord** `brain/` (skill
   `documentaliste`, priorités du SCHEMA : notes indexées → sources brutes → web).
 - Reprise : lire `STATUS.md` puis `git log` ; mettre `STATUS.md` à jour à chaque
