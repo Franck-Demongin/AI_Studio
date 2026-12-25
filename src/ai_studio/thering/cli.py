@@ -12,9 +12,10 @@ Deux modes :
 
 Exemples::
 
-    uv run python ai-studio thering --test ai_studio.thering.scenarios/scenario_a.toml --dry-run
-    uv run python ai-studio thering --test ai_studio.thering.scenarios/scenario_a.toml
-    uv run python ai-studio thering --inspect <run_dir>
+    uv run ai-studio thering --test <chemin>/scenario_a.toml --dry-run
+    uv run ai-studio thering --test <chemin>/scenario_a.toml
+    uv run ai-studio thering --inspect <run_dir>
+    uv run ai-studio thering console --port 8000
 """
 
 from __future__ import annotations
@@ -680,7 +681,45 @@ def run_repeats(
     return reports, aggregate
 
 
+def _console_main(argv: list[str]) -> int:
+    """Lance la Console web de TheRing (uvicorn sur l'app FastAPI).
+
+    Args:
+        argv: arguments après ``console`` (``--host``, ``--port``).
+
+    Returns:
+        Code de sortie (``1`` si l'extra ``console`` n'est pas installé).
+    """
+    parser = argparse.ArgumentParser(
+        prog="ai-studio thering console",
+        description="Console web de TheRing (UI de l'app).",
+    )
+    parser.add_argument("--host", default="127.0.0.1", help="adresse d'écoute.")
+    parser.add_argument("--port", type=int, default=8000, help="port d'écoute.")
+    args = parser.parse_args(argv)
+    try:
+        import uvicorn
+    except ImportError:
+        print(
+            "Erreur : uvicorn requis — installer l'extra console "
+            "(uv sync --extra console) ou lancer "
+            "`uv run --extra console uvicorn "
+            "ai_studio.thering.console.api.main:app --port 8000`.",
+            file=sys.stderr,
+        )
+        return 1
+    uvicorn.run(
+        "ai_studio.thering.console.api.main:app",
+        host=args.host,
+        port=args.port,
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
+    raw_args = list(sys.argv[1:] if argv is None else argv)
+    if raw_args and raw_args[0] == "console":
+        return _console_main(raw_args[1:])
     parser = argparse.ArgumentParser(
         prog="ai-studio thering", description="TheRing — harness de test multi-agents."
     )
@@ -764,7 +803,7 @@ def main(argv: list[str] | None = None) -> int:
         "d'infrastructure, cas not_exposed ; ni moyenne ni pass global "
         "(PRD-017/TICKET-21).",
     )
-    args = parser.parse_args(argv)
+    args = parser.parse_args(raw_args)
 
     if args.inspect is not None:
         return inspect(args.inspect)

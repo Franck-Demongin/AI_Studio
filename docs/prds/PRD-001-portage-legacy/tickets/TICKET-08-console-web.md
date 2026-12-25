@@ -2,7 +2,7 @@
 
 - PRD : PRD-001-portage-legacy
 - App / périmètre : Console
-- Statut : à faire
+- Statut : fait
 - Dépend de : TICKET-07
 - Dernière maj : 2026-12-25
 
@@ -45,4 +45,23 @@ comportement.
 
 - Spike packaging validé en P1 (`[tool.uv.build-backend] source-include`).
 - **Fallback `web/` hors `src/` interdit sans arrêt et demande** (PRD §5.3).
-- Journal de reprise à remplir.
+- Journal de reprise :
+  - Frontend copié dans `src/ai_studio/thering/console/web/`
+    (`package.json` npm `thering-console`, `package-lock.json` commité,
+    `vite.config.js` root explicite + `outDir: dist`, `index.html`, `public/`,
+    `src/` + tests colocalisés). Identité : « TheRing Console — AI Studio »
+    (titre `index.html`, fallback `App.jsx`).
+  - `dist/` et `node_modules/` ignorés (`.gitignore` déjà en place) ; `web_dist()`
+    déjà résolu depuis `__file__` (T07) et servi par FastAPI (503 clair sinon).
+  - `ai-studio thering console [--host] [--port 8000]` câblé dans
+    `thering/cli.py` (`uvicorn` importé à l'appel ; alternative documentée
+    `uv run --extra console uvicorn ai_studio.thering.console.api.main:app`).
+  - Gate `./check.sh` étendu : `npm ci && npm run build && npm test` dans
+    `web/` (échec clair si node/npm absents).
+  - Dépendance dev ajoutée via `uv add --dev` : `uvicorn` (lancement console
+    hors extra).
+  - Validations : Vitest **84 passed** (12 fichiers), build Vite ✓ ; smoke
+    API/UI : `ai-studio thering console --port 8765` → `/api/health` ok
+    (`web_built: true`, 16 scénarios), `/` sert `index.html`, `/api/scenarios` ok ;
+    dry-run via API `POST /api/runs` (TEST-001, `dry_run: true`, timebox 0.5s) ✓
+    (run créé, verdict smoke).
