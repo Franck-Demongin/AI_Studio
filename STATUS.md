@@ -27,7 +27,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
   **clôturé 3/3 (2026-12-25)**, validé IRL — composant `Tooltip` dédié
   (portail, clamp, alignement souris au survol / trigger au focus, thème
   `var(--bg)`, min 140 px / max 320 px, ellipsis par ligne) et migration des 35
-  `title` natifs (12 fichiers) ; **en attente d'accord de merge** (branche
+  `title` natifs (12 fichiers) ; **mergé sur `main`** (merge `24239b0`, branche
   `feat/infobulles-unifiees-console`).
 - **PRD-002 — Refonte de l'Historique de la Console TheRing**
   (`docs/prds/thering/PRD-002-refonte-historique-console/`, nature `feat`) :
@@ -85,13 +85,11 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-004 clos — accord de merge attendu** (C-003) : branche
-   `feat/infobulles-unifiees-console` (T01–T03, gate vert, validé IRL) prête à
-   fusionner sur `main` après accord explicite.
-2. Ensuite : lancer le lint/format JS Console (**Biome**, entrée vivier
-   `BACKLOG.md`), puis vivier : renommage des skills existants en anglais
-   explicite, UI Console Scène 2D, performance des agents parallèles — étude puis
-   PRD, UI Web de KatIA étage 2, capture des marqueurs de session, outils shell
+1. **Rien d'engagé** — PRD-004 clos et mergé sur `main`. Suite possible :
+   lancer le lint/format JS Console (**Biome**, entrée vivier `BACKLOG.md`) ou
+   piocher au vivier : renommage des skills existants en anglais explicite,
+   UI Console Scène 2D, performance des agents parallèles — étude puis PRD,
+   UI Web de KatIA étage 2, capture des marqueurs de session, outils shell
    sandbox, etc.
 
 ## Situation des chantiers
@@ -106,7 +104,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | Refonte `CONVENTIONS.md` + procédure PRD (C-013 et gate) | **terminé** (2026-12-25) |
 | PRD-002 refonte Historique Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-003 skill vérification visuelle Console | **clôturé 6/6** (2026-12-25, validé IRL) — mergé sur `main` |
-| PRD-004 infobulles unifiées Console | **clôturé 3/3** (2026-12-25, validé IRL) — en attente d'accord de merge |
+| PRD-004 infobulles unifiées Console | **clôturé 3/3** (2026-12-25, validé IRL) — mergé sur `main` |
 
 ## Comment reprendre
 

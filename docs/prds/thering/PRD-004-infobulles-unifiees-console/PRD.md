@@ -2,8 +2,8 @@
 
 > Exigences d'une initiative `feat` (`docs/prds/thering/`). Dossier : `PRD.md` +
 > `tickets/TICKET-NN-*.md`.
-> État : **terminé** (2026-12-25 — 3/3 tickets, validé IRL, en attente d'accord
-> de merge vers `main`).
+> État : **terminé** (2026-12-25 — 3/3 tickets, validé IRL, **mergé sur `main`**
+> (merge `24239b0`)).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Origine : vivier `BACKLOG.md` (« Console — Infobulles unifiées — feat —
 > 2026-12-25 »), défaut observé en validation IRL de PRD-002.
@@ -205,4 +205,5 @@ vérifié visuellement (dont 100/133/166 %).
   ruff/format/mypy ✓).
 - **Hors périmètre** : lint/format JS de la Console (Biome retenu au vivier
   `BACKLOG.md`).
-- **Merge** : en attente d'accord explicite du demandeur (C-003).
+- **Merge** : effectué sur `main` le 2026-12-25 après accord explicite (C-003) —
+  merge commit `24239b0`.

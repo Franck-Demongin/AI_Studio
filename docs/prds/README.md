@@ -70,7 +70,8 @@ de périmètre** (C-008) :
     TheRing (nature `feat`) : composant `Tooltip` dédié (portail, clamp viewport,
     alignement souris/focus, thème via variables CSS) et migration des 35
     `title` natifs (12 fichiers) — **clos 3/3 le 2026-12-25**, validé IRL,
-    **en attente d'accord de merge** (branche `feat/infobulles-unifiees-console`).
+    **mergé sur `main`** (branche `feat/infobulles-unifiees-console`, merge
+    `24239b0`).
 - **`process/`**
   - **PRD-003-skill-verification-visuelle-console** — Skill `console-ui-check`
     (Playwright global/Firefox, Console isolée + fixtures ou données réelles en
