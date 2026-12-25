@@ -67,8 +67,7 @@ de périmètre** (C-008) :
     de filtres, replay des réglages archivés — **clos 5/5 le 2026-12-25**, validé
     IRL, mergé sur `main` (branche `feat/refonte-historique-console`).
 - **`process/`**
-  - **PRD-003-skill-verification-visuelle-console** — Skill `verificateur`
+  - **PRD-003-skill-verification-visuelle-console** — Skill `console-ui-check`
     (Playwright global/Firefox, Console isolée + fixtures, probe mesures/captures,
-    réponse directe sans `report.json`) — **brouillon (2026-12-25)**, en attente
-    de validation des points ouverts §5 (aucun ticket, C-013 ; branche
-    `feat/skill-verificateur`).
+    réponse directe sans `report.json`) — **validé (2026-12-25)**, 4 tickets
+    T01–T04 (branche `feat/skill-console-ui-check`).

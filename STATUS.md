@@ -3,7 +3,7 @@
 > **Point de reprise unique du projet.** Protocole : `AGENTS.md` § « Organisation du
 > travail ». Vivier : `BACKLOG.md`. Conventions : `CONVENTIONS.md` (lire avant toute
 > modification de code). Dernière mise à jour : 2026-12-25 (agent,
-> `feat/skill-verificateur`).
+> `feat/skill-console-ui-check`).
 >
 > **Historique** : jalons dans `git log STATUS.md`, les dossiers `docs/prds/` et
 > `CHANGELOG.md`. Legacy gelé : `docs/LEGACY.md`.
@@ -28,12 +28,13 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
   `b28f6a0`) — API `/api/runs`, bottom bar sticky sidebar (Historique sorti des
   onglets), tableau/bandeau/libellés, replay des réglages archivés en lecture
   seule.
-- **PRD-003 — Skill de vérification visuelle de la Console (`verificateur`)**
+- **PRD-003 — Skill de vérification visuelle de la Console
+  (`console-ui-check`)**
   (`docs/prds/process/PRD-003-skill-verification-visuelle-console/`, nature
-  `process`) : **brouillon (2026-12-25)** — Playwright 1.64.0 global npm + Firefox
-  157.0 installés ; PRD en attente de validation des points ouverts §5 (B1
-  périmètre, B2 contrat de réponse directe ; veto éventuel N1–N3) avant création
-  des tickets (C-013), branche `feat/skill-verificateur`.
+  `process`) : **validé (2026-12-25)** — Playwright 1.64.0 global npm + Firefox
+  157.0 installés ; décisions B1/B2/N1–N3 tranchées (nom `console-ui-check`,
+  réponse directe sans `report.json`), 4 tickets T01–T04 créés (C-013), branche
+  `feat/skill-console-ui-check` — implémentation à lancer.
 - **Dépôt AI Studio** (`/home/franck/Dev/python/AI_Studio`, paquet `ai-studio`) :
   structure cible remplie — `core/`, `katia/`, `thering/` (`runtime/`,
   `scenarios/`, `console/{api,web}/`), dispatcher `ai-studio`, `check.sh`
@@ -76,12 +77,13 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-003 brouillon** — valider les points ouverts §5 (B1 périmètre, B2
-   contrat de réponse directe ; veto éventuel N1–N3) pour passer le PRD à
-   `validé` et créer les tickets (C-013).
-2. Sinon, vivier `BACKLOG.md` : « Console — Infobulles unifiées », UI Console
-   Scène 2D, performance des agents parallèles — étude puis PRD, UI Web de KatIA
-   étage 2, capture des marqueurs de session, outils shell sandbox, etc.
+1. **PRD-003 validé** — 4 tickets T01–T04 à réaliser sur
+   `feat/skill-console-ui-check` (implémentation à lancer ; mode autonome
+   uniquement sur consigne explicite, C-003).
+2. Sinon, vivier `BACKLOG.md` : « Console — Infobulles unifiées », renommage des
+   skills existants en anglais explicite, UI Console Scène 2D, performance des
+   agents parallèles — étude puis PRD, UI Web de KatIA étage 2, capture des
+   marqueurs de session, outils shell sandbox, etc.
 
 ## Situation des chantiers
 
@@ -94,7 +96,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | Post-cutover : gate, traçabilité legacy, carte providers, tag `v0.1.0` | **terminé** (commit + tag annoté) |
 | Refonte `CONVENTIONS.md` + procédure PRD (C-013 et gate) | **terminé** (2026-12-25) |
 | PRD-002 refonte Historique Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
-| PRD-003 skill vérification visuelle Console | **brouillon** (2026-12-25) — validation §5 attendue (B1/B2) |
+| PRD-003 skill vérification visuelle Console | **validé** (2026-12-25) — 4 tickets T01–T04 créés, implémentation à lancer |
 
 ## Comment reprendre
 

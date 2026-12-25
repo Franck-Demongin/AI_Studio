@@ -3,9 +3,10 @@
 > Exigences d'une initiative `process` (outillage transverse). Dossier : `PRD.md`
 > + `tickets/TICKET-NN-*.md` (aucun ticket avant validation, C-013).
 > Emplacement : `docs/prds/process/PRD-003-skill-verification-visuelle-console/`.
-> État : **brouillon (2026-12-25)** — en attente de validation des points ouverts §5.
+> État : **validé (2026-12-25)** — décisions B1/B2/N1–N3 tranchées ; tickets
+> T01–T04 créés (C-013).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
-> Branche prévue : `feat/skill-verificateur`.
+> Branche : `feat/skill-console-ui-check`.
 > Origine : vivier `BACKLOG.md` (« Vérification visuelle de l'UI Console via
 > Playwright (skill) — process — 2026-12-25 »), cadrage 2026-12-25.
 
@@ -62,7 +63,7 @@ sortie) exploitable dans un journal de ticket/PRD, sans fichier annexe imposé.
 
 ### Inclus
 
-1. **Skill projet** `.agents/skills/verificateur/` (nom proposé N1) :
+1. **Skill projet** `.agents/skills/console-ui-check/` :
    - `SKILL.md` (frontmatter Pi, mission unique, déclencheurs, prérequis et
      vérifications, workflow, commandes, format de preuve, limites, dépannage) ;
    - pointage dans `AGENTS.md` (section « Fichiers ressources »).
@@ -160,33 +161,32 @@ sortie) exploitable dans un journal de ticket/PRD, sans fichier annexe imposé.
 
 ## 5. Points ouverts
 
-### Décisions proposées (triées — cf. en-tête de `CONVENTIONS.md`)
+### Décisions tranchées par le demandeur (2026-12-25)
 
-- **B1 — Périmètre livré (bloquant)** : skill `verificateur` +
-  orchestrateur Python + générateur de fixtures + probe Node CJS + recettes
-  `history` et `smoke` + `SKILL.md`/`AGENTS.md`/`CHANGELOG.md` + vérification
-  d'acceptation. Pas de Playwright en dépendance, pas de CI, pas d'autres
-  écrans. **Validez-vous ce périmètre ?**
-- **B2 — Contrat de réponse et verdict (bloquant)** : le probe répond
-  directement sur stdout (mesures + checks PASS/FAIL + chemins des captures +
-  erreurs console) et sort `0`/`1` ; les checks de la recette `history`
-  reprennent les invariants validés du PRD-002 (bandeau 1 ligne ≥ 1024 px, wrap
-  ≤ 900 px, bottom bar sticky, scroll interne du tableau) et l'absence d'erreur
-  console. **Validez-vous ce contrat (sortie directe sans `report.json`, code
-  non nul sur check en échec, résumé copiable en preuve de ticket) ?**
-- **N1 — Nom et emplacement du skill (non bloquant, veto-able)** :
-  `.agents/skills/verificateur/`, frontmatter `name: verificateur`, description
-  en français (« Vérificateur visuel de la Console (Playwright) »), pointage dans
-  `AGENTS.md`.
-- **N2 — Résolution Playwright (non bloquant, veto-able)** : Playwright global
-  uniquement (`npm root -g`, surcharge d'environnement), Firefox sans
-  `executablePath` (révision gérée par le paquet global), aucun fallback
-  `~/.hermes`, erreur explicite si paquet ou navigateur absent ; rappel du
-  couplage nvm dans `SKILL.md`.
-- **N3 — Build et artefacts (non bloquant, veto-able)** : `npm run build` par
-  défaut avant lancement (option `--no-build`), artefacts par défaut sous
+- **B1 — Périmètre livré** : validé — skill `console-ui-check` + orchestrateur
+  Python + générateur de fixtures + probe Node CJS + recettes `history` et
+  `smoke` + `SKILL.md`/`AGENTS.md`/`CHANGELOG.md` + vérification d'acceptation.
+  Pas de Playwright en dépendance, pas de CI, pas d'autres écrans.
+- **B2 — Contrat de réponse et verdict** : validé — le probe répond directement
+  sur stdout (mesures + checks PASS/FAIL + chemins des captures + erreurs
+  console) et sort `0`/`1` ; les checks de la recette `history` reprennent les
+  invariants validés du PRD-002 (bandeau 1 ligne ≥ 1024 px, wrap ≤ 900 px, bottom
+  bar sticky, scroll interne du tableau) et l'absence d'erreur console ; aucun
+  `report.json` imposé ; résumé stdout copiable en preuve de ticket.
+- **N1 — Nom et emplacement du skill** : tranché — `console-ui-check`,
+  `.agents/skills/console-ui-check/`, frontmatter `name: console-ui-check`,
+  description en français (« Vérificateur visuel de la Console (Playwright) »),
+  pointage dans `AGENTS.md`. Convention adoptée : futurs skills en anglais
+  explicite kebab-case (renommage des deux skills existants renvoyé au vivier
+  `BACKLOG.md`).
+- **N2 — Résolution Playwright** : validé — Playwright global uniquement
+  (`npm root -g`, surcharge d'environnement), Firefox sans `executablePath`
+  (révision gérée par le paquet global), aucun fallback `~/.hermes`, erreur
+  explicite si paquet ou navigateur absent ; rappel du couplage nvm dans
+  `SKILL.md`.
+- **N3 — Build et artefacts** : validé — `npm run build` par défaut avant
+  lancement (option `--no-build`), artefacts par défaut sous
   `/tmp/console-ui-probe/<horodatage>/` (`--out` surchargeable), aucun artefact
   versionné, aucun `.gitignore` à modifier.
 
-La validation du demandeur sur **B1/B2** (et veto éventuel sur N1–N3) fait passer
-le PRD à `validé` et autorise la création des tickets (C-013).
+Les tickets T01–T04 sont créés dans `tickets/` (C-013).
