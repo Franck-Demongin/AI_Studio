@@ -2,7 +2,7 @@
 
 - PRD : PRD-006-reorganisation-ui-console
 - App / périmètre : TheRing / Console
-- Statut : à faire
+- Statut : validé
 - Dépend de : —
 - Dernière maj : 2026-12-25
 
@@ -25,8 +25,17 @@ sur la fiche du test dès qu'un test est sélectionné.
     `durée dry-run` (s, conditionnel si dry-run actif) ;
   - bouton d'action **Lancer** (disabled sans test sélectionné ; appelle
     `launch()`).
-  - Dès qu'un test est sélectionné (form.test_id non vide), le Hero disparaît
-    au profit de la fiche du test (T04), la ligne sélection/options apparaît.
+  - Le Hero reste affiché pendant la sélection/préparation ; la fiche du test
+    (avec la ligne sélection/options T04) s'affiche après lancement (retour
+    après bascule Console) ou en replay/historique. `LaunchingPanel` s'affiche
+    sur le tab Test pendant le lancement.
+- **Sidebar** (déplacé de T04 en T03 pour éviter tout doublon de champs/ids) :
+  `section.pilot` (« Piloter ») mise en commentaire dans le code, sans
+  suppression ; `ModelSettings`, section `Run` et `SidebarBottomBar` conservées ;
+  styles `.pilot*` conservés.
+- `components/RunSettings.jsx` : champs `réveil`, `dry-run`, `durée dry-run`
+  partagés (mêmes ids `wake-interval`, `dry-run`, `dry-timebox`/contraintes
+  que « Piloter »), réutilisés par le Hero et (T04) la pop-up d'options.
 - Styles Hero dans `styles.css` (thème existant, lisible aux largeurs
   1440/1024/900).
 - Tests Vitest : démarrage sans présélection (Hero visible, sélecteur vide) ;
@@ -62,3 +71,13 @@ Hors périmètre : ligne sélection/options de la fiche (T04), toolbar/switch
 - PRD §5 point 1 : `form.test_id` vide au démarrage ; sélection → fiche
   (Hero masqué).
 - PRD §5 point 2 : `Lancer` bascule sur Console après création du run.
+- **Journal (2026-12-25)** : `RunSettings.jsx` + `Hero.jsx` créés (`hero-lead`
+  2 phrases sur TheRing, sélecteur `Select` libellé court, réglages,
+  `Lancer` désactivé sans test) ; `App.jsx` : suppression de la présélection
+  auto (`refresh()` ne choisit plus `nextScenarios[0]`), `heroMode = testView &&
+  !selected && !launching`, `LaunchingPanel` prioritaire sur Test pendant
+  `launching` ; `section.pilot` commentée `{/* ... */}` (code conservé, styles
+  `.pilot*` intacts). Styles `.hero*` ajoutés. Tests : `Hero.test.jsx` (3
+  tests) + `App.test.jsx` adapté (sélection explicite via `chooseTest`,
+  lancement/états, libellés Hero, suppression assertions Piloter). 105 Vitest
+  verts, `npm run lint` 0 diagnostic.

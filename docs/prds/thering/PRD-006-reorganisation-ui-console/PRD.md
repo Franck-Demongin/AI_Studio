@@ -215,6 +215,10 @@ cause, enrichie de l'objectif en Console) ; champs verrouillés pendant un run ;
   l'état du run** (pause/attente neutre, en cours, terminé succès/warning/
   erreurs-échecs) ; réutiliser les variantes de `runStatusInfo`.
 - Défauts non bloquants validés.
+- **Précision T03 (2026-12-25)** : le Hero reste affiché quand un test est
+  sélectionné mais pas encore lancé (sinon son bouton `Lancer` serait toujours
+  désactivé) ; la fiche du test (avec la ligne sélecteur/options) s'affiche
+  après lancement (bascule Console puis retour Test) ou en replay/historique.
 
 ### Arbitrage (tranché par l'agent, signalé)
 

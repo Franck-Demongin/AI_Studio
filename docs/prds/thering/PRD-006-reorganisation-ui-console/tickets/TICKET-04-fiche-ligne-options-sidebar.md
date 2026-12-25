@@ -1,4 +1,4 @@
-# TICKET-04 — Fiche Test : ligne sélection/options, pop-up, sidebar « Piloter » commentée
+# TICKET-04 — Fiche Test : ligne sélection/options et pop-up
 
 - PRD : PRD-006-reorganisation-ui-console
 - App / périmètre : TheRing / Console
@@ -9,9 +9,8 @@
 ## Objectif (atomique)
 
 Intercaler dans la fiche Test une ligne entre le titre et le contenu (sélecteur
-de tests + bouton `option` ouvrant la pop-up des réglages), verrouiller ces
-champs pendant un run, et mettre la carte « Piloter » de la sidebar en
-commentaire sans la supprimer.
+de tests + bouton `option` ouvrant la pop-up des réglages) et verrouiller ces
+champs pendant un run.
 
 ## Périmètre
 
@@ -25,15 +24,11 @@ commentaire sans la supprimer.
     extérieur/Échap ; pattern portail (type `Select`/`Tooltip`).
   - Les champs (sélecteur + options) sont **inactifs pendant un run**
     (`active || launching`).
-- **Sidebar** (`App.jsx`) : mettre `section.pilot` (« Piloter ») **en
-  commentaire dans le code, sans suppression** ; conserver `ModelSettings`,
-  section `Run` et `SidebarBottomBar` ; styles `.pilot*` conservés.
-  L'état `form` et `launch()`/`stopRun()` restent inchangés (déclenchés par
-  Hero/switch).
 - Tests Vitest : ligne présente entre titre et contenu ; pop-up ouvre/ferme
   (clic extérieur, Échap), `durée dry-run` conditionnelle ; champs disabled
-  pendant run ; plus de carte « Piloter » rendue ; code commenté présent
-  (revue).
+  pendant run.
+- Note : la sidebar (« Piloter » commentée) a été traitée en T03 (dépendance
+  des champs partagés) ; `form`/`launch()`/`stopRun()` inchangés.
 
 Hors périmètre : Hero (T03), toolbar (T02), ligne d'infos (T01), refonte de
 `ScenarioDetail` (contenu inchangé).
@@ -45,8 +40,6 @@ Hors périmètre : Hero (T03), toolbar (T02), ligne d'infos (T01), refonte de
 - [ ] Pop-up options conforme (réveil, dry-run, durée conditionnelle,
       fermeture extérieur/Échap) ; valeurs partagées avec `form`.
 - [ ] Champs sélection/réglage désactivés pendant `active || launching`.
-- [ ] Carte « Piloter » absente du rendu ; code conservé en commentaire dans
-      `App.jsx` ; sidebar = `ModelSettings` + `Run` + bottom bar.
 - [ ] Tests Vitest verts ; `npm run lint` + `./check.sh` verts ; commit
       référencé `[PRD-006/TICKET-04]` ; `STATUS.md` à jour (C-009).
 
@@ -58,13 +51,12 @@ Hors périmètre : Hero (T03), toolbar (T02), ligne d'infos (T01), refonte de
 - Insérer la ligne de sélection dans la fiche Test (au-dessus du contenu,
   sous `scenario-head`) sans casser le rendu replay (`runMeta`) ni le cas
   « définition introuvable ».
-- Commenter `section.pilot` en bloc `{/* ... */}` (ou `{false && ...}` ?) —
-  garder le code JSX présent et lisible, styles `.pilot*` non supprimés.
-- Vérifier `App.test.jsx` (Piloter → ligne/options) et ajouter les tests pop-up.
+- Vérifier `App.test.jsx` (ligne sélecteur/options + pop-up) et ajouter les
+  tests dédiés.
 
 ## Notes / décisions
 
 - PRD §5 point 1 : sélection dans le Hero → fiche avec ligne
   sélecteur/options.
 - Demande demandeur : « la carte Piloter devient superflue, on la met en
-  commentaire (sans la retirer du code) le temps des tests ».
+  commentaire (sans la retirer du code) le temps des tests » — fait en T03.

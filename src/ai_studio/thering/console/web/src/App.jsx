@@ -9,6 +9,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getJson, openRunStream, postJson } from './api.js';
 import AgentPanel from './components/AgentPanel.jsx';
+import Hero from './components/Hero.jsx';
 import ModelSettings from './components/ModelSettings.jsx';
 import ProviderMenu from './components/ProviderMenu.jsx';
 import RunHistory from './components/RunHistory.jsx';
@@ -16,7 +17,6 @@ import RunInfoBar from './components/RunInfoBar.jsx';
 import RunSummaryCard from './components/RunSummaryCard.jsx';
 import ScenarioDetail from './components/ScenarioDetail.jsx';
 import Scene2D from './components/Scene2D.jsx';
-import Select from './components/Select.jsx';
 import SidebarBottomBar from './components/SidebarBottomBar.jsx';
 import Tooltip from './components/Tooltip.jsx';
 import {
@@ -101,11 +101,6 @@ export default function App() {
         selectedRef.current = next;
         return next;
       });
-      setForm((previous) =>
-        previous.test_id || nextScenarios.length === 0
-          ? previous
-          : { ...previous, test_id: nextScenarios[0].test_id },
-      );
     } catch (err) {
       setError(String(err));
     }
@@ -396,6 +391,7 @@ export default function App() {
   );
   const running = Boolean(active) || Boolean(launching);
   const testView = tab === 'test';
+  const heroMode = testView && !selected && !launching;
   const historyView = tab === 'history';
   const headerTitle = historyView
     ? 'Historique des runs'
@@ -425,6 +421,7 @@ export default function App() {
       <div className="body">
         <aside>
           <div className="sidebar-scroll">
+            {/* PRD-006/T04 : carte « Piloter » mise en commentaire (sans suppression) — le formulaire vit dans le Hero et la ligne d'options de la fiche Test.
             <section className="pilot">
               <h2>Piloter</h2>
               {running ? (
@@ -524,6 +521,8 @@ export default function App() {
                 </div>
               ) : null}
             </section>
+
+            */}
 
             <ModelSettings
               defaults={defaults}
@@ -640,7 +639,17 @@ export default function App() {
             }`}
           >
             {tab === 'test' ? (
-              scenarioDetail ? (
+              launching ? (
+                <LaunchingPanel launching={launching} />
+              ) : heroMode ? (
+                <Hero
+                  form={form}
+                  onChange={setForm}
+                  scenarioOptions={scenarioOptions}
+                  running={running}
+                  onLaunch={launch}
+                />
+              ) : scenarioDetail ? (
                 <ScenarioDetail scenario={scenarioDetail} runMeta={replayMeta} />
               ) : scenarioLoading ? (
                 <div className="empty">Chargement de la fiche…</div>
@@ -721,7 +730,7 @@ export default function App() {
                   </article>
                 </section>
               ) : (
-                <div className="empty">Sélectionne un scénario dans « Piloter ».</div>
+                <div className="empty">Sélectionne un test à lancer.</div>
               )
             ) : null}
 
