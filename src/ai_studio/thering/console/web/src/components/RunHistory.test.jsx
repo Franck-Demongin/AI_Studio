@@ -148,7 +148,7 @@ describe('RunHistory', () => {
     const principal = screen.getByText('polystrata/qwen4-35b-a3b-ud-iq4_xs');
     expect(principal).toBeTruthy();
     expect(principal.getAttribute('title')).toContain(
-      'worker: polystrata/qwen4-35b-a3b-ud-iq4_xs · thinking high',
+      'worker: polystrata/qwen4-35b-a3b-ud-iq4_xs',
     );
     expect(principal.getAttribute('title')).toContain(
       'ghost: ollama/deepseek-v4.1-flash:1214-cloud',

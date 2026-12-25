@@ -169,18 +169,14 @@ export default function RunHistory({
                     <div className="provider-cell">
                       <span
                         className="provider-name"
-                        title={
-                          inference.detail
-                            ? `${inference.principal}\n${inference.detail}`
-                            : inference.principal
-                        }
+                        title={agentsDetail || inference.principal}
                       >
                         {inference.principal}
                       </span>
                       {inference.additional > 0 ? (
                         <span
                           className="provider-more dim"
-                          title={inference.detail}
+                          title={agentsDetail || undefined}
                         >
                           +{inference.additional}
                         </span>

@@ -120,3 +120,8 @@ Hors périmètre : API (T01), navigation/bottom bar (T02), replay/restauration (
   Vérifié Playwright : TEST-001 → `alpha: Défaut` (fiche sans provider/modèle),
   en-tête `Verdict` sur 1 ligne ; Vitest 93, pytest 21 console ; gate
   `./check.sh` vert.
+- **Retouche IRL (2026-12-25, infobulle provider)** : l'infobulle de la colonne
+  `Provider / modèle` (et celle de la sidebar Run) utilise désormais le même
+  détail « uniquement agents » que la colonne `Agents` (provider/modèle de la
+  fiche ou `Défaut`, sans thinking) — vérifié Playwright sur TEST-001 : les deux
+  infobulles affichent `alpha: Défaut`. Gate `./check.sh` vert.

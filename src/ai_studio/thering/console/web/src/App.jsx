@@ -23,6 +23,7 @@ import {
   formatLaunchElapsed,
   inferenceLabel,
   runDate,
+  runAgentsDetail,
   runInferenceSummary,
   short,
   shortName,
@@ -386,6 +387,14 @@ export default function App() {
     selectedInference?.entries?.length === 1
       ? selectedInference.entries[0].thinking
       : null;
+  const selectedAgentsDetail = selected
+    ? runAgentsDetail(
+        selected.provider || selected.model || selected.inference
+          ? selected
+          : detail?.meta || selected,
+        selectedScenario || null,
+      )
+    : '';
   const verdict = detail?.report?.verification?.verdict;
   const runStatus = detail?.report?.lifecycle?.stopped_reason;
   const runActive = Boolean(
@@ -563,7 +572,9 @@ export default function App() {
                   <div
                     className="dim selected-run-inference"
                     title={
-                      selectedInference.detail || selectedInference.principal
+                      selectedAgentsDetail ||
+                      selectedInference.detail ||
+                      selectedInference.principal
                     }
                   >
                     réglages : {selectedInference.principal}
