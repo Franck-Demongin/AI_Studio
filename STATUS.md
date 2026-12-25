@@ -7,8 +7,8 @@
 >
 > **Historique** : jalons dans `git log STATUS.md`, les dossiers `docs/prds/` et
 > `CHANGELOG.md`. Legacy gelé : `docs/LEGACY.md`.
-> Gates `main` : **verts** — 914 pytest / 1 skipped, ruff/format/mypy ✓, 102 Vitest
-> + build Vite ✓ (lint Biome sur la branche `feat/lint-format-js-biome`, en attente merge) ; version `0.1.0` **tagguée `v0.1.0`** (annoté, `main`).
+> Gates `main` : **verts** — 914 pytest / 1 skipped, ruff/format/mypy ✓, lint
+> Biome ✓, 102 Vitest + build Vite ✓ ; version `0.1.0` **tagguée `v0.1.0`** (annoté, `main`).
 
 ## État courant
 
@@ -27,8 +27,8 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
   **clôturé 3/3 (2026-12-25)** — `@biomejs/biome` 2.6.12, `biome.json` racine
   (42 fichiers : sources JS/JSX Console + `vite.config.js` + 6 scripts `.cjs`
   des skills), scripts `lint`/`lint:fix`, rattrapage + `SKILL.md` amendé,
-  `npm run lint` branché au gate `check.sh` ; **en attente d'accord de merge**
-  (branche `feat/lint-format-js-biome`).
+  `npm run lint` branché au gate `check.sh` ; **mergé sur `main`** (merge
+  `47d35be`, branche `feat/lint-format-js-biome`).
 - **PRD-004 — Infobulles unifiées de la Console TheRing**
   (`docs/prds/thering/PRD-004-infobulles-unifiees-console/`, nature `feat`) :
   **clôturé 3/3 (2026-12-25)**, validé IRL — composant `Tooltip` dédié
@@ -113,7 +113,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | PRD-002 refonte Historique Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-003 skill vérification visuelle Console | **clôturé 6/6** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-004 infobulles unifiées Console | **clôturé 3/3** (2026-12-25, validé IRL) — mergé sur `main` |
-| PRD-005 lint/format JS Biome | **clôturé 3/3** (2026-12-25) — en attente d'accord de merge |
+| PRD-005 lint/format JS Biome | **clôturé 3/3** (2026-12-25) — mergé sur `main` |
 
 ## Comment reprendre
 

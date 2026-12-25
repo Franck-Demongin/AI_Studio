@@ -77,8 +77,8 @@ de périmètre** (C-008) :
     Biome (nature `process`) : `@biomejs/biome` en devDependency, `biome.json`
     racine (Console + scripts `.cjs` des skills), scripts `lint`/`lint:fix`,
     rattrapage 42 fichiers, amendement `SKILL.md`, branchement au gate
-    `check.sh` — **clos 3/3 le 2026-12-25**, en attente d'accord de merge
-    (branche `feat/lint-format-js-biome`).
+    `check.sh` — **clos 3/3 le 2026-12-25**, **mergé sur `main`** (branche
+    `feat/lint-format-js-biome`, merge `47d35be`).
   - **PRD-003-skill-verification-visuelle-console** — Skill `console-ui-check`
     (Playwright global/Firefox, Console isolée + fixtures ou données réelles en
     copie lecture seule, probe mesures/captures, réponse directe sans

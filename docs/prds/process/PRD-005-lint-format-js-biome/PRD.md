@@ -2,8 +2,8 @@
 
 > Exigences d'une initiative `process` (`docs/prds/process/`). Dossier : `PRD.md`
 > + `tickets/TICKET-NN-*.md`.
-> État : **terminé** (2026-12-25 — 3/3 tickets, gate vert, en attente d'accord
-> de merge vers `main`).
+> État : **terminé** (2026-12-25 — 3/3 tickets, gate vert, **mergé sur `main`**
+> (merge `47d35be`)).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Origine : vivier `BACKLOG.md` (« Lint/format JS de la Console — process —
 > 2026-12-25 »), outil **Biome** choisi par le demandeur (2026-12-25),
@@ -152,4 +152,5 @@ l'existant formaté/corrigé ; scripts npm `lint` / `lint:fix` disponibles ;
   vérifs js devront être amendés » — inclus dans le périmètre (`.cjs` skill
   `console-ui-check`) et `SKILL.md` amendé.
 - **Hors périmètre** : CSS/JSON/HTML (reste au vivier si besoin).
-- **Merge** : en attente d'accord explicite du demandeur (C-003).
+- **Merge** : effectué sur `main` le 2026-12-25 après accord explicite (C-003) —
+  merge commit `47d35be`.
