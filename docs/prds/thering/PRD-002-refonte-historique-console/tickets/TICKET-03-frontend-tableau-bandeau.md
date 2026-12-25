@@ -144,12 +144,3 @@ Hors périmètre : API (T01), navigation/bottom bar (T02), replay/restauration (
   Vérifié Playwright : cellule et infobulle `Provider / modèle` =
   `polystrata/qwen4-35b-a3b-ud-iq4_xs` seul, pas de `+N`, Agents =
   `alpha: défaut`. Gate `./check.sh` vert.
-- **Retouche IRL (2026-12-25, bordure d'infobulle)** : l'infobulle native
-  (`title`) des cellules `Provider / modèle` et `Agents` est remplacée par un
-  composant `Tooltip.jsx` maison (portail `document.body`, position fixe clampée
-  au viewport, bordure complète sur les 4 côtés, fermeture au scroll/resize et
-  Échap, `role=tooltip` + focus clavier). Corrige la bordure droite manquante de
-  l'infobulle native avec 3 agents en `défaut` (`alice/bob/carol: défaut`).
-  Vérifié Playwright : bordure 1 px sur les 4 côtés, boîte entièrement dans le
-  viewport, capture avec 3 agents en défaut ; Vitest 93 ; gate `./check.sh`
-  vert.
