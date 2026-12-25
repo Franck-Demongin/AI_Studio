@@ -97,11 +97,6 @@ describe('App', () => {
       expect(screen.getByRole('combobox', { name: 'test' })).toBeTruthy(),
     );
     // PRD-002/T02 : Historique n'est plus un onglet ni un bouton de la section Run.
-    const tabLabels = Array.from(
-      container.querySelectorAll('.toolbar > button'),
-      (button) => button.textContent.trim(),
-    );
-    expect(tabLabels).not.toContain('Historique');
     expect(container.querySelector('.selected-run button')).toBeNull();
     const historyButton = container.querySelector(
       '.sidebar-bottom-bar button[aria-label="Historique"]',
@@ -111,6 +106,11 @@ describe('App', () => {
     await waitFor(() =>
       expect(screen.getAllByText(/1 run\(s\)/).length).toBeGreaterThan(0),
     );
+    const tabLabels = Array.from(
+      container.querySelectorAll('.toolbar > button'),
+      (button) => button.textContent.trim(),
+    );
+    expect(tabLabels).not.toContain('Historique');
     expect(historyButton.className).toContain('on');
     expect(historyButton.getAttribute('aria-current')).toBe('page');
     await waitFor(() =>
@@ -241,12 +241,13 @@ describe('App', () => {
       },
     );
     const { container } = render(<App />);
-    await waitFor(() => expect(container.querySelector('.hero')).toBeTruthy());
-    fireEvent.click(screen.getAllByRole('button', { name: 'Historique' })[0]);
+    // Run actif au chargement : pas de Hero, retour direct sur Console + live.
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: /Live/ })).toBeTruthy(),
+      expect(container.querySelector('.toolbar button.on')?.textContent).toBe(
+        'Console',
+      ),
     );
-    fireEvent.click(screen.getByRole('button', { name: /Live/ }));
+    expect(container.querySelector('.hero')).toBeNull();
     await waitFor(() =>
       expect(screen.getAllByText(/en cours/).length).toBeGreaterThan(0),
     );
@@ -377,10 +378,8 @@ describe('App', () => {
     vi.stubGlobal('EventSource', FakeEventSource);
     vi.stubGlobal('fetch', fetchMock);
     render(<App />);
-    // Aucun run sélectionné après rechargement : la cible est le run actif.
-    const reload = await screen.findByRole('button', { name: 'Reload' });
-    await waitFor(() => expect(reload.disabled).toBe(false));
-    fireEvent.click(reload);
+    // Run actif après rechargement : Console auto-sélectionnée et flux live
+    // déjà rattaché (plus besoin de Reload).
     await waitFor(() =>
       expect(FakeEventSource.last?.url).toContain(
         `/runs/TEST-001/${running.run}/events`,
@@ -683,6 +682,41 @@ describe('App', () => {
     await waitFor(() =>
       expect(screen.getByText(/502 .*provider 'polystrata' indisponible/)).toBeTruthy(),
     );
+  });
+
+  it('Accueil hors onglets : Hero seul sans toolbar, Historique puis Test sans test y retourne, rechargement le réaffiche', async () => {
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url) => {
+        const target = String(url);
+        if (target.endsWith('/api/scenarios')) return respond([]);
+        if (target.endsWith('/api/runs')) return respond([]);
+        if (target.endsWith('/api/active')) return respond(null);
+        return respond([]);
+      }),
+    );
+    const first = render(<App />);
+    await waitFor(() => expect(first.container.querySelector('.hero')).toBeTruthy());
+    expect(first.container.querySelector('.toolbar')).toBeNull();
+    expect(first.container.querySelector('header h1').textContent).toBe('TheRing');
+    expect(first.container.querySelector('header .dim').textContent).toBe('Console');
+    const historyButton = first.container.querySelector(
+      '.sidebar-bottom-bar button[aria-label="Historique"]',
+    );
+    fireEvent.click(historyButton);
+    await waitFor(() => expect(first.container.querySelector('.toolbar')).toBeTruthy());
+    expect(first.container.querySelector('.hero')).toBeNull();
+    expect(historyButton.className).toContain('on');
+    // Retour au Hero via Test sans test sélectionné (toolbar masquée).
+    fireEvent.click(first.container.querySelector('.toolbar > button:first-child'));
+    await waitFor(() => expect(first.container.querySelector('.hero')).toBeTruthy());
+    expect(first.container.querySelector('.toolbar')).toBeNull();
+    // Un rechargement réaffiche l'accueil.
+    first.unmount();
+    const second = render(<App />);
+    await waitFor(() => expect(second.container.querySelector('.hero')).toBeTruthy());
+    expect(second.container.querySelector('.toolbar')).toBeNull();
   });
 
   it('Header : titre TheRing fixe et sous-titre contextuel avec fallback Console', async () => {

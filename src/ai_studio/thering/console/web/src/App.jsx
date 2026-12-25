@@ -6,7 +6,14 @@ import {
   Square,
   TriangleAlert,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { getJson, openRunStream, postJson } from './api.js';
 import AgentPanel from './components/AgentPanel.jsx';
 import Hero from './components/Hero.jsx';
@@ -91,6 +98,8 @@ export default function App() {
   const [events, setEvents] = useState([]);
   const [forum, setForum] = useState([]);
   const [tab, setTab] = useState('test');
+  const [heroVisible, setHeroVisible] = useState(true);
+  const [booted, setBooted] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(
     () => readUiPrefs().sidebar.collapsed,
   );
@@ -138,6 +147,8 @@ export default function App() {
       });
     } catch (err) {
       setError(String(err));
+    } finally {
+      setBooted(true);
     }
   }, []);
 
@@ -255,6 +266,7 @@ export default function App() {
       stopLive();
       selectedRef.current = run;
       setSelected(run);
+      setHeroVisible(false);
       setForm((previous) => ({ ...previous, test_id: run.test_id }));
       setTab('console');
       setError('');
@@ -289,8 +301,18 @@ export default function App() {
     selectRun({ test_id: active.test_id, run: active.run }, true);
   };
 
+  // Run encore actif au chargement/rechargement : pas d'écran d'accueil, on
+  // revient directement sur Console, sélectionné et rattaché au flux live.
+  useLayoutEffect(() => {
+    if (!booted || !heroVisible || !active || selected || launching) return;
+    const target = { test_id: active.test_id, run: active.run };
+    setHeroVisible(false);
+    selectRun(target, true);
+  }, [booted, heroVisible, active, selected, launching, selectRun]);
+
   const launch = async () => {
     setError('');
+    setHeroVisible(false);
     setLaunching({
       phase: 'starting',
       message: 'Lancement du run…',
@@ -438,7 +460,11 @@ export default function App() {
   );
   const running = Boolean(active) || Boolean(launching);
   const testView = tab === 'test';
-  const heroMode = testView && !selected && !launching;
+  const resolvingActive = Boolean(
+    booted && heroVisible && active && !selected && !launching,
+  );
+  const heroMode = Boolean(booted && heroVisible && !selected && !launching && !active);
+  const showToolbar = booted && !heroMode && !resolvingActive;
   const selectionBar = (
     <TestSelectionBar
       form={form}
@@ -656,7 +682,10 @@ export default function App() {
           </div>
           <SidebarBottomBar
             historyActive={historyView}
-            onHistory={() => setTab('history')}
+            onHistory={() => {
+              setHeroVisible(false);
+              setTab('history');
+            }}
           />
           <SidebarPopover
             open={collapsed && openPopover === 'model'}
@@ -686,53 +715,58 @@ export default function App() {
         </aside>
 
         <main>
-          <div className="toolbar">
-            {TABS.map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                className={tab === id ? 'on' : ''}
-                onClick={() => setTab(id)}
-              >
-                {label}
-              </button>
-            ))}
-            <span className="spacer" />
-            {active ? (
-              <Tooltip
-                content={
-                  live
-                    ? 'Flux déjà suivi en direct'
-                    : 'Recharger le flux du run en cours (se rattacher au live)'
-                }
-              >
-                <button type="button" onClick={startLive} disabled={live}>
-                  <RefreshCw size={14} aria-hidden="true" /> Reload
-                </button>
-              </Tooltip>
-            ) : null}
-            {!historyView ? (
-              active ? (
-                <button type="button" className="run-switch danger" onClick={stopRun}>
-                  <Square size={14} aria-hidden="true" /> Arrêter
-                </button>
-              ) : (
+          {showToolbar ? (
+            <div className="toolbar">
+              {TABS.map(([id, label]) => (
                 <button
+                  key={id}
                   type="button"
-                  className="run-switch primary"
-                  onClick={launch}
-                  disabled={!form.test_id || running}
+                  className={tab === id ? 'on' : ''}
+                  onClick={() => {
+                    if (id === 'test' && !form.test_id) setHeroVisible(true);
+                    setTab(id);
+                  }}
                 >
-                  {launching ? (
-                    <span className="spinner" aria-hidden="true" />
-                  ) : (
-                    <Play size={14} aria-hidden="true" />
-                  )}{' '}
-                  Lancer
+                  {label}
                 </button>
-              )
-            ) : null}
-          </div>
+              ))}
+              <span className="spacer" />
+              {active ? (
+                <Tooltip
+                  content={
+                    live
+                      ? 'Flux déjà suivi en direct'
+                      : 'Recharger le flux du run en cours (se rattacher au live)'
+                  }
+                >
+                  <button type="button" onClick={startLive} disabled={live}>
+                    <RefreshCw size={14} aria-hidden="true" /> Reload
+                  </button>
+                </Tooltip>
+              ) : null}
+              {!historyView ? (
+                active ? (
+                  <button type="button" className="run-switch danger" onClick={stopRun}>
+                    <Square size={14} aria-hidden="true" /> Arrêter
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="run-switch primary"
+                    onClick={launch}
+                    disabled={!form.test_id || running}
+                  >
+                    {launching ? (
+                      <span className="spinner" aria-hidden="true" />
+                    ) : (
+                      <Play size={14} aria-hidden="true" />
+                    )}{' '}
+                    Lancer
+                  </button>
+                )
+              ) : null}
+            </div>
+          ) : null}
 
           <div
             className={`tab-content ${
@@ -740,7 +774,9 @@ export default function App() {
             }`}
           >
             {tab === 'test' ? (
-              launching ? (
+              !booted || resolvingActive ? (
+                <div className="empty">Chargement…</div>
+              ) : launching ? (
                 <LaunchingPanel launching={launching} />
               ) : heroMode ? (
                 <Hero

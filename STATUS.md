@@ -28,7 +28,9 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
   désactivé sans test ; retour au Hero si clic Test sans test sélectionné ;
   header toujours `TheRing` + sous-titre contextuel/fallback `Console` ;
   Lancer → flux existant) ; **T01 validé** (header `TheRing` + sous-titre
-  contextuel/fallback `Console`, test dédié) ; T02–T04 à faire.
+  contextuel/fallback `Console`, test dédié) ; **T02 validé** (Hero hors
+  onglets, toolbar masquée, run actif → Console + live, transitions et retour
+  Hero via Test sans test) ; T03–T04 à faire.
 - **PRD-007 — Sidebar repliable de la Console TheRing**
   (`docs/prds/thering/PRD-007-sidebar-repliable/`, nature `feat`, branche
   `feat/sidebar-repliable`) : **validé** (2026-12-25) — points §5 tranchés
