@@ -1,0 +1,70 @@
+# TICKET-04 — Vérification visuelle, gate et clôture
+
+- PRD : PRD-007-sidebar-repliable
+- App / périmètre : TheRing / Console (transverse)
+- Statut : à faire
+- Dépend de : TICKET-01, TICKET-02, TICKET-03
+- Dernière maj : 2026-12-25
+
+## Objectif (atomique)
+
+Vérifier visuellement la sidebar repliable avec `console-ui-check`, passer le
+gate final et clore le PRD.
+
+## Périmètre
+
+- Vérification visuelle `console-ui-check` sur Console isolée (fixtures) aux
+  largeurs 1440/1024/900 : recettes standard `smoke`, `history`,
+  `provider-menu` + recette ponctuelle `sidebar` (supprimée après exécution)
+  couvrant :
+  - état déplié par défaut : largeur 300 px, widgets Modèle/Run visibles,
+    bouton de repli visible ;
+  - clic repli : largeur rail ~52 px, transition ease-out mesurée, `main`
+    poussé (pas de chevauchement), aucun débordement horizontal, icônes
+    Modèle/Run visibles sous le bouton d'ouverture ;
+  - persistance : `localStorage` contient l'objet JSON, rechargement →
+    sidebar repliée restaurée ; suppression/clé corrompue → dépliée ;
+  - pop-up Modèle (thinking) et Run (section équivalente) : ouverture au clic,
+    non rognées, une seule à la fois, fermeture `Échap`, clic extérieur,
+    re-clic, dépliage ;
+  - bottom bar verticale ancrée au bas du viewport (déplié et replié), non
+    masquée par le scroll de la sidebar, clic Historique fonctionnel ;
+  - styles calculés des boutons d'icône (ouverture/fermeture, Modèle, Run,
+    History) : `background` transparent, bordure absente/0, taille ≥ ~34 px ;
+  - ≤ 900 px : bouton de repli masqué, sidebar empilée dépliée (préférence
+    persistée non écrasée) ;
+  - `prefers-reduced-motion` (si mesurable dans Playwright) : pas d'animation ;
+  - zéro erreur console.
+- Gate final `./check.sh` (lint Biome + build Vite + Vitest + pytest), validation
+  IRL du demandeur, journal de clôture dans le PRD, `STATUS.md`,
+  `CHANGELOG.md` et `docs/prds/README.md` à jour.
+
+Hors périmètre : nouveaux correctifs fonctionnels hors retours IRL ; refonte
+mobile complète.
+
+## Critères d'acceptation
+
+- [ ] Captures/checks `console-ui-check` consignés (chemins, PASS/FAIL,
+      largeurs) ; recettes standard vertes.
+- [ ] Parcours complet vérifié : déplié → replié → rail/modèle/run/pop-up →
+      persistance → bottom bar verticale → icônes → ≤ 900 px.
+- [ ] `./check.sh` au vert ; validation IRL consignée ; `PRD.md` état `terminé`,
+      `STATUS.md`/`CHANGELOG.md`/`docs/prds/README.md` à jour ; commit
+      référencé `[PRD-007/TICKET-04]`.
+- [ ] Aucun merge vers `main` sans accord explicite (C-003).
+
+## Plan d'attaque
+
+- Lancer les recettes standard puis une recette ponctuelle sur fixtures
+  (supprimée après exécution), comparer captures/mesures, consigner les
+  chemins et résultats.
+- Corriger les écarts éventuels dans le périmètre (styles/layout), relancer.
+- Rédiger le journal de clôture (mesures, validation IRL, gate), mettre à jour
+  `PRD.md`/`STATUS.md`/`CHANGELOG.md`/`docs/prds/README.md`.
+
+## Notes / décisions
+
+- Skill : `.agents/skills/console-ui-check/SKILL.md` ; scripts `.cjs` couverts
+  par Biome (`npm run lint`).
+- Ne pas modifier les serveurs de dev ni les données réelles ; Console isolée
+  sur fixtures.

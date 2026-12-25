@@ -2,8 +2,7 @@
 
 > Exigences d'une initiative `feat` (`docs/prds/thering/`). Dossier : `PRD.md` +
 > `tickets/TICKET-NN-*.md`.
-> État : **brouillon** (cadrage 2026-12-25 — points §5 en attente de validation ;
-> aucun ticket avant validation, C-013).
+> État : **validé** (2026-12-25 — points §5 tranchés, tickets T01–T04 créés).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Origine : vivier `BACKLOG.md` — « Console — sidebar repliable » (2026-12-25,
 > demande explicite du demandeur) ; cadrage 2026-12-25.
@@ -38,21 +37,23 @@ contenu principal tout en gardant les actions accessibles repliée.
 
 **Objectif unique et vérifiable** : la sidebar de la Console est repliable par un
 bouton d'ouverture/fermeture ; l'ouverture et la fermeture sont animées en
-ease-out ; dépliée elle pousse le contenu (largeur 300 px) et montre les widgets
-actuels ; repliée elle forme un rail d'icônes étroit avec, sous le bouton
-d'ouverture, les icônes **Modèle** et **Run** ouvrant des pop-up présentant
-l'équivalent des widgets actuels ; la bottom bar est verticale et toujours
-sticky en bas ; les icônes (ouverture/fermeture, Modèle, Run, History) n'ont ni
-background ni border mais conservent une zone d'action équivalente ; `./check.sh`
-vert + vérification visuelle.
+ease-out ; son état est **persisté dans `localStorage`** (objet JSON extensible,
+sidebar **dépliée par défaut**) ; dépliée elle pousse le contenu (largeur
+300 px) et montre les widgets actuels ; repliée elle forme un rail d'icônes
+étroit avec, sous le bouton d'ouverture, les icônes **Modèle** et **Run**
+ouvrant des pop-up présentant l'équivalent des widgets actuels ; la bottom bar
+est verticale et toujours sticky en bas ; les icônes (ouverture/fermeture,
+Modèle, Run, History) n'ont ni background ni border mais conservent une zone
+d'action équivalente ; aux largeurs ≤ 900 px le comportement empilé actuel est
+conservé (bouton de repli masqué) ; `./check.sh` vert + vérification visuelle.
 
 ## 2. Périmètre
 
 ### Inclus
 
-1. **Bascule dépliée / repliée**
-   - Bouton d'ouverture/fermeture en haut de la sidebar, toujours visible
-     (icône dédiée, `aria-label` explicite, état `aria-expanded`).
+1. **Bascule dépliée / repliée et persistance**
+   - Bouton d'ouverture/fermeture en haut de la sidebar, toujours visible en
+     desktop (icône dédiée, `aria-label` explicite, état `aria-expanded`).
    - Dépliée : largeur actuelle (300 px), contenu actuel de la sidebar
      (`ModelSettings`, section « Run », bottom bar) inchangé sur le fond.
    - Repliée : rail étroit (~52 px, cible à confirmer §5), les widgets ne sont
@@ -62,9 +63,22 @@ vert + vérification visuelle.
      overlay).
    - Animation d'ouverture/fermeture en **ease-out** ; mouvement désactivé si
      `prefers-reduced-motion: reduce`.
+   - **Persistance locale** : l'état replié/déplié est enregistré dans
+     `localStorage` sous une clé dédiée, dans un **objet JSON extensible** pour
+     accueillir d'autres préférences UI de ce type (ex.
+     `{"sidebar":{"collapsed":true}}`), sans framework générique ni
+     sur-ingénierie ; **dépliée par défaut** si clé absente, JSON invalide,
+     forme inattendue ou `localStorage` indisponible (aucun crash, fallback
+     silencieux).
+   - **Responsive ≤ 900 px** : comportement actuel conservé (sidebar empilée
+     au-dessus du contenu), bouton de repli **masqué** et sidebar rendue
+     dépliée (état replié ignoré visuellement sans écraser la préférence
+     persistée).
    - Critères observables : clic sur le bouton → largeur de la sidebar et zone
      principale animées en ease-out ; aucune superposition du contenu ; aucun
-     débordement horizontal.
+     débordement horizontal ; rechargement → état replié restauré depuis
+     `localStorage` ; clé absente/corrompue → dépliée ; ≤ 900 px → empilement
+     actuel, pas de bouton de repli.
 
 2. **Rail replié : icônes Modèle et Run + pop-up**
    - Repliée, sous le bouton d'ouverture : icônes **Modèle** et **Run**.
@@ -109,15 +123,17 @@ vert + vérification visuelle.
 5. **Tests et vérification**
    - Vitest : adapter les tests existants touchés (`App.test.jsx`,
      `SidebarBottomBar.test.jsx`) et couvrir : bascule + `aria-expanded` +
-     classes d'état, rendu des icônes repliées, ouverture/fermeture des pop-up
-     Modèle/Run (contenu équivalent, une seule à la fois, `Échap`/clic extérieur,
-     fermeture au dépliage), bottom bar verticale/sticky, boutons d'icône sans
-     bordure/fond, verrouillage pendant un run.
+     classes d'état, persistance `localStorage` (lecture/écriture, JSON
+     invalide/absent → défauts), rendu des icônes repliées, ouverture/fermeture
+     des pop-up Modèle/Run (contenu équivalent, une seule à la fois,
+     `Échap`/clic extérieur, fermeture au dépliage), bottom bar
+     verticale/sticky, boutons d'icône sans bordure/fond, verrouillage pendant
+     un run, comportement ≤ 900 px.
    - `console-ui-check` : recettes `smoke` et `history` maintenues vertes
      (sélecteurs bottom bar conservés) + recette ponctuelle sidebar (mesure de
-     la largeur animée, poussée du contenu, absence de débordement horizontal,
-     pop-up Modèle/Run, bottom bar sticky, styles d'icônes) aux largeurs
-     1440/1024/900.
+     la largeur animée, poussée du contenu, persistance au rechargement,
+     absence de débordement horizontal, pop-up Modèle/Run, bottom bar sticky,
+     styles d'icônes, ≤ 900 px bouton masqué) aux largeurs 1440/1024/900.
    - `./check.sh` vert (lint Biome, build Vite, Vitest, pytest, mypy strict,
      ruff/format).
 
@@ -129,11 +145,12 @@ vert + vérification visuelle.
   section « Run », de l'Historique, des onglets, du `Header`/`ProviderMenu` ou
   des vues Console/Scène/Timeline/Forum.
 - Tiroir en overlay (la sidebar pousse le contenu) ; nouvelle dépendance JS.
-- Refonte mobile/responsive complète (cf. §5 point 2) ou changement du design
-  system global / de la charte.
+- Refonte mobile/responsive complète : sous 900 px le comportement actuel
+  empilé est conservé et le bouton de repli est masqué.
+- Changement du design system global / de la charte.
 - Suppression du code « Piloter » commenté (PRD-006) ou réactivation.
-- Persistance serveur / config : aucune nouvelle clé de configuration ; une
-  éventuelle persistance client se limite au point §5.
+- Persistance serveur / config : aucune nouvelle clé de configuration serveur ;
+  les préférences UI restent locales au navigateur (`localStorage`).
 
 ## 3. Contraintes techniques
 
@@ -149,6 +166,12 @@ vert + vérification visuelle.
 - **Sélecteurs stables** : conserver `.sidebar-bottom-bar`,
   `button[aria-label="Historique"]`, `.sidebar-bar-btn` pour les tests et
   recettes existants.
+- **Préférences UI** : module client unique et minimal (ex. `uiPrefs.js`)
+  encapsulant la clé `localStorage` (proposée `ai-studio.console.ui`), la
+  lecture sûre (try/catch, fallback défauts) et l'écriture d'un objet JSON
+  extensible `{"sidebar":{"collapsed":bool}}` ; pas de contexte React
+  global ni de bibliothèque d'état ; ajouter une préférence = ajouter une clé
+  dans l'objet et un défaut.
 - **Gouvernance** : un ticket = un commit `[PRD-007/TICKET-NN]`, `STATUS.md` à
   jour (C-009), arrêts C-003 ; aucun merge vers `main` sans accord explicite.
 - **C-013** : aucun ticket avant validation du présent PRD.
@@ -161,24 +184,26 @@ vert + vérification visuelle.
 | Raccourci clavier global de repli | écarté | non demandé ; à réévaluer après usage |
 | Réorganisation/refonte des widgets Modèle et Run | écarté | pop-up = équivalent des widgets actuels |
 | Icônes supplémentaires dans la bottom bar (settings, etc.) | écarté | structure prête, hors périmètre |
-| Refonte mobile complète de la Console | écarté | cf. §5 point 2 |
+| Refonte mobile complète de la Console | écarté | ≤ 900 px : comportement empilé actuel conservé, repli masqué |
+| Bibliothèque/framework de préférences UI (schéma versionné, migration, store global) | écarté | objet JSON `localStorage` minimal et extensible, sans sur-ingénierie |
 
 ## 5. Points ouverts
 
 ### Bloquants
 
-1. **État initial et persistance** — proposition : sidebar **dépliée par défaut**
-   au chargement, état de repli **non persisté** (state React local, remis à
-   déplié à chaque rechargement, comme l'onglet actif par défaut). Alternative
-   possible : persistance `localStorage`. À confirmer.
-2. **Largeurs ≤ 900 px** — le CSS actuel empile la sidebar au-dessus du contenu
-   (`@media (max-width: 900px) { .body { grid-template-columns: 1fr } }`).
-   Proposition : conserver ce comportement sous 900 px et **masquer le bouton
-   de repli** dans ce mode (fonctionnalité ciblée desktop ≥ 901 px, vérification
-   visuelle à 1440/1024/900) ; alternative : repli actif à toutes les largeurs
-   avec adaptation du layout empilé. À trancher.
+1. **État initial et persistance** — **tranché (2026-12-25)** : sidebar
+   **ouverte/dépliée par défaut** ; état persisté dans `localStorage` via une
+   **structure JSON extensible** pour les options UI de ce type, sans
+   sur-ingénierie (clé et forme proposées en §3 ; fallback silencieux aux
+   défauts si absent/corrompu/indisponible).
+2. **Largeurs ≤ 900 px** — **tranché (2026-12-25)** : conserver le comportement
+   empilé actuel et **masquer le bouton de repli** sous 900 px (sidebar rendue
+   dépliée, sans écraser la préférence persistée) ; vérification visuelle
+   ciblée 1440/1024/900.
 
 ### Non bloquants (défauts proposés, veto-ables)
+
+> **Validés par le demandeur (2026-12-25)** : « Ok pour le reste. »
 
 - **Largeurs et animation** : dépliée 300 px (inchangé), repliée ~52 px ;
   transition `width`/`grid-template-columns` ~200 ms `ease-out` ; aucune
@@ -214,6 +239,11 @@ vert + vérification visuelle.
 
 ## 6. Validation
 
-<À compléter : réponse du demandeur aux points bloquants, défauts non bloquants
-validés/vetoés, arbitrages. La validation fait passer le PRD à `validé` et
-autorise la création des tickets (C-013).>
+- **Validation du demandeur (2026-12-25)** :
+  - Point 1 : « ouverte par défaut, persistance de l'état dans localStorage
+    (prévoir une structure JSON extensible pour stocker les options de ce type,
+    sans over-engineering) » → intégré §2.1, §3 et TICKET-01.
+  - Point 2 : « ok » → comportement ≤ 900 px conservé, bouton de repli masqué.
+  - « Ok pour le reste » → défauts non bloquants validés.
+- **Tickets créés (2026-12-25)** : T01–T04 (aucun code avant validation,
+  C-013 respecté).
