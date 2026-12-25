@@ -24,10 +24,11 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 - **PRD-006 — Réorganisation de l'UI Console (tab Test point d'entrée)**
   (`docs/prds/thering/PRD-006-reorganisation-ui-console/`, nature `feat`) :
-  **brouillon** (2026-12-25, branche `feat/reorganisation-ui-console`, sans
-  ticket — C-013) — Hero tab Test, sidebar sans « Piloter » (code commenté),
-  ligne sélecteur + pop-up options, switch Lancer/Arrêter, ligne d'infos commune
-  Console/Scène/Timeline/Forum ; points bloquants §5 à trancher.
+  **validé** (2026-12-25, branche `feat/reorganisation-ui-console`) — points §5
+  tranchés, **T01–T05 à faire** : ligne d'infos commune (Console = résumé,
+  autres = ligne compacte, aspect selon l'état), toolbar switch Lancer/Arrêter
+  + Reload, Hero tab Test, fiche + ligne sélecteur/pop-up options + sidebar
+  « Piloter » commentée, vérification visuelle/clôture.
 - **PRD-005 — Lint et format JS de la Console avec Biome**
   (`docs/prds/process/PRD-005-lint-format-js-biome/`, nature `process`) :
   **clôturé 3/3 (2026-12-25)** — `@biomejs/biome` 2.6.12, `biome.json` racine
@@ -98,9 +99,9 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-006 brouillon à valider** (branche `feat/reorganisation-ui-console`) :
-   points bloquants §5 (Hero→fiche, onglet après lancement, Reload SSE, ligne
-   d'infos commune) à trancher par le demandeur (C-003/C-013) avant tickets.
+1. **PRD-006 validé — prêt pour T01** (branche
+   `feat/reorganisation-ui-console`, 5 tickets) : attente feu vert travaux /
+   mode autonomie (C-003).
 2. Sinon piocher au vivier : renommage des skills existants en anglais explicite,
    UI Console Scène 2D, performance des agents parallèles — étude puis PRD,
    UI Web de KatIA étage 2, capture des marqueurs de session, outils shell
@@ -120,7 +121,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | PRD-003 skill vérification visuelle Console | **clôturé 6/6** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-004 infobulles unifiées Console | **clôturé 3/3** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-005 lint/format JS Biome | **clôturé 3/3** (2026-12-25) — mergé sur `main` |
-| PRD-006 réorganisation UI Console | **brouillon** (2026-12-25) — en attente de validation, sans tickets |
+| PRD-006 réorganisation UI Console | **validé** (2026-12-25) — T01–T05 à faire |
 
 ## Comment reprendre
 

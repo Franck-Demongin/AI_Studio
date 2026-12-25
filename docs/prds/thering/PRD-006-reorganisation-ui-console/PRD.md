@@ -2,7 +2,8 @@
 
 > Exigences d'une initiative `feat` (`docs/prds/thering/`). Dossier : `PRD.md` +
 > `tickets/TICKET-NN-*.md`.
-> État : **brouillon** (aucun ticket avant validation, C-013).
+> État : **validé** (2026-12-25 — points bloquants §5 tranchés par le
+> demandeur ; tickets T01–T05 créés).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Origine : vivier `BACKLOG.md` — entrée prioritaire « Réorganisation de l'UI
 > Console » (2026-12-25, demande explicite du demandeur) ; cadrage 2026-12-25.
@@ -150,6 +151,7 @@ cause, enrichie de l'objectif en Console) ; champs verrouillés pendant un run ;
 | Animer la transition Hero → fiche | écarté | pas d'animation superflue |
 | Refonte de la vue Historique | écarté | hors périmètre |
 | Supprimer définitivement le code Piloter | écarté | demandé : commenter sans retirer |
+| Option « onglet de destination au lancement » | reporté (vivier) | demandé hors refonte actuelle (2026-12-25) : par défaut bascule Console |
 
 ## 5. Points ouverts
 
@@ -159,20 +161,26 @@ cause, enrichie de l'objectif en Console) ; champs verrouillés pendant un run ;
    présélection auto du 1er scénario) ; sélectionner un test dans le Hero
    bascule directement sur la fiche du test (Hero masqué), la ligne
    sélecteur/options reste visible entre le titre et le contenu. À confirmer.
-2. **Après lancement** — proposition : rester sur le tab **Test** (fiche + ligne
-   de sélection) après `Lancer`, au lieu de forcer `Console` via
-   `selectRun` ; l'ouverture d'un run depuis l'Historique (`Ouvrir`/`Live`)
-   conserve la bascule Console actuelle. À confirmer.
-3. **Suite du bouton Reload (SSE)** — proposition : le **déplacer dans la ligne
-   d'infos** (à droite) pour ne pas perdre le rattachement manuel au flux, le
-   switch Lancer/Arrêter restant seul à droite des onglets ; alternative :
-   le supprimer (le flux se rattache via Lancer/Historique). À trancher.
-4. **Ligne d'infos commune** — proposition : nouveau composant partagé
-   (`RunInfoBar`) sur Console/Scène/Timeline/Forum, **remplaçant**
-   `RunStatusStrip` et l'en-tête de `ConsoleRecap` ; en Console il inclut le
-   paragraphe objectif (complet, sans tooltip sur titre/objectif) et les
-   métriques actuelles (agents, infér., temps/tokens) conservées en sous-ligne ;
-   `RunSummaryCard` inchangée sous Console. À confirmer.
+2. **Après lancement** — **tranché** : bascule sur **Console** conservée (comme
+   aujourd'hui via `selectRun`). Une option permettant de choisir l'onglet de
+   destination au lancement est notée au §4 (hors refonte actuelle).
+3. **Suite du bouton Reload (SSE)** — **tranché** : conservé **sur la ligne des
+   onglets**, à côté du switch `Lancer`/`Arrêter` (pas dans la ligne d'infos).
+4. **Ligne d'infos commune** — **tranché** : composant partagé (`RunInfoBar`)
+   sur Console/Scène/Timeline/Forum, **remplaçant** `RunStatusStrip` et
+   l'en-tête de `ConsoleRecap` ; **distinction Console / autres onglets** :
+   - en **Console**, la ligne affiche le **résumé du test** (paragraphe objectif
+     complet sans tooltip sur titre/objectif + métriques actuelles agents,
+     infér., temps/tokens) ;
+   - sur **Scène, Timeline, Forum** : bloc/ligne compact des mêmes infos clés ;
+   - **aspect reflétant l'état du run** (couleur/tone du bloc) : en pause/attente
+     (neutre), en cours (`running`), terminé — succès (`pass`, vert), warning
+     (`warning`/`not_evaluated`/`smoke`/`interrupted`, orange), erreurs/échecs
+     (`fail`/`abort`/`invalid`, rouge) ; états existants de `runStatusInfo`
+     réutilisés (aucun état « pause » dédié backend : interprété comme
+     lancement/attente ou run sans rapport, ton neutre — à préciser si autre
+     sens) ;
+   - `RunSummaryCard` inchangée sous Console.
 
 ### Non bloquants (défauts proposés, veto-ables)
 
@@ -194,10 +202,24 @@ cause, enrichie de l'objectif en Console) ; champs verrouillés pendant un run ;
   `console-ui-check` étendues ponctuellement (supprimées ou conservées selon
   valeur, décision au ticket).
 
+### Validation (2026-12-25)
+
+- Point 1 confirmé (« ok ») : Hero → fiche à la sélection, `form.test_id` vide
+  au démarrage.
+- Point 2 tranché : **bascule Console après lancement** ; option d'onglet de
+  destination reportée au vivier (§4).
+- Point 3 tranché : **Reload conservé sur la ligne des onglets**, à côté du
+  switch `Lancer`/`Arrêter`.
+- Point 4 confirmé avec précision : **Console = résumé du test** (objectif +
+  métriques) ; autres onglets = ligne compacte ; **aspect du bloc reflétant
+  l'état du run** (pause/attente neutre, en cours, terminé succès/warning/
+  erreurs-échecs) ; réutiliser les variantes de `runStatusInfo`.
+- Défauts non bloquants validés.
+
 ### Arbitrage (tranché par l'agent, signalé)
 
 - Branche `feat/reorganisation-ui-console` ; périmètre `thering/` (Console).
 - Le Hero réutilise les mêmes champs/état `form` que l'ancien « Piloter »
   (aucun nouveau state ni API).
-- `selectRun` garde sa bascule Console pour l'Historique ; seul `launch()`
-  change de cible d'onglet (sous réserve du point 2).
+- `selectRun` garde sa bascule Console (lancement ET Historique) ;
+  l'option « onglet de destination » est hors périmètre.

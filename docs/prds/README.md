@@ -68,8 +68,8 @@ de périmètre** (C-008) :
     IRL, mergé sur `main` (branche `feat/refonte-historique-console`).
   - **PRD-006-reorganisation-ui-console** — Réorganisation de l'UI Console : tab
     Test point d'entrée (Hero), sidebar allégée, ligne sélecteur/options, switch
-    Lancer/Arrêter, ligne d'infos commune (nature `feat`) — **brouillon**
-    (2026-12-25), sans tickets (C-013).
+    Lancer/Arrêter, ligne d'infos commune (nature `feat`) — **validé**
+    (2026-12-25), 5 tickets T01–T05.
   - **PRD-004-infobulles-unifiees-console** — Infobulles unifiées de la Console
     TheRing (nature `feat`) : composant `Tooltip` dédié (portail, clamp viewport,
     alignement souris/focus, thème via variables CSS) et migration des 35
