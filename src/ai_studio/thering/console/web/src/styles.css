@@ -1185,3 +1185,27 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 .hero-lead { margin: 0 0 14px; color: var(--muted); line-height: 1.5; }
 .hero-form { display: grid; gap: 6px; }
 .hero-form .form-actions { margin-top: 10px; }
+
+/* Ligne de sélection + pop-up options de la fiche Test — PRD-006/T04. */
+.test-selection-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+}
+.test-selection-bar .form-row { margin: 0; flex: 1 1 260px; max-width: 420px; }
+.option-anchor { flex: none; }
+.option-btn { border-radius: 999px; }
+.option-popover {
+  position: fixed;
+  z-index: 250;
+  width: 280px;
+  max-width: calc(100vw - 16px);
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .55);
+}
+.option-popover .form-row { margin: 4px 0; }

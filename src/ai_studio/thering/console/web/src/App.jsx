@@ -18,6 +18,7 @@ import RunSummaryCard from './components/RunSummaryCard.jsx';
 import ScenarioDetail from './components/ScenarioDetail.jsx';
 import Scene2D from './components/Scene2D.jsx';
 import SidebarBottomBar from './components/SidebarBottomBar.jsx';
+import TestSelectionBar from './components/TestSelectionBar.jsx';
 import Tooltip from './components/Tooltip.jsx';
 import {
   formatLaunchElapsed,
@@ -392,6 +393,14 @@ export default function App() {
   const running = Boolean(active) || Boolean(launching);
   const testView = tab === 'test';
   const heroMode = testView && !selected && !launching;
+  const selectionBar = (
+    <TestSelectionBar
+      form={form}
+      onChange={setForm}
+      disabled={running}
+      scenarioOptions={scenarioOptions}
+    />
+  );
   const historyView = tab === 'history';
   const headerTitle = historyView
     ? 'Historique des runs'
@@ -650,7 +659,11 @@ export default function App() {
                   onLaunch={launch}
                 />
               ) : scenarioDetail ? (
-                <ScenarioDetail scenario={scenarioDetail} runMeta={replayMeta} />
+                <ScenarioDetail
+                  scenario={scenarioDetail}
+                  runMeta={replayMeta}
+                  controls={selectionBar}
+                />
               ) : scenarioLoading ? (
                 <div className="empty">Chargement de la fiche…</div>
               ) : form.test_id ? (
@@ -664,6 +677,7 @@ export default function App() {
                     </div>
                     <span className="tag interrupted">définition introuvable</span>
                   </header>
+                  {selectionBar}
                   <article className="card">
                     <h3>Fiche du run</h3>
                     <p className="dim">

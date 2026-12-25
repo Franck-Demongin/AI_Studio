@@ -2,7 +2,7 @@
 
 - PRD : PRD-006-reorganisation-ui-console
 - App / périmètre : TheRing / Console
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-03
 - Dernière maj : 2026-12-25
 
@@ -60,3 +60,14 @@ Hors périmètre : Hero (T03), toolbar (T02), ligne d'infos (T01), refonte de
   sélecteur/options.
 - Demande demandeur : « la carte Piloter devient superflue, on la met en
   commentaire (sans la retirer du code) le temps des tests » — fait en T03.
+- **Journal (2026-12-25)** : `TestSelectionBar.jsx` créé (sélecteur
+  `Select` + bouton `option` ; pop-up portail `position: fixed` clampée,
+  fermeture clic extérieur/Échap ; `RunSettings` partagé ; tout disabled sous
+  `running`/`disabled`). `ScenarioDetail` accepte `controls` rendu entre
+  `<header className="scenario-head">` et le contenu ; `App.jsx` passe la ligne
+  dans la fiche et dans le fallback « définition introuvable ». Styles
+  `.test-selection-bar`/`.option-popover` ajoutés. Tests :
+  `TestSelectionBar.test.jsx` (3 tests) + `App.test.jsx` (ordre ligne entre
+  titre et contenu, combobox `TEST-OLD`/option « scénario introuvable »,
+  verrouillage des champs pendant run actif). 108 Vitest verts, lint 0
+  diagnostic.

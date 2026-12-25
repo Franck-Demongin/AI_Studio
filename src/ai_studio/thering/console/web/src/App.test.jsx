@@ -126,6 +126,20 @@ describe('App', () => {
       screen.getByText(/x: ollama\/modele-archive \(demandé alias\) · thinking high/),
     ).toBeTruthy();
     expect(screen.getByText('4096')).toBeTruthy();
+    const bar = container.querySelector('.test-selection-bar');
+    expect(bar).toBeTruthy();
+    const head = container.querySelector('.scenario-head');
+    const card = container.querySelector('.scenario-detail .card');
+    expect(
+      head.compareDocumentPosition(bar) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      bar.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    const combo = screen.getByRole('combobox', { name: 'test' });
+    expect(combo.getAttribute('data-value')).toBe('TEST-OLD');
+    fireEvent.click(combo);
+    expect(screen.getByRole('option', { name: /scénario introuvable/ })).toBeTruthy();
   });
 
   it('récupère la main quand le run se termine seul et recharge le rapport', async () => {
@@ -244,6 +258,14 @@ describe('App', () => {
     expect(screen.getAllByRole('button', { name: /Arrêter/ }).length).toBeGreaterThan(
       0,
     );
+    // Fiche Test : ligne de sélection intercalée et champs verrouillés pendant le run.
+    fireEvent.click(screen.getByRole('button', { name: 'Test' }));
+    await waitFor(() =>
+      expect(container.querySelector('.test-selection-bar')).toBeTruthy(),
+    );
+    expect(screen.getByRole('combobox', { name: 'test' }).disabled).toBe(true);
+    expect(screen.getByRole('button', { name: 'option' }).disabled).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Console' }));
     // Le CLI se termine seul (all_dead / timebox) : la console doit le détecter.
     finishedOnDisk = true;
     await waitFor(
