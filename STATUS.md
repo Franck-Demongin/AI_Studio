@@ -27,8 +27,8 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
   verrouillée pendant un run (`running`) ; placeholders Console/Scène/Timeline/
   Forum sans run mis à jour (renvoi onglet Test / bouton Lancer) ; tests DeselectTestButton/
   ScenarioDetail/App, recette ponctuelle 12 checks PASS 1440/1024/900, gate
-  vert (127 Vitest, 914 pytest / 1 skipped) — **validation IRL demandeur
-  attendue**, aucun merge.
+  vert (127 Vitest, 914 pytest / 1 skipped) — **validé IRL (2026-12-25)**,
+  accord explicite de merge attendu (C-003).
 - **PRD-008 — Hero en écran d'accueil hors onglets (Console TheRing)**
   (`docs/prds/thering/PRD-008-hero-ecran-accueil/`, nature `feat`,
   périmètre `thering`) : **validé** (2026-12-25) — points §5 tranchés
@@ -151,8 +151,8 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **Console — désélection test (branche `feat/deselection-test`) — validation
-   IRL attendue** : puis merge sur `main` après accord explicite (C-003).
+1. **Console — désélection test (branche `feat/deselection-test`) — validé
+   IRL** : merge sur `main` après accord explicite (C-003).
 2. Sinon, vivier `BACKLOG.md` : option « onglet de destination au lancement »,
    renommage des skills en anglais explicite, UI Console Scène 2D, performance
    des agents parallèles — étude puis PRD, UI Web de KatIA étage 2, capture
@@ -179,7 +179,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | PRD-006 réorganisation UI Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-007 sidebar repliable Console | **clôturé 4/4** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-008 Hero en écran d'accueil hors onglets | **clôturé 4/4** (2026-12-25, validé IRL) — mergé sur `main` |
-| Console — désélection test fiche Test | **en cours** (branche `feat/deselection-test`) — validation IRL attendue |
+| Console — désélection test fiche Test | **validé IRL** (2026-12-25, branche `feat/deselection-test`) — accord de merge attendu |
 
 ## Comment reprendre
 
