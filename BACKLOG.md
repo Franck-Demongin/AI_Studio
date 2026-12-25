@@ -56,17 +56,6 @@ implémentée telle quelle. Noter la suite suggérée au corps de l'entrée.
 
 ## Entrées
 
-### Console — sidebar repliable — feat — 2026-12-25
-
-La sidebar de la Console est aujourd'hui fixe et toujours affichée. La rendre
-escamotable (ouverture/fermeture animée en ease-out) : dépliée elle pousse le
-contenu, repliée elle affiche des icônes. Barre repliée : icônes Modèle et Run
-en haut (sous le bouton d'ouverture), avec des pop-up présentant l'équivalent
-des widgets actuels ; bottom bar verticale, toujours sticky en bas. Les icônes
-(ouverture/fermeture, Modèle, Run, History) s'affichent sans background ni
-border, avec une zone d'action équivalente. **Suite suggérée** : PRD `thering`
-court (UI Console).
-
 ### Option — onglet de destination au lancement d'un test — feat — 2026-12-25
 
 Après `Lancer`, la Console bascule aujourd'hui systématiquement sur l'onglet

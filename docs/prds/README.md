@@ -61,6 +61,11 @@ de périmètre** (C-008) :
     Clos le 2026-12-25.
 - **`katia/`** — _aucune initiative au 2026-12-25._
 - **`thering/`**
+  - **PRD-007-sidebar-repliable** — Sidebar repliable de la Console TheRing
+    (nature `feat`) : bascule dépliée/repliée animée ease-out, poussée du
+    contenu, rail d'icônes Modèle/Run avec pop-up équivalentes, bottom bar
+    verticale sticky, icônes sans background ni border — **brouillon**
+    (2026-12-25, points §5 en attente de validation).
   - **PRD-002-refonte-historique-console** — Refonte de l'Historique de la
     Console TheRing (nature `feat`) : sortie des onglets + bottom bar sticky de la
     sidebar, données exactes (provider/modèle réel, ordre chronologique), bandeau

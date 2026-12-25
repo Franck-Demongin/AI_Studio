@@ -1,0 +1,219 @@
+# PRD-007 — Sidebar repliable de la Console TheRing
+
+> Exigences d'une initiative `feat` (`docs/prds/thering/`). Dossier : `PRD.md` +
+> `tickets/TICKET-NN-*.md`.
+> État : **brouillon** (cadrage 2026-12-25 — points §5 en attente de validation ;
+> aucun ticket avant validation, C-013).
+> Point de reprise global : `STATUS.md` (racine du dépôt).
+> Origine : vivier `BACKLOG.md` — « Console — sidebar repliable » (2026-12-25,
+> demande explicite du demandeur) ; cadrage 2026-12-25.
+
+## 1. Contexte et objectif
+
+La sidebar de la Console TheRing est aujourd'hui **fixe et toujours affichée**.
+Le demandeur souhaite une sidebar **escamotable** pour libérer de l'espace au
+contenu principal tout en gardant les actions accessibles repliée.
+
+**Constats vérifiés** (code `console/web/src`, 2026-12-25) :
+
+- **Layout** (`App.jsx`, `styles.css`) : `<div className="body">` est une grille
+  `grid-template-columns: 300px 1fr` (surcharge finale du `280px` initial) ;
+  `<aside>` contient un `.sidebar-scroll` (flex 1, `overflow-y: auto`) puis
+  `SidebarBottomBar`. Aucun état ni bouton de repli n'existe.
+- **Contenu de la sidebar** : `ModelSettings` (section `.model-settings`,
+  réglage `thinking`) + section `.selected-run` (« Run » : pilule run actif,
+  run sélectionné, réglages d'inférence, verdict, ou « Aucun run sélectionné »).
+  La section « Piloter » est commentée dans `App.jsx` (PRD-006).
+- **Bottom bar** : `.sidebar-bottom-bar` est horizontale (`display: flex`,
+  `gap: 8px`), `position: sticky; bottom: 0`, fond `var(--bg)`, bordure haute,
+  et contient l'icône `Historique` (`SidebarBottomBar.jsx`). `.sidebar-bar-btn`
+  (34×30) hérite du fond `var(--panel)` et de la bordure `var(--line)` du
+  bouton global.
+- **Icônes** : `lucide-react` est déjà dépendancié et centralisé dans
+  `icons.js` (`History` exportée ; `Brain` et `Activity` déjà utilisées ailleurs).
+- **Tests et outil visuel** : 109 Vitest (dont `SidebarBottomBar.test.jsx`,
+  `App.test.jsx` qui cible `.sidebar-bottom-bar button[aria-label="Historique"]`) ;
+  recettes `console-ui-check` `smoke` (présence `aside` + bottom bar) et
+  `history` (bottom bar ancrée au bas du viewport, cliquable).
+
+**Objectif unique et vérifiable** : la sidebar de la Console est repliable par un
+bouton d'ouverture/fermeture ; l'ouverture et la fermeture sont animées en
+ease-out ; dépliée elle pousse le contenu (largeur 300 px) et montre les widgets
+actuels ; repliée elle forme un rail d'icônes étroit avec, sous le bouton
+d'ouverture, les icônes **Modèle** et **Run** ouvrant des pop-up présentant
+l'équivalent des widgets actuels ; la bottom bar est verticale et toujours
+sticky en bas ; les icônes (ouverture/fermeture, Modèle, Run, History) n'ont ni
+background ni border mais conservent une zone d'action équivalente ; `./check.sh`
+vert + vérification visuelle.
+
+## 2. Périmètre
+
+### Inclus
+
+1. **Bascule dépliée / repliée**
+   - Bouton d'ouverture/fermeture en haut de la sidebar, toujours visible
+     (icône dédiée, `aria-label` explicite, état `aria-expanded`).
+   - Dépliée : largeur actuelle (300 px), contenu actuel de la sidebar
+     (`ModelSettings`, section « Run », bottom bar) inchangé sur le fond.
+   - Repliée : rail étroit (~52 px, cible à confirmer §5), les widgets ne sont
+     plus rendus dans le flux ; seules les icônes sont visibles.
+   - **Pousse le contenu** : la largeur de la sidebar dans le layout est animée
+     et le contenu principal se réajuste sans recouvrement (pas de tiroir
+     overlay).
+   - Animation d'ouverture/fermeture en **ease-out** ; mouvement désactivé si
+     `prefers-reduced-motion: reduce`.
+   - Critères observables : clic sur le bouton → largeur de la sidebar et zone
+     principale animées en ease-out ; aucune superposition du contenu ; aucun
+     débordement horizontal.
+
+2. **Rail replié : icônes Modèle et Run + pop-up**
+   - Repliée, sous le bouton d'ouverture : icônes **Modèle** et **Run**.
+   - Chaque icône ouvre une **pop-up** (non modale) présentant l'équivalent du
+     widget actuel :
+     - **Modèle** → contenu de `ModelSettings` (config globale courante,
+       réglage `thinking`, effectif, erreurs/confirmation) avec les mêmes
+       données, verrouillage pendant un run et comportement (`onChanged`) ;
+     - **Run** → contenu de la section « Run » (pilule run actif, run
+       sélectionné avec date/mode/id/réglages/verdict, ou « Aucun run
+       sélectionné »).
+   - Une seule pop-up ouverte à la fois ; fermeture au clic extérieur, à
+     `Échap`, au re-clic sur l'icône ou au dépliage de la sidebar ; ancrage à
+     droite du rail sans être rognée par `overflow: hidden` de la sidebar
+     (patron portail `Select`/`Tooltip`/`ProviderMenu`).
+   - Critères observables : repliée, clic icône Modèle/Run → pop-up avec le
+     contenu widget équivalent ; `Échap`/clic extérieur → fermeture ; une seule
+     pop-up à la fois ; aucune régression de fonctionnalité (thinking, run
+     sélectionné).
+
+3. **Bottom bar verticale et toujours sticky en bas**
+   - `.sidebar-bottom-bar` passe en colonne verticale (`flex-direction: column`),
+     ancrée en bas du viewport de la sidebar et jamais masquée par le scroll de
+     `.sidebar-scroll` (état déplié comme replié).
+   - Conserve l'icône `Historique` (même `aria-label`, même état actif
+     `.on`/`aria-current="page"`, même action `setTab('history')`), structure
+     prête pour de futures icônes.
+   - Critères observables : icônes empilées verticalement ; bottom bar au bas du
+     viewport dans les deux états ; défilement du contenu sidebar sans déplacer
+     la bottom bar ; clic Historique toujours fonctionnel.
+
+4. **Style des icônes sans background ni border**
+   - Icônes d'ouverture/fermeture, Modèle, Run et History : fond transparent,
+     aucune bordure visible au repos, **zone d'action équivalente** (même
+     surface cliquable ~34–36 px). Retour visuel au survol/focus par la couleur
+     ou l'opacité (sans fond ni bordure), outline `focus-visible` conservé pour
+     l'accessibilité.
+   - Critères observables : styles calculés (`background` transparent, `border`
+     absent/0) sur les 4 boutons d'icône ; surface d'action ≥ ~34 px ; tooltips
+     existants (`Tooltip`) conservés.
+
+5. **Tests et vérification**
+   - Vitest : adapter les tests existants touchés (`App.test.jsx`,
+     `SidebarBottomBar.test.jsx`) et couvrir : bascule + `aria-expanded` +
+     classes d'état, rendu des icônes repliées, ouverture/fermeture des pop-up
+     Modèle/Run (contenu équivalent, une seule à la fois, `Échap`/clic extérieur,
+     fermeture au dépliage), bottom bar verticale/sticky, boutons d'icône sans
+     bordure/fond, verrouillage pendant un run.
+   - `console-ui-check` : recettes `smoke` et `history` maintenues vertes
+     (sélecteurs bottom bar conservés) + recette ponctuelle sidebar (mesure de
+     la largeur animée, poussée du contenu, absence de débordement horizontal,
+     pop-up Modèle/Run, bottom bar sticky, styles d'icônes) aux largeurs
+     1440/1024/900.
+   - `./check.sh` vert (lint Biome, build Vite, Vitest, pytest, mypy strict,
+     ruff/format).
+
+### Exclus (hors périmètre)
+
+- Toute modification de fond : API, runtime, scénarios, protocole SSE, logique
+  de lancement ou de run.
+- Refonte du contenu ou du comportement interne de `ModelSettings`, de la
+  section « Run », de l'Historique, des onglets, du `Header`/`ProviderMenu` ou
+  des vues Console/Scène/Timeline/Forum.
+- Tiroir en overlay (la sidebar pousse le contenu) ; nouvelle dépendance JS.
+- Refonte mobile/responsive complète (cf. §5 point 2) ou changement du design
+  system global / de la charte.
+- Suppression du code « Piloter » commenté (PRD-006) ou réactivation.
+- Persistance serveur / config : aucune nouvelle clé de configuration ; une
+  éventuelle persistance client se limite au point §5.
+
+## 3. Contraintes techniques
+
+- **Stack** : React/Vite + Vitest (`thering/console/web/src`), `lucide-react`
+  déjà présent ; Biome (`npm run lint`) + `./check.sh` vert à chaque ticket.
+- **Architecture** : `docs/ARCHITECTURE.md` / `tests/test_architecture.py` ;
+  aucun nom/chemin legacy (C-012).
+- **C-001/C-006** : faits vérifiés ci-dessus ; réutiliser les patrons existants
+  (portail `Select`/`Tooltip`/`ProviderMenu`, `Tooltip`, styles `styles.css`)
+  plutôt que d'inventer. La section « Run » inline dans `App.jsx` peut être
+  extraite en composant partagé si nécessaire pour être rendue à l'identique
+  dans la pop-up.
+- **Sélecteurs stables** : conserver `.sidebar-bottom-bar`,
+  `button[aria-label="Historique"]`, `.sidebar-bar-btn` pour les tests et
+  recettes existants.
+- **Gouvernance** : un ticket = un commit `[PRD-007/TICKET-NN]`, `STATUS.md` à
+  jour (C-009), arrêts C-003 ; aucun merge vers `main` sans accord explicite.
+- **C-013** : aucun ticket avant validation du présent PRD.
+
+## 4. Backlog
+
+| Proposition | Statut | Note |
+| --- | --- | --- |
+| Tiroir en overlay (sidebar flottante par-dessus le contenu) | écarté | demandé : la sidebar pousse le contenu |
+| Raccourci clavier global de repli | écarté | non demandé ; à réévaluer après usage |
+| Réorganisation/refonte des widgets Modèle et Run | écarté | pop-up = équivalent des widgets actuels |
+| Icônes supplémentaires dans la bottom bar (settings, etc.) | écarté | structure prête, hors périmètre |
+| Refonte mobile complète de la Console | écarté | cf. §5 point 2 |
+
+## 5. Points ouverts
+
+### Bloquants
+
+1. **État initial et persistance** — proposition : sidebar **dépliée par défaut**
+   au chargement, état de repli **non persisté** (state React local, remis à
+   déplié à chaque rechargement, comme l'onglet actif par défaut). Alternative
+   possible : persistance `localStorage`. À confirmer.
+2. **Largeurs ≤ 900 px** — le CSS actuel empile la sidebar au-dessus du contenu
+   (`@media (max-width: 900px) { .body { grid-template-columns: 1fr } }`).
+   Proposition : conserver ce comportement sous 900 px et **masquer le bouton
+   de repli** dans ce mode (fonctionnalité ciblée desktop ≥ 901 px, vérification
+   visuelle à 1440/1024/900) ; alternative : repli actif à toutes les largeurs
+   avec adaptation du layout empilé. À trancher.
+
+### Non bloquants (défauts proposés, veto-ables)
+
+- **Largeurs et animation** : dépliée 300 px (inchangé), repliée ~52 px ;
+  transition `width`/`grid-template-columns` ~200 ms `ease-out` ; aucune
+  animation si `prefers-reduced-motion: reduce`.
+- **Bouton d'ouverture** : en-tête fixe de la sidebar (hors zone scrollable),
+  icône `PanelLeftClose` dépliée / `PanelLeftOpen` repliée (ou
+  `ChevronLeft`/`ChevronRight`), `aria-expanded` + `aria-label` « Replier la
+  barre latérale » / « Déplier la barre latérale ».
+- **Icônes du rail** : `Brain` pour Modèle, `Activity` pour Run (déjà utilisées
+  dans le projet), `History` pour la bottom bar ; tooltips `Modèle` / `Run` /
+  `Historique`.
+- **Pop-up** : panneau ~320 px ancré à droite du rail, hors flux, portail /
+  positionnement fixe (non rogné), fond `var(--panel)`, bordure `var(--line)`,
+  ombre ; `role="dialog"` non modal (ou `aria-label`), titres « Modèle » /
+  « Run » ; ne s'ouvre qu'en état replié ; fermées au dépliage.
+- **Zone d'action des icônes** : boutons ~34×34 px (36×36 proposé), fond
+  `transparent`, `border: 0`, `border-radius` conservé pour le focus ; hover par
+  couleur (`--accent`/`--text`) sans fond ; `:focus-visible` outline accent.
+- **Bottom bar verticale** : padding/gap resserrés (~6–8 px), largeur du rail,
+  `border-top` conservée en séparateur horizontal ; positionnement équivalent
+  `sticky bottom: 0` (ou flex-none en pied de colonne sidebar) garantissant le
+  maintien en bas du viewport pendant le scroll.
+- **Extraction** : si la section « Run » est extraite dans un composant
+  (`SidebarRunSection` ou équivalent), aucun changement de markup/classes
+  `.selected-run*` afin de préserver tests et styles.
+
+### Arbitrage (tranché par l'agent, signalé)
+
+- Branche `feat/sidebar-repliable` ; périmètre `thering/` (Console).
+- Les identifiants/classes existants de la bottom bar et le sélecteur
+  `button[aria-label="Historique"]` sont conservés pour ne pas casser les
+  recettes `smoke`/`history`.
+
+## 6. Validation
+
+<À compléter : réponse du demandeur aux points bloquants, défauts non bloquants
+validés/vetoés, arbitrages. La validation fait passer le PRD à `validé` et
+autorise la création des tickets (C-013).>

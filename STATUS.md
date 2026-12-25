@@ -2,8 +2,7 @@
 
 > **Point de reprise unique du projet.** Protocole : `AGENTS.md` § « Organisation du
 > travail ». Vivier : `BACKLOG.md`. Conventions : `CONVENTIONS.md` (lire avant toute
-> modification de code). Dernière mise à jour : 2026-12-25 (agent,
-> `feat/reorganisation-ui-console`).
+> modification de code). Dernière mise à jour : 2026-12-25 (agent, `main`).
 >
 > **Historique** : jalons dans `git log STATUS.md`, les dossiers `docs/prds/` et
 > `CHANGELOG.md`. Legacy gelé : `docs/LEGACY.md`.
@@ -22,6 +21,11 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 `PRD-NNN`/`ETUDE-NNN` non qualifiées dans le code = legacy), carte
 `core/providers*` dans `docs/ARCHITECTURE.md`, tag `v0.1.0` posé.**
 
+- **PRD-007 — Sidebar repliable de la Console TheRing**
+  (`docs/prds/thering/PRD-007-sidebar-repliable/`, nature `feat`) :
+  **brouillon** (cadrage 2026-12-25) — points bloquants §5 en attente de
+  validation (état initial/persistance, comportement ≤ 900 px) ; aucun ticket
+  (C-013).
 - **PRD-006 — Réorganisation de l'UI Console (tab Test point d'entrée)**
   (`docs/prds/thering/PRD-006-reorganisation-ui-console/`, nature `feat`) :
   **validé** (2026-12-25, branche `feat/reorganisation-ui-console`) — points §5
@@ -103,16 +107,13 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **Rien d'engagé** — PRD-006 clos et mergé sur `main`. Suite possible :
-   vivier `BACKLOG.md` — sidebar repliable (nouvelle entrée), option « onglet
-   de destination au lancement », renommage des skills en anglais explicite,
-   UI Console Scène 2D, performance des agents parallèles — étude puis PRD,
-   UI Web de KatIA étage 2, capture des marqueurs de session, outils shell
-   sandbox, etc.
-2. Sinon piocher au vivier : renommage des skills existants en anglais explicite,
-   UI Console Scène 2D, performance des agents parallèles — étude puis PRD,
-   UI Web de KatIA étage 2, capture des marqueurs de session, outils shell
-   sandbox, etc.
+1. **PRD-007 — validation du cadrage attendue** (C-003/C-013) : trancher les
+   points bloquants §5 du PRD (`docs/prds/thering/PRD-007-sidebar-repliable/`)
+   avant toute création de tickets.
+2. Sinon, vivier `BACKLOG.md` : option « onglet de destination au lancement »,
+   renommage des skills en anglais explicite, UI Console Scène 2D, performance
+   des agents parallèles — étude puis PRD, UI Web de KatIA étage 2, capture
+   des marqueurs de session, outils shell sandbox, etc.
 
 ## Situation des chantiers
 
@@ -129,6 +130,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | PRD-004 infobulles unifiées Console | **clôturé 3/3** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-005 lint/format JS Biome | **clôturé 3/3** (2026-12-25) — mergé sur `main` |
 | PRD-006 réorganisation UI Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
+| PRD-007 sidebar repliable Console | **brouillon** (2026-12-25) — validation §5 attendue |
 
 ## Comment reprendre
 
