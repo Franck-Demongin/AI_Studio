@@ -2,7 +2,9 @@
 
 > Exigences d'une initiative `feat` (`docs/prds/thering/`). Dossier : `PRD.md` +
 > `tickets/TICKET-NN-*.md`.
-> État : **validé** (2026-12-25 — points §5 tranchés, tickets T01–T04 créés).
+> État : **en cours** (2026-12-25 — 4/4 tickets techniques validés :
+> vérifications visuelles et gate verts ; **validation IRL demandeur en attente**,
+> C-003).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Origine : vivier `BACKLOG.md` — « Console — sidebar repliable » (2026-12-25,
 > demande explicite du demandeur) ; cadrage 2026-12-25.
@@ -70,10 +72,11 @@ conservé (bouton de repli masqué) ; `./check.sh` vert + vérification visuelle
      sur-ingénierie ; **dépliée par défaut** si clé absente, JSON invalide,
      forme inattendue ou `localStorage` indisponible (aucun crash, fallback
      silencieux).
-   - **Responsive ≤ 900 px** : comportement actuel conservé (sidebar empilée
-     au-dessus du contenu), bouton de repli **masqué** et sidebar rendue
-     dépliée (état replié ignoré visuellement sans écraser la préférence
-     persistée).
+   - **Responsive ≤ 900 px** : comportement actuel conservé (sidebar en colonne
+     300 px — la règle d'empilement `@media` antérieure était neutralisée par
+     la cascade CSS, comportement réel constaté et préservé), bouton de repli
+     **masqué** et sidebar rendue dépliée (état replié ignoré visuellement sans
+     écraser la préférence persistée).
    - Critères observables : clic sur le bouton → largeur de la sidebar et zone
      principale animées en ease-out ; aucune superposition du contenu ; aucun
      débordement horizontal ; rechargement → état replié restauré depuis
@@ -197,9 +200,11 @@ conservé (bouton de repli masqué) ; `./check.sh` vert + vérification visuelle
    sur-ingénierie (clé et forme proposées en §3 ; fallback silencieux aux
    défauts si absent/corrompu/indisponible).
 2. **Largeurs ≤ 900 px** — **tranché (2026-12-25)** : conserver le comportement
-   empilé actuel et **masquer le bouton de repli** sous 900 px (sidebar rendue
+   actuel et **masquer le bouton de repli** sous 900 px (sidebar rendue
    dépliée, sans écraser la préférence persistée) ; vérification visuelle
-   ciblée 1440/1024/900.
+   ciblée 1440/1024/900. Constat T04 : le comportement réel était une colonne
+   sidebar 300 px (règle `@media` d'empilement neutralisée par la cascade CSS) —
+   préservé tel quel, bouton masqué, repli ignoré.
 
 ### Non bloquants (défauts proposés, veto-ables)
 
@@ -247,3 +252,41 @@ conservé (bouton de repli masqué) ; `./check.sh` vert + vérification visuelle
   - « Ok pour le reste » → défauts non bloquants validés.
 - **Tickets créés (2026-12-25)** : T01–T04 (aucun code avant validation,
   C-013 respecté).
+
+## 6 bis. Journal T04 — vérification et clôture
+
+- **Implémentation (2026-12-25, branche `feat/sidebar-repliable`)** :
+  - T01 `19c940d` : `uiPrefs.js` + bascule repli/déplié, persistance
+    `localStorage` JSON extensible, transition `grid-template-columns` 0.2s
+    ease-out, poussée du contenu, ≤ 900 px bouton masqué/repli ignoré.
+  - T02 `a33d980` : `SidebarRunSection` extrait, `SidebarPopover` portail
+    ancré au rail, icônes `Brain` (Modèle) / `Activity` (Run), pop-up
+    équivalentes `ModelSettings`/Run, fermeture extérieur/Échap/re-clic/
+    dépliage, une seule pop-up.
+  - T03 `cb4a37e` : bottom bar verticale sticky, icônes transparentes sans
+    bordure 34×34 (hover couleur, `focus-visible` accent).
+- **Vérification visuelle `console-ui-check`** (Console isolée fixtures,
+  largeur 1440/1024/900 + largeurs standard) :
+  - `smoke` : PASS — 7 largeurs, 21 checks, captures
+    `/tmp/console-ui-prd007-smoke/`.
+  - `history` : PASS — 7 largeurs, 28 checks (bottom bar sticky à toutes les
+    largeurs), captures `/tmp/console-ui-prd007-history/`.
+  - `provider-menu` : PASS — 7 largeurs, 49 checks, captures
+    `/tmp/console-ui-prd007-provider/`.
+  - recette ponctuelle `sidebar` (supprimée après exécution) : PASS — 54 checks
+    aux largeurs 1440/1024/900 (largeurs 300↔52 px, transition ease-out 0.2s,
+    poussée `main`, persistance/rechargement, JSON corrompu → déplié,
+    `prefers-reduced-motion` transition 0s, pop-up Modèle/Run non rognées et
+    fermetures, icônes computed `rgba(0,0,0,0)`/`border 0px`/34×34, bottom bar
+    `column` sticky à 900, ≤ 900 px bouton masqué/repli ignoré/préférence
+    conservée) ; captures
+    `/tmp/console-ui-prd007-sidebar/sidebar-{1440,1024,900}-*.png`.
+- **Correctif découvert en T04** : replié, la bottom bar n'était plus ancrée en
+  bas du viewport (`bottom=239`) car `.sidebar-scroll { display:none }`
+  supprimait le ressort flex ; ajout `margin-top: auto` sur
+  `.sidebar-bottom-bar` → `bottom=900` en déplié et replié (1440/1024),
+  re-vérifié PASS.
+- **Gate final** : `./check.sh` vert (lint Biome, build Vite, 117 Vitest,
+  ruff/format, mypy `--strict`, 914 pytest / 1 skipped).
+- **Validation IRL** : **en attente du retour du demandeur** (C-003) ; aucun
+  merge vers `main` sans accord explicite.

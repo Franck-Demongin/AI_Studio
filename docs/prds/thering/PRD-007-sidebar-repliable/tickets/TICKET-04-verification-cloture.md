@@ -2,7 +2,7 @@
 
 - PRD : PRD-007-sidebar-repliable
 - App / périmètre : TheRing / Console (transverse)
-- Statut : à faire
+- Statut : en cours (vérifications/gate faits, validation IRL demandeur attendue)
 - Dépend de : TICKET-01, TICKET-02, TICKET-03
 - Dernière maj : 2026-12-25
 
@@ -68,3 +68,28 @@ mobile complète.
   par Biome (`npm run lint`).
 - Ne pas modifier les serveurs de dev ni les données réelles ; Console isolée
   sur fixtures.
+- **Journal (2026-12-25)** :
+  - recettes standard PASS sur 7 largeurs : `smoke` 21 checks, `history` 28
+    checks, `provider-menu` 49 checks (captures `/tmp/console-ui-prd007-{smoke,
+    history,provider}/`) ;
+  - recette ponctuelle `sidebar` (supprimée après exécution) : **54 checks
+    PASS** aux largeurs 1440/1024/900 — déplié 300 px → replié 52 px +
+    `main` poussé, transition 0.2s ease-out, `reduced-motion` 0s, persistance
+    `localStorage` au reload, JSON corrompu → déplié, pop-up Modèle/Run
+    (non rognées, une seule, Échap/clic extérieur/re-clic/dépliage), icônes
+    computed transparent/border 0/34×34, bottom bar `column` sticky (900) en
+    déplié et replié, ≤ 900 px bouton masqué/repli ignoré/préférence
+    conservée ; captures
+    `/tmp/console-ui-prd007-sidebar/sidebar-{1440,1024,900}-*.png` ;
+  - **correctif T04** : replié, la bottom bar n'était plus ancrée en bas
+    (`bottom=239`) car `.sidebar-scroll { display:none }` supprimait le ressort
+    flex → `margin-top: auto` sur `.sidebar-bottom-bar`, re-vérifié
+    `bottom=900` en déplié et replié ;
+  - **constat ≤ 900 px** : le comportement réel antérieur était une colonne
+    sidebar 300 px (règle `@media` d'empilement neutralisée par la cascade
+    CSS) — préservé, bouton masqué, repli ignoré, préférence non écrasée ;
+  - gate `./check.sh` vert : 117 Vitest, 914 pytest / 1 skipped, lint Biome,
+    build Vite, ruff/format, mypy `--strict` ;
+  - **en attente** : validation IRL du demandeur (C-003), clôture `PRD.md`
+    `terminé`, `CHANGELOG.md`/`STATUS.md`/`docs/prds/README.md` finaux, merge
+    `main` interdit sans accord explicite.

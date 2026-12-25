@@ -31,7 +31,11 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
   pop-up portail équivalentes `ModelSettings`/Run, fermetures extérieur/Échap/
   re-clic/dépliage) ; **T03 validé** (bottom bar verticale sticky, icônes
   ouverture/Modèle/Run/History transparentes sans bordure, zone 34×34, hover
-  couleur, focus-visible) ; T04 à faire.
+  couleur, focus-visible) ; **T04 vérifications/gate verts** (recettes
+  `smoke`/`history`/`provider-menu` + recette ponctuelle sidebar 54 checks PASS
+  en 1440/1024/900, correctif bottom bar repliée `margin-top: auto`, 117
+  Vitest, 914 pytest / 1 skipped) — **validation IRL demandeur en attente**
+  (C-003), PRD en cours, aucun merge.
 - **PRD-006 — Réorganisation de l'UI Console (tab Test point d'entrée)**
   (`docs/prds/thering/PRD-006-reorganisation-ui-console/`, nature `feat`) :
   **validé** (2026-12-25, branche `feat/reorganisation-ui-console`) — points §5
@@ -113,8 +117,10 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-007 en cours (branche `feat/sidebar-repliable`)** — T01–T03 validés ;
-   poursuivre T04 (vérification visuelle `console-ui-check`, gate, clôture).
+1. **PRD-007 — validation IRL du demandeur attendue** (branche
+   `feat/sidebar-repliable`, T01–T04 techniques validés, gate vert) : à valider
+   IRL avant clôture (`PRD.md` `terminé`) et merge sur `main` (accord explicite
+   C-003 requis).
 2. Sinon, vivier `BACKLOG.md` : option « onglet de destination au lancement »,
    renommage des skills en anglais explicite, UI Console Scène 2D, performance
    des agents parallèles — étude puis PRD, UI Web de KatIA étage 2, capture
@@ -135,7 +141,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | PRD-004 infobulles unifiées Console | **clôturé 3/3** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-005 lint/format JS Biome | **clôturé 3/3** (2026-12-25) — mergé sur `main` |
 | PRD-006 réorganisation UI Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
-| PRD-007 sidebar repliable Console | **en cours** — T01–T03 validés (2026-12-25), T04 à faire |
+| PRD-007 sidebar repliable Console | **en cours** — 4/4 tickets techniques (2026-12-25), validation IRL attendue |
 
 ## Comment reprendre
 

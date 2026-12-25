@@ -446,8 +446,6 @@ aside {
 }
 .sidebar.collapsed .sidebar-scroll { display: none; }
 @media (max-width: 900px) {
-  .body, .body.sidebar-collapsed { grid-template-columns: 1fr; }
-  aside.sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
   .sidebar-toggle { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -464,6 +462,7 @@ aside {
 }
 .sidebar-bottom-bar {
   flex: none;
+  margin-top: auto;
   position: sticky;
   bottom: 0;
   z-index: 2;
