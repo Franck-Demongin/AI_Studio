@@ -28,6 +28,7 @@ fi
 (
   cd src/ai_studio/thering/console/web
   npm ci --silent
+  npm run lint
   npm run build --silent
   npm test
 )

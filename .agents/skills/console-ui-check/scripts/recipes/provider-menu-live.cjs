@@ -40,8 +40,7 @@ async function readState(page) {
         '.provider-list[aria-label="Modèles"] .provider-model-option',
       ),
     ].map((button) => ({
-      text:
-        button.querySelector('.provider-model-name')?.textContent.trim() || '',
+      text: button.querySelector('.provider-model-name')?.textContent.trim() || '',
       caps: [...button.querySelectorAll('.cap-icon')].map((icon) =>
         icon.getAttribute('aria-label'),
       ),
@@ -82,9 +81,7 @@ module.exports = async ({ page, baseUrl }) => {
 
   const catalogResponse = await page.request.get(`${baseUrl}/api/providers`);
   const catalog = await catalogResponse.json();
-  const apiProviders = Array.isArray(catalog.providers)
-    ? catalog.providers
-    : [];
+  const apiProviders = Array.isArray(catalog.providers) ? catalog.providers : [];
   const defaultProviderId =
     catalog.default_provider || apiProviders.find((p) => p.is_default)?.id;
 
@@ -104,9 +101,8 @@ module.exports = async ({ page, baseUrl }) => {
 
   const initialApiModels = modelsOf(defaultProviderId);
   const switchProvider =
-    apiProviders.find(
-      (p) => p.id !== defaultProviderId && modelsOf(p.id).length > 0,
-    ) || apiProviders.find((p) => p.id !== defaultProviderId);
+    apiProviders.find((p) => p.id !== defaultProviderId && modelsOf(p.id).length > 0) ||
+    apiProviders.find((p) => p.id !== defaultProviderId);
   const targetModels = switchProvider ? modelsOf(switchProvider.id) : [];
 
   await page.waitForSelector('.provider-menu-toggle', { timeout: 10000 });
@@ -178,14 +174,13 @@ module.exports = async ({ page, baseUrl }) => {
     },
     {
       name: 'capabilities_visible',
-      ok:
-        initial.models.length > 0 &&
-        initial.models.some((m) => m.caps.length > 0),
+      ok: initial.models.length > 0 && initial.models.some((m) => m.caps.length > 0),
       detail: `caps=${initial.models.map((m) => `${m.text}[${m.caps.join(',')}]`).join(' ; ')}`,
     },
     {
       name: 'provider_switch_updates_models',
-      ok: Boolean(switchProvider) &&
+      ok:
+        Boolean(switchProvider) &&
         afterSwitch.models.length === targetModels.length &&
         afterSwitch.models.every((m) => targetModels.includes(m.text)) &&
         afterSwitch.providers.some(
@@ -197,8 +192,7 @@ module.exports = async ({ page, baseUrl }) => {
     {
       name: 'no_api_mutation',
       ok: mutations.length === 0,
-      detail:
-        mutations.length === 0 ? 'aucune requête non-GET' : mutations.join(', '),
+      detail: mutations.length === 0 ? 'aucune requête non-GET' : mutations.join(', '),
     },
   ];
 

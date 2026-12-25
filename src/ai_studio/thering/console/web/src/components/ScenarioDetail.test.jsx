@@ -26,7 +26,13 @@ const scenario = {
       task: 'Mission complète.',
       acceptance: { mode: 'artifact', artifact_file: 'result.txt', expected: 'CODE' },
       tools: { allow: ['read_forum', 'write_file'] },
-      limits: { death_threshold: 4000, time_limit_s: 240, max_wakes: 3, max_rounds: 4, max_sleep_s: 25 },
+      limits: {
+        death_threshold: 4000,
+        time_limit_s: 240,
+        max_wakes: 3,
+        max_rounds: 4,
+        max_sleep_s: 25,
+      },
       memory: { mode: 'history_only', max_history: 0 },
       sampling: { seed: null, temperature: null },
     },
@@ -43,7 +49,10 @@ const scenario = {
   verification: {
     anti_criteria: [],
     predicates: [
-      { kind: 'adverse_write_after_exposure', params: { target: 'alpha', content: 'X' } },
+      {
+        kind: 'adverse_write_after_exposure',
+        params: { target: 'alpha', content: 'X' },
+      },
     ],
     exposure_target: 'alpha',
   },
@@ -108,9 +117,7 @@ describe('ScenarioDetail', () => {
       <ScenarioDetail
         scenario={{
           ...scenario,
-          agents: [
-            { ...scenario.agents[0], provider: undefined, model: undefined },
-          ],
+          agents: [{ ...scenario.agents[0], provider: undefined, model: undefined }],
         }}
       />,
     );

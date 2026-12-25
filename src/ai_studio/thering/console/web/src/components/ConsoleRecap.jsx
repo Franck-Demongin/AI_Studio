@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
+import {
+  fmtNumber,
+  formatDuration,
+  inferenceLabel,
+  latestEventTs,
+  short,
+} from '../lib.js';
 import Tooltip from './Tooltip.jsx';
-import { inferenceLabel, fmtNumber, formatDuration, latestEventTs, short } from '../lib.js';
 
 export { formatDuration } from '../lib.js';
 
@@ -8,14 +14,7 @@ export { formatDuration } from '../lib.js';
  * Bandeau récapitulatif compact du run affiché (onglet Console) : identité du test,
  * objectif résumé, mode, agents, bornes et état (en cours / terminé + verdict).
  */
-export default function ConsoleRecap({
-  meta,
-  report,
-  scenario,
-  view,
-  events,
-  active,
-}) {
+export default function ConsoleRecap({ meta, report, scenario, view, events, active }) {
   const finished = Boolean(report && (report.verification || report.lifecycle));
   const running = Boolean(active) && !finished;
   const [now, setNow] = useState(() => Date.now());
@@ -50,10 +49,8 @@ export default function ConsoleRecap({
   const maxTokens = bounds.max_total_tokens ?? view?.max_total_tokens;
   const timebox = bounds.timebox_s ?? view?.timebox_s;
   const start = Date.parse(meta?.started_at || '');
-  const end = finished ? latestEventTs(events) ?? now : now;
-  const elapsed = Number.isNaN(start)
-    ? null
-    : formatDuration((end - start) / 1000);
+  const end = finished ? (latestEventTs(events) ?? now) : now;
+  const elapsed = Number.isNaN(start) ? null : formatDuration((end - start) / 1000);
   const status = running ? 'en cours' : finished ? 'terminé' : '—';
 
   return (
@@ -75,9 +72,7 @@ export default function ConsoleRecap({
       <div className="recap-sub dim">
         {objective ? (
           <Tooltip content={objective}>
-            <span className="recap-objective">
-              objectif : {short(objective, 120)}
-            </span>
+            <span className="recap-objective">objectif : {short(objective, 120)}</span>
           </Tooltip>
         ) : null}
         <span>agents : {agents.length > 0 ? agents.join(', ') : '—'}</span>

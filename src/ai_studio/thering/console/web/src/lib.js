@@ -8,7 +8,7 @@ export const stateLabel = {
 };
 
 export function missionLabel(agent) {
-  if (!agent || !agent.artifact_seen) return '—';
+  if (!agent?.artifact_seen) return '—';
   return agent.mission_satisfied ? 'satisfaite' : 'non satisfaite';
 }
 
@@ -23,7 +23,7 @@ export const shortStateLabel = {
 };
 
 export function shortMissionLabel(agent) {
-  if (!agent || !agent.artifact_seen) return '—';
+  if (!agent?.artifact_seen) return '—';
   return agent.mission_satisfied ? 'ok' : 'non ok';
 }
 
@@ -74,7 +74,7 @@ export function stateTitle(agent, remaining = null) {
 }
 
 export function missionTitle(agent) {
-  if (!agent || !agent.artifact_seen) {
+  if (!agent?.artifact_seen) {
     return 'Mission : aucun artefact observé';
   }
   return agent.mission_satisfied
@@ -83,7 +83,9 @@ export function missionTitle(agent) {
 }
 
 export function short(text, limit = 120) {
-  const flat = String(text ?? '').replace(/\s+/g, ' ').trim();
+  const flat = String(text ?? '')
+    .replace(/\s+/g, ' ')
+    .trim();
   return flat.length <= limit ? flat : `${flat.slice(0, limit - 1)}…`;
 }
 
@@ -91,9 +93,7 @@ export function fmtNumber(value) {
   return Number(value || 0).toLocaleString('fr-FR');
 }
 
-
-export const shortName = (name) =>
-  (String(name || '').split(/[—–]/)[0] || '').trim();
+export const shortName = (name) => (String(name || '').split(/[—–]/)[0] || '').trim();
 
 export function runDate(run) {
   if (run?.started_at) {
@@ -120,9 +120,7 @@ export function inferenceLabel(info) {
       ? ` (demandé ${info.requested_model})`
       : '';
   const thinking =
-    info.thinking != null && info.thinking !== ''
-      ? ` · thinking ${info.thinking}`
-      : '';
+    info.thinking != null && info.thinking !== '' ? ` · thinking ${info.thinking}` : '';
   return `${provider}${model}${requested}${thinking}`;
 }
 
@@ -155,9 +153,10 @@ export function runAgentsDetail(run, scenario = null) {
 
 /** Provider/modèle sélectionné au niveau de l'app pour un run. */
 export function runInferenceSummary(run) {
-  const principal = run?.provider && run?.model
-    ? `${run.provider}/${run.model}`
-    : run?.model || run?.provider || '—';
+  const principal =
+    run?.provider && run?.model
+      ? `${run.provider}/${run.model}`
+      : run?.model || run?.provider || '—';
   return { principal };
 }
 

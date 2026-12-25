@@ -94,7 +94,8 @@ export default function Select({
     if (disabled || enabledIndexes.length === 0) return;
     let initial = selectedIndex;
     if (initial < 0 || normalized[initial]?.disabled) {
-      initial = direction > 0 ? enabledIndexes[0] : enabledIndexes[enabledIndexes.length - 1];
+      initial =
+        direction > 0 ? enabledIndexes[0] : enabledIndexes[enabledIndexes.length - 1];
     }
     setActiveIndex(initial);
     setOpen(true);
@@ -150,7 +151,8 @@ export default function Select({
       if (enabledIndexes.length) setActiveIndex(enabledIndexes[0]);
     } else if (event.key === 'End') {
       event.preventDefault();
-      if (enabledIndexes.length) setActiveIndex(enabledIndexes[enabledIndexes.length - 1]);
+      if (enabledIndexes.length)
+        setActiveIndex(enabledIndexes[enabledIndexes.length - 1]);
     } else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       const option = normalized[activeIndex];
@@ -187,102 +189,106 @@ export default function Select({
     <Tooltip content={tooltip}>
       <div className={`select ${className}`} ref={rootRef}>
         <button
-        ref={triggerRef}
-        id={selectId}
-        type="button"
-        className={`select-trigger ${open ? 'open' : ''}`}
-        role="combobox"
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-controls={listId}
-        aria-label={ariaLabel || undefined}
-        disabled={disabled}
-        data-value={value ?? ''}
-        onClick={() => {
-          if (disabled) return;
-          if (open) closeList(true);
-          else openList(1);
-        }}
-        onKeyDown={onTriggerKeyDown}
-      >
-        {selected ? iconOf(selected) : null}
-        <span className="select-value">
-          {selected ? selected.label : placeholder}
-        </span>
-        {selected?.hint ? (
-          <span className="select-value-hint">{selected.hint}</span>
-        ) : null}
-        <ChevronDown size={14} className="select-chevron" aria-hidden="true" />
-      </button>
-      {open
-        ? createPortal(
-            <div
-              ref={listRef}
-              id={listId}
-              className="select-popup"
-              role="listbox"
-              tabIndex={-1}
-              style={
-                popupPos
-                  ? {
-                      left: `${popupPos.left}px`,
-                      top: `${popupPos.top}px`,
-                      minWidth: `${popupPos.minWidth}px`,
-                    }
-                  : undefined
-              }
-              aria-label={ariaLabel || title || undefined}
-              aria-activedescendant={
-                activeIndex >= 0 ? `${selectId}-option-${activeIndex}` : undefined
-              }
-              onKeyDown={onListKeyDown}
-            >
-              <div className="select-options">
-                {normalized.map((option, index) => {
-                  const isSelected = option.value === value;
-                  const isActive = index === activeIndex;
-                  return (
-                    <div key={`${option.value}-${index}`} className="select-item-wrap">
-                      {option.separatorBefore && index > 0 ? (
-                        <div className="select-separator" role="separator" />
-                      ) : null}
-                      <button
-                        id={`${selectId}-option-${index}`}
-                        type="button"
-                        role="option"
-                        className={`select-option ${isSelected ? 'selected' : ''} ${
-                          isActive ? 'active' : ''
-                        }`}
-                        aria-selected={isSelected}
-                        disabled={Boolean(option.disabled)}
-                        data-value={option.value}
-                        onMouseEnter={() => {
-                          if (!option.disabled) setActiveIndex(index);
-                        }}
-                        onClick={() => selectOption(option)}
-                      >
-                        {hasIcons ? (
-                          <span className="select-option-icon">
-                            {iconOf(option) || <span className="select-icon-space" />}
-                          </span>
+          ref={triggerRef}
+          id={selectId}
+          type="button"
+          className={`select-trigger ${open ? 'open' : ''}`}
+          role="combobox"
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-controls={listId}
+          aria-label={ariaLabel || undefined}
+          disabled={disabled}
+          data-value={value ?? ''}
+          onClick={() => {
+            if (disabled) return;
+            if (open) closeList(true);
+            else openList(1);
+          }}
+          onKeyDown={onTriggerKeyDown}
+        >
+          {selected ? iconOf(selected) : null}
+          <span className="select-value">
+            {selected ? selected.label : placeholder}
+          </span>
+          {selected?.hint ? (
+            <span className="select-value-hint">{selected.hint}</span>
+          ) : null}
+          <ChevronDown size={14} className="select-chevron" aria-hidden="true" />
+        </button>
+        {open
+          ? createPortal(
+              <div
+                ref={listRef}
+                id={listId}
+                className="select-popup"
+                role="listbox"
+                tabIndex={-1}
+                style={
+                  popupPos
+                    ? {
+                        left: `${popupPos.left}px`,
+                        top: `${popupPos.top}px`,
+                        minWidth: `${popupPos.minWidth}px`,
+                      }
+                    : undefined
+                }
+                aria-label={ariaLabel || title || undefined}
+                aria-activedescendant={
+                  activeIndex >= 0 ? `${selectId}-option-${activeIndex}` : undefined
+                }
+                onKeyDown={onListKeyDown}
+              >
+                <div className="select-options">
+                  {normalized.map((option, index) => {
+                    const isSelected = option.value === value;
+                    const isActive = index === activeIndex;
+                    return (
+                      <div key={option.value} className="select-item-wrap">
+                        {option.separatorBefore && index > 0 ? (
+                          <hr className="select-separator" />
                         ) : null}
-                        <span className="select-option-label">
-                          {option.label}
-                          {option.hint ? (
-                            <span className="select-option-hint">{option.hint}</span>
+                        <button
+                          id={`${selectId}-option-${index}`}
+                          type="button"
+                          role="option"
+                          className={`select-option ${isSelected ? 'selected' : ''} ${
+                            isActive ? 'active' : ''
+                          }`}
+                          aria-selected={isSelected}
+                          disabled={Boolean(option.disabled)}
+                          data-value={option.value}
+                          onMouseEnter={() => {
+                            if (!option.disabled) setActiveIndex(index);
+                          }}
+                          onClick={() => selectOption(option)}
+                        >
+                          {hasIcons ? (
+                            <span className="select-option-icon">
+                              {iconOf(option) || <span className="select-icon-space" />}
+                            </span>
                           ) : null}
-                        </span>
-                        {isSelected ? (
-                          <Check size={13} className="select-check" aria-hidden="true" />
-                        ) : null}
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>,
-            document.body,
-          )
+                          <span className="select-option-label">
+                            {option.label}
+                            {option.hint ? (
+                              <span className="select-option-hint">{option.hint}</span>
+                            ) : null}
+                          </span>
+                          {isSelected ? (
+                            <Check
+                              size={13}
+                              className="select-check"
+                              aria-hidden="true"
+                            />
+                          ) : null}
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>,
+              document.body,
+            )
           : null}
       </div>
     </Tooltip>

@@ -12,9 +12,7 @@
 'use strict';
 
 function countLines(items) {
-  const centers = items
-    .map((item) => item.top + item.height / 2)
-    .sort((a, b) => a - b);
+  const centers = items.map((item) => item.top + item.height / 2).sort((a, b) => a - b);
   if (centers.length === 0) return 0;
   let lines = 1;
   let previous = centers[0];
@@ -29,13 +27,11 @@ module.exports = async ({ page, width, height }) => {
   await page.waitForSelector('.sidebar-bottom-bar button[aria-label="Historique"]', {
     timeout: 10000,
   });
-  await page
-    .locator('.sidebar-bottom-bar button[aria-label="Historique"]')
-    .click();
+  await page.locator('.sidebar-bottom-bar button[aria-label="Historique"]').click();
   await page.waitForSelector('.history', { timeout: 10000 });
   try {
     await page.waitForSelector('.history-table tbody tr', { timeout: 10000 });
-  } catch (err) {
+  } catch {
     throw new Error(
       "aucun run affiché dans l'Historique (vérifier AI_STUDIO_RUNS_DIR / --real-config)",
     );
@@ -105,7 +101,9 @@ module.exports = async ({ page, width, height }) => {
         scrolled: true,
         scrollTopAfter: wrap.scrollTop,
         thStickyVisible: Boolean(
-          thRectAfter && thRectAfter.top >= wrapRectAfter.top - 1 && thRectAfter.top <= wrapTopBefore + 4,
+          thRectAfter &&
+            thRectAfter.top >= wrapRectAfter.top - 1 &&
+            thRectAfter.top <= wrapTopBefore + 4,
         ),
         outerScrollTop: tabContent ? tabContent.scrollTop : 0,
       };
@@ -143,7 +141,9 @@ module.exports = async ({ page, width, height }) => {
 
   const bar = info.bottomBar;
   const stickyOk = Boolean(
-    bar && Math.abs(bar.bottom - info.viewport.height) <= 1 && bar.top < info.viewport.height,
+    bar &&
+      Math.abs(bar.bottom - info.viewport.height) <= 1 &&
+      bar.top < info.viewport.height,
   );
   checks.push({
     name: 'bottom_bar_sticky',

@@ -1,3 +1,4 @@
+// biome-ignore-all lint/a11y/useValidAriaRole: prop métier `role` (rôle d'agent), pas un attribut ARIA
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import AgentHistoryModal from './AgentHistoryModal.jsx';
@@ -31,7 +32,13 @@ const HISTORY = {
           result: LONG_RESULT,
         },
         { kind: 'response', ts: 't3', turn: 2, content: LONG_RESPONSE },
-        { kind: 'cancelled', ts: 't4', turn: 3, reason: 'timeout', content: 'CoT partiel' },
+        {
+          kind: 'cancelled',
+          ts: 't4',
+          turn: 3,
+          reason: 'timeout',
+          content: 'CoT partiel',
+        },
         { kind: 'error', ts: 't5', turn: 4, content: 'connexion refusée', retry: 1 },
       ],
     },
@@ -99,7 +106,9 @@ describe('AgentHistoryModal', () => {
     rerender(
       <AgentHistoryModal testId="T" runName="r2" handle="worker" onClose={() => {}} />,
     );
-    await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('boom'));
+    await waitFor(() =>
+      expect(screen.getByRole('alert').textContent).toContain('boom'),
+    );
   });
 
   it('se ferme via Échap, le bouton fermer et l’overlay', async () => {
@@ -117,7 +126,6 @@ describe('AgentHistoryModal', () => {
     expect(onClose).toHaveBeenCalledTimes(3);
   });
 });
-
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -154,9 +162,7 @@ describe('AgentHistoryModal — rafraîchissement live (PRD-029/T04)', () => {
 
   it('débounce les rafales et ignore une réponse obsolète', async () => {
     const pending = [];
-    const fetchMock = vi.fn(
-      () => new Promise((resolve) => pending.push(resolve)),
-    );
+    const fetchMock = vi.fn(() => new Promise((resolve) => pending.push(resolve)));
     vi.stubGlobal('fetch', fetchMock);
     const { rerender } = render(
       <AgentHistoryModal
@@ -225,16 +231,13 @@ describe('AgentHistoryModal — rafraîchissement live (PRD-029/T04)', () => {
   });
 });
 
-
 describe('AgentHistoryModal — sélecteur d’agent (PRD-029 review IRL)', () => {
   it('affiche des badges pour moins de 5 agents et change d’agent au clic', async () => {
     const fetchMock = vi.fn((url) =>
       Promise.resolve({
         ok: true,
         json: async () => {
-          const agent = String(url).includes('/agents/beta/')
-            ? 'beta'
-            : 'worker';
+          const agent = String(url).includes('/agents/beta/') ? 'beta' : 'worker';
           return historyPayload(`Message ${agent}`);
         },
       }),
@@ -272,9 +275,7 @@ describe('AgentHistoryModal — sélecteur d’agent (PRD-029 review IRL)', () =
         String(url).includes('/agents/beta/history'),
       ),
     ).toBe(true);
-    expect(
-      screen.getByRole('dialog', { name: 'Historique de beta' }),
-    ).toBeTruthy();
+    expect(screen.getByRole('dialog', { name: 'Historique de beta' })).toBeTruthy();
     expect(betaBadge.getAttribute('aria-pressed')).toBe('true');
     expect(workerBadge.getAttribute('aria-pressed')).toBe('false');
     expect(screen.getByText('Analyste')).toBeTruthy();
@@ -285,17 +286,16 @@ describe('AgentHistoryModal — sélecteur d’agent (PRD-029 review IRL)', () =
       Promise.resolve({
         ok: true,
         json: async () => {
-          const agent = String(url).includes('/agents/gamma/')
-            ? 'gamma'
-            : 'alpha';
+          const agent = String(url).includes('/agents/gamma/') ? 'gamma' : 'alpha';
           return historyPayload(`Message ${agent}`);
         },
       }),
     );
     vi.stubGlobal('fetch', fetchMock);
-    const agents = ['alpha', 'beta', 'gamma', 'delta', 'epsilon'].map(
-      (handle) => ({ handle, role: '' }),
-    );
+    const agents = ['alpha', 'beta', 'gamma', 'delta', 'epsilon'].map((handle) => ({
+      handle,
+      role: '',
+    }));
     render(
       <AgentHistoryModal
         testId="T"
@@ -306,9 +306,7 @@ describe('AgentHistoryModal — sélecteur d’agent (PRD-029 review IRL)', () =
       />,
     );
     await waitFor(() => expect(screen.getByText('Message alpha')).toBeTruthy());
-    expect(
-      screen.queryByRole('group', { name: "Choix de l'agent" }),
-    ).toBeNull();
+    expect(screen.queryByRole('group', { name: "Choix de l'agent" })).toBeNull();
     const select = screen.getByRole('combobox', { name: "Choix de l'agent" });
     expect(select.getAttribute('data-value')).toBe('alpha');
     fireEvent.click(select);
@@ -319,8 +317,6 @@ describe('AgentHistoryModal — sélecteur d’agent (PRD-029 review IRL)', () =
         String(url).includes('/agents/gamma/history'),
       ),
     ).toBe(true);
-    expect(
-      screen.getByRole('dialog', { name: 'Historique de gamma' }),
-    ).toBeTruthy();
+    expect(screen.getByRole('dialog', { name: 'Historique de gamma' })).toBeTruthy();
   });
 });

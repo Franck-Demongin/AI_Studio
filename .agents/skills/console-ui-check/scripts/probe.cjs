@@ -21,9 +21,9 @@
 
 'use strict';
 
-const fs = require('fs');
-const path = require('path');
-const { execFileSync } = require('child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 
 const DEFAULT_WIDTHS = '1600,1440,1280,1024,900,800,700';
 const DEFAULT_HEIGHT = 900;
@@ -157,7 +157,8 @@ function normalizeRecipeResult(raw) {
       checks.push({
         name: item.name,
         ok: Boolean(item.ok),
-        detail: item.detail === undefined || item.detail === null ? '' : String(item.detail),
+        detail:
+          item.detail === undefined || item.detail === null ? '' : String(item.detail),
       });
     }
   }
@@ -289,7 +290,7 @@ async function captureScreenshots(page, recipeName, width, outputDir, rawCapture
     } catch (err) {
       errors.push({
         name: `capture_${name}`,
-        message: String(err && err.message ? err.message : err).split('\n')[0],
+        message: String(err?.message ? err.message : err).split('\n')[0],
       });
     }
   }
@@ -308,7 +309,12 @@ async function main() {
   }
   const widths = parseWidths(args.widths);
   const outputDir = path.resolve(
-    args.out || path.join('/tmp', 'console-ui-probe', new Date().toISOString().replace(/[:.]/g, '-')),
+    args.out ||
+      path.join(
+        '/tmp',
+        'console-ui-probe',
+        new Date().toISOString().replace(/[:.]/g, '-'),
+      ),
   );
   fs.mkdirSync(outputDir, { recursive: true });
 
@@ -364,7 +370,7 @@ async function main() {
         checks.push({
           name: 'recipe_executed',
           ok: false,
-          detail: String(err && err.message ? err.message : err).split('\n')[0],
+          detail: String(err?.message ? err.message : err).split('\n')[0],
         });
       }
 
@@ -427,7 +433,9 @@ async function main() {
       }
       for (const check of result.checks) {
         const label = check.ok ? 'PASS' : 'FAIL';
-        console.log(`  ${label} ${check.name}${check.detail ? ` — ${check.detail}` : ''}`);
+        console.log(
+          `  ${label} ${check.name}${check.detail ? ` — ${check.detail}` : ''}`,
+        );
       }
       const shots = result.screenshots || [];
       if (shots.length <= 1) {
@@ -447,5 +455,5 @@ async function main() {
 }
 
 main().catch((err) => {
-  fail(String(err && err.message ? err.message : err));
+  fail(String(err?.message ? err.message : err));
 });

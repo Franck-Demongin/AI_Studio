@@ -3,12 +3,12 @@
 > **Point de reprise unique du projet.** Protocole : `AGENTS.md` § « Organisation du
 > travail ». Vivier : `BACKLOG.md`. Conventions : `CONVENTIONS.md` (lire avant toute
 > modification de code). Dernière mise à jour : 2026-12-25 (agent,
-> `feat/infobulles-unifiees-console`).
+> `feat/lint-format-js-biome`).
 >
 > **Historique** : jalons dans `git log STATUS.md`, les dossiers `docs/prds/` et
 > `CHANGELOG.md`. Legacy gelé : `docs/LEGACY.md`.
 > Gates `main` : **verts** — 914 pytest / 1 skipped, ruff/format/mypy ✓, 102 Vitest
-> + build Vite ✓ ; version `0.1.0` **tagguée `v0.1.0`** (annoté, `main`).
+> + build Vite ✓ (lint Biome sur la branche `feat/lint-format-js-biome`, en attente merge) ; version `0.1.0` **tagguée `v0.1.0`** (annoté, `main`).
 
 ## État courant
 
@@ -22,6 +22,13 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 `PRD-NNN`/`ETUDE-NNN` non qualifiées dans le code = legacy), carte
 `core/providers*` dans `docs/ARCHITECTURE.md`, tag `v0.1.0` posé.**
 
+- **PRD-005 — Lint et format JS de la Console avec Biome**
+  (`docs/prds/process/PRD-005-lint-format-js-biome/`, nature `process`) :
+  **clôturé 3/3 (2026-12-25)** — `@biomejs/biome` 2.6.12, `biome.json` racine
+  (42 fichiers : sources JS/JSX Console + `vite.config.js` + 6 scripts `.cjs`
+  des skills), scripts `lint`/`lint:fix`, rattrapage + `SKILL.md` amendé,
+  `npm run lint` branché au gate `check.sh` ; **en attente d'accord de merge**
+  (branche `feat/lint-format-js-biome`).
 - **PRD-004 — Infobulles unifiées de la Console TheRing**
   (`docs/prds/thering/PRD-004-infobulles-unifiees-console/`, nature `feat`) :
   **clôturé 3/3 (2026-12-25)**, validé IRL — composant `Tooltip` dédié
@@ -85,9 +92,10 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **Rien d'engagé** — PRD-004 clos et mergé sur `main`. Suite possible :
-   lancer le lint/format JS Console (**Biome**, entrée vivier `BACKLOG.md`) ou
-   piocher au vivier : renommage des skills existants en anglais explicite,
+1. **PRD-005 clos — accord de merge attendu** (C-003) : branche
+   `feat/lint-format-js-biome` (T01–T03, gate vert) prête à fusionner sur `main`
+   après accord explicite.
+2. Sinon piocher au vivier : renommage des skills existants en anglais explicite,
    UI Console Scène 2D, performance des agents parallèles — étude puis PRD,
    UI Web de KatIA étage 2, capture des marqueurs de session, outils shell
    sandbox, etc.
@@ -105,6 +113,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | PRD-002 refonte Historique Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-003 skill vérification visuelle Console | **clôturé 6/6** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-004 infobulles unifiées Console | **clôturé 3/3** (2026-12-25, validé IRL) — mergé sur `main` |
+| PRD-005 lint/format JS Biome | **clôturé 3/3** (2026-12-25) — en attente d'accord de merge |
 
 ## Comment reprendre
 

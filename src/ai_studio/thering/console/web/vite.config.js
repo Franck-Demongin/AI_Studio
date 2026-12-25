@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 
 // Vite root = ce dossier (ressource du paquet `ai_studio.thering.console.web`,
 // embarquée dans le wheel via `source-include`). Le build va dans `dist/`,

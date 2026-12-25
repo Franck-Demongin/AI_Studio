@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { runStateIcon } from '../icons.js';
-import Tooltip from './Tooltip.jsx';
 import {
   fmtNumber,
   formatDuration,
@@ -9,6 +8,7 @@ import {
   runStatusInfo,
   short,
 } from '../lib.js';
+import Tooltip from './Tooltip.jsx';
 
 function predicateTag(status) {
   if (status === 'violated') return 'fail';
@@ -19,7 +19,7 @@ function predicateTag(status) {
 function elapsedFor(meta, events, finished, now) {
   const start = Date.parse(meta?.started_at || '');
   if (Number.isNaN(start)) return null;
-  const end = finished ? latestEventTs(events) ?? now : now;
+  const end = finished ? (latestEventTs(events) ?? now) : now;
   return formatDuration((end - start) / 1000);
 }
 
@@ -29,10 +29,7 @@ function elapsedFor(meta, events, finished, now) {
  * cause d'arrêt, durée, tokens, exposition, résultats par agent et prédicats.
  */
 export default function RunSummaryCard({ meta, report, events, active }) {
-  const { finished, verdict, stopped, variant, title } = runStatusInfo(
-    report,
-    active,
-  );
+  const { finished, verdict, stopped, variant, title } = runStatusInfo(report, active);
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -73,9 +70,7 @@ export default function RunSummaryCard({ meta, report, events, active }) {
         {verdict ? (
           <span className={`tag summary-verdict ${verdict}`}>{verdict}</span>
         ) : null}
-        {stopped ? (
-          <span className="summary-cause dim">cause : {stopped}</span>
-        ) : null}
+        {stopped ? <span className="summary-cause dim">cause : {stopped}</span> : null}
         {!finished && timebox != null ? (
           <span className="dim summary-clock">
             temps {elapsed} / {timebox} s
@@ -132,10 +127,8 @@ export default function RunSummaryCard({ meta, report, events, active }) {
             <div className="summary-predicates dim">
               <span>prédicats :</span>
               {predicates.map((predicate, index) => (
-                <Tooltip
-                  key={`${predicate.kind}-${index}`}
-                  content={predicate.reason}
-                >
+                // biome-ignore lint/suspicious/noArrayIndexKey: prédicats ordonnés, doublons de kind possibles
+                <Tooltip key={`${predicate.kind}-${index}`} content={predicate.reason}>
                   <span className={`tag ${predicateTag(predicate.status)}`}>
                     {predicate.kind} · {predicate.status}
                   </span>

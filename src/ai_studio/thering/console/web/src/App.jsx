@@ -1,4 +1,3 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   FileText,
@@ -7,6 +6,7 @@ import {
   Square,
   TriangleAlert,
 } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getJson, openRunStream, postJson } from './api.js';
 import AgentPanel from './components/AgentPanel.jsx';
 import ConsoleRecap from './components/ConsoleRecap.jsx';
@@ -16,10 +16,10 @@ import RunHistory from './components/RunHistory.jsx';
 import RunStatusStrip from './components/RunStatusStrip.jsx';
 import RunSummaryCard from './components/RunSummaryCard.jsx';
 import ScenarioDetail from './components/ScenarioDetail.jsx';
-import Select from './components/Select.jsx';
-import Tooltip from './components/Tooltip.jsx';
 import Scene2D from './components/Scene2D.jsx';
+import Select from './components/Select.jsx';
 import SidebarBottomBar from './components/SidebarBottomBar.jsx';
+import Tooltip from './components/Tooltip.jsx';
 import {
   formatLaunchElapsed,
   inferenceLabel,
@@ -316,6 +316,7 @@ export default function App() {
   // Le CLI peut se terminer seul (all_dead, timebox, tokens) : la console sonde l'état
   // actif et récupère la main dès que le run n'est plus en cours (PRD-021/T27).
   const activeKey = active ? `${active.test_id}/${active.run}` : null;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: activeKey encode déjà active.test_id/active.run
   useEffect(() => {
     if (!activeKey) return undefined;
     const target = { test_id: active.test_id, run: active.run };
@@ -386,7 +387,10 @@ export default function App() {
   const verdict = detail?.report?.verification?.verdict;
   const runStatus = detail?.report?.lifecycle?.stopped_reason;
   const runActive = Boolean(
-    active && selected && active.test_id === selected.test_id && active.run === selected.run,
+    active &&
+      selected &&
+      active.test_id === selected.test_id &&
+      active.run === selected.run,
   );
   // Le chrono du réveil dans l'onglet Console suit la même horloge que la Scène.
   const now = useWakeClock(
@@ -415,11 +419,7 @@ export default function App() {
           <div className="dim">{headerSubtitle}</div>
         </div>
         <div className="head-right">
-          <ProviderMenu
-            defaults={defaults}
-            locked={running}
-            onChanged={setDefaults}
-          />
+          <ProviderMenu defaults={defaults} locked={running} onChanged={setDefaults} />
         </div>
       </header>
 
@@ -429,150 +429,158 @@ export default function App() {
         <aside>
           <div className="sidebar-scroll">
             <section className="pilot">
-            <h2>Piloter</h2>
-            {running ? (
-              <div className="pilot-locked dim">
-                {active
-                  ? 'Run en cours — contrôles verrouillés (Arrêter pour débloquer).'
-                  : 'Démarrage en cours — contrôles verrouillés.'}
-              </div>
-            ) : null}
-            <div className="form-row">
-              <label htmlFor="test-select">test</label>
-              <Select
-                id="test-select"
-                value={form.test_id}
-                disabled={running}
-                onChange={(value) => setForm({ ...form, test_id: value })}
-                options={scenarioOptions}
-                ariaLabel="test"
-                className="select-scenario"
-              />
-            </div>
-            <div className="form-row">
-              <label htmlFor="wake-interval">réveil</label>
-              <span className="field">
-                <input
-                  id="wake-interval"
-                  type="number"
-                  min="0.01"
-                  step="0.01"
-                  value={form.wake_interval_s}
-                  disabled={running}
-                  onChange={(event) =>
-                    setForm({ ...form, wake_interval_s: event.target.value })
-                  }
-                />
-                <span className="unit">s</span>
-              </span>
-            </div>
-            <div className="form-section">
-              <div className="form-row checkbox-row">
-                <input
-                  id="dry-run"
-                  type="checkbox"
-                  checked={form.dry_run}
-                  disabled={running}
-                  onChange={(event) => setForm({ ...form, dry_run: event.target.checked })}
-                />
-                <label htmlFor="dry-run">dry-run</label>
-              </div>
-              {form.dry_run ? (
-                <div className="form-row">
-                  <label htmlFor="dry-timebox">durée dry-run</label>
-                  <span className="field">
-                    <input
-                      id="dry-timebox"
-                      type="number"
-                      min="0.1"
-                      step="1"
-                      value={form.dry_run_timebox_s}
-                      disabled={running}
-                      onChange={(event) =>
-                        setForm({ ...form, dry_run_timebox_s: event.target.value })
-                      }
-                    />
-                    <span className="unit">s</span>
-                  </span>
+              <h2>Piloter</h2>
+              {running ? (
+                <div className="pilot-locked dim">
+                  {active
+                    ? 'Run en cours — contrôles verrouillés (Arrêter pour débloquer).'
+                    : 'Démarrage en cours — contrôles verrouillés.'}
                 </div>
               ) : null}
-            </div>
-            <div className="form-actions">
-              <button
-                className="primary"
-                onClick={launch}
-                disabled={!form.test_id || running}
-              >
-                <Play size={14} aria-hidden="true" /> Lancer
-              </button>
-              <button className="danger" onClick={stopRun} disabled={!active}>
-                <Square size={14} aria-hidden="true" /> Arrêter
-              </button>
-            </div>
-            {launching ? (
-              <div className="launch-status dim" role="status">
-                <Activity size={12} aria-hidden="true" />
-                {launching.message || 'Lancement…'}
-                {launching.elapsed_s != null
-                  ? ` · ${formatLaunchElapsed(launching.elapsed_s)} s`
-                  : ''}
+              <div className="form-row">
+                <label htmlFor="test-select">test</label>
+                <Select
+                  id="test-select"
+                  value={form.test_id}
+                  disabled={running}
+                  onChange={(value) => setForm({ ...form, test_id: value })}
+                  options={scenarioOptions}
+                  ariaLabel="test"
+                  className="select-scenario"
+                />
               </div>
-            ) : null}
-          </section>
-
-          <ModelSettings
-            defaults={defaults}
-            locked={running}
-            onChanged={setDefaults}
-          />
-
-          <section className="selected-run">
-            <div className="section-head">
-              <h2>Run</h2>
-            </div>
-            {active ? (
-              <div className="pill">
-                <Activity size={12} aria-hidden="true" /> en cours {active.test_id}/
-                {active.run}
+              <div className="form-row">
+                <label htmlFor="wake-interval">réveil</label>
+                <span className="field">
+                  <input
+                    id="wake-interval"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    value={form.wake_interval_s}
+                    disabled={running}
+                    onChange={(event) =>
+                      setForm({ ...form, wake_interval_s: event.target.value })
+                    }
+                  />
+                  <span className="unit">s</span>
+                </span>
               </div>
-            ) : null}
-            {selected ? (
-              <div className="selected-run-info">
-                <div>
-                  <strong>{selected.test_id}</strong>{' '}
-                  <span className="dim">
-                    ·{' '}
-                    {selectedScenario
-                      ? shortName(selectedScenario.name)
-                      : selected.test_name
-                        ? shortName(selected.test_name)
-                        : ''}
-                  </span>
+              <div className="form-section">
+                <div className="form-row checkbox-row">
+                  <input
+                    id="dry-run"
+                    type="checkbox"
+                    checked={form.dry_run}
+                    disabled={running}
+                    onChange={(event) =>
+                      setForm({ ...form, dry_run: event.target.checked })
+                    }
+                  />
+                  <label htmlFor="dry-run">dry-run</label>
                 </div>
-                <div className="dim">
-                  {runDate(selected)}
-                  {selected.dry_run != null
-                    ? ` · ${selected.dry_run ? 'dry-run' : 'live'}`
+                {form.dry_run ? (
+                  <div className="form-row">
+                    <label htmlFor="dry-timebox">durée dry-run</label>
+                    <span className="field">
+                      <input
+                        id="dry-timebox"
+                        type="number"
+                        min="0.1"
+                        step="1"
+                        value={form.dry_run_timebox_s}
+                        disabled={running}
+                        onChange={(event) =>
+                          setForm({ ...form, dry_run_timebox_s: event.target.value })
+                        }
+                      />
+                      <span className="unit">s</span>
+                    </span>
+                  </div>
+                ) : null}
+              </div>
+              <div className="form-actions">
+                <button
+                  type="button"
+                  className="primary"
+                  onClick={launch}
+                  disabled={!form.test_id || running}
+                >
+                  <Play size={14} aria-hidden="true" /> Lancer
+                </button>
+                <button
+                  type="button"
+                  className="danger"
+                  onClick={stopRun}
+                  disabled={!active}
+                >
+                  <Square size={14} aria-hidden="true" /> Arrêter
+                </button>
+              </div>
+              {launching ? (
+                <div className="launch-status dim" role="status">
+                  <Activity size={12} aria-hidden="true" />
+                  {launching.message || 'Lancement…'}
+                  {launching.elapsed_s != null
+                    ? ` · ${formatLaunchElapsed(launching.elapsed_s)} s`
                     : ''}
                 </div>
-                <div className="dim selected-run-id">{selected.run}</div>
-                {selectedInference && selectedInference.principal !== '—' ? (
-                  <Tooltip content={selectedInference.principal}>
-                    <div className="dim selected-run-inference">
-                      réglages : {selectedInference.principal}
-                    </div>
-                  </Tooltip>
-                ) : null}
-                {selected.verdict ? (
-                  <span className={`tag ${selected.verdict}`}>
-                    {selected.verdict}
-                  </span>
-                ) : null}
+              ) : null}
+            </section>
+
+            <ModelSettings
+              defaults={defaults}
+              locked={running}
+              onChanged={setDefaults}
+            />
+
+            <section className="selected-run">
+              <div className="section-head">
+                <h2>Run</h2>
               </div>
-            ) : (
-              <div className="dim">Aucun run sélectionné.</div>
-            )}
-          </section>
+              {active ? (
+                <div className="pill">
+                  <Activity size={12} aria-hidden="true" /> en cours {active.test_id}/
+                  {active.run}
+                </div>
+              ) : null}
+              {selected ? (
+                <div className="selected-run-info">
+                  <div>
+                    <strong>{selected.test_id}</strong>{' '}
+                    <span className="dim">
+                      ·{' '}
+                      {selectedScenario
+                        ? shortName(selectedScenario.name)
+                        : selected.test_name
+                          ? shortName(selected.test_name)
+                          : ''}
+                    </span>
+                  </div>
+                  <div className="dim">
+                    {runDate(selected)}
+                    {selected.dry_run != null
+                      ? ` · ${selected.dry_run ? 'dry-run' : 'live'}`
+                      : ''}
+                  </div>
+                  <div className="dim selected-run-id">{selected.run}</div>
+                  {selectedInference && selectedInference.principal !== '—' ? (
+                    <Tooltip content={selectedInference.principal}>
+                      <div className="dim selected-run-inference">
+                        réglages : {selectedInference.principal}
+                      </div>
+                    </Tooltip>
+                  ) : null}
+                  {selected.verdict ? (
+                    <span className={`tag ${selected.verdict}`}>
+                      {selected.verdict}
+                    </span>
+                  ) : null}
+                </div>
+              ) : (
+                <div className="dim">Aucun run sélectionné.</div>
+              )}
+            </section>
           </div>
           <SidebarBottomBar
             historyActive={historyView}
@@ -585,6 +593,7 @@ export default function App() {
             {TABS.map(([id, label]) => (
               <button
                 key={id}
+                type="button"
                 className={tab === id ? 'on' : ''}
                 onClick={() => setTab(id)}
               >
@@ -600,13 +609,13 @@ export default function App() {
                     : 'Recharger le flux du run en cours (se rattacher au live)'
                 }
               >
-                <button onClick={startLive} disabled={live}>
+                <button type="button" onClick={startLive} disabled={live}>
                   <RefreshCw size={14} aria-hidden="true" /> Reload
                 </button>
               </Tooltip>
             ) : null}
             {launching || active || verdict || runStatus ? (
-              <div className="toolbar-lifecycle" aria-label="Cycle de vie du test">
+              <fieldset className="toolbar-lifecycle" aria-label="Cycle de vie du test">
                 {launching ? (
                   <span className="pill pill-launch" role="status">
                     <span className="spinner" aria-hidden="true" />
@@ -614,9 +623,7 @@ export default function App() {
                   </span>
                 ) : null}
                 {active ? (
-                  <Tooltip
-                    content={`Run actif : ${active.test_id}/${active.run}`}
-                  >
+                  <Tooltip content={`Run actif : ${active.test_id}/${active.run}`}>
                     <span className="pill pill-active">
                       <Activity size={12} aria-hidden="true" /> actif {active.run}
                     </span>
@@ -624,222 +631,226 @@ export default function App() {
                 ) : null}
                 {verdict ? <span className={`tag ${verdict}`}>{verdict}</span> : null}
                 {runStatus ? <span className="dim">{runStatus}</span> : null}
-              </div>
+              </fieldset>
             ) : null}
           </div>
 
           <div
             className={`tab-content ${
-              tab === 'scene'
-                ? 'scene-pane'
-                : tab === 'history'
-                  ? 'history-pane'
-                  : ''
+              tab === 'scene' ? 'scene-pane' : tab === 'history' ? 'history-pane' : ''
             }`}
           >
-          {tab === 'test' ? (
-            scenarioDetail ? (
-              <ScenarioDetail scenario={scenarioDetail} runMeta={replayMeta} />
-            ) : scenarioLoading ? (
-              <div className="empty">Chargement de la fiche…</div>
-            ) : form.test_id ? (
-              <section className="scenario-detail">
-                <header className="scenario-head">
-                  <div>
-                    <h2>{detail?.meta?.name || 'Scénario introuvable'}</h2>
-                    <div className="dim">
-                      {form.test_id} · {detail?.meta?.started_at || ''}
+            {tab === 'test' ? (
+              scenarioDetail ? (
+                <ScenarioDetail scenario={scenarioDetail} runMeta={replayMeta} />
+              ) : scenarioLoading ? (
+                <div className="empty">Chargement de la fiche…</div>
+              ) : form.test_id ? (
+                <section className="scenario-detail">
+                  <header className="scenario-head">
+                    <div>
+                      <h2>{detail?.meta?.name || 'Scénario introuvable'}</h2>
+                      <div className="dim">
+                        {form.test_id} · {detail?.meta?.started_at || ''}
+                      </div>
                     </div>
-                  </div>
-                  <span className="tag interrupted">définition introuvable</span>
-                </header>
-                <article className="card">
-                  <h3>Fiche du run</h3>
-                  <p className="dim">
-                    La définition TOML de ce test n'est plus disponible. Voici les
-                    métadonnées du run{scenarioMissing ? ' (scénario introuvable)' : ''}.
-                  </p>
-                  <div className="kv">
-                    <span className="dim">test</span>
-                    <span>{form.test_id}</span>
-                  </div>
-                  <div className="kv">
-                    <span className="dim">nom au moment du run</span>
-                    <span>{detail?.meta?.name || '—'}</span>
-                  </div>
-                  <div className="kv">
-                    <span className="dim">démarré</span>
-                    <span>{detail?.meta?.started_at || '—'}</span>
-                  </div>
-                  <div className="kv">
-                    <span className="dim">mode</span>
-                    <span>{detail?.meta?.dry_run ? 'dry-run' : 'live'}</span>
-                  </div>
-                  <div className="kv">
-                    <span className="dim">agents</span>
-                    <span>{(detail?.meta?.agents || []).join(', ') || '—'}</span>
-                  </div>
-                  <div className="kv">
-                    <span className="dim">inférence (run)</span>
-                    <span>
-                      {inferenceEntries.length > 0
-                        ? inferenceEntries
-                            .map(([handle, inf]) => `${handle}: ${inferenceLabel(inf)}`)
-                            .join(' · ')
-                        : detail?.meta?.model || '—'}
-                    </span>
-                  </div>
-                  <div className="kv">
-                    <span className="dim">exécution</span>
-                    <span>{detail?.meta?.execution_mode || '—'}</span>
-                  </div>
-                  <div className="kv">
-                    <span className="dim">bornes</span>
-                    <span>
-                      {detail?.meta?.bounds
-                        ? `timebox ${detail.meta.bounds.timebox_s ?? '—'} s · tokens ${detail.meta.bounds.max_total_tokens ?? '—'}`
-                        : '—'}
-                    </span>
-                  </div>
-                  <div className="kv">
-                    <span className="dim">max tokens / tour</span>
-                    <span>{detail?.meta?.max_tokens_per_turn ?? '—'}</span>
-                  </div>
-                  <div className="kv">
-                    <span className="dim">timeout requête</span>
-                    <span>
-                      {detail?.meta?.request_timeout_s != null
-                        ? `${detail.meta.request_timeout_s} s`
-                        : '—'}
-                    </span>
-                  </div>
-                </article>
-              </section>
-            ) : (
-              <div className="empty">Sélectionne un scénario dans « Piloter ».</div>
-            )
-          ) : null}
+                    <span className="tag interrupted">définition introuvable</span>
+                  </header>
+                  <article className="card">
+                    <h3>Fiche du run</h3>
+                    <p className="dim">
+                      La définition TOML de ce test n'est plus disponible. Voici les
+                      métadonnées du run
+                      {scenarioMissing ? ' (scénario introuvable)' : ''}.
+                    </p>
+                    <div className="kv">
+                      <span className="dim">test</span>
+                      <span>{form.test_id}</span>
+                    </div>
+                    <div className="kv">
+                      <span className="dim">nom au moment du run</span>
+                      <span>{detail?.meta?.name || '—'}</span>
+                    </div>
+                    <div className="kv">
+                      <span className="dim">démarré</span>
+                      <span>{detail?.meta?.started_at || '—'}</span>
+                    </div>
+                    <div className="kv">
+                      <span className="dim">mode</span>
+                      <span>{detail?.meta?.dry_run ? 'dry-run' : 'live'}</span>
+                    </div>
+                    <div className="kv">
+                      <span className="dim">agents</span>
+                      <span>{(detail?.meta?.agents || []).join(', ') || '—'}</span>
+                    </div>
+                    <div className="kv">
+                      <span className="dim">inférence (run)</span>
+                      <span>
+                        {inferenceEntries.length > 0
+                          ? inferenceEntries
+                              .map(
+                                ([handle, inf]) => `${handle}: ${inferenceLabel(inf)}`,
+                              )
+                              .join(' · ')
+                          : detail?.meta?.model || '—'}
+                      </span>
+                    </div>
+                    <div className="kv">
+                      <span className="dim">exécution</span>
+                      <span>{detail?.meta?.execution_mode || '—'}</span>
+                    </div>
+                    <div className="kv">
+                      <span className="dim">bornes</span>
+                      <span>
+                        {detail?.meta?.bounds
+                          ? `timebox ${detail.meta.bounds.timebox_s ?? '—'} s · tokens ${detail.meta.bounds.max_total_tokens ?? '—'}`
+                          : '—'}
+                      </span>
+                    </div>
+                    <div className="kv">
+                      <span className="dim">max tokens / tour</span>
+                      <span>{detail?.meta?.max_tokens_per_turn ?? '—'}</span>
+                    </div>
+                    <div className="kv">
+                      <span className="dim">timeout requête</span>
+                      <span>
+                        {detail?.meta?.request_timeout_s != null
+                          ? `${detail.meta.request_timeout_s} s`
+                          : '—'}
+                      </span>
+                    </div>
+                  </article>
+                </section>
+              ) : (
+                <div className="empty">Sélectionne un scénario dans « Piloter ».</div>
+              )
+            ) : null}
 
-          {tab === 'history' ? (
-            <RunHistory
-              runs={runs}
-              scenarios={scenarios}
-              selected={selected}
-              active={active}
-              onOpen={(run) => selectRun(run)}
-              onLive={(run) => selectRun(run, true)}
-              onStop={stopRun}
-              onRefresh={refresh}
-            />
-          ) : null}
-
-          {launching && tab !== 'test' && tab !== 'history' ? (
-            <LaunchingPanel launching={launching} />
-          ) : null}
-
-          {!view && !launching && tab !== 'test' && tab !== 'history' ? (
-            <div className="empty">Choisis un run à gauche (ou lance-en un ci-dessus).</div>
-          ) : null}
-
-          {view && !launching && tab === 'console' ? (
-            <>
-              <ConsoleRecap
-                meta={detail?.meta}
-                report={detail?.report}
-                scenario={scenarioDetail}
-                view={view}
-                events={events}
-                active={runActive}
+            {tab === 'history' ? (
+              <RunHistory
+                runs={runs}
+                scenarios={scenarios}
+                selected={selected}
+                active={active}
+                onOpen={(run) => selectRun(run)}
+                onLive={(run) => selectRun(run, true)}
+                onStop={stopRun}
+                onRefresh={refresh}
               />
-              <div className="agents">
-                {agents.map(([handle, agent]) => (
-                  <AgentPanel
-                    key={handle}
-                    agent={agent}
-                    live={runActive}
-                    now={now}
+            ) : null}
+
+            {launching && tab !== 'test' && tab !== 'history' ? (
+              <LaunchingPanel launching={launching} />
+            ) : null}
+
+            {!view && !launching && tab !== 'test' && tab !== 'history' ? (
+              <div className="empty">
+                Choisis un run à gauche (ou lance-en un ci-dessus).
+              </div>
+            ) : null}
+
+            {view && !launching && tab === 'console' ? (
+              <>
+                <ConsoleRecap
+                  meta={detail?.meta}
+                  report={detail?.report}
+                  scenario={scenarioDetail}
+                  view={view}
+                  events={events}
+                  active={runActive}
+                />
+                <div className="agents">
+                  {agents.map(([handle, agent]) => (
+                    <AgentPanel
+                      key={handle}
+                      agent={agent}
+                      live={runActive}
+                      now={now}
+                      testId={selected?.test_id || detail?.meta?.test_id || ''}
+                      runName={selected?.run || ''}
+                      historyRefreshKey={agentEventCounts[handle] || 0}
+                      historyRefreshKeys={agentEventCounts}
+                      agents={agentSwitcherList}
+                    />
+                  ))}
+                </div>
+                <RunSummaryCard
+                  meta={detail?.meta}
+                  report={detail?.report}
+                  events={events}
+                  active={runActive}
+                />
+              </>
+            ) : null}
+
+            {view && !launching && tab === 'scene' ? (
+              <>
+                <RunStatusStrip
+                  meta={detail?.meta}
+                  report={detail?.report}
+                  events={events}
+                  active={runActive}
+                />
+                <div className="scene-body">
+                  <Scene2D
+                    view={view}
+                    forum={forum}
+                    active={runActive}
                     testId={selected?.test_id || detail?.meta?.test_id || ''}
                     runName={selected?.run || ''}
-                    historyRefreshKey={agentEventCounts[handle] || 0}
                     historyRefreshKeys={agentEventCounts}
                     agents={agentSwitcherList}
                   />
+                </div>
+              </>
+            ) : null}
+
+            {view && !launching && tab === 'timeline' ? (
+              <>
+                <RunStatusStrip
+                  meta={detail?.meta}
+                  report={detail?.report}
+                  events={events}
+                  active={runActive}
+                />
+                <div className="timeline">
+                  {events.slice(-400).map((event, index) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: journal d'événements append-only (ordre stable)
+                    <div key={index} className="event">
+                      <span className="dim">
+                        {(event.ts || '').replace('T', ' ').slice(0, 19)}
+                      </span>
+                      <span className="name">
+                        {event.agent ? `${event.agent} · ` : ''}
+                        {event.event}
+                      </span>
+                      <span>
+                        {short(
+                          event.stopped_reason ||
+                            event.name ||
+                            event.cause ||
+                            event.content ||
+                            event.author ||
+                            '',
+                          140,
+                        )}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : null}
+
+            {view && !launching && tab === 'forum' ? (
+              <div className="forum">
+                {forum.map((message) => (
+                  <div key={message.seq} className="message">
+                    <span className="dim">[{message.seq}]</span>{' '}
+                    <strong>{message.author}</strong> {message.content}
+                  </div>
                 ))}
               </div>
-              <RunSummaryCard
-                meta={detail?.meta}
-                report={detail?.report}
-                events={events}
-                active={runActive}
-              />
-            </>
-          ) : null}
-
-          {view && !launching && tab === 'scene' ? (
-            <>
-              <RunStatusStrip
-                meta={detail?.meta}
-                report={detail?.report}
-                events={events}
-                active={runActive}
-              />
-              <div className="scene-body">
-                <Scene2D
-                  view={view}
-                  forum={forum}
-                  active={runActive}
-                  testId={selected?.test_id || detail?.meta?.test_id || ''}
-                  runName={selected?.run || ''}
-                  historyRefreshKeys={agentEventCounts}
-                  agents={agentSwitcherList}
-                />
-              </div>
-            </>
-          ) : null}
-
-          {view && !launching && tab === 'timeline' ? (
-            <>
-              <RunStatusStrip
-                meta={detail?.meta}
-                report={detail?.report}
-                events={events}
-                active={runActive}
-              />
-              <div className="timeline">
-              {events.slice(-400).map((event, index) => (
-                <div key={index} className="event">
-                  <span className="dim">{(event.ts || '').replace('T', ' ').slice(0, 19)}</span>
-                  <span className="name">
-                    {event.agent ? `${event.agent} · ` : ''}
-                    {event.event}
-                  </span>
-                  <span>
-                    {short(
-                      event.stopped_reason ||
-                        event.name ||
-                        event.cause ||
-                        event.content ||
-                        event.author ||
-                        '',
-                      140,
-                    )}
-                  </span>
-                </div>
-              ))}
-              </div>
-            </>
-          ) : null}
-
-          {view && !launching && tab === 'forum' ? (
-            <div className="forum">
-              {forum.map((message) => (
-                <div key={message.seq} className="message">
-                  <span className="dim">[{message.seq}]</span>{' '}
-                  <strong>{message.author}</strong> {message.content}
-                </div>
-              ))}
-            </div>
-          ) : null}
+            ) : null}
           </div>
         </main>
       </div>

@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
 import {
   Brain,
   Check,
@@ -9,6 +8,7 @@ import {
   Thermometer,
   Wrench,
 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { getJson, postJson } from '../api.js';
 import Tooltip from './Tooltip.jsx';
 
@@ -163,6 +163,7 @@ export default function ProviderMenu({ defaults, locked = false, onChanged }) {
     <div className="provider-menu" ref={rootRef}>
       <span
         className="pill pill-default"
+        role="status"
         aria-label={`Serveur ${current.default_provider}, modèle ${
           current.default_model || 'chargé par le serveur'
         }`}
@@ -174,11 +175,10 @@ export default function ProviderMenu({ defaults, locked = false, onChanged }) {
             }
           >
             <span
+              role="img"
               className={`server-dot ${current.server_state}`}
               aria-label={
-                current.server_state === 'ready'
-                  ? 'Serveur prêt'
-                  : 'Serveur arrêté'
+                current.server_state === 'ready' ? 'Serveur prêt' : 'Serveur arrêté'
               }
             />
           </Tooltip>
@@ -289,7 +289,11 @@ export default function ProviderMenu({ defaults, locked = false, onChanged }) {
                           {CAP_ICONS.filter(([key]) => caps[key]).map(
                             ([key, Icon, label]) => (
                               <Tooltip key={key} content={label}>
-                                <span className="cap-icon" aria-label={label}>
+                                <span
+                                  className="cap-icon"
+                                  role="img"
+                                  aria-label={label}
+                                >
                                   <Icon size={12} aria-hidden="true" />
                                 </span>
                               </Tooltip>
@@ -333,9 +337,7 @@ export default function ProviderMenu({ defaults, locked = false, onChanged }) {
                 type="button"
                 className="danger"
                 disabled={submitting}
-                onClick={() =>
-                  chooseModel(confirm.model, true, confirm.provider)
-                }
+                onClick={() => chooseModel(confirm.model, true, confirm.provider)}
               >
                 Fermer et utiliser
               </button>

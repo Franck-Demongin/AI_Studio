@@ -56,16 +56,6 @@ implémentée telle quelle. Noter la suite suggérée au corps de l'entrée.
 
 ## Entrées
 
-### Lint/format JS de la Console (ESLint/Prettier ou Biome) — process — 2026-12-25
-
-Le gate frontend (`check.sh`) ne fait que build Vite + Vitest : aucun lint ni
-formatter JS (`ruff` est Python-only et ignore `.jsx`). Proposé à la suite d'une
-question demandeur lors de PRD-004 ; **outil choisi par le demandeur
-(2026-12-25) : Biome** (lint + format) ; ajout en devDependencies du paquet Vite,
-branchement au gate et correction de l'existant. Valeur : cohérence des 33
-remplacements UI, hooks React, imports morts. **Suite suggérée** : PRD `process`
-court (ou ticket transverse dédié), hors PRD-004.
-
 ### UI Web de KatIA (étage 2) — feat — 2026-12-13
 
 Interface web du chatbot KatIA (étage 2 du périmètre produit). Réutilisera les

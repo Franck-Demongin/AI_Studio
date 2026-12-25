@@ -112,10 +112,7 @@ export default function Tooltip({
     // Survol : bord gauche de l'infobulle relatif au curseur (+ petit gap à
     // droite du pointeur). Focus clavier : ancrage au bord gauche du trigger.
     // Clamp viewport pour conserver la marge droite si la place manque.
-    let left =
-      anchorRef.current != null
-        ? anchorRef.current + gap
-        : triggerRect.left;
+    let left = anchorRef.current != null ? anchorRef.current + gap : triggerRect.left;
     left = Math.max(margin, Math.min(left, vw - tipRect.width - margin));
     top = Math.max(margin, Math.min(top, vh - tipRect.height - margin));
     setPos((previous) => {
@@ -126,6 +123,7 @@ export default function Tooltip({
     });
   }, [gap, margin]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: content déclenche un recalcul de position si la largeur change
   useLayoutEffect(() => {
     if (!open) return undefined;
     computePosition();
@@ -194,6 +192,7 @@ export default function Tooltip({
             >
               {typeof content === 'string'
                 ? content.split('\n').map((line, index) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: lignes ordonnées avec doublons possibles
                     <span key={index} className="tooltip-line">
                       {line || '\u00a0'}
                     </span>

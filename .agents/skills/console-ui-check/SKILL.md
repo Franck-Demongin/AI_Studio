@@ -135,6 +135,12 @@ bac à sable ; scénarios du paquet ; aucune écriture dans
   run du test ciblé (`UI_CHECK_TEST_ID`, défaut `TEST-015`) puis capture les
   onglets Console et Scène (vue navigateur, données réelles via `--real-config`).
 
+**Qualité des scripts JS** : `probe.cjs` et `recipes/*.cjs` sont couverts par
+**Biome** (config racine `biome.json`, PRD-005). Depuis
+`src/ai_studio/thering/console/web` : `npm run lint` (vérification, utilisée
+aussi par le gate `check.sh`) et `npm run lint:fix` avant commit. Ne pas
+désactiver une règle sans commentaire de justification.
+
 ## Ajouter une recette
 
 Créer `scripts/recipes/<nom>.cjs` exportant une fonction asynchrone :
@@ -170,6 +176,10 @@ module.exports = async ({ page, width, height, baseUrl, outputDir }) => ({
   le layout CSS / les largeurs de référence.
 
 Le probe ajoute automatiquement le check `no_console_errors` et les captures.
+
+Le fichier de recette est du JS/CJS soumis à Biome (`npm run lint` depuis
+`console/web`, `npm run lint:fix` pour formater) : garder le style du modèle
+ci-dessus (quotes simples, point-virgules, virgules finales, 2 espaces).
 
 ## Recettes
 

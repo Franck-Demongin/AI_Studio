@@ -53,9 +53,7 @@ describe('AgentPanel', () => {
       />,
     );
     expect(
-      screen.getByText(
-        /polystrata\/modele-supprime \(demandé alias\) · thinking high/,
-      ),
+      screen.getByText(/polystrata\/modele-supprime \(demandé alias\) · thinking high/),
     ).toBeTruthy();
   });
 
@@ -136,9 +134,7 @@ describe('AgentPanel', () => {
     // L'opérateur remonte lire : la suite ne le ramène pas de force en bas.
     thought.scrollTop = 10;
     fireEvent.scroll(thought);
-    rerender(
-      <AgentPanel agent={{ ...base, thought: 'ligne 1\nligne 2\nligne 3' }} />,
-    );
+    rerender(<AgentPanel agent={{ ...base, thought: 'ligne 1\nligne 2\nligne 3' }} />);
     expect(thought.scrollTop).toBe(10);
   });
 
@@ -162,7 +158,6 @@ describe('AgentPanel', () => {
   });
 });
 
-
 describe('AgentPanel — historique agent (PRD-029/T02)', () => {
   it('ouvre la modal historique depuis la loupe', async () => {
     vi.stubGlobal(
@@ -177,9 +172,7 @@ describe('AgentPanel — historique agent (PRD-029/T02)', () => {
                 activation_id: 'worker#1',
                 kind: 'init',
                 wake: 0,
-                entries: [
-                  { kind: 'brief', turn: 1, content: 'Brief de départ' },
-                ],
+                entries: [{ kind: 'brief', turn: 1, content: 'Brief de départ' }],
               },
             ],
           }),
@@ -211,12 +204,11 @@ describe('AgentPanel — historique agent (PRD-029/T02)', () => {
         agent={{ handle: 'worker', state: 'active', occupancy: 0, feed: [] }}
       />,
     );
-    expect(
-      screen.getByRole('button', { name: 'Historique de worker' }).disabled,
-    ).toBe(true);
+    expect(screen.getByRole('button', { name: 'Historique de worker' }).disabled).toBe(
+      true,
+    );
   });
 });
-
 
 describe('AgentPanel — transitions CoT/réponse (PRD-029/T03)', () => {
   const base = { handle: 'worker', state: 'active', occupancy: 0, feed: [] };
@@ -281,14 +273,10 @@ describe('AgentPanel — transitions CoT/réponse (PRD-029/T03)', () => {
     }));
     try {
       const { container, rerender } = render(
-        <AgentPanel
-          agent={{ ...base, thought: 'avant', content: 'avant réponse' }}
-        />,
+        <AgentPanel agent={{ ...base, thought: 'avant', content: 'avant réponse' }} />,
       );
       rerender(
-        <AgentPanel
-          agent={{ ...base, thought: 'après', content: 'après réponse' }}
-        />,
+        <AgentPanel agent={{ ...base, thought: 'après', content: 'après réponse' }} />,
       );
       expect(container.querySelector('.message-leaving')).toBeNull();
       expect(container.querySelector('.message-entering')).toBeNull();

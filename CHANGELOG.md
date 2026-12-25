@@ -8,6 +8,14 @@ versionnage : [SemVer](https://semver.org/lang/fr/).
 
 ### Ajouté
 
+- **Outillage — lint/format JS Console et skills (PRD-005, T01–T03)** :
+  `@biomejs/biome` 2.6.12 en devDependency de la Console, `biome.json` racine
+  couvrant `console/web/src/**/*.{js,jsx}`, `vite.config.js` et
+  `.agents/skills/**/*.{js,cjs}` (formatter 2 espaces/88/quotes simples JS,
+  `preset: recommended` + hooks React, git ignore) ; scripts npm `lint` /
+  `lint:fix` ; rattrapage complet des sources JS/JSX et des scripts `.cjs` du
+  skill `console-ui-check` (42 fichiers, 0 diagnostic) ; `SKILL.md` amendé ;
+  `npm run lint` branché au gate `check.sh` avant build/Vitest.
 - **Console — infobulles unifiées (PRD-004, T01–T03)** : composant `Tooltip`
   dédié (portail `document.body`, `position: fixed`, clamp viewport + bascule
   au-dessus, survol souris et focus clavier, Échap, `role="tooltip"` +
