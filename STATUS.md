@@ -34,7 +34,9 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
   sous Lancer, désactivé sans test, ouvre la fiche Test sans `POST /api/runs`)
   ; **T04 en cours** (vérifications visuelles/gate verts : recette ponctuelle
   accueil 27 checks PASS 1440/1024/900, `smoke` 21, `history` 28,
-  `provider-menu` 49, 121 Vitest, 914 pytest / 1 skipped) — **validation IRL
+  `provider-menu` 49, 121 Vitest, 914 pytest / 1 skipped) ; **correction IRL
+  header** (badge provider/modèle aligné en haut à droite, sélecteur intégré
+  dans le badge, recette ponctuelle 9 checks PASS) — **validation IRL
   demandeur attendue**, aucun merge.
 - **PRD-007 — Sidebar repliable de la Console TheRing**
   (`docs/prds/thering/PRD-007-sidebar-repliable/`, nature `feat`, branche

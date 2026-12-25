@@ -17,7 +17,8 @@ versionnage : [SemVer](https://semver.org/lang/fr/).
   run actif au chargement → retour direct sur Console avec sélection et live
   rattaché ; clic sur Test sans test sélectionné → retour au Hero ; header
   unique `TheRing` + sous-titre contextuel (fallback `Console`) sur toutes les
-  pages.
+  pages ; badge provider/modèle aligné en haut à droite du header avec le
+  sélecteur de modèle (chevron) intégré dans le badge.
 - **Console — sidebar repliable (PRD-007, T01–T04)** : sidebar escamotable
   (300 px ↔ rail 52 px) animée en ease-out (désactivée en
   `prefers-reduced-motion`), poussant le contenu ; état persisté dans

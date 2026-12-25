@@ -49,5 +49,14 @@ constatés en vérification.
   `/tmp/console-ui-prd008-accueil/accueil-{1440,1024,900}-*.png`) ; recettes
   `smoke` 21 checks, `history` 28 checks, `provider-menu` 49 checks PASS ;
   `./check.sh` vert (121 Vitest, 914 pytest / 1 skipped).
+- **Correction IRL header (2026-12-25)** : badge provider/modèle aligné en
+  haut à droite (`head-right` `align-self: flex-start`) et sélecteur de modèle
+  intégré dans le badge (bouton-pilule unique `.provider-menu-toggle`
+  contenant `.pill-default` + chevron, plus de bouton séparé) ; recette
+  ponctuelle `header-badge` (supprimée) **9 checks PASS** en 1440/1024/900
+  (haut=14 = padding header, droite=1422/1006/882, 1 seul bouton, pastille
+  sans bordure interne, chevron dans la pilule ; captures
+  `/tmp/console-ui-prd008-header/header-badge-*.png`) ; `provider-menu`
+  re-PASS (49 checks) ; `./check.sh` vert.
 - **Validation IRL** : en attente du retour du demandeur ; merge vers `main`
   après accord explicite (C-003).

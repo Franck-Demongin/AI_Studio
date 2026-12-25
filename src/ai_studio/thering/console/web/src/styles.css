@@ -31,7 +31,7 @@ header {
 }
 header h1 { margin: 0; font-size: 16px; }
 .dim { color: var(--muted); }
-.head-right { display: flex; gap: 12px; align-items: center; }
+.head-right { display: flex; gap: 12px; align-items: center; justify-content: flex-end; align-self: flex-start; }
 .tag { font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; }
 .tag.pass { color: #86efac; border-color: #166534; }
 .tag.fail, .tag.abort, .tag.invalid { color: #fca5a5; border-color: #7f1d1d; }
@@ -870,17 +870,26 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 .scene-body { flex: 1; min-height: 0; overflow: auto; }
 
 /* PRD-026/T03 — menu providers/modèles du header (deux colonnes). */
-.provider-menu { position: relative; display: inline-flex; align-items: center; gap: 4px; }
+.provider-menu { position: relative; display: inline-flex; align-items: center; }
 .provider-menu-toggle {
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 2px 4px; border-radius: 999px; background: transparent;
-  border: 1px solid var(--line); color: var(--muted);
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 999px; background: transparent;
+  border: 1px solid #166534; color: #86efac; font-size: 12px;
 }
+.provider-menu-toggle .pill {
+  padding: 0; border: 0; border-radius: 0; background: transparent;
+  color: inherit; font-size: inherit;
+}
+.provider-menu-chevron { flex: none; color: var(--muted); }
 .provider-menu-toggle:hover:not(:disabled),
 .provider-menu-toggle[aria-expanded='true'] {
-  border-color: var(--line);
+  border-color: #166534;
   background: rgba(148, 163, 184, .12);
-  color: var(--text);
+  color: #86efac;
+}
+.provider-menu-toggle:hover:not(:disabled) .provider-menu-chevron,
+.provider-menu-toggle[aria-expanded='true'] .provider-menu-chevron {
+  color: var(--accent);
 }
 .provider-popup {
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 20;

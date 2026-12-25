@@ -77,6 +77,11 @@ describe('ProviderMenu', () => {
       <ProviderMenu defaults={defaults} onChanged={onChanged} />,
     );
     expect(container.querySelectorAll('.pill-default svg')).toHaveLength(2);
+    // Sélecteur intégré à la badge : un seul bouton contient la pastille et le chevron.
+    const toggle = container.querySelector('.provider-menu-toggle');
+    expect(container.querySelectorAll('.provider-menu > button')).toHaveLength(1);
+    expect(toggle.querySelector('.pill-default')).toBeTruthy();
+    expect(toggle.querySelector('.provider-menu-chevron')).toBeTruthy();
     fireEvent.click(
       screen.getByRole('button', { name: /Changer le serveur et le modèle/ }),
     );

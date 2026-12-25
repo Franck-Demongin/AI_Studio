@@ -72,7 +72,10 @@ directement l'onglet Console sur ce run ; le header affiche toujours `TheRing`
    test ; Console/Scène/Timeline/Forum : sous-titre du run + id run ;
    Historique : nombre de runs), avec fallback `Console` quand il est vide
    (Hero sans test sélectionné, vue sans run). Plus aucun titre de page
-   (`Historique des runs`, nom du scénario, titre du run) en `<h1>`.
+   (`Historique des runs`, nom du scénario, titre du run) en `<h1>`. Le badge
+   provider/modèle est aligné en haut à droite du header et intègre le
+   sélecteur de modèle dans son propre bouton-pilule (chevron intégré, plus de
+   bouton séparé à côté).
 
 ### Exclus (hors périmètre)
 
@@ -123,6 +126,9 @@ directement l'onglet Console sur ce run ; le header affiche toujours `TheRing`
    L'Historique depuis l'accueil quitte l'accueil et affiche la toolbar.
 4. **Header** — *tranché* : le header affiche toujours `TheRing` comme titre
    sur toutes les pages, avec le sous-titre contextuel (fallback `Console`).
+   *Correction IRL (2026-12-25)* : badge provider/modèle aligné en haut à
+   droite du header, sélecteur de modèle (chevron) intégré dans le badge
+   (bouton-pilule unique).
 5. **Transition après clic sur Lancer** — *tranché* : l'accueil disparaît
    immédiatement, `LaunchingPanel` s'affiche dans l'onglet Test avec la toolbar
    (onglets + spinner `Lancer`), puis le run créé ouvre l'onglet Console comme
