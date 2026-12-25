@@ -228,10 +228,14 @@ describe('App', () => {
     );
     // Le cycle de vie du test (actif) vit dans la barre d'outils, pas dans le header
     // (réservé au serveur par défaut).
-    expect(container.querySelector('.toolbar-lifecycle .pill-active')).toBeTruthy();
+    expect(container.querySelector('.toolbar .run-switch')?.textContent).toContain(
+      'Arrêter',
+    );
     expect(container.querySelector('.head-right .pill-active')).toBeNull();
     expect(screen.getByRole('button', { name: 'Reload' }).disabled).toBe(false);
-    expect(screen.getByRole('button', { name: /Lancer/ }).disabled).toBe(true);
+    expect(screen.getAllByRole('button', { name: /Arrêter/ }).length).toBeGreaterThan(
+      0,
+    );
     // Les contrôles de Piloter sont verrouillés pendant le run.
     expect(screen.getByRole('combobox').disabled).toBe(true);
     expect(screen.getByLabelText('réveil').disabled).toBe(true);
@@ -249,18 +253,20 @@ describe('App', () => {
       { timeout: 3000 },
     );
     expect(screen.getAllByText('pass').length).toBeGreaterThan(0);
-    // Verdict et cause d'arrêt suivent le cycle de vie du run dans la barre d'outils.
-    expect(container.querySelector('.toolbar-lifecycle .tag.pass')).toBeTruthy();
-    expect(container.querySelector('.toolbar-lifecycle')?.textContent).toContain(
-      'all_dead',
-    );
+    // Verdict et cause d'arrêt sont repris dans la ligne d'infos du run.
+    expect(container.querySelector('.run-info-bar .tag.pass')).toBeTruthy();
+    expect(container.querySelector('.run-info-bar')?.textContent).toContain('all_dead');
     expect(container.querySelector('.head-right .tag')).toBeNull();
     expect(container.querySelector('.head-right .pill-active')).toBeNull();
     // Run archivé : plus de bouton Replay (élagué), Ouvrir reste le replay.
     expect(screen.queryByRole('button', { name: 'Replay' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Reload' })).toBeNull();
-    expect(screen.getByRole('button', { name: /Lancer/ }).disabled).toBe(false);
-    expect(screen.getByRole('button', { name: /Arrêter/ }).disabled).toBe(true);
+    expect(screen.getAllByRole('button', { name: /Lancer/ }).at(-1).disabled).toBe(
+      false,
+    );
+    expect(screen.getAllByRole('button', { name: /Arrêter/ }).at(-1).disabled).toBe(
+      true,
+    );
     expect(screen.getByRole('combobox').disabled).toBe(false);
     expect(screen.getByLabelText('réveil').disabled).toBe(false);
     expect(screen.getByLabelText('dry-run').disabled).toBe(false);
@@ -417,7 +423,7 @@ describe('App', () => {
     await waitFor(() =>
       expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),
     );
-    fireEvent.click(screen.getByRole('button', { name: /Lancer/ }));
+    fireEvent.click(screen.getAllByRole('button', { name: /Lancer/ }).at(-1));
     await waitFor(() => {
       const pill = container.querySelector('.pill-default');
       expect(pill?.textContent).toContain('qwen4-35b-a3b-ud-iq4_xs');
@@ -494,10 +500,10 @@ describe('App', () => {
     await waitFor(() =>
       expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),
     );
-    fireEvent.click(screen.getByRole('button', { name: /Lancer/ }));
-    // Le démarrage du run/serveur est un cycle de vie du test : barre d'outils.
+    fireEvent.click(screen.getAllByRole('button', { name: /Lancer/ }).at(-1));
+    // Le démarrage du run/serveur est signalé sur le switch de la barre d'outils.
     await waitFor(() =>
-      expect(container.querySelector('.toolbar-lifecycle .pill-launch')).toBeTruthy(),
+      expect(container.querySelector('.toolbar .run-switch .spinner')).toBeTruthy(),
     );
     expect(container.querySelector('.head-right .pill-launch')).toBeNull();
     for (const tabName of ['Console', 'Scène', 'Timeline', 'Forum']) {
@@ -558,7 +564,7 @@ describe('App', () => {
     await waitFor(() =>
       expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),
     );
-    fireEvent.click(screen.getByRole('button', { name: /Lancer/ }));
+    fireEvent.click(screen.getAllByRole('button', { name: /Lancer/ }).at(-1));
     await waitFor(() =>
       expect(
         screen.getByText(/Vérification \/ démarrage du serveur « polystrata »/),
@@ -566,13 +572,17 @@ describe('App', () => {
     );
     expect(screen.getAllByText(/· 12\.3 s/).length).toBeGreaterThan(0);
     // Le formulaire est verrouillé pendant le démarrage.
-    expect(screen.getByRole('button', { name: /Lancer/ }).disabled).toBe(true);
+    expect(screen.getAllByRole('button', { name: /Lancer/ }).at(-1).disabled).toBe(
+      true,
+    );
     expect(screen.getByText(/Démarrage en cours/)).toBeTruthy();
     resolveLaunch(respond({ test_id: 'TEST-001', run: null, pid: 1 }));
     await waitFor(() =>
       expect(screen.queryByText(/Vérification \/ démarrage/)).toBeNull(),
     );
-    expect(screen.getByRole('button', { name: /Lancer/ }).disabled).toBe(false);
+    expect(screen.getAllByRole('button', { name: /Lancer/ }).at(-1).disabled).toBe(
+      false,
+    );
   });
 
   it('force une décimale au chrono de lancement (6 → « 6.0 s », pas de flicker de largeur)', async () => {
@@ -618,7 +628,7 @@ describe('App', () => {
     await waitFor(() =>
       expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),
     );
-    fireEvent.click(screen.getByRole('button', { name: /Lancer/ }));
+    fireEvent.click(screen.getAllByRole('button', { name: /Lancer/ }).at(-1));
     await waitFor(() =>
       expect(screen.getAllByText(/· 6\.0 s/).length).toBeGreaterThan(0),
     );
@@ -660,7 +670,7 @@ describe('App', () => {
     await waitFor(() =>
       expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),
     );
-    fireEvent.click(screen.getByRole('button', { name: /Lancer/ }));
+    fireEvent.click(screen.getAllByRole('button', { name: /Lancer/ }).at(-1));
     await waitFor(() =>
       expect(screen.getByText(/502 .*provider 'polystrata' indisponible/)).toBeTruthy(),
     );

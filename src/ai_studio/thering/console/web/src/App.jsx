@@ -383,8 +383,6 @@ export default function App() {
           : detail?.meta || selected,
       )
     : null;
-  const verdict = detail?.report?.verification?.verdict;
-  const runStatus = detail?.report?.lifecycle?.stopped_reason;
   const runActive = Boolean(
     active &&
       selected &&
@@ -613,24 +611,26 @@ export default function App() {
                 </button>
               </Tooltip>
             ) : null}
-            {launching || active || verdict || runStatus ? (
-              <fieldset className="toolbar-lifecycle" aria-label="Cycle de vie du test">
-                {launching ? (
-                  <span className="pill pill-launch" role="status">
+            {!historyView ? (
+              active ? (
+                <button type="button" className="run-switch danger" onClick={stopRun}>
+                  <Square size={14} aria-hidden="true" /> Arrêter
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="run-switch primary"
+                  onClick={launch}
+                  disabled={!form.test_id || running}
+                >
+                  {launching ? (
                     <span className="spinner" aria-hidden="true" />
-                    démarrage · {formatLaunchElapsed(launching.elapsed_s)} s
-                  </span>
-                ) : null}
-                {active ? (
-                  <Tooltip content={`Run actif : ${active.test_id}/${active.run}`}>
-                    <span className="pill pill-active">
-                      <Activity size={12} aria-hidden="true" /> actif {active.run}
-                    </span>
-                  </Tooltip>
-                ) : null}
-                {verdict ? <span className={`tag ${verdict}`}>{verdict}</span> : null}
-                {runStatus ? <span className="dim">{runStatus}</span> : null}
-              </fieldset>
+                  ) : (
+                    <Play size={14} aria-hidden="true" />
+                  )}{' '}
+                  Lancer
+                </button>
+              )
             ) : null}
           </div>
 

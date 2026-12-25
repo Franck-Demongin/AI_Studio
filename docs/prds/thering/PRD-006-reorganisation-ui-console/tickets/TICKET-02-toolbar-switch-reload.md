@@ -2,7 +2,7 @@
 
 - PRD : PRD-006-reorganisation-ui-console
 - App / périmètre : TheRing / Console
-- Statut : à faire
+- Statut : validé
 - Dépend de : —
 - Dernière maj : 2026-12-25
 
@@ -58,3 +58,14 @@ option « onglet de destination » (reportée au vivier).
   switch (pas dans la ligne d'infos).
 - PRD §5 point 2 : le lancement bascule toujours sur Console (via
   `selectRun`).
+- **Journal (2026-12-25)** : `App.jsx` — suppression de
+  `fieldset.toolbar-lifecycle` (pills/tags de cycle de vie) ; ajout d'un unique
+  `.run-switch` à droite des onglets (`Arrêter` si run actif, sinon `Lancer`
+  avec spinner pendant `launching`, désactivé sans test/run en cours ; masqué
+  en vue Historique) ; `Reload` (SSE) conservé à côté sur la même ligne ;
+  déclarations `verdict`/`runStatus` devenues inutiles retirées ; CSS
+  `.toolbar-lifecycle` remplacé par `.run-switch`. Tests `App.test.jsx` adaptés
+  (ciblage du switch de toolbar, lignes d'infos pour verdict/cause, spinner de
+  lancement). Note transitoire : la carte « Piloter » (sidebar) portait encore
+  son bouton `Lancer` jusqu'à T04 d'où le ciblage `.at(-1)`/`getAll` dans les
+  tests. 102 Vitest verts, `npm run lint` 0 diagnostic.
