@@ -9,11 +9,10 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getJson, openRunStream, postJson } from './api.js';
 import AgentPanel from './components/AgentPanel.jsx';
-import ConsoleRecap from './components/ConsoleRecap.jsx';
 import ModelSettings from './components/ModelSettings.jsx';
 import ProviderMenu from './components/ProviderMenu.jsx';
 import RunHistory from './components/RunHistory.jsx';
-import RunStatusStrip from './components/RunStatusStrip.jsx';
+import RunInfoBar from './components/RunInfoBar.jsx';
 import RunSummaryCard from './components/RunSummaryCard.jsx';
 import ScenarioDetail from './components/ScenarioDetail.jsx';
 import Scene2D from './components/Scene2D.jsx';
@@ -751,7 +750,8 @@ export default function App() {
 
             {view && !launching && tab === 'console' ? (
               <>
-                <ConsoleRecap
+                <RunInfoBar
+                  variant="console"
                   meta={detail?.meta}
                   report={detail?.report}
                   scenario={scenarioDetail}
@@ -785,9 +785,11 @@ export default function App() {
 
             {view && !launching && tab === 'scene' ? (
               <>
-                <RunStatusStrip
+                <RunInfoBar
                   meta={detail?.meta}
                   report={detail?.report}
+                  scenario={scenarioDetail}
+                  view={view}
                   events={events}
                   active={runActive}
                 />
@@ -807,9 +809,11 @@ export default function App() {
 
             {view && !launching && tab === 'timeline' ? (
               <>
-                <RunStatusStrip
+                <RunInfoBar
                   meta={detail?.meta}
                   report={detail?.report}
+                  scenario={scenarioDetail}
+                  view={view}
                   events={events}
                   active={runActive}
                 />
@@ -842,14 +846,24 @@ export default function App() {
             ) : null}
 
             {view && !launching && tab === 'forum' ? (
-              <div className="forum">
-                {forum.map((message) => (
-                  <div key={message.seq} className="message">
-                    <span className="dim">[{message.seq}]</span>{' '}
-                    <strong>{message.author}</strong> {message.content}
-                  </div>
-                ))}
-              </div>
+              <>
+                <RunInfoBar
+                  meta={detail?.meta}
+                  report={detail?.report}
+                  scenario={scenarioDetail}
+                  view={view}
+                  events={events}
+                  active={runActive}
+                />
+                <div className="forum">
+                  {forum.map((message) => (
+                    <div key={message.seq} className="message">
+                      <span className="dim">[{message.seq}]</span>{' '}
+                      <strong>{message.author}</strong> {message.content}
+                    </div>
+                  ))}
+                </div>
+              </>
             ) : null}
           </div>
         </main>

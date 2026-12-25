@@ -239,9 +239,15 @@ describe('App', () => {
     expect(screen.getByText(/contrôles verrouillés/)).toBeTruthy();
     // Le CLI se termine seul (all_dead / timebox) : la console doit le détecter.
     finishedOnDisk = true;
-    await waitFor(() => expect(screen.getByText(/terminé · all_dead/)).toBeTruthy(), {
-      timeout: 3000,
-    });
+    await waitFor(
+      () => {
+        const bar = container.querySelector('.run-info-bar');
+        expect(bar).toBeTruthy();
+        expect(bar.textContent).toContain('terminé');
+        expect(bar.textContent).toContain('cause : all_dead');
+      },
+      { timeout: 3000 },
+    );
     expect(screen.getAllByText('pass').length).toBeGreaterThan(0);
     // Verdict et cause d'arrêt suivent le cycle de vie du run dans la barre d'outils.
     expect(container.querySelector('.toolbar-lifecycle .tag.pass')).toBeTruthy();

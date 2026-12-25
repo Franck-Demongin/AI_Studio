@@ -2,7 +2,7 @@
 
 - PRD : PRD-006-reorganisation-ui-console
 - App / périmètre : TheRing / Console
-- Statut : à faire
+- Statut : validé
 - Dépend de : —
 - Dernière maj : 2026-12-25
 
@@ -66,3 +66,13 @@ Hors périmètre : toolbar/switch (T02), Hero (T03), fiche/ligne sélection (T04
 
 - PRD §5 point 4 tranché : Console = résumé du test ; autres = ligne compacte ;
   aspect = état du run.
+- **Journal (2026-12-25)** : `RunInfoBar.jsx` créé (props meta/report/scenario/
+  view/events/active/variant console|compact ; tons `running`, `paused`,
+  `pass`, `fail`/`abort`/`invalid`, `warning`/`interrupted`/`not_evaluated`/
+  `smoke`/`finished` ; état `en pause`/`en cours`/`terminé`, mode live/dry-run,
+  verdict+cause, chrono actif ; variante console : objectif complet sans
+  Tooltip + métriques agents/infér./temps/tokens). `ConsoleRecap.jsx` et
+  `RunStatusStrip.jsx` (+ tests) supprimés (absorbés) ; `App.jsx` rend
+  `RunInfoBar` sur Console/Scène/Timeline/Forum ; CSS `.console-recap`/
+  `.run-status-strip` remplacés par `.run-info-bar*`. `RunInfoBar.test.jsx`
+  (7 tests) ; 102 Vitest verts, `npm run lint` 0 diagnostic.
