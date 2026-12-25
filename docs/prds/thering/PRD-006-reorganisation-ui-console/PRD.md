@@ -235,6 +235,12 @@ cause, enrichie de l'objectif en Console) ; champs verrouillés pendant un run ;
   **sous dry-run et avant le bouton d'action** dans le Hero (retirée du haut de
   `.form-section`, portée par le haut de `.form-actions`, padding 14 px) ;
   vérifié Playwright (6 checks PASS aux 3 largeurs).
+- **Correction survol Hero (2026-12-25)** : le hover global
+  `button.primary:hover` (shorthand `background`) écrasait le dégradé du bouton
+  `Lancer` ; le hover du Hero redéclare le dégradé + `filter: brightness/saturate`
+  + `translateY(-1px) scale(1.02)` + ombre renforcée, avec `cursor: pointer`
+  explicite (sélecteur/stepper/bouton actif) et `not-allowed` sur le bouton
+  désactivé ; vérifié Playwright (3 checks PASS).
 
 ### Arbitrage (tranché par l'agent, signalé)
 

@@ -117,6 +117,18 @@ option « onglet de destination » (reportée au vivier).
     3 largeurs : `sectionBorder=0px`, `actionsBorder=1px`,
     `actionsTop >= sectionBottom`, `buttonTop >= actionsTop` ; captures
     `/tmp/console-ui-prd006-tweaks/ui-reorg-line-{1440,1024,900}.png`).
+  - **4e passe (2026-12-25)** : régression signalée — « on a perdu le superbe
+    effet au survol (et le curseur ne change pas) ». Cause : `button.primary:hover`
+    (global) réinitialisait `background` en shorthand et effaçait le dégradé du
+    bouton `Lancer`. Correctif : `.hero-form .form-actions button:hover`
+    redéclare `background: linear-gradient(...)`, `border-color`, `color`,
+    `filter: brightness(1.08) saturate(1.1)`, `transform: translateY(-1px)
+    scale(1.02)`, ombre `0 16px 38px`, `cursor: pointer` ; `cursor: pointer`
+    explicite sur sélecteur et stepper actifs, `cursor: not-allowed` sur le
+    bouton désactivé. Vérifié Playwright (recette `hover-probe` supprimée,
+    3 checks PASS : `bgImage` dégradé conservé au hover, `cursor=pointer`,
+    border accent au hover du select, stepper pointer ; capture
+    `/tmp/console-ui-hover/hover-probe-1440.png`).
   - **Reste à faire** : validation IRL des ajustements, puis journal de clôture,
     `PRD.md` `terminé`, `CHANGELOG.md`/`STATUS.md` et accord merge explicite
     (C-003).

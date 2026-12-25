@@ -1253,12 +1253,17 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
   background: linear-gradient(135deg, #22d3ee, #67e8f9);
   border: 1px solid rgba(165, 243, 252, 0.8);
   box-shadow: 0 10px 30px rgba(34, 211, 238, 0.35);
+  cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
 }
 .hero-form .form-actions button:hover:not(:disabled) {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
-  box-shadow: 0 14px 34px rgba(34, 211, 238, 0.45);
+  background: linear-gradient(135deg, #22d3ee, #67e8f9);
+  border-color: rgba(165, 243, 252, 0.95);
+  color: #041018;
+  filter: brightness(1.08) saturate(1.1);
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 16px 38px rgba(34, 211, 238, 0.5);
+  cursor: pointer;
 }
 .hero-form .form-actions button:active:not(:disabled) {
   transform: translateY(0);
@@ -1270,6 +1275,7 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
   border-color: var(--line);
   box-shadow: none;
   opacity: 0.55;
+  cursor: not-allowed;
 }
 
 /* Ligne de sélection + pop-up options de la fiche Test — PRD-006/T04. */
@@ -1338,6 +1344,8 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
   background: transparent;
   color: var(--muted);
 }
+.hero .select-trigger:not(:disabled) { cursor: pointer; }
+.num-step:not(:disabled) { cursor: pointer; }
 .num-step:hover:not(:disabled) {
   border-color: var(--line);
   color: var(--accent);
