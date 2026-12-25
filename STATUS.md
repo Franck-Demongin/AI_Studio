@@ -34,7 +34,8 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
   `process`) : **validé (2026-12-25)** — Playwright 1.64.0 global npm + Firefox
   157.0 installés ; décisions B1/B2/N1–N3 tranchées (nom `console-ui-check`,
   réponse directe sans `report.json`), 4 tickets T01–T04 créés (C-013), branche
-  `feat/skill-console-ui-check` — implémentation à lancer.
+  `feat/skill-console-ui-check` — **T01 validé** (fixtures déterministes),
+  T02–T04 à faire.
 - **Dépôt AI Studio** (`/home/franck/Dev/python/AI_Studio`, paquet `ai-studio`) :
   structure cible remplie — `core/`, `katia/`, `thering/` (`runtime/`,
   `scenarios/`, `console/{api,web}/`), dispatcher `ai-studio`, `check.sh`
@@ -96,7 +97,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | Post-cutover : gate, traçabilité legacy, carte providers, tag `v0.1.0` | **terminé** (commit + tag annoté) |
 | Refonte `CONVENTIONS.md` + procédure PRD (C-013 et gate) | **terminé** (2026-12-25) |
 | PRD-002 refonte Historique Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
-| PRD-003 skill vérification visuelle Console | **validé** (2026-12-25) — 4 tickets T01–T04 créés, implémentation à lancer |
+| PRD-003 skill vérification visuelle Console | **validé** (2026-12-25) — T01 validé, T02–T04 à faire |
 
 ## Comment reprendre
 

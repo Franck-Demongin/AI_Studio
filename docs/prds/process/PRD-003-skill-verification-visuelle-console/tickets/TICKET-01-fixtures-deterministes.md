@@ -2,7 +2,7 @@
 
 - PRD : prd-003-skill-verification-visuelle-console
 - App / périmètre : transverse (skill process `console-ui-check`)
-- Statut : à faire
+- Statut : validé
 - Dépend de : —
 - Dernière maj : 2026-12-25
 
@@ -39,16 +39,16 @@ ou de l'UI, création de runs réels/inférences.
 
 ## Critères d'acceptation
 
-- [ ] `uv run python .agents/skills/console-ui-check/scripts/fixtures.py --out <tmp>`
+- [x] `uv run python .agents/skills/console-ui-check/scripts/fixtures.py --out <tmp>`
       crée l'arborescence décrite et sort le chemin du dossier généré.
-- [ ] Les scénarios générés passent `load_test_file` et le settings passe
+- [x] Les scénarios générés passent `load_test_file` et le settings passe
       `load_providers_config` ; les JSON de runs sont valides et exposent les
       champs attendus par `GET /api/runs` (dont `test_file_sha256`,
       `inference`, `provider`, `model`).
-- [ ] Les cas de l'Historique listés ci-dessus sont présents (dont 3 agents en
+- [x] Les cas de l'Historique listés ci-dessus sont présents (dont 3 agents en
       `défaut` et un run sans `inference`) et reproductibles à l'identique.
-- [ ] Aucune écriture en dehors de `--out` (vérifiée par inspection/`mktemp`).
-- [ ] `./check.sh` au vert ; commit référencé `[PRD-003/TICKET-01]`.
+- [x] Aucune écriture en dehors de `--out` (vérifiée par inspection/`mktemp`).
+- [x] `./check.sh` au vert ; commit référencé `[PRD-003/TICKET-01]`.
 
 ## Plan d'attaque
 
@@ -65,3 +65,9 @@ ou de l'UI, création de runs réels/inférences.
 - PRD-003 B1/N3 : skill `console-ui-check`, artefacts temporaires isolés.
 - Sert de socle à T02/T03 : l'orchestrateur pourra appeler le script ou importer
   sa fonction (choix au T02).
+- **Journal (2026-12-25)** : `fixtures.py` (stdlib seule) écrit 5 runs
+  (`multi`, `trois_defauts`, `legacy` sans `inference`, `interrompu`,
+  `sans_rapport`), 2 scénarios TOML et un `settings.toml` à deux providers
+  `openai-chat` (`lifecycle=remote`, aucune sonde). Validé par deux générations
+  `diff -r` identiques, `load_test_file`/`load_providers_config` et `_runs()`
+  (5 runs attendus, tri par date, `inference` absente pour `legacy`).
