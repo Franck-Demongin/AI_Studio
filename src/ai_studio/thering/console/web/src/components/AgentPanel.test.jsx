@@ -37,6 +37,28 @@ describe('AgentPanel', () => {
     expect(screen.getByText(/satisfaite/)).toBeTruthy();
   });
 
+  it('affiche provider/modèle/thinking archivés du run (replay)', () => {
+    render(
+      <AgentPanel
+        agent={{
+          handle: 'worker',
+          state: 'active',
+          occupancy: 0,
+          feed: [],
+          provider: 'polystrata',
+          model: 'modele-supprime',
+          requested_model: 'alias',
+          thinking: 'high',
+        }}
+      />,
+    );
+    expect(
+      screen.getByText(
+        /polystrata\/modele-supprime \(demandé alias\) · thinking high/,
+      ),
+    ).toBeTruthy();
+  });
+
   it('sépare visuellement les sections pensée/réponse/outil', () => {
     const { container } = render(
       <AgentPanel

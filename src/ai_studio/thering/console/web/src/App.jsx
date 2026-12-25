@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   FileText,
-  History,
   Play,
   RefreshCw,
   Square,
@@ -19,12 +18,19 @@ import RunSummaryCard from './components/RunSummaryCard.jsx';
 import ScenarioDetail from './components/ScenarioDetail.jsx';
 import Select from './components/Select.jsx';
 import Scene2D from './components/Scene2D.jsx';
-import { formatLaunchElapsed, runDate, short, shortName } from './lib.js';
+import SidebarBottomBar from './components/SidebarBottomBar.jsx';
+import {
+  formatLaunchElapsed,
+  inferenceLabel,
+  runDate,
+  runInferenceSummary,
+  short,
+  shortName,
+} from './lib.js';
 import { useWakeClock } from './useWakeClock.js';
 
 const TABS = [
   ['test', 'Test'],
-  ['history', 'Historique'],
   ['console', 'Console'],
   ['scene', 'Scène'],
   ['timeline', 'Timeline'],
@@ -365,6 +371,17 @@ export default function App() {
   const selectedScenario = scenarios.find(
     (scenario) => scenario.test_id === selected?.test_id,
   );
+  const replayMeta =
+    selected && detail?.meta && detail.meta.test_id === selected.test_id
+      ? detail.meta
+      : null;
+  const selectedInference = selected
+    ? runInferenceSummary(
+        selected.provider || selected.model || selected.inference
+          ? selected
+          : detail?.meta || selected,
+      )
+    : null;
   const verdict = detail?.report?.verification?.verdict;
   const runStatus = detail?.report?.lifecycle?.stopped_reason;
   const runActive = Boolean(
@@ -384,7 +401,7 @@ export default function App() {
       ? scenarioDetail?.name || detail?.meta?.name || 'Test'
       : view?.title || selected?.test_id || 'TheRing Console';
   const headerSubtitle = historyView
-    ? `${runs.length} exécution(s) — un run = une exécution d'un test`
+    ? `${runs.length} run(s) — un run = une exécution d'un test`
     : testView
       ? scenarioDetail?.test_id || form.test_id || ''
       : `${view?.subtitle || selected?.test_id || ''}${selected ? ` · ${selected.run}` : ''}`;
@@ -409,7 +426,8 @@ export default function App() {
 
       <div className="body">
         <aside>
-          <section className="pilot">
+          <div className="sidebar-scroll">
+            <section className="pilot">
             <h2>Piloter</h2>
             {running ? (
               <div className="pilot-locked dim">
@@ -510,13 +528,6 @@ export default function App() {
           <section className="selected-run">
             <div className="section-head">
               <h2>Run</h2>
-              <button
-                className="ghost small"
-                onClick={() => setTab('history')}
-                title="Historique des runs"
-              >
-                <History size={13} aria-hidden="true" /> Historique
-              </button>
             </div>
             {active ? (
               <div className="pill">
@@ -544,6 +555,14 @@ export default function App() {
                     : ''}
                 </div>
                 <div className="dim selected-run-id">{selected.run}</div>
+                {selectedInference && selectedInference.principal !== '—' ? (
+                  <div
+                    className="dim selected-run-inference"
+                    title={selectedInference?.principal || ''}
+                  >
+                    réglages : {selectedInference.principal}
+                  </div>
+                ) : null}
                 {selected.verdict ? (
                   <span className={`tag ${selected.verdict}`}>
                     {selected.verdict}
@@ -554,6 +573,11 @@ export default function App() {
               <div className="dim">Aucun run sélectionné.</div>
             )}
           </section>
+          </div>
+          <SidebarBottomBar
+            historyActive={historyView}
+            onHistory={() => setTab('history')}
+          />
         </aside>
 
         <main>
@@ -603,10 +627,18 @@ export default function App() {
             ) : null}
           </div>
 
-          <div className={`tab-content ${tab === 'scene' ? 'scene-pane' : ''}`}>
+          <div
+            className={`tab-content ${
+              tab === 'scene'
+                ? 'scene-pane'
+                : tab === 'history'
+                  ? 'history-pane'
+                  : ''
+            }`}
+          >
           {tab === 'test' ? (
             scenarioDetail ? (
-              <ScenarioDetail scenario={scenarioDetail} />
+              <ScenarioDetail scenario={scenarioDetail} runMeta={replayMeta} />
             ) : scenarioLoading ? (
               <div className="empty">Chargement de la fiche…</div>
             ) : form.test_id ? (
@@ -647,20 +679,36 @@ export default function App() {
                     <span>{(detail?.meta?.agents || []).join(', ') || '—'}</span>
                   </div>
                   <div className="kv">
-                    <span className="dim">modèle</span>
+                    <span className="dim">inférence (run)</span>
                     <span>
                       {inferenceEntries.length > 0
                         ? inferenceEntries
-                            .map(([handle, inf]) => `${handle}: ${inf.provider}/${inf.model}`)
+                            .map(([handle, inf]) => `${handle}: ${inferenceLabel(inf)}`)
                             .join(' · ')
                         : detail?.meta?.model || '—'}
                     </span>
+                  </div>
+                  <div className="kv">
+                    <span className="dim">exécution</span>
+                    <span>{detail?.meta?.execution_mode || '—'}</span>
                   </div>
                   <div className="kv">
                     <span className="dim">bornes</span>
                     <span>
                       {detail?.meta?.bounds
                         ? `timebox ${detail.meta.bounds.timebox_s ?? '—'} s · tokens ${detail.meta.bounds.max_total_tokens ?? '—'}`
+                        : '—'}
+                    </span>
+                  </div>
+                  <div className="kv">
+                    <span className="dim">max tokens / tour</span>
+                    <span>{detail?.meta?.max_tokens_per_turn ?? '—'}</span>
+                  </div>
+                  <div className="kv">
+                    <span className="dim">timeout requête</span>
+                    <span>
+                      {detail?.meta?.request_timeout_s != null
+                        ? `${detail.meta.request_timeout_s} s`
                         : '—'}
                     </span>
                   </div>

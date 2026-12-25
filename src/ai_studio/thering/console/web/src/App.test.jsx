@@ -37,6 +37,20 @@ describe('App', () => {
         started_at: '2026-12-18T12:00:00+00:00',
         dry_run: false,
         model: 'm',
+        execution_mode: 'concurrent',
+        max_tokens_per_turn: 4096,
+        request_timeout_s: 120,
+        inference: {
+          default_provider: 'polystrata',
+          agents: {
+            x: {
+              provider: 'ollama',
+              model: 'modele-archive',
+              requested_model: 'alias',
+              thinking: 'high',
+            },
+          },
+        },
       },
       report: {},
       view: { agents: {} },
@@ -70,14 +84,27 @@ describe('App', () => {
         return Promise.resolve({ ok: true, json: async () => [] });
     });
     vi.stubGlobal('fetch', fetchMock);
-    render(<App />);
+    const { container } = render(<App />);
     await waitFor(() =>
       expect(screen.getAllByText('TEST-001').length).toBeGreaterThan(0),
     );
-    fireEvent.click(screen.getAllByRole('button', { name: 'Historique' })[0]);
-    await waitFor(() =>
-      expect(screen.getByText(/1 exécution/)).toBeTruthy(),
+    // PRD-002/T02 : Historique n'est plus un onglet ni un bouton de la section Run.
+    const tabLabels = Array.from(
+      container.querySelectorAll('.toolbar > button'),
+      (button) => button.textContent.trim(),
     );
+    expect(tabLabels).not.toContain('Historique');
+    expect(container.querySelector('.selected-run button')).toBeNull();
+    const historyButton = container.querySelector(
+      '.sidebar-bottom-bar button[aria-label="Historique"]',
+    );
+    expect(historyButton).toBeTruthy();
+    fireEvent.click(historyButton);
+    await waitFor(() =>
+      expect(screen.getAllByText(/1 run\(s\)/).length).toBeGreaterThan(0),
+    );
+    expect(historyButton.className).toContain('on');
+    expect(historyButton.getAttribute('aria-current')).toBe('page');
     await waitFor(() =>
       expect(screen.getByRole('button', { name: /Ouvrir/ })).toBeTruthy(),
     );
@@ -85,9 +112,14 @@ describe('App', () => {
     await waitFor(() =>
       expect(screen.getAllByText(/Ancien scénario/).length).toBeGreaterThan(0),
     );
+    expect(container.querySelector('.toolbar button.on').textContent).toBe('Console');
     fireEvent.click(screen.getAllByRole('button', { name: 'Test' })[0]);
     expect(screen.getByText('définition introuvable')).toBeTruthy();
     expect(screen.getByText('Fiche du run')).toBeTruthy();
+    expect(
+      screen.getByText(/x: ollama\/modele-archive \(demandé alias\) · thinking high/),
+    ).toBeTruthy();
+    expect(screen.getByText('4096')).toBeTruthy();
     expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-OLD');
     fireEvent.click(screen.getByRole('combobox'));
     expect(
@@ -189,9 +221,9 @@ describe('App', () => {
     );
     fireEvent.click(screen.getAllByRole('button', { name: 'Historique' })[0]);
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: /Ouvrir/ })).toBeTruthy(),
+      expect(screen.getByRole('button', { name: /Live/ })).toBeTruthy(),
     );
-    fireEvent.click(screen.getByRole('button', { name: /Ouvrir/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Live/ }));
     await waitFor(() =>
       expect(screen.getAllByText(/en cours/).length).toBeGreaterThan(0),
     );

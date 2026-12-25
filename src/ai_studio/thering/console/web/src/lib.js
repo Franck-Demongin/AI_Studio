@@ -96,17 +96,69 @@ export const shortName = (name) =>
   (String(name || '').split(/[—–]/)[0] || '').trim();
 
 export function runDate(run) {
-  const match = /^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})/.exec(String(run.run || ''));
+  if (run?.started_at) {
+    const date = new Date(run.started_at);
+    if (!Number.isNaN(date.getTime())) {
+      const pad = (value) => String(value).padStart(2, '0');
+      return `${pad(date.getDate())}/${pad(date.getMonth() + 1)} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    }
+  }
+  const match = /^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})/.exec(String(run?.run || ''));
   if (match) {
     return `${match[3]}/${match[2]} ${match[4]}:${match[5]}`;
   }
-  if (run.started_at) {
-    const date = new Date(run.started_at);
-    if (!Number.isNaN(date.getTime())) {
-      return date.toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
-    }
-  }
-  return run.run || '—';
+  return run?.run || '—';
+}
+
+/** Libellé d'un couple d'inférence archivé (provider/modèle + thinking). */
+export function inferenceLabel(info) {
+  if (!info) return '—';
+  const provider = info.provider || '—';
+  const model = info.model ? `/${info.model}` : '';
+  const requested =
+    info.requested_model && info.requested_model !== info.model
+      ? ` (demandé ${info.requested_model})`
+      : '';
+  const thinking =
+    info.thinking != null && info.thinking !== ''
+      ? ` · thinking ${info.thinking}`
+      : '';
+  return `${provider}${model}${requested}${thinking}`;
+}
+
+/** Infobulle de la colonne Agents : ``handle: provider/modèle`` ou ``défaut``. */
+export function runAgentsDetail(run, scenario = null) {
+  const agents = run?.inference?.agents || {};
+  const handles = [
+    ...new Set([
+      ...Object.keys(agents),
+      ...(Array.isArray(run?.agents) ? run.agents : []),
+    ]),
+  ];
+  const specs = scenario?.agent_specs || {};
+  const hashMatches =
+    scenario?.test_file_sha256 &&
+    run?.test_file_sha256 &&
+    scenario.test_file_sha256 === run.test_file_sha256;
+  return handles
+    .map((handle) => {
+      const info = agents[handle] || {};
+      const spec = hashMatches ? specs[handle] : null;
+      if (spec && !spec.provider && !spec.model) return `${handle}: défaut`;
+      const provider = info?.provider || spec?.provider || '';
+      const model = info?.model || spec?.model || '';
+      if (!provider && !model) return `${handle}: défaut`;
+      return `${handle}: ${provider || 'défaut'}/${model || 'défaut'}`;
+    })
+    .join('\n');
+}
+
+/** Provider/modèle sélectionné au niveau de l'app pour un run. */
+export function runInferenceSummary(run) {
+  const principal = run?.provider && run?.model
+    ? `${run.provider}/${run.model}`
+    : run?.model || run?.provider || '—';
+  return { principal };
 }
 
 export function formatDuration(seconds) {

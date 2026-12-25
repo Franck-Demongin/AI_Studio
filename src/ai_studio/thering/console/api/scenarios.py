@@ -6,6 +6,7 @@ seul chargement par fichier et sans double parsing.
 
 from __future__ import annotations
 
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
@@ -31,7 +32,7 @@ def scenario_map() -> dict[str, Path]:
 
 
 def list_scenarios() -> list[dict[str, Any]]:
-    """Métadonnées des scénarios (id, nom, question, timebox, agents)."""
+    """Métadonnées des scénarios (id, nom, question, timebox, agents, specs)."""
     return [
         {
             "test_id": test_file.test_id,
@@ -39,8 +40,13 @@ def list_scenarios() -> list[dict[str, Any]]:
             "question": test_file.question,
             "timebox_s": test_file.bounds.timebox_s,
             "agents": [spec.handle for spec in test_file.agents],
+            "agent_specs": {
+                spec.handle: {"provider": spec.provider, "model": spec.model}
+                for spec in test_file.agents
+            },
+            "test_file_sha256": sha256(path.read_bytes()).hexdigest(),
         }
-        for _path, test_file in _load_scenarios().values()
+        for path, test_file in _load_scenarios().values()
     ]
 
 

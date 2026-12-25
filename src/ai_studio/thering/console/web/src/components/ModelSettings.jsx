@@ -85,6 +85,7 @@ export default function ModelSettings({ defaults, locked = false, onChanged }) {
   return (
     <section className="model-settings" aria-label="Options du modèle">
       <h2>Modèle</h2>
+      <div className="model-scope dim">config globale courante (lancement)</div>
       <div className="model-current dim">
         {defaults?.default_provider || '—'} · {modelLabel}
       </div>

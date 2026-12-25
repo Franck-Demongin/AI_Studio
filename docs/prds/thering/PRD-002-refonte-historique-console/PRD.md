@@ -1,10 +1,12 @@
 # PRD-002 — Refonte de l'Historique de la Console TheRing
 
-> Exigences d'une initiative `feat` (`docs/prds/thering/`). Dossier : `PRD.md`
-> (tickets à créer après validation, C-013).
-> État : **brouillon — en attente de validation par le demandeur**.
+> Exigences d'une initiative `feat` (`docs/prds/thering/`). Dossier : `PRD.md` +
+> `tickets/TICKET-NN-*.md`.
+> État : **terminé (2026-12-25) — 5/5 tickets, validé IRL ; branche
+> `feat/refonte-historique-console` prête pour merge (accord explicite requis,
+> C-003)**.
 > Point de reprise global : `STATUS.md` (racine du dépôt).
-> Branche prévue : `feat/refonte-historique-console`.
+> Branche : `feat/refonte-historique-console` (créée depuis `main`).
 > Origine : vivier `BACKLOG.md` (« Console — refonte de l'onglet Historique —
 > feat — 2026-12-24 »), retours IRL 2026-12-24 ; cadrage et décisions
 > D1–D8/A1–A3 tranchés le 2026-12-25 (§5).
@@ -169,6 +171,7 @@ validé IRL.
 | Suppression/archivage de runs depuis l'UI | écarté | écriture hors contrat lecture seule |
 | Relance d'un run depuis l'Historique | écarté | la relance reste dans « Piloter » |
 | Icônes settings dans la bottom bar | écarté | prévu à terme, hors de ce PRD |
+| Infobulles natives (`title`) : défaut de bordure/rendu, unification | reporté au vivier | non corrigeable en CSS (rendu Firefox/GTK) ; entrée BACKLOG « Console — Infobulles unifiées » (2026-12-25) |
 
 ## 5. Points ouverts et décisions
 
@@ -192,11 +195,33 @@ validé IRL.
 - **A1–A3** : exclusions du §2 et §4 ; PRD direct sans étude UX préalable ;
   vérification UI adossée à des mesures Playwright aux largeurs de référence.
 
-### Décision à confirmer à la validation du PRD
+### Décision confirmée à la validation (2026-12-25)
 
-1. **« Réglages restaurés en replay »** — interprétation proposée : restitution
+1. **« Réglages restaurés en replay »** — confirmé par le demandeur : restitution
    **en lecture seule** des réglages archivés du run depuis `meta.json` (dont
    `thinking` et les modèles disparus du catalogue), sans modifier la config
-   globale et sans relance. Si une ré-application effective à la config globale
-   ou une relance avec les réglages du run est attendue, le préciser avant
-   validation : ce serait un autre périmètre (la Console est en lecture seule).
+   globale et sans relance. La ré-application effective à la config globale ou
+   une relance avec les réglages du run reste hors périmètre (Console en lecture
+   seule ; relance dans « Piloter »).
+
+## 6. Journal de clôture (2026-12-25)
+
+- **T01–T04** implémentés et validés en mode autonome (`5ca9212`, `10e9c90`,
+  `c559f67`, `13f8f42`) + retouches IRL sur T03 (bandeau, tableau, actions,
+  infobulles, scroll limité au tableau).
+- **Validation IRL** utilisateur le 2026-12-25 : bottom bar sticky + ouverture
+  Historique, bandeau/filtres, tri chronologique et colonnes, actions
+  `Live`/`Arrêter`/`Ouvrir`, replay des réglages archivés, infobulle `Agents`
+  (`défaut` si fiche muette) ; mission du PRD remplie.
+- **Mesures Playwright finales** : bandeau sur 1 ligne de 1600 à 1024 px
+  (34 px), wrap 900/800 ; bottom bar à `bottom = hauteur viewport` (47 px) à
+  1440×900, 1440×480 et 1024×600 ; scroll vertical limité au tableau
+  (`th` sticky 182 px, toolbar 135–169 px).
+- **Hors périmètre reporté** : défaut de rendu de l'infobulle native `title`
+  (bordure droite rognée selon la largeur, cas 3 agents en `défaut`) — rendu
+  navigateur/GTK non corrigeable en CSS ; entrée BACKLOG « Console — Infobulles
+  unifiées » (2026-12-25).
+- **Gate final** : `./check.sh` vert (914 pytest / 1 skipped, 93 Vitest,
+  ruff/format/mypy ✓).
+- **Merge** : non effectué — en attente de l'accord explicite de l'utilisateur
+  (C-003).

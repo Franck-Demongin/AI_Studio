@@ -4,6 +4,7 @@ import { feedIcon, feedText, missionIcon, stateIcon } from '../icons.js';
 import AgentHistoryModal from './AgentHistoryModal.jsx';
 import { useMessageTransition, usePrefersReducedMotion } from '../useMessageTransition.js';
 import {
+  inferenceLabel,
   missionLabel,
   short,
   stateLabel,
@@ -79,10 +80,7 @@ export default function AgentPanel({
       {agent.provider || agent.model ? (
         <div className="row">
           <span className="k">infér.</span>
-          <span>
-            {agent.provider || '—'}
-            {agent.model ? `/${agent.model}` : ''}
-          </span>
+          <span title={inferenceLabel(agent)}>{inferenceLabel(agent)}</span>
         </div>
       ) : null}
       <div className="row">

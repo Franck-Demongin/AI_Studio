@@ -9,6 +9,7 @@ Aucun contrôle des agents ni écriture dans les sandboxes.
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -146,8 +147,15 @@ def _view_for(path: Path) -> tuple[dict[str, Any], dict[str, Any], RunViewModel]
     return meta, report, view
 
 
+def _run_sort_key(run: dict[str, Any]) -> tuple[str, str]:
+    """Clé de tri global : ``started_at`` puis nom de run (décroissant)."""
+    started = run.get("started_at")
+    started_key = started if isinstance(started, str) else ""
+    return (started_key, str(run.get("run") or ""))
+
+
 def _runs() -> list[dict[str, Any]]:
-    """Liste des runs (dossiers sous le dossier racine), les plus récents d'abord."""
+    """Liste des runs (dossiers sous le dossier racine), triés par date décroissante."""
     root = runs_dir()
     items: list[dict[str, Any]] = []
     if not root.exists():
@@ -166,13 +174,18 @@ def _runs() -> list[dict[str, Any]]:
             report = _read_json(run_dir / "report.json")
             verif = report.get("verification") or {}
             life = report.get("lifecycle") or {}
+            inference = meta.get("inference")
             items.append(
                 {
                     "test_id": test_dir.name,
                     "test_name": meta.get("name"),
                     "run": run_dir.name,
                     "started_at": meta.get("started_at"),
+                    "test_file_sha256": meta.get("test_file_sha256"),
                     "dry_run": meta.get("dry_run"),
+                    "provider": meta.get("provider"),
+                    "model": meta.get("model"),
+                    "inference": inference if isinstance(inference, dict) else None,
                     "verdict": verif.get("verdict"),
                     "run_status": verif.get("run_status"),
                     "stopped_reason": life.get("stopped_reason"),
@@ -181,6 +194,7 @@ def _runs() -> list[dict[str, Any]]:
                     "interrupted": bool(report.get("interrupted")),
                 }
             )
+    items.sort(key=_run_sort_key, reverse=True)
     return items
 
 
@@ -211,7 +225,9 @@ def scenario_detail(test_id: str) -> dict[str, Any]:
         test_file = load_test_file(path)
     except TestFileError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-    return asdict(test_file)
+    payload = asdict(test_file)
+    payload["test_file_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return payload
 
 
 @app.get("/api/runs")

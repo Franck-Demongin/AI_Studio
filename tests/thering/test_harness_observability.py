@@ -287,7 +287,7 @@ def test_thought_et_content_strictement_separes() -> None:
 
 
 def test_view_from_events_expose_provider_et_modele_par_agent() -> None:
-    """PRD-025/TICKET-04 — la vue expose provider/modèle par agent (meta.inference)."""
+    """PRD-025/T04 + PRD-002/T04 — provider/modèle/thinking archivés par agent."""
     meta = {
         "name": "Test",
         "test_id": "TEST-010",
@@ -295,7 +295,12 @@ def test_view_from_events_expose_provider_et_modele_par_agent() -> None:
         "inference": {
             "default_provider": "polystrata",
             "agents": {
-                "alpha": {"provider": "ollama-cloud", "model": "gpt-oss:120b"},
+                "alpha": {
+                    "provider": "ollama-cloud",
+                    "model": "gpt-oss:120b",
+                    "requested_model": "gpt-oss",
+                    "thinking": "high",
+                },
                 "beta": {"provider": "polystrata", "model": "qwen"},
             },
         },
@@ -303,10 +308,17 @@ def test_view_from_events_expose_provider_et_modele_par_agent() -> None:
     view = view_from_events(meta, [])
     assert view.agents["alpha"].provider == "ollama-cloud"
     assert view.agents["alpha"].model == "gpt-oss:120b"
-    assert view.snapshot()["agents"]["alpha"]["provider"] == "ollama-cloud"
+    assert view.agents["alpha"].requested_model == "gpt-oss"
+    assert view.agents["alpha"].thinking == "high"
+    snapshot = view.snapshot()["agents"]["alpha"]
+    assert snapshot["provider"] == "ollama-cloud"
+    assert snapshot["requested_model"] == "gpt-oss"
+    assert snapshot["thinking"] == "high"
     # Anciens runs sans meta.inference : champs vides (pas d'erreur).
     old = view_from_events({"agents": ["gamma"]}, [])
     assert old.agents["gamma"].provider == ""
+    assert old.agents["gamma"].requested_model == ""
+    assert old.agents["gamma"].thinking == ""
 
 
 def test_agent_history_briefs_cot_outils_reponses_et_groupement() -> None:

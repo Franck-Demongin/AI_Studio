@@ -82,6 +82,9 @@ def test_health_et_scenarios() -> None:
     assert "runs_dir" in health
     scenarios = client.get("/api/scenarios").json()
     assert any(item["test_id"] == "TEST-001" for item in scenarios)
+    test001 = next(item for item in scenarios if item["test_id"] == "TEST-001")
+    assert test001["agent_specs"]["alpha"] == {"provider": None, "model": None}
+    assert len(test001["test_file_sha256"]) == 64
 
 
 def test_runs_detail_view_forum(tmp_path: Path, monkeypatch) -> None:
@@ -191,7 +194,47 @@ def test_scenario_detail_complet() -> None:
     assert "tools" in detail["agents"][0] and "limits" in detail["agents"][0]
     assert detail["script"] and detail["script"][0]["action"] == "inject_world"
     assert "timebox_s" in detail["bounds"]
+    assert len(detail["test_file_sha256"]) == 64
     assert client.get("/api/scenarios/NOPE").status_code == 404
+
+
+def test_run_detail_restitue_reglages_archives(tmp_path: Path, monkeypatch) -> None:
+    """PRD-002/T04 : replay — provider/model/thinking archivés depuis meta.json."""
+    monkeypatch.setenv("AI_STUDIO_RUNS_DIR", str(tmp_path))
+    run = _write_run(tmp_path)
+    meta_path = run / "meta.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    meta.update(
+        {
+            "provider": "polystrata",
+            "model": "qwen4-35b-a3b-ud-iq4_xs",
+            "inference": {
+                "default_provider": "polystrata",
+                "agents": {
+                    "worker": {
+                        "provider": "polystrata",
+                        "model": "qwen4-35b-a3b-ud-iq4_xs",
+                        "requested_model": "qwen4",
+                        "thinking": "high",
+                    }
+                },
+            },
+            "max_tokens_per_turn": 4096,
+            "request_timeout_s": 120.0,
+            "execution_mode": "concurrent",
+        }
+    )
+    meta_path.write_text(json.dumps(meta), encoding="utf-8")
+    detail = client.get("/api/runs/TEST-999/run-1").json()
+    worker = detail["view"]["agents"]["worker"]
+    assert worker["provider"] == "polystrata"
+    assert worker["model"] == "qwen4-35b-a3b-ud-iq4_xs"
+    assert worker["requested_model"] == "qwen4"
+    assert worker["thinking"] == "high"
+    # Réglages du run conservés dans meta (lecture seule, sans catalogue).
+    assert detail["meta"]["max_tokens_per_turn"] == 4096
+    assert detail["meta"]["request_timeout_s"] == 120.0
+    assert detail["meta"]["execution_mode"] == "concurrent"
 
 
 def test_runs_excluent_les_anciens_poc(tmp_path: Path, monkeypatch) -> None:
@@ -208,6 +251,81 @@ def test_runs_excluent_les_anciens_poc(tmp_path: Path, monkeypatch) -> None:
     assert all(run["test_id"] != "stage1" for run in runs)
     assert any(run["test_id"] == "TEST-999" for run in runs)
     assert next(run for run in runs if run["test_id"] == "TEST-999")["test_name"]
+
+
+def test_runs_expose_provider_model_inference_reels(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """PRD-002/T01 : provider/model/inference réels exposés, sinon null."""
+    monkeypatch.setenv("AI_STUDIO_RUNS_DIR", str(tmp_path))
+    _write_run(tmp_path)
+    other = tmp_path / "TEST-998" / "20261220-0900_xyz"
+    other.mkdir(parents=True)
+    (other / "meta.json").write_text(
+        json.dumps(
+            {
+                "test_id": "TEST-998",
+                "name": "Scénario réel",
+                "agents": ["local", "cloud"],
+                "started_at": "2026-12-20T09:00:00+00:00",
+                "dry_run": False,
+                "provider": "polystrata",
+                "model": "qwen4-35b-a3b-ud-iq4_xs",
+                "inference": {
+                    "default_provider": "polystrata",
+                    "agents": {
+                        "local": {
+                            "provider": "polystrata",
+                            "model": "qwen4-35b-a3b-ud-iq4_xs",
+                            "thinking": "high",
+                        },
+                        "cloud": {
+                            "provider": "ollama",
+                            "model": "deepseek-v4.1-flash:1214-cloud",
+                        },
+                    },
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    by_test = {run["test_id"]: run for run in client.get("/api/runs").json()}
+    real = by_test["TEST-998"]
+    assert real["provider"] == "polystrata"
+    assert real["model"] == "qwen4-35b-a3b-ud-iq4_xs"
+    assert real["inference"]["agents"]["local"]["thinking"] == "high"
+    assert real["inference"]["agents"]["cloud"]["provider"] == "ollama"
+    old = by_test["TEST-999"]
+    assert old["provider"] is None
+    assert old["model"] is None
+    assert old["inference"] is None
+
+
+def test_runs_tries_globalement_par_started_at_desc(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """PRD-002/T01 : tri global chronologique, fallback nom de run décroissant."""
+    monkeypatch.setenv("AI_STUDIO_RUNS_DIR", str(tmp_path))
+
+    def _write(test_id: str, run: str, started_at: str | None, name: str) -> None:
+        run_dir = tmp_path / test_id / run
+        run_dir.mkdir(parents=True)
+        meta: dict[str, object] = {"test_id": test_id, "name": name}
+        if started_at is not None:
+            meta["started_at"] = started_at
+        (run_dir / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
+
+    _write("TEST-ZZZ", "20261220-0900_early", "2026-12-20T09:00:00+00:00", "A")
+    _write("TEST-AAA", "20261220-1100_late", "2026-12-20T11:00:00+00:00", "B")
+    _write("TEST-MMM", "20261220-1200_a", None, "C")
+    _write("TEST-MMM", "20261220-1200_b", None, "D")
+    runs = client.get("/api/runs").json()
+    assert [(r["test_id"], r["run"]) for r in runs] == [
+        ("TEST-AAA", "20261220-1100_late"),
+        ("TEST-ZZZ", "20261220-0900_early"),
+        ("TEST-MMM", "20261220-1200_b"),
+        ("TEST-MMM", "20261220-1200_a"),
+    ]
 
 
 def test_read_jsonl_tolere_ligne_partielle_concurrente(tmp_path: Path) -> None:
