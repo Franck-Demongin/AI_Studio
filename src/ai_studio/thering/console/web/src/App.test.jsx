@@ -221,9 +221,9 @@ describe('App', () => {
     );
     fireEvent.click(screen.getAllByRole('button', { name: 'Historique' })[0]);
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: /Ouvrir/ })).toBeTruthy(),
+      expect(screen.getByRole('button', { name: /Live/ })).toBeTruthy(),
     );
-    fireEvent.click(screen.getByRole('button', { name: /Ouvrir/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Live/ }));
     await waitFor(() =>
       expect(screen.getAllByText(/en cours/).length).toBeGreaterThan(0),
     );

@@ -187,13 +187,6 @@ export default function RunHistory({
                   </td>
                   <td className="history-actions-cell">
                     <div className="history-actions">
-                      <button
-                        type="button"
-                        onClick={() => onOpen(run)}
-                        title="Ouvrir (replay)"
-                      >
-                        <Eye size={13} aria-hidden="true" /> Ouvrir
-                      </button>
                       {running ? (
                         <button
                           type="button"
@@ -202,7 +195,15 @@ export default function RunHistory({
                         >
                           <Play size={13} aria-hidden="true" /> Live
                         </button>
-                      ) : null}
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => onOpen(run)}
+                          title="Ouvrir (replay)"
+                        >
+                          <Eye size={13} aria-hidden="true" /> Ouvrir
+                        </button>
+                      )}
                       {activeRow ? (
                         <button
                           type="button"

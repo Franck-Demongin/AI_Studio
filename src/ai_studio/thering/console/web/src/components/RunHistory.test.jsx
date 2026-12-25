@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import RunHistory from './RunHistory.jsx';
 
@@ -85,16 +85,25 @@ describe('RunHistory', () => {
     expect(screen.getAllByRole('button', { name: /Live/ })).toHaveLength(1);
     const stopButton = screen.getAllByRole('button', { name: /Arrêter/ })[0];
     expect(stopButton).toBeTruthy();
-    // Arrêter est une simple icône (pas de texte visible).
+    // Run en cours : Live + Arrêter seulement, pas Ouvrir.
     expect(stopButton.textContent).toBe('');
     expect(stopButton.classList.contains('history-action-icon')).toBe(true);
-    expect(screen.getAllByRole('button', { name: /Ouvrir/ })[0]).toBeTruthy();
-    fireEvent.click(screen.getAllByRole('button', { name: /Ouvrir/ })[0]);
-    expect(onOpen).toHaveBeenCalledWith(runs[0]);
+    const runningRow = screen.getByText('TEST-003').closest('tr');
+    expect(within(runningRow).queryByRole('button', { name: /Ouvrir/ })).toBeNull();
     fireEvent.click(screen.getAllByRole('button', { name: /Live/ })[0]);
     expect(onLive).toHaveBeenCalledWith(runs[0]);
     fireEvent.click(stopButton);
     expect(onStop).toHaveBeenCalledWith(runs[0]);
+    // Hors run en cours (filtre remis sur tous les verdicts) : Ouvrir est proposé.
+    fireEvent.click(
+      screen.getByRole('combobox', { name: 'Filtrer par verdict' }),
+    );
+    fireEvent.click(screen.getByRole('option', { name: 'Tous verdicts' }));
+    const openButtons = screen.getAllByRole('button', { name: /Ouvrir/ });
+    expect(openButtons.length).toBeGreaterThan(0);
+    expect(within(runningRow).queryByRole('button', { name: /Ouvrir/ })).toBeNull();
+    fireEvent.click(openButtons[0]);
+    expect(onOpen).toHaveBeenCalledWith(runs[1]);
   });
 
   it('affiche provider/modèle principal, +N et la date issue de started_at', () => {

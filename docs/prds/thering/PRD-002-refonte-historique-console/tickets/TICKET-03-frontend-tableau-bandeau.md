@@ -97,3 +97,8 @@ Hors périmètre : API (T01), navigation/bottom bar (T02), replay/restauration (
   `.history-actions` en `nowrap` → `Ouvrir` + `Live` + `Arrêter` tiennent sur
   une ligne (vérifié Playwright avec run actif mocké, 1440 et 1024 px : 3
   boutons même ligne, cellule 200 px = contenu). Gate `./check.sh` vert.
+- **Retouche IRL (2026-12-25, run en cours)** : pour un run en cours (`running`),
+  seuls `Live` + icône `Arrêter` sont proposés (`Ouvrir` masqué) ; `Ouvrir`
+  (replay) reste pour les runs non en cours. Vérifié Playwright (runs mockés) :
+  ligne « en cours » → `Live`, `Arrêter` (même y) ; ligne terminée → `Ouvrir`.
+  Vitest mis à jour (`RunHistory`, `App`). Gate `./check.sh` vert.
