@@ -81,4 +81,5 @@ constatés en vérification.
   vert (122 Vitest, 914 pytest / 1 skipped).
 - **Validation IRL (2026-12-25)** : « Très très bien, ça fait super pro. On a
   une UI fonctionnelle et belle. PRD clos puis merge. » — clôture effectuée
-  sur la branche ; merge vers `main` autorisé explicitement (C-003).
+  sur la branche ; **merge vers `main` effectué le 2026-12-25 après accord
+  explicite** (C-003) — merge commit `662669c`.

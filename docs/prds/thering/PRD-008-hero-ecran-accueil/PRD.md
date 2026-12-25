@@ -3,8 +3,8 @@
 > Exigences d'une initiative. Dossier : `PRD.md` (+ `tickets/` après validation).
 > Emplacement : `docs/prds/thering/PRD-008-hero-ecran-accueil/` (périmètre
 > `thering`, nature `feat`). Point de reprise global : `STATUS.md`.
-> État : **terminé** (2026-12-25 — 4/4 tickets validés, validé IRL ; branche
-> `feat/hero-ecran-accueil`, merge sur `main` autorisé par le demandeur).
+> État : **terminé** (2026-12-25 — 4/4 tickets validés, validé IRL, **mergé sur
+> `main`** (merge `662669c`, branche `feat/hero-ecran-accueil`)).
 
 ## 1. Contexte et objectif
 
