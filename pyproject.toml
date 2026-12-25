@@ -1,0 +1,54 @@
+[project]
+name = "ai-studio"
+version = "0.1.0"
+description = "AI Studio — socle commun et deux apps produit : KatIA (chatbot) et TheRing (harness)."
+readme = "README.md"
+authors = [
+    { name = "Franck Demongin", email = "contact.nexxen@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "prompt-toolkit>=3.0.53",
+    "python-dotenv>=1.2.4",
+    "rich>=15.0.0",
+]
+
+[project.scripts]
+ai-studio = "ai_studio.cli:main"
+
+[project.optional-dependencies]
+console = [
+    "fastapi>=0.168.4",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.17,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# Ressources non-Python embarquées (scénarios TheRing, frontend buildé) :
+# incluses dans le wheel quand présentes (spike packaging F4, PRD-001/T06-T08).
+source-include = [
+    "src/ai_studio/thering/scenarios/**",
+    "src/ai_studio/thering/console/web/**",
+]
+
+[tool.ruff]
+# brain/ : wiki en prose citant du code externe ; brain/raw/ est immuable et
+# les blocs de code des notes sont des citations (fidélité > formatage).
+exclude = ["brain/"]
+
+[tool.mypy]
+strict = true
+files = ["src/ai_studio"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]

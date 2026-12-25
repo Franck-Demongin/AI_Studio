@@ -1,0 +1,29 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets locaux (clés API, ex. TAVILY_API_KEY) — jamais commités
+.env
+
+# Poids de modèles (interdits dans le dépôt)
+*.gguf
+*.safetensors
+*.bin
+models/
+checkpoints/
+
+# Outils
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# Frontend console (Node requis au build seulement)
+node_modules/
+src/ai_studio/thering/console/web/.vite/

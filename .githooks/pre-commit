@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+#
+# Gate pré-commit « brain/ » (étage 1 mécanique, repris du legacy PRD-012/T02).
+#
+# Si le commit staged touche brain/, exécute le lint durci du second cerveau
+# (.agents/skills/documentaliste/scripts/lint.py) et BLOQUE le commit si des
+# erreurs y sont trouvées. Un commit sans brain/ staged n'est jamais bloqué
+# (garde-fou). Le jugement (skill `relecteur`, étage 2) n'est pas concerné :
+# ce gate est purement mécanique — il ne dépend de personne qui y pense.
+#
+# Installation (une fois par clone) :
+#     git config core.hooksPath .githooks
+#
+# Contournement assumé (dérapage à justifier dans la note de reprise) :
+#     git commit --no-verify
+#
+set -euo pipefail
+
+# Git exécute les hooks depuis la racine du dépôt ; on s'y ancre (robuste aux
+# appels depuis un sous-dossier).
+cd "$(git rev-parse --show-toplevel)"
+
+# Détection : des changements staged sous brain/ ? (`--quiet` : code 1 s'il y a
+# des différences sous le pathspec — ajouts, modifications, suppressions).
+# Sans brain/ staged → on ne fait rien (garde-fou).
+if ! git diff --cached --quiet -- brain/; then
+    echo "pre-commit[brain] : brain/ modifié — lint durci en cours…"
+
+    # Interprète : le venv du projet s'il existe, sinon python3 (lint.py n'utilise
+    # que la stdlib). Évite la dépendance à `uv`/au PATH dans l'environnement du
+    # hook, et fonctionne sur un clone propre (sans .venv).
+    PY=".venv/bin/python"
+    [ -x "$PY" ] || PY="python3"
+
+    if ! "$PY" .agents/skills/documentaliste/scripts/lint.py; then
+        echo "" >&2
+        echo "pre-commit[brain] : ERREUR de lint brain/ — commit BLOQUÉ." >&2
+        echo "  corrige les erreurs ci-dessus, ou force avec :" >&2
+        echo "      git commit --no-verify   # dérapage à justifier" >&2
+        exit 1
+    fi
+
+    echo "pre-commit[brain] : lint brain/ OK ✓"
+fi

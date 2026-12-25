@@ -1,0 +1,27 @@
+# Exemple minimal de configuration utilisateur — AI Studio
+# À copier vers : ~/.config/ai-studio/settings.toml
+# (aucun fallback vers ~/.polystrata/ ; voir docs/CONFIG.md pour la migration)
+
+[providers]
+default = "ollama"
+
+[providers.ollama]
+kind = "ollama-native"
+default_model = "gemma4:e4b"
+
+[providers.polystrata]
+kind = "polystrata"
+directory = "~/Dev/PolyStrata"
+default_model = "qwen4-35b-a3b-ud-iq4_xs"
+default_thinking = "xhigh"
+parallel = 4
+max_concurrent = 3
+
+[providers."opencode-go"]
+kind = "opencode"
+base_url = "https://opencode.ai/inference/go/openai/v1"
+api_key_env = "OPENCODE_API_KEY"
+default_model = "deepseek-v4.1-flash-fast"
+
+[sandbox]
+root = "~/Bureau/sandbox_ai_studio"
