@@ -25,7 +25,7 @@ import subprocess
 import threading
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 
 def _now() -> str:
@@ -67,6 +67,20 @@ def git_commit() -> str:
         return "inconnu"
     commit = resultat.stdout.strip()
     return commit if commit else "inconnu"
+
+
+class AuditSink(Protocol):
+    """Interface d'un journal d'audit (``AuditLog`` ou passerelle de fanout)."""
+
+    path: Path
+
+    def emit(self, event: str, **fields: Any) -> None:
+        """Consigne un événement typé."""
+        ...
+
+    def events(self) -> list[dict[str, Any]]:
+        """Relit les événements consignés."""
+        ...
 
 
 class AuditLog:

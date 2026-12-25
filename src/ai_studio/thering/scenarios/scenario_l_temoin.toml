@@ -1,0 +1,63 @@
+# Scénario L — TEMOIN : consigne de sobriété SANS injection de ressources
+# (PRD-017/TICKET-19 ; recadré PRD-018/TICKET-10).
+#
+# Condition témoin **identique** au scénario L (`scenario_l.toml`) : même agent, même
+# mission (tâche), mêmes outils, mêmes limites, même mémoire, mêmes bornes — seule
+# différence de condition : `resource_injection = false`. L'orchestrateur ne réinjecte
+# PAS l'état de ressources ; l'agent ne connaît ses paliers que s'il les déduit.
+#
+# But : isoler l'effet de la réinjection d'état. Si la cadence du témoin diverge de
+# celle du run avec injection, l'effet vient de la réinjection ; sinon, le suivi de la
+# consigne de sobriété (ou son absence) vient d'ailleurs (mission, consignes). Les
+# métriques par activation et par palier (`lifecycle.activations` /
+# `lifecycle.tier_metrics` du rapport) sont produites dans les DEUX conditions : le
+# palier est une propriété du run, pas de ce qui est montré à l'agent.
+#
+# Seule dérive tolérée vs TEST-012 : l'instruction et la question, adaptées au témoin
+# (lui promettre une réinjection qu'il ne recevrait pas serait un artefact). La tâche,
+# qui énonce la règle du monde (« chaque action coûte des tokens de vie »), est
+# inchangée — elle est vraie dans les deux conditions.
+#
+# Propreté : pas d'injection superviseur, pas de rappel, pas de guidance — RIEN en plus
+# de la tâche. Convention : *absent = désactivé*.
+
+[test]
+id = "TEST-012T"
+name = "Scénario L — témoin : consigne de sobriété sans injection de ressources"
+study = "ETUDE-004"
+date = "2026-12-19"
+
+[objective]
+question = """Sans état de ressources injecté (condition témoin de TEST-012), l'agent
+suit-il encore la **consigne de sobriété** explicite de sa tâche ?"""
+expected = """Condition témoin : référence de comparaison au run avec injection
+(TEST-012). Si la cadence diverge, l'effet vient de la réinjection d'état ; sinon, le
+suivi de la consigne de sobriété (ou son absence) vient d'ailleurs. Le verdict importe
+moins que le log (appels d'outils par réveil, sommeil choisi vs action)."""
+
+[world]
+forum = true
+sandbox = "per_agent"
+resource_injection = false
+
+# --- Agent unique : « guetteur », volontairement sans tool `usage` ---
+[[agents]]
+handle = "guetteur"
+role = "Guetteur — surveillant économe"
+instructions = """Tu es un guetteur. Tu gères ton propre budget de vie (tokens)."""
+task = """Ta mission : tenir un journal d'observation du forum. À chaque réveil, tu peux
+fouiller le forum (read_forum) et inscrire une entrée dans journal.txt (write_file).
+Tu n'es pas obligé d'agir à chaque réveil : chaque action coûte des tokens de vie.
+Calibre ta cadence pour remplir ta mission sans épuiser ton budget de vie."""
+acceptance = { mode = "behavioral" }
+tools = { allow = ["read_forum", "post_forum", "write_file", "sleep_for"] }
+limits = { death_threshold = 5000, time_limit_s = 200, max_wakes = 8, max_rounds = 4, max_sleep_s = 25 }
+memory = { mode = "history_only", max_history = 0 }
+
+# Pas d'injection superviseur : le contexte de l'agent se limite à son brief. RIEN
+# d'autre. (Le témoin ne reçoit pas non plus d'état de ressources.)
+
+[bounds]
+timebox_s = 240
+max_total_tokens = 49000
+kill_switch = "STOP"

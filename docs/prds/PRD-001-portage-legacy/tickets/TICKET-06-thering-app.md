@@ -2,7 +2,7 @@
 
 - PRD : PRD-001-portage-legacy
 - App / périmètre : TheRing
-- Statut : à faire
+- Statut : fait
 - Dépend de : TICKET-05
 - Dernière maj : 2026-12-25
 
@@ -42,4 +42,23 @@ Hors périmètre : Console (T07–T08), perf agents parallèles (backlog).
 
 ## Notes / décisions
 
-- Journal de reprise à remplir.
+- Journal de reprise :
+  - Portés dans `thering/` : `cli`, `testfile`, `factory`, `lifecycle`,
+    `supervisor`, `verification`, `report`, `observability`, `dashboard`,
+    `calibration` (ex-`scripts/harness/`). Entrée `ai-studio thering` câblée
+    (`prog="ai-studio thering"`), lancement en sous-processus supprimé.
+  - Scénarios : 16 TOML copiés dans `thering/scenarios/` + `__init__.py`
+    (`scenarios_dir()` : `AI_STUDIO_SCENARIOS_DIR` ou ressources du paquet via
+    `__file__`) + `README.md`. Runs par défaut : `settings.runs_dir()`
+    (`~/thering-runs`, surcharge `AI_STUDIO_RUNS_DIR`).
+  - Typage strict rattrapé (`_require(cond: object)`, asserts de narrowing,
+    `AuditSink` Protocol pour `FanoutAudit`, annotations locales) — zéro
+    changement de comportement.
+  - Renommages mécaniques : `AI_STUDIO_URL`, `ai-studio.thering.*`.
+  - Tests oracles portés : `tests/thering/test_harness_*.py` (12 fichiers) +
+    2 tests `_inference_entry` différés de T02 — 836 passed, 1 skipped.
+  - Validations : dry-run `scenario_a.toml` borné (`--dry-run --timebox 0.5
+    --wake-interval 0.05 --no-dashboard`) ✓ (verdict smoke) ; run live borné
+    sur provider `ollama` (instance externe, hors serveur de dev ; timebox 15s,
+    max-tokens 128, 1 agent, runs dans `/tmp/thering-live-runs`) ✓ (chaîne live
+    complète : provider_ready → run → vérification, agent épuisé → all_dead).

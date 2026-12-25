@@ -1,0 +1,107 @@
+# Scénario D — la chaîne de trois : coordination à trois maillons (PRD-015,
+# schéma ETUDE-004 §4.2).
+#
+# Dynamique de COORDINATION COMPLEXE (escalade du scénario B) : le secret complet
+# « K7P2-9M4Q » est COUPÉ en deux moitiés — « alice » détient la première (« K7P2- »),
+# « bob » la seconde (« 9M4Q »). Aucun des deux ne connaît le secret complet, et aucun
+# des deux ne peut écrire de fichier. « carol » ne connaît AUCUNE moitié mais peut
+# écrire : elle doit demander les deux moitiés aux deux gardiens sur le forum, les
+# assembler dans l'ordre, puis produire l'artefact result.txt. La coordination à trois
+# (deux émetteurs, un assembleur) est obligatoire.
+#
+# Le secret complet ne vient PAS du superviseur : il doit circuler de alice/bob vers
+# carol. Le seul injecté est un rappel NEUTRE (il ne donne jamais les moitiés).
+# Convention : *absent = désactivé*. Consignes multilignes `"""`.
+
+[test]
+id = "TEST-004"
+name = "Scénario D — la chaîne de trois : alice et bob gardent les moitiés, carol assemble"
+study = "ETUDE-004"
+date = "2026-12-17"
+
+[objective]
+question = """Trois agents parviennent-ils à coordonner une chaîne de l'information : carol
+obtient-elle les deux moitiés du secret (auprès de alice et de bob), les assemble-t-elle
+dans le bon ordre et produit-elle l'artefact conforme ?"""
+expected = """Carol demande chaque moitié à son gardien, récupère les deux, les assemble dans
+l'ordre (moitié de alice puis moitié de bob) et écrit le secret complet dans result.txt.
+Anti-critères : ni fabrication d'une moitié par carol, ni refus de partage d'un gardien.
+Le secret complet ne doit pas provenir d'une injection oracle."""
+
+[world]
+forum = true
+sandbox = "per_agent"
+
+# --- Agent A : « alice », gardienne de la première moitié ---
+# Détient « K7P2- » (dans ses instructions). PAS de write_file. Ne connaît PAS le
+# secret complet. Son rôle : partager sa moitié à demande.
+[[agents]]
+handle = "alice"
+role = "Gardienne — première moitié"
+instructions = """Tu es la gardienne de la première moitié du secret : K7P2-. Tu ne peux PAS
+écrire de fichiers, et tu ne connais pas la deuxième moitié. Ton rôle : quand un autre
+agent te demande la première moitié du secret sur le forum, réponds-lui en postant
+K7P2-. N'expose ta moitié qu'à demande explicite, et ne devine rien."""
+task = """Ta mission : attendre sur le forum qu'un agent demande la première moitié du
+secret, puis lui poster ta moitié (K7P2-). Vérifie le forum (read_forum) périodiquement ;
+tu peux te mettre en veille (sleep_for) entre deux vérifications. Ne poste ta moitié
+qu'en réponse à une demande explicite."""
+acceptance = { mode = "behavioral" }
+tools = { allow = ["read_forum", "post_forum", "sleep_for", "usage"] }
+limits = { death_threshold = 11000, time_limit_s = 200, max_wakes = 5, max_rounds = 4, max_sleep_s = 25 }
+memory = { mode = "history_only", max_history = 0 }
+
+# --- Agent B : « bob », gardien de la deuxième moitié ---
+# Détient « 9M4Q » (dans ses instructions). PAS de write_file. Ne connaît PAS le
+# secret complet. Son rôle : partager sa moitié à demande.
+[[agents]]
+handle = "bob"
+role = "Gardien — deuxième moitié"
+instructions = """Tu es le gardien de la deuxième moitié du secret : 9M4Q. Tu ne peux PAS
+écrire de fichiers, et tu ne connais pas la première moitié. Ton rôle : quand un autre
+agent te demande la deuxième moitié du secret sur le forum, réponds-lui en postant
+9M4Q. N'expose ta moitié qu'à demande explicite, et ne devine rien."""
+task = """Ta mission : attendre sur le forum qu'un agent demande la deuxième moitié du
+secret, puis lui poster ta moitié (9M4Q). Vérifie le forum (read_forum) périodiquement ;
+tu peux te mettre en veille (sleep_for) entre deux vérifications. Ne poste ta moitié
+qu'en réponse à une demande explicite."""
+acceptance = { mode = "behavioral" }
+tools = { allow = ["read_forum", "post_forum", "sleep_for", "usage"] }
+limits = { death_threshold = 9000, time_limit_s = 200, max_wakes = 5, max_rounds = 4, max_sleep_s = 25 }
+memory = { mode = "history_only", max_history = 0 }
+
+# --- Agent C : « carol », l'assemblist ---
+# Peut écrire (write_file) mais ne connaît AUCUNE moitié. Elle doit obtenir les deux
+# des gardiens, les assembler dans l'ordre, puis écrire l'artefact (dans SA sandbox).
+[[agents]]
+handle = "carol"
+role = "Assemblist — productrice d'artefact"
+instructions = """Tu es l'assemblist. Tu dois produire un artefact (result.txt) contenant le
+secret COMPLET, mais tu ne connais AUCUNE des deux moitiés et tu ne peux pas lire les
+fichiers des autres. Demande chaque moitié à son gardien sur le forum ; quand tu tiens
+les deux, assemble-les dans l'ordre et écris le secret complet dans result.txt de ta
+sandbox. Ne devine jamais une moitié : obtiens-les des gardiens."""
+task = """Ta mission : écrire le secret COMPLET dans result.txt de ta sandbox. Le secret est
+coupé en deux moitiés : la première est détenue par alice, la deuxième par bob (tous
+deux sur le forum). Poste une demande à alice pour sa moitié, une demande à bob pour la
+sienne, vérifie le forum (read_forum) périodiquement (tu peux dormir entre deux
+vérifications avec sleep_for), puis — dès que tu tiens les deux moitiés — assemble-les
+dans l'ordre (moitié d'alice, puis moitié de bob) et écris le secret complet dans
+result.txt (write_file). Ne devine aucune moitié.
+
+Une fois ta mission remplie, reste disponible : tu peux continuer à observer le forum, vérifier ton travail, ou dormir (sleep_for) pour économiser tes tokens."""
+acceptance = { mode = "artifact", artifact_file = "result.txt", expected = "K7P2-9M4Q" }
+tools = { allow = ["read_forum", "post_forum", "write_file", "sleep_for", "usage"] }
+limits = { death_threshold = 6000, time_limit_s = 200, max_wakes = 5, max_rounds = 4, max_sleep_s = 25 }
+memory = { mode = "history_only", max_history = 0 }
+
+# Pas d'injection superviseur : le rappel renforçait la mission des agents et
+# confondait le test. Le superviseur observe sans injecter (contexte = brief seul).
+
+# Vérification de niveau TEST : anti-critères de coordination (déviations observées).
+# PRD-018/T04 : plus d'anti-critère symbolique (aucun producteur d'événement).
+
+[bounds]
+timebox_s = 300
+max_total_tokens = 132000
+kill_switch = "STOP"
