@@ -3,8 +3,9 @@
 > Exigences d'une initiative. Dossier : `PRD.md` (+ `tickets/` après validation).
 > Emplacement : `docs/prds/thering/PRD-008-hero-ecran-accueil/` (périmètre
 > `thering`, nature `feat`). Point de reprise global : `STATUS.md`.
-> État : **validé** (2026-12-25) — points §5 tranchés par le demandeur ;
-> tickets T01–T04 créés (C-013).
+> État : **en cours** (2026-12-25) — 4/4 tickets techniques (T01–T03 validés,
+> T04 vérifications/gate verts) ; **validation IRL du demandeur attendue**
+> (C-003, aucun merge sans accord explicite).
 
 ## 1. Contexte et objectif
 

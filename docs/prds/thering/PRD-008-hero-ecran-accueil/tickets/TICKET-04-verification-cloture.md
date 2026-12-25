@@ -2,7 +2,7 @@
 
 - PRD : `PRD-008-hero-ecran-accueil`
 - App / périmètre : Console (TheRing)
-- Statut : à faire
+- Statut : en cours (vérifications/gate faits, validation IRL demandeur attendue)
 - Dépend de : TICKET-01, TICKET-02, TICKET-03
 - Dernière maj : 2026-12-25
 
@@ -41,4 +41,13 @@ constatés en vérification.
 
 ## Notes / décisions
 
-En attente des tickets T01–T03.
+- Vérifications du 2026-12-25 : recette ponctuelle `accueil` (supprimée après
+  usage) **27 checks PASS** en 1440/1024/900 (Hero sans toolbar, header
+  `TheRing`/`Console`, lien sous Lancer transparent/0 bordure/désactivé puis
+  actif après sélection, lien → fiche Test sans lancement, Historique, Hero au
+  rechargement, retour Hero via Test sans test, 0 erreur console ; captures
+  `/tmp/console-ui-prd008-accueil/accueil-{1440,1024,900}-*.png`) ; recettes
+  `smoke` 21 checks, `history` 28 checks, `provider-menu` 49 checks PASS ;
+  `./check.sh` vert (121 Vitest, 914 pytest / 1 skipped).
+- **Validation IRL** : en attente du retour du demandeur ; merge vers `main`
+  après accord explicite (C-003).
