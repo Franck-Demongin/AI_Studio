@@ -69,5 +69,6 @@ de périmètre** (C-008) :
 - **`process/`**
   - **PRD-003-skill-verification-visuelle-console** — Skill `console-ui-check`
     (Playwright global/Firefox, Console isolée + fixtures, probe mesures/captures,
-    réponse directe sans `report.json`) — **validé (2026-12-25)**, 4 tickets
-    T01–T04 (branche `feat/skill-console-ui-check`).
+    réponse directe sans `report.json`) — **clos 4/4 le 2026-12-25**, validé IRL
+    par l'agent sur délégation ; branche `feat/skill-console-ui-check` prête pour
+    merge (accord explicite requis, C-003).

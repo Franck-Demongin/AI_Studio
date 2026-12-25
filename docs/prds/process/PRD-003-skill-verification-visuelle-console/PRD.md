@@ -3,8 +3,9 @@
 > Exigences d'une initiative `process` (outillage transverse). Dossier : `PRD.md`
 > + `tickets/TICKET-NN-*.md` (aucun ticket avant validation, C-013).
 > Emplacement : `docs/prds/process/PRD-003-skill-verification-visuelle-console/`.
-> État : **validé (2026-12-25)** — décisions B1/B2/N1–N3 tranchées ; tickets
-> T01–T04 créés (C-013).
+> État : **terminé (2026-12-25) — 4/4 tickets, validé IRL (validation agent
+> sur délégation du demandeur) ; branche `feat/skill-console-ui-check` prête
+> pour merge (accord explicite requis, C-003)**.
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Branche : `feat/skill-console-ui-check`.
 > Origine : vivier `BACKLOG.md` (« Vérification visuelle de l'UI Console via
@@ -151,7 +152,7 @@ sortie) exploitable dans un journal de ticket/PRD, sans fichier annexe imposé.
 
 | Proposition | Statut | Note |
 | --- | --- | --- |
-| Recettes pour les autres écrans (Piloter, Scène 2D, Test, modales, AgentPanel) | différé | à ajouter au fil des besoins UI ; le mécanisme de recettes est prévu |
+| Recettes pour les autres écrans (Piloter, Scène 2D, Test, modales, pop-up ProviderMenu, AgentPanel) | différé | à ajouter au fil des besoins UI ; le mécanisme de recettes est prévu |
 | Tests Playwright versionnés / CI (E2E) | écarté pour ce PRD | exigerait devDependency npm + navigateurs en CI ; Vitest/pytest restent la référence |
 | Comparaison de captures / baseline pixel | différé | utile si les régressions visuelles deviennent fréquentes |
 | Vérification d'accessibilité automatisée | différé | hors outil de mesure layout/captures |
@@ -190,3 +191,35 @@ sortie) exploitable dans un journal de ticket/PRD, sans fichier annexe imposé.
   versionné, aucun `.gitignore` à modifier.
 
 Les tickets T01–T04 sont créés dans `tickets/` (C-013).
+
+## 6. Journal de clôture (2026-12-25)
+
+- **T01–T03** implémentés en mode autonome (`8cb1c28`, `8b20251`, `ac9f179`) :
+  fixtures déterministes (2 scénarios, 17 runs, settings `remote` sans sonde),
+  orchestrateur isolé + probe Playwright/Firefox (sortie directe, code 0/1),
+  recettes `smoke`/`history`, `SKILL.md`, pointage `AGENTS.md`/`CHANGELOG.md`.
+- **T04 — validation IRL déléguée à l'agent** par le demandeur (« C'est pas moi
+  qui vais tester ! c'est toi », 2026-12-25) :
+  - `--recipe history` (largeurs par défaut, build par défaut) : **PASS 7
+    largeurs / 28 checks / 0 échec** — bandeau 1 ligne à 1600→1024 (34 px),
+    wrap à 900/800/700, bottom bar sticky (`bottom=900`, h=47), scroll interne
+    du tableau avec `th` sticky (`outerScroll=0`), zéro erreur console ;
+  - `--recipe smoke` : PASS (chargement, pas de débordement horizontal, zéro
+    erreur console) ;
+  - cas d'échec : `FAIL` + code 1 vérifiés (check inversé via recette
+    temporaire supprimée ; URL injoignable ; Playwright absent via override →
+    message explicite) ;
+  - cleanup : aucun processus Console résiduel, aucun dossier de fixtures
+    temporaire, `~/thering-runs` et `~/.config/ai-studio` non modifiés ;
+  - capture ponctuelle du **pop-up ProviderMenu** (Console locale `:8000`,
+    lecture seule) : pop-up 680×390 px, 3 providers (`ollama`, `opencode-go`,
+    `polystrata défaut`), 1 modèle polystrata / 29 modèles ollama chargés,
+    zéro erreur console — captures `/tmp/provider-menu-1440.png` et
+    `/tmp/provider-menu-ollama-1440.png` ; recette permanente différée (§4).
+- **Limites reportées** : recettes autres écrans/pop-ups (backlog §4), renommage
+  des skills existants (`documentaliste`, `relecteur` → anglais explicite,
+  vivier `BACKLOG.md`), pas de CI/Playwright dans le dépôt.
+- **Gate final** : `./check.sh` vert (914 pytest / 1 skipped, 93 Vitest,
+  ruff/format/mypy ✓).
+- **Merge** : non effectué — en attente de l'accord explicite de l'utilisateur
+  (C-003).

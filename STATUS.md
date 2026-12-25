@@ -31,12 +31,11 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 - **PRD-003 — Skill de vérification visuelle de la Console
   (`console-ui-check`)**
   (`docs/prds/process/PRD-003-skill-verification-visuelle-console/`, nature
-  `process`) : **validé (2026-12-25)** — Playwright 1.64.0 global npm + Firefox
-  157.0 installés ; décisions B1/B2/N1–N3 tranchées (nom `console-ui-check`,
-  réponse directe sans `report.json`), 4 tickets T01–T04 créés (C-013), branche
-  `feat/skill-console-ui-check` — **T01–T03 validés** (fixtures déterministes,
-  orchestrateur isolé + probe Playwright + recettes `smoke`/`history`, `SKILL.md`
-  + pointage `AGENTS.md`), T04 (validation IRL + clôture) en attente.
+  `process`) : **terminé 4/4 (2026-12-25)**, validé IRL par l'agent sur
+  délégation du demandeur — fixtures, orchestrateur isolé + probe
+  Playwright/Firefox, recettes `smoke`/`history`, `SKILL.md` ; branche
+  `feat/skill-console-ui-check` prête pour merge (**accord explicite requis,
+  C-003**).
 - **Dépôt AI Studio** (`/home/franck/Dev/python/AI_Studio`, paquet `ai-studio`) :
   structure cible remplie — `core/`, `katia/`, `thering/` (`runtime/`,
   `scenarios/`, `console/{api,web}/`), dispatcher `ai-studio`, `check.sh`
@@ -79,9 +78,9 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-003 — T04 (validation IRL + clôture)** : T01–T03 validés ; faire valider
-   le skill `console-ui-check` par l'utilisateur, puis clôturer (PRD `terminé`,
-   `STATUS.md`/`CHANGELOG.md`, merge sur accord explicite — C-003).
+1. **PRD-003 clôturé 4/4** (validé IRL par l'agent, gate vert) — branche
+   `feat/skill-console-ui-check` prête ; **en attente de l'accord explicite de
+   l'utilisateur pour le merge sur `main`** (C-003).
 2. Sinon, vivier `BACKLOG.md` : « Console — Infobulles unifiées », renommage des
    skills existants en anglais explicite, UI Console Scène 2D, performance des
    agents parallèles — étude puis PRD, UI Web de KatIA étage 2, capture des
@@ -98,7 +97,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | Post-cutover : gate, traçabilité legacy, carte providers, tag `v0.1.0` | **terminé** (commit + tag annoté) |
 | Refonte `CONVENTIONS.md` + procédure PRD (C-013 et gate) | **terminé** (2026-12-25) |
 | PRD-002 refonte Historique Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
-| PRD-003 skill vérification visuelle Console | **validé** (2026-12-25) — T01–T03 validés, T04 (validation IRL + clôture) en attente |
+| PRD-003 skill vérification visuelle Console | **clôturé 4/4** (2026-12-25, validé IRL par l'agent) — branche en attente d'accord de merge |
 
 ## Comment reprendre
 
