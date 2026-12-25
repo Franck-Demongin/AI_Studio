@@ -8,6 +8,10 @@ versionnage : [SemVer](https://semver.org/lang/fr/).
 
 ### Ajouté
 
+- **Console — désélection du test depuis la fiche Test** : icône discrète à
+  droite du titre du test (`X`, 26×26, sans fond ni bordure, tooltip), qui
+  désélectionne le test (et le run archivé éventuel) et ramène au Hero ;
+  verrouillée pendant un run en cours.
 - **Console — Hero en écran d'accueil hors onglets (PRD-008, T01–T04)** : le
   Hero (« Bienvenue dans TheRing ») devient un écran d'accueil hors onglets,
   affiché au chargement/rechargement sans `.toolbar` (onglets et `Lancer`

@@ -21,6 +21,13 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 `PRD-NNN`/`ETUDE-NNN` non qualifiées dans le code = legacy), carte
 `core/providers*` dans `docs/ARCHITECTURE.md`, tag `v0.1.0` posé.**
 
+- **Console — désélection du test depuis la fiche Test** (branche
+  `feat/deselection-test`) : icône discrète à droite du titre (`X`, tooltip,
+  sans fond ni bordure), désélectionne test + run archivé et revient au Hero ;
+  verrouillée pendant un run (`running`) ; tests DeselectTestButton/
+  ScenarioDetail/App, recette ponctuelle 12 checks PASS 1440/1024/900, gate
+  vert (127 Vitest, 914 pytest / 1 skipped) — **validation IRL demandeur
+  attendue**, aucun merge.
 - **PRD-008 — Hero en écran d'accueil hors onglets (Console TheRing)**
   (`docs/prds/thering/PRD-008-hero-ecran-accueil/`, nature `feat`,
   périmètre `thering`) : **validé** (2026-12-25) — points §5 tranchés
@@ -143,8 +150,9 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **Rien d'engagé** — PRD-008 clos et mergé sur `main`. Suite possible :
-   vivier `BACKLOG.md` — option « onglet de destination au lancement »,
+1. **Console — désélection test (branche `feat/deselection-test`) — validation
+   IRL attendue** : puis merge sur `main` après accord explicite (C-003).
+2. Sinon, vivier `BACKLOG.md` : option « onglet de destination au lancement »,
    renommage des skills en anglais explicite, UI Console Scène 2D, performance
    des agents parallèles — étude puis PRD, UI Web de KatIA étage 2, capture
    des marqueurs de session, outils shell sandbox, etc.
@@ -170,6 +178,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | PRD-006 réorganisation UI Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-007 sidebar repliable Console | **clôturé 4/4** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-008 Hero en écran d'accueil hors onglets | **clôturé 4/4** (2026-12-25, validé IRL) — mergé sur `main` |
+| Console — désélection test fiche Test | **en cours** (branche `feat/deselection-test`) — validation IRL attendue |
 
 ## Comment reprendre
 
