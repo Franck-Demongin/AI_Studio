@@ -91,5 +91,5 @@ dépôt.
   dans le probe (changement d'onglet + attente de transition avant prise de
   vue), documentés dans `SKILL.md`.
 - **Clôture (2026-12-25)** : T01–T06 validés, PRD-003 `terminé` ; gate
-  `./check.sh` vert ; branche `feat/skill-console-ui-check` prête, **merge sur
-  `main` en attente de l'accord explicite du demandeur (C-003)**.
+  `./check.sh` vert ; branche `feat/skill-console-ui-check` **mergée sur `main`**
+  après accord explicite du demandeur (C-003) — merge commit `3cea0b1`.

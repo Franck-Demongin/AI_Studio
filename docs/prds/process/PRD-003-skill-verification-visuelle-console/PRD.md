@@ -4,10 +4,10 @@
 > + `tickets/TICKET-NN-*.md` (aucun ticket avant validation, C-013).
 > Emplacement : `docs/prds/process/PRD-003-skill-verification-visuelle-console/`.
 > État : **terminé (2026-12-25)** — T01–T06 validés, validation IRL acquise en
-> session Pi vierge ; branche `feat/skill-console-ui-check` prête, **merge sur
-> `main` en attente de l'accord explicite du demandeur (C-003)**.
+> session Pi vierge, **mergé sur `main`**.
 > Point de reprise global : `STATUS.md` (racine du dépôt).
-> Branche : `feat/skill-console-ui-check`.
+> Branche : `feat/skill-console-ui-check` — mergée sur `main` (merge
+> `3cea0b1`) après accord explicite (C-003).
 > Origine : vivier `BACKLOG.md` (« Vérification visuelle de l'UI Console via
 > Playwright (skill) — process — 2026-12-25 »), cadrage 2026-12-25.
 
@@ -289,5 +289,5 @@ Les tickets T01–T06 sont créés dans `tickets/` (C-013).
   vivier `BACKLOG.md`), pas de CI/Playwright dans le dépôt.
 - **Gate actuel** : `./check.sh` vert (914 pytest / 1 skipped, 93 Vitest,
   ruff/format/mypy ✓).
-- **Merge** : non effectué — en attente de l'accord explicite de l'utilisateur
-  (C-003) ; branche `feat/skill-console-ui-check`.
+- **Merge** : effectué sur `main` le 2026-12-25 après accord explicite (C-003) —
+  merge commit `3cea0b1`.

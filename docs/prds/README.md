@@ -71,4 +71,4 @@ de périmètre** (C-008) :
     (Playwright global/Firefox, Console isolée + fixtures ou données réelles en
     copie lecture seule, probe mesures/captures, réponse directe sans
     `report.json`) — **clos 6/6 le 2026-12-25**, validé IRL en session Pi vierge,
-    branche `feat/skill-console-ui-check` en attente d'accord de merge.
+    mergé sur `main` (branche `feat/skill-console-ui-check`).
