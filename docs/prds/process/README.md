@@ -15,7 +15,7 @@ rituels et pratiques de session (C-008).
 ## Règles
 
 - Numérotation `PRD-NNN` **globale** partagée sur les 4 sous-dossiers de
-  `docs/prds/` (C-008) ; template `docs/templates/PRD.md`.
+  `docs/prds/` (C-008) ; templates `docs/prds/templates/PRD.md` et `TICKET.md`.
 - Lancées depuis le vivier `BACKLOG.md` (nature `process`) ; procédure de
   lancement dans `docs/prds/README.md`.
 

@@ -229,7 +229,9 @@
   préfixe. `docs/process/` n'existe plus. Les **études** (`docs/etudes/`) restent
   **à plat** avec leur compteur propre `ETUDE-NNN` : chaque étude définit son
   propre périmètre, potentiellement transverse et débouchant sur plusieurs PRD.
-  Template réutilisé : `docs/templates/PRD.md`. Les PRD historiques (legacy)
+  Templates : `docs/prds/templates/PRD.md` et `TICKET.md` (les templates vivent
+  là où ils sont consommés : `docs/prds/templates/`, `docs/etudes/templates/` —
+  pas de `docs/templates/` générique). Les PRD historiques (legacy)
   restent dans le legacy (cf. `docs/LEGACY.md`).
 - Pourquoi : mélanger PRD produit et PRD d'outillage brouille la lecture du
   produit ; à l'inverse, classer TheRing/Console en « process » (legacy)

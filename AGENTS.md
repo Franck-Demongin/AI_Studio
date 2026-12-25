@@ -97,7 +97,8 @@ Détail de la cible : `docs/ARCHITECTURE.md`. Legacy gelé : `docs/LEGACY.md`.
   (PRD + `tickets/TICKET-NN-<slug>.md`, un ticket = une action atomique ≈ un
   commit) — règles de classement, périmètres et numérotation partagée : C-008
   et `docs/prds/README.md`.
-- PRD et tickets se rédigent depuis `docs/templates/`.
+- PRD et tickets se rédigent depuis `docs/prds/templates/` (templates consommés
+  par `docs/prds/` ; ceux des études vivent dans `docs/etudes/templates/`).
 - Les initiatives non lancées vivent dans `BACKLOG.md` (racine), **anonymes** :
   le numéro `PRD-NNN` est attribué **au lancement**, jamais à l'idéation. Une
   entrée peut déboucher sur une **étude** préalable (`docs/etudes/`) si l'idée

@@ -33,10 +33,13 @@ de périmètre** (C-008) :
    de `docs/prds/` + 1 (numéros non réutilisables — compteur global, C-008).
 2. Choisir le **périmètre** (`core` | `katia` | `thering` | `process`) selon les
    règles ci-dessus et créer le dossier
-   `docs/prds/<périmètre>/PRD-NNN-<slug>/` depuis `docs/templates/PRD.md`
+   `docs/prds/<périmètre>/PRD-NNN-<slug>/` depuis `docs/prds/templates/PRD.md`
    (+ `tickets/TICKET-NN-<slug>.md`).
 3. Retirer l'entrée correspondante du vivier `BACKLOG.md`.
 4. Mettre à jour `STATUS.md` (C-009).
+
+**Templates** : `docs/prds/templates/PRD.md` et `docs/prds/templates/TICKET.md`
+(consommés ici ; les études ont les leurs dans `docs/etudes/templates/`).
 
 ## Initiatives
 

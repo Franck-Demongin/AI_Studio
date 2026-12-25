@@ -15,7 +15,7 @@
 Version 0.1.0 opérationnelle (non tagguée). Nettoyage d'identité effectué
 (références PolyStrata limitées à l'adaptateur/settings/moteur). PRD segmentés
 par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
-`docs/process/` supprimé, études à plat).**
+`docs/process/` supprimé, études à plat ; templates dans `docs/prds/templates/`).**
 
 - **Dépôt AI Studio** (`/home/franck/Dev/python/AI_Studio`, paquet `ai-studio`) :
   structure cible remplie — `core/`, `katia/`, `thering/` (`runtime/`,
@@ -26,7 +26,8 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
   `source-include`/`source-exclude` (`tests/test_garde_fous.py`).
 - **Procédures et savoir transportés** : `AGENTS.md`, `CONVENTIONS.md` (C-001…C-011
   adaptées), `GLOSSARY.md` (refondu : AI Studio, KatIA, TheRing, Console = UI de
-  TheRing, Core, Process = transverse), templates PRD/TICKET/ETUDE,
+  TheRing, Core, Process = transverse), templates PRD/TICKET
+  (`docs/prds/templates/`) et ETUDE (`docs/etudes/templates/`),
   `docs/etudes/README.md`, `docs/ARCHITECTURE.md`, `docs/LEGACY.md`,
   `docs/CONFIG.md` + exemple, `_pending/` (README + 2 brouillons),
   `.githooks/pre-commit` (actif via `core.hooksPath`), `LICENSE`, `README.md`,

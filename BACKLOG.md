@@ -39,7 +39,7 @@ implémentée telle quelle. Noter la suite suggérée au corps de l'entrée.
    `core/`, `katia/`, `thering/`, `process/` de `docs/prds/` + 1 (les numéros ne
    se réutilisent pas — numérotation globale partagée, cf. C-008).
 2. Choisir le **périmètre** (C-008, `docs/prds/README.md`) et créer le dossier
-   depuis `docs/templates/` (PRD + tickets atomiques) :
+   depuis `docs/prds/templates/` (PRD + tickets atomiques) :
    `docs/prds/core|katia|thering|process/PRD-NNN-<slug>/` — `core/` pour le socle
    partagé et le transverse/multi-apps (doute → `core/`), `katia/` et
    `thering/` (Console incluse) pour les apps, `process/` pour la méthode et
