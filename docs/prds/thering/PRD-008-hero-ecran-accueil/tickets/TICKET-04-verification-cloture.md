@@ -2,7 +2,7 @@
 
 - PRD : `PRD-008-hero-ecran-accueil`
 - App / périmètre : Console (TheRing)
-- Statut : en cours (vérifications/gate faits, validation IRL demandeur attendue)
+- Statut : validé
 - Dépend de : TICKET-01, TICKET-02, TICKET-03
 - Dernière maj : 2026-12-25
 
@@ -79,5 +79,6 @@ constatés en vérification.
   largeur 320, `aria-describedby` ; captures
   `/tmp/console-ui-prd008-select-tooltip/select-tooltip-*.png`) ; `./check.sh`
   vert (122 Vitest, 914 pytest / 1 skipped).
-- **Validation IRL** : en attente du retour du demandeur ; merge vers `main`
-  après accord explicite (C-003).
+- **Validation IRL (2026-12-25)** : « Très très bien, ça fait super pro. On a
+  une UI fonctionnelle et belle. PRD clos puis merge. » — clôture effectuée
+  sur la branche ; merge vers `main` autorisé explicitement (C-003).

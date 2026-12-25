@@ -32,16 +32,16 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
   onglets, toolbar masquée, run actif → Console + live, transitions et retour
   Hero via Test sans test) ; **T03 validé** (lien discret « Afficher le test »
   sous Lancer, désactivé sans test, ouvre la fiche Test sans `POST /api/runs`)
-  ; **T04 en cours** (vérifications visuelles/gate verts : recette ponctuelle
+  ; **T04 validé** (vérifications visuelles/gate verts : recette ponctuelle
   accueil 27 checks PASS 1440/1024/900, `smoke` 21, `history` 28,
   `provider-menu` 49, 121 Vitest, 914 pytest / 1 skipped) ; **correction IRL
   header** (badge provider/modèle aligné en haut à droite, sélecteur intégré
   dans le badge, recette ponctuelle 9 checks PASS) ; **titre Hero** (`TheRing`
   + sous-titre « LÂCHEZ VOS AGENTS IA DANS L'ARÈNE » muted/light/spacing +
-  ligne d'accent, recette ponctuelle 9 checks PASS) ; **tooltip résumé du test**
-  au survol des entrées du sélecteur (Hero + fiche Test, recette ponctuelle
-  6 checks PASS, 122 Vitest) — **validation IRL demandeur attendue**, aucun
-  merge.
+  ligne d'accent, recette ponctuelle 9 checks PASS, marge haute 60 px) ;
+  **tooltip résumé du test** au survol des entrées du sélecteur (Hero + fiche
+  Test, recette ponctuelle 6 checks PASS, 122 Vitest) — **clôturé 4/4
+  (2026-12-25), validé IRL**, merge sur `main` autorisé (en cours).
 - **PRD-007 — Sidebar repliable de la Console TheRing**
   (`docs/prds/thering/PRD-007-sidebar-repliable/`, nature `feat`, branche
   `feat/sidebar-repliable`) : **validé** (2026-12-25) — points §5 tranchés
@@ -142,9 +142,9 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-008 en attente de validation IRL** (branche
-   `feat/hero-ecran-accueil`, T01–T03 validés, T04 vérifications/gate verts) :
-   après retour, clôture puis merge sur `main` (accord explicite C-003 requis).
+1. **PRD-008 clôturé — merge en cours sur `main`** (branche
+   `feat/hero-ecran-accueil`, validé IRL 2026-12-25, accord explicite de merge
+   donné ; suite : acter le merge dans les docs).
 2. Sinon, vivier `BACKLOG.md` : option « onglet de destination au lancement »,
    renommage des skills en anglais explicite, UI Console Scène 2D, performance
    des agents parallèles — étude puis PRD, UI Web de KatIA étage 2, capture
@@ -166,7 +166,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | PRD-005 lint/format JS Biome | **clôturé 3/3** (2026-12-25) — mergé sur `main` |
 | PRD-006 réorganisation UI Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-007 sidebar repliable Console | **clôturé 4/4** (2026-12-25, validé IRL) — mergé sur `main` |
-| PRD-008 Hero en écran d'accueil hors onglets | **en cours** — 4/4 tickets techniques (2026-12-25), validation IRL attendue |
+| PRD-008 Hero en écran d'accueil hors onglets | **clôturé 4/4** (2026-12-25, validé IRL) — merge sur `main` autorisé |
 
 ## Comment reprendre
 
