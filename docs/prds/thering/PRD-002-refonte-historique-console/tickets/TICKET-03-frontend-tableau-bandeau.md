@@ -83,3 +83,11 @@ Hors périmètre : API (T01), navigation/bottom bar (T02), replay/restauration (
   `.history { padding-right: 6px }` pour aérer le contenu quand la scrollbar
   apparaît (table à 6 px du bord contenu). Vérifié Playwright 1440×900,
   1440×600, 1024×600 ; gate `./check.sh` vert.
+- **Retouche IRL (2026-12-25, scroll)** : le scroll vertical est désormais limité
+  au tableau (`history-table-wrap`, `overflow: auto`) ; filtres, bandeau et
+  en-tête de tableau (`th` sticky) restent fixes sur un scroll long. La vue
+  Historique utilise `.history-pane` (`overflow: hidden`, hauteur 100 %,
+  `.history-table-wrap` `flex: 0 1 auto; min-height: 0`). Vérifié Playwright
+  1440×900 / 1440×600 / 1024×600 : scroll interne du tableau (≈ 111–419 px),
+  `tab-content` ne défile plus, `th` reste à 182 px et la toolbar à 135–169 px
+  après scroll ; capture 600 px OK.

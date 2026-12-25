@@ -637,7 +637,15 @@ export default function App() {
             ) : null}
           </div>
 
-          <div className={`tab-content ${tab === 'scene' ? 'scene-pane' : ''}`}>
+          <div
+            className={`tab-content ${
+              tab === 'scene'
+                ? 'scene-pane'
+                : tab === 'history'
+                  ? 'history-pane'
+                  : ''
+            }`}
+          >
           {tab === 'test' ? (
             scenarioDetail ? (
               <ScenarioDetail scenario={scenarioDetail} runMeta={replayMeta} />

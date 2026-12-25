@@ -542,8 +542,9 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 .model-scope { font-size: 11px; margin: -4px 0 4px; }
 
 /* Historique des runs (onglet) */
-.history { display: flex; flex-direction: column; gap: 12px; padding-right: 6px; }
-.history-toolbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: nowrap; }
+.history-pane { overflow: hidden; }
+.history { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 0; padding-right: 6px; }
+.history-toolbar { display: flex; flex: none; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: nowrap; }
 .history-filters { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; flex: 1 1 auto; min-width: 0; }
 .history-filters > .dim { flex: none; white-space: nowrap; }
 .history-toolbar > button.ghost {
@@ -585,7 +586,7 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
   font: inherit;
   max-width: 260px;
 }
-.history-table-wrap { border: 1px solid var(--line); border-radius: 10px; overflow: auto; }
+.history-table-wrap { flex: 0 1 auto; min-height: 0; border: 1px solid var(--line); border-radius: 10px; overflow: auto; }
 .history-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .history-table th, .history-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .history-table th { color: var(--muted); font-weight: 600; background: var(--panel); position: sticky; top: 0; z-index: 1; }
