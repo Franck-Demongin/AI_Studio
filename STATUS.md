@@ -104,10 +104,11 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 ## Prochaine action
 
 1. **Rien d'engagé** — PRD-006 clos et mergé sur `main`. Suite possible :
-   vivier `BACKLOG.md` — option « onglet de destination au lancement »
-   (nouvelle entrée), renommage des skills en anglais explicite, UI Console
-   Scène 2D, performance des agents parallèles — étude puis PRD, UI Web de
-   KatIA étage 2, capture des marqueurs de session, outils shell sandbox, etc.
+   vivier `BACKLOG.md` — sidebar repliable (nouvelle entrée), option « onglet
+   de destination au lancement », renommage des skills en anglais explicite,
+   UI Console Scène 2D, performance des agents parallèles — étude puis PRD,
+   UI Web de KatIA étage 2, capture des marqueurs de session, outils shell
+   sandbox, etc.
 2. Sinon piocher au vivier : renommage des skills existants en anglais explicite,
    UI Console Scène 2D, performance des agents parallèles — étude puis PRD,
    UI Web de KatIA étage 2, capture des marqueurs de session, outils shell
