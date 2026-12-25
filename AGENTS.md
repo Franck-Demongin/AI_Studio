@@ -42,8 +42,9 @@ Détail de la cible : `docs/ARCHITECTURE.md`. Legacy gelé : `docs/LEGACY.md`.
 - Code async uniquement pour le scheduler ; le reste est synchrone.
 - Tests : pytest, un fichier par module (`tests/<famille>/test_<module>.py`).
 - Chaque PR : `./check.sh` — gate unique, ordre imposé : ruff, format, mypy
-  `--strict`, frontend Console buildé + Vitest, puis pytest (le test wheel
-  exige `console/web/dist/`, gitignoré — d'où le build frontend avant pytest).
+  `--strict`, lint Biome + frontend Console buildé + Vitest, puis pytest (le
+  test wheel exige `console/web/dist/`, gitignoré — d'où le build frontend avant
+  pytest).
 
 ## Politique de versionning
 
@@ -61,7 +62,7 @@ Détail de la cible : `docs/ARCHITECTURE.md`. Legacy gelé : `docs/LEGACY.md`.
 ## Fichiers ressources
 
 - `pyproject.toml` — métadonnées, dépendances, config uv/ruff/mypy/pytest.
-- `check.sh` — gate racine unifié (frontend Console buildé, puis Python).
+- `check.sh` — gate racine unifié (frontend Console lint Biome + buildé, puis Python).
 - `README.md` — présentation, installation, config, usage.
 - `STATUS.md` (racine) — point de reprise ; `BACKLOG.md` (racine) — vivier
   d'initiatives anonymes, numérotation au lancement.

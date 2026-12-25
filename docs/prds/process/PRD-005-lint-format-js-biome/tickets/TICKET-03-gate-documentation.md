@@ -2,7 +2,7 @@
 
 - PRD : PRD-005-lint-format-js-biome
 - App / périmètre : process / outillage transverse
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-02
 - Dernière maj : 2026-12-25
 
@@ -26,11 +26,11 @@ explicite (C-003).
 
 ## Critères d'acceptation
 
-- [ ] `check.sh` échoue si `biome check` échoue et passe au vert sinon.
-- [ ] `./check.sh` vert (ruff/format/mypy, lint Biome, build Vite, Vitest,
+- [x] `check.sh` échoue si `biome check` échoue et passe au vert sinon.
+- [x] `./check.sh` vert (ruff/format/mypy, lint Biome, build Vite, Vitest,
       pytest).
-- [ ] Recette `smoke` `console-ui-check` PASS après amendement des scripts.
-- [ ] `STATUS.md`/`CHANGELOG.md`/`docs/prds/README.md`/PRD-005 à jour ;
+- [x] Recette `smoke` `console-ui-check` PASS après amendement des scripts.
+- [x] `STATUS.md`/`CHANGELOG.md`/`docs/prds/README.md`/PRD-005 à jour ;
       commit référencé `[PRD-005/TICKET-03]`.
 
 ## Plan d'attaque
@@ -43,3 +43,11 @@ explicite (C-003).
 ## Notes / décisions
 
 - T03 ne merge pas : accord explicite du demandeur requis (C-003).
+- **Journal (2026-12-25)** : `npm run lint` inséré dans le bloc frontend de
+  `check.sh` après `npm ci`, avant `npm run build`/`npm test` ; `AGENTS.md`
+  (ordre du gate + description `check.sh`) et `CHANGELOG.md` mis à jour ;
+  `PRD-005` état `terminé`, `docs/prds/README.md`/`STATUS.md` à jour. Test négatif
+  du gate : fichier JS non conforme temporaire → `npm run lint` sort en code 1
+  (fichier supprimé ensuite). `./check.sh` vert (lint Biome + 102 Vitest +
+  914 pytest / 1 skipped) ; recette `smoke` `console-ui-check` PASS.
+  **Merge en attente d'accord explicite.**

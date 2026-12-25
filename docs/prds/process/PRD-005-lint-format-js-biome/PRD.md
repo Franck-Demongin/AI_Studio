@@ -2,7 +2,8 @@
 
 > Exigences d'une initiative `process` (`docs/prds/process/`). Dossier : `PRD.md`
 > + `tickets/TICKET-NN-*.md`.
-> État : **en cours** (2026-12-25 — T01 validé, T02–T03 à faire).
+> État : **terminé** (2026-12-25 — 3/3 tickets, gate vert, en attente d'accord
+> de merge vers `main`).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Origine : vivier `BACKLOG.md` (« Lint/format JS de la Console — process —
 > 2026-12-25 »), outil **Biome** choisi par le demandeur (2026-12-25),
@@ -136,3 +137,19 @@ l'existant formaté/corrigé ; scripts npm `lint` / `lint:fix` disponibles ;
 - Points 1 et 2 confirmés (« ok ») et défauts non bloquants validés ; demande
   additionnelle : **les skills et scripts chargés des vérifications JS sont
   amendés** (`.agents/skills/console-ui-check/scripts/**` + `SKILL.md`).
+
+## 6. Journal de clôture (2026-12-25)
+
+- **T01–T03 validés** (`15d92e1`, `84a5950`, commit T03) sur la branche
+  `feat/lint-format-js-biome` : Biome 2.6.12 installé, `biome.json` racine
+  (42 fichiers : sources JS/JSX Console + `vite.config.js` + 6 scripts `.cjs`
+  des skills), scripts npm `lint`/`lint:fix`, rattrapage complet + amendement
+  `SKILL.md`, gate `check.sh` (`npm run lint` avant build/Vitest).
+- **Vérifications** : `npm run lint` 0 diagnostic ; 102 Vitest verts ; build
+  Vite OK ; recette `console-ui-check` `smoke` PASS ; `./check.sh` vert
+  (ruff/format/mypy, lint Biome, build Vite, Vitest, pytest 914 / 1 skipped).
+- **Demande demandeur (2026-12-25)** : « les skills et scripts chargés des
+  vérifs js devront être amendés » — inclus dans le périmètre (`.cjs` skill
+  `console-ui-check`) et `SKILL.md` amendé.
+- **Hors périmètre** : CSS/JSON/HTML (reste au vivier si besoin).
+- **Merge** : en attente d'accord explicite du demandeur (C-003).
