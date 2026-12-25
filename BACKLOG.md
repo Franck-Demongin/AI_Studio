@@ -60,8 +60,8 @@ implémentée telle quelle. Noter la suite suggérée au corps de l'entrée.
 
 Le gate frontend (`check.sh`) ne fait que build Vite + Vitest : aucun lint ni
 formatter JS (`ruff` est Python-only et ignore `.jsx`). Proposé à la suite d'une
-question demandeur lors de PRD-004 : outil unique rapide (Biome) ou ESLint
-(react-hooks/jsx-a11y) + Prettier ; ajout en devDependencies du paquet Vite,
+question demandeur lors de PRD-004 ; **outil choisi par le demandeur
+(2026-12-25) : Biome** (lint + format) ; ajout en devDependencies du paquet Vite,
 branchement au gate et correction de l'existant. Valeur : cohérence des 33
 remplacements UI, hooks React, imports morts. **Suite suggérée** : PRD `process`
 court (ou ticket transverse dédié), hors PRD-004.
