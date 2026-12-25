@@ -2,11 +2,10 @@
 
 > Exigences d'une initiative `feat` (`docs/prds/thering/`). Dossier : `PRD.md` +
 > `tickets/TICKET-NN-*.md`.
-> État : **terminé (2026-12-25) — 5/5 tickets, validé IRL ; branche
-> `feat/refonte-historique-console` prête pour merge (accord explicite requis,
-> C-003)**.
+> État : **terminé (2026-12-25) — 5/5 tickets, validé IRL, mergé sur `main`**.
 > Point de reprise global : `STATUS.md` (racine du dépôt).
-> Branche : `feat/refonte-historique-console` (créée depuis `main`).
+> Branche : `feat/refonte-historique-console` — mergée sur `main` (merge
+> `b28f6a0`) après accord explicite (C-003).
 > Origine : vivier `BACKLOG.md` (« Console — refonte de l'onglet Historique —
 > feat — 2026-12-24 »), retours IRL 2026-12-24 ; cadrage et décisions
 > D1–D8/A1–A3 tranchés le 2026-12-25 (§5).
@@ -223,5 +222,5 @@ validé IRL.
   unifiées » (2026-12-25).
 - **Gate final** : `./check.sh` vert (914 pytest / 1 skipped, 93 Vitest,
   ruff/format/mypy ✓).
-- **Merge** : non effectué — en attente de l'accord explicite de l'utilisateur
-  (C-003).
+- **Merge** : effectué sur `main` le 2026-12-25 après accord explicite (C-003) —
+  merge commit `b28f6a0`.

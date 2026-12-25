@@ -65,5 +65,5 @@ de périmètre** (C-008) :
     Console TheRing (nature `feat`) : sortie des onglets + bottom bar sticky de la
     sidebar, données exactes (provider/modèle réel, ordre chronologique), bandeau
     de filtres, replay des réglages archivés — **clos 5/5 le 2026-12-25**, validé
-    IRL (branche `feat/refonte-historique-console`, merge sur accord explicite).
+    IRL, mergé sur `main` (branche `feat/refonte-historique-console`).
 - **`process/`** — _aucune initiative au 2026-12-25._
