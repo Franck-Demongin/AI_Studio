@@ -160,16 +160,6 @@ cohérent (à vérifier plus en détail).
 **Suite suggérée** : PRD court de finitions UI, avec tests de rendu aux
 résolutions/zooms concernés.
 
-### Console — refonte de l'onglet Historique — feat — 2026-12-24
-
-Retours IRL (2026-12-24, legacy) : l'onglet Historique présente des résultats
-inconsistants (provider/modèle faux), un bandeau de tri qui passe sur deux lignes
-sans raison, et manque globalement de cohérence et de clarté. Remettre à plat son
-**utilité** et ce qu'il doit permettre de faire, ainsi que son **intégration dans
-l'UI** (sa place comme onglet est à réinterroger).
-**Suite suggérée** : étude UX courte (besoins, modèle de données, intégration)
-puis PRD console.
-
 ### Vérification visuelle de l'UI Console via Playwright (skill) — process — 2026-12-25
 
 Constat (cadrage PRD-002, 2026-12-25) : Playwright et Firefox sont disponibles sur

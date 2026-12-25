@@ -21,6 +21,11 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 `PRD-NNN`/`ETUDE-NNN` non qualifiées dans le code = legacy), carte
 `core/providers*` dans `docs/ARCHITECTURE.md`, tag `v0.1.0` posé.**
 
+- **PRD-002 — Refonte de l'Historique de la Console TheRing**
+  (`docs/prds/thering/PRD-002-refonte-historique-console/`, nature `feat`) :
+  **brouillon** créé depuis le vivier `BACKLOG.md` (entrée retirée), décisions
+  D1–D8/A1–A3 tranchées (cadrage + mesures Playwright) — **en attente de
+  validation du PRD** ; branche prévue `feat/refonte-historique-console`.
 - **Dépôt AI Studio** (`/home/franck/Dev/python/AI_Studio`, paquet `ai-studio`) :
   structure cible remplie — `core/`, `katia/`, `thering/` (`runtime/`,
   `scenarios/`, `console/{api,web}/`), dispatcher `ai-studio`, `check.sh`
@@ -63,12 +68,13 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **Cadrage de la refonte de l'onglet Historique (Console)** — analyse, besoins
-   et questions/décisions à soumettre au demandeur avant rédaction du PRD-002
-   `brouillon` (procédure corrigée, C-013) ; entrée encore au vivier
-   `BACKLOG.md`. Sinon, piocher dans `BACKLOG.md` (UI Console Scène 2D,
-   performance des agents parallèles — étude puis PRD, UI Web de KatIA étage 2,
-   capture des marqueurs de session, outils shell sandbox, etc.).
+1. **PRD-002 — Refonte de l'Historique de la Console** : valider le PRD
+   `brouillon` (point §5 à confirmer : replay = restitution en lecture seule des
+   réglages archivés), puis créer les tickets sur branche
+   `feat/refonte-historique-console` (C-013). Sinon, piocher dans `BACKLOG.md`
+   (vérification visuelle Playwright/skill, UI Console Scène 2D, performance des
+   agents parallèles — étude puis PRD, UI Web de KatIA étage 2, capture des
+   marqueurs de session, outils shell sandbox, etc.).
 
 ## Situation des chantiers
 
@@ -80,6 +86,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | Legacy PolyStrata | **gelé** (`legacy-final`, 2026-12-25) |
 | Post-cutover : gate, traçabilité legacy, carte providers, tag `v0.1.0` | **terminé** (commit + tag annoté) |
 | Refonte `CONVENTIONS.md` + procédure PRD (C-013 et gate) | **terminé** (2026-12-25) |
+| PRD-002 refonte Historique Console | **brouillon** — en attente de validation |
 
 ## Comment reprendre
 

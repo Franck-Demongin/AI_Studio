@@ -60,5 +60,10 @@ de périmètre** (C-008) :
     (nature `tech`) : core, KatIA, TheRing, Console, cutover — 10 tickets T01–T10.
     Clos le 2026-12-25.
 - **`katia/`** — _aucune initiative au 2026-12-25._
-- **`thering/`** — _aucune initiative au 2026-12-25._
+- **`thering/`**
+  - **PRD-002-refonte-historique-console** — Refonte de l'Historique de la
+    Console TheRing (nature `feat`) : sortie des onglets + bottom bar sticky de la
+    sidebar, données exactes (provider/modèle réel, ordre chronologique), bandeau
+    de filtres, replay des réglages archivés. **Brouillon** (2026-12-25) — en
+    attente de validation ; tickets après validation (C-013).
 - **`process/`** — _aucune initiative au 2026-12-25._
