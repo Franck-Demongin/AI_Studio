@@ -1,4 +1,3 @@
-import { useMemo, useState } from 'react';
 import {
   Circle,
   CircleCheck,
@@ -10,8 +9,7 @@ import {
   Square,
   TriangleAlert,
 } from 'lucide-react';
-import Select from './Select.jsx';
-import Tooltip from './Tooltip.jsx';
+import { useMemo, useState } from 'react';
 import {
   runAgentsDetail,
   runDate,
@@ -19,6 +17,8 @@ import {
   short,
   shortName,
 } from '../lib.js';
+import Select from './Select.jsx';
+import Tooltip from './Tooltip.jsx';
 
 export default function RunHistory({
   runs,
@@ -38,10 +38,7 @@ export default function RunHistory({
     [scenarios],
   );
   const scenarioShortById = useMemo(
-    () =>
-      Object.fromEntries(
-        scenarios.map((s) => [s.test_id, shortName(s.name)]),
-      ),
+    () => Object.fromEntries(scenarios.map((s) => [s.test_id, shortName(s.name)])),
     [scenarios],
   );
   const testIds = useMemo(
@@ -91,9 +88,7 @@ export default function RunHistory({
   ];
   const selectedKey = selected ? `${selected.test_id}/${selected.run}` : null;
   const isActive = (run) =>
-    active !== null &&
-    active.test_id === run.test_id &&
-    active.run === run.run;
+    active !== null && active.test_id === run.test_id && active.run === run.run;
 
   return (
     <section className="history">
@@ -122,7 +117,7 @@ export default function RunHistory({
           />
           <span className="dim">{filtered.length} run(s)</span>
         </div>
-        <button className="ghost small" onClick={onRefresh}>
+        <button type="button" className="ghost small" onClick={onRefresh}>
           <RefreshCw size={13} aria-hidden="true" /> Rafraîchir
         </button>
       </div>
@@ -168,9 +163,7 @@ export default function RunHistory({
                   </td>
                   <td className="history-provider">
                     <Tooltip content={inference.principal}>
-                      <span className="provider-name">
-                        {inference.principal}
-                      </span>
+                      <span className="provider-name">{inference.principal}</span>
                     </Tooltip>
                   </td>
                   <td>

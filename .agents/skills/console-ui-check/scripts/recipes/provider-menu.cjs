@@ -124,8 +124,7 @@ async function readState(page) {
         '.provider-list[aria-label="Modèles"] .provider-model-option',
       ),
     ].map((button) => ({
-      text:
-        button.querySelector('.provider-model-name')?.textContent.trim() || '',
+      text: button.querySelector('.provider-model-name')?.textContent.trim() || '',
       caps: [...button.querySelectorAll('.cap-icon')].map((icon) =>
         icon.getAttribute('aria-label'),
       ),

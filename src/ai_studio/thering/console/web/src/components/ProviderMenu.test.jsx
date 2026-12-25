@@ -87,8 +87,9 @@ describe('ProviderMenu', () => {
       expect(screen.getByRole('button', { name: /opencode-go/ })).toBeTruthy(),
     );
     // Modèles du provider par défaut chargés dans la colonne de droite.
-    expect(container.querySelector('.provider-list[aria-label="Modèles"]'))
-      .toBeTruthy();
+    expect(
+      container.querySelector('.provider-list[aria-label="Modèles"]'),
+    ).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /opencode-go/ }));
     await waitFor(() =>
       expect(screen.getByRole('button', { name: /deepseek-v4\.1-flash/ })).toBeTruthy(),
@@ -237,7 +238,9 @@ describe('ProviderMenu', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: /gemma4:12b/ }));
     await waitFor(() =>
-      expect(screen.getByRole('dialog', { name: /Confirmation fermeture/ })).toBeTruthy(),
+      expect(
+        screen.getByRole('dialog', { name: /Confirmation fermeture/ }),
+      ).toBeTruthy(),
     );
     expect(onChanged).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Fermer et utiliser' }));

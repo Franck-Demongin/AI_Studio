@@ -58,30 +58,30 @@ describe('App', () => {
       events: [],
     };
     const fetchMock = vi.fn((url) => {
-        const target = String(url);
-        if (target.endsWith('/api/scenarios')) {
-          return Promise.resolve({ ok: true, json: async () => [scenarioA] });
-        }
-        if (target.endsWith('/api/runs')) {
-          return Promise.resolve({ ok: true, json: async () => [oldRun] });
-        }
-        if (target.endsWith('/api/active')) {
-          return Promise.resolve({ ok: true, json: async () => null });
-        }
-        if (target.includes('/api/scenarios/TEST-001')) {
-          return Promise.resolve({ ok: true, json: async () => scenarioA });
-        }
-        if (target.includes('/api/scenarios/TEST-OLD')) {
-          return Promise.resolve({
-            ok: false,
-            status: 404,
-            json: async () => ({ detail: 'scénario inconnu' }),
-          });
-        }
-        if (target.includes('/api/runs/TEST-OLD/')) {
-          return Promise.resolve({ ok: true, json: async () => oldDetail });
-        }
-        return Promise.resolve({ ok: true, json: async () => [] });
+      const target = String(url);
+      if (target.endsWith('/api/scenarios')) {
+        return Promise.resolve({ ok: true, json: async () => [scenarioA] });
+      }
+      if (target.endsWith('/api/runs')) {
+        return Promise.resolve({ ok: true, json: async () => [oldRun] });
+      }
+      if (target.endsWith('/api/active')) {
+        return Promise.resolve({ ok: true, json: async () => null });
+      }
+      if (target.includes('/api/scenarios/TEST-001')) {
+        return Promise.resolve({ ok: true, json: async () => scenarioA });
+      }
+      if (target.includes('/api/scenarios/TEST-OLD')) {
+        return Promise.resolve({
+          ok: false,
+          status: 404,
+          json: async () => ({ detail: 'scénario inconnu' }),
+        });
+      }
+      if (target.includes('/api/runs/TEST-OLD/')) {
+        return Promise.resolve({ ok: true, json: async () => oldDetail });
+      }
+      return Promise.resolve({ ok: true, json: async () => [] });
     });
     vi.stubGlobal('fetch', fetchMock);
     const { container } = render(<App />);
@@ -122,9 +122,7 @@ describe('App', () => {
     expect(screen.getByText('4096')).toBeTruthy();
     expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-OLD');
     fireEvent.click(screen.getByRole('combobox'));
-    expect(
-      screen.getByRole('option', { name: /scénario introuvable/ }),
-    ).toBeTruthy();
+    expect(screen.getByRole('option', { name: /scénario introuvable/ })).toBeTruthy();
   });
 
   it('récupère la main quand le run se termine seul et recharge le rapport', async () => {
@@ -202,7 +200,8 @@ describe('App', () => {
     const fetchMock = vi.fn((url) => {
       const target = String(url);
       if (target.endsWith('/api/scenarios')) return respond([scenarioA]);
-      if (target.endsWith('/api/runs')) return respond([finishedOnDisk ? finished : running]);
+      if (target.endsWith('/api/runs'))
+        return respond([finishedOnDisk ? finished : running]);
       if (target.endsWith('/api/active')) {
         return respond(
           finishedOnDisk ? null : { test_id: 'TEST-001', run: running.run, pid: 1 },
@@ -350,7 +349,9 @@ describe('App', () => {
     await waitFor(() => expect(reload.disabled).toBe(false));
     fireEvent.click(reload);
     await waitFor(() =>
-      expect(FakeEventSource.last?.url).toContain(`/runs/TEST-001/${running.run}/events`),
+      expect(FakeEventSource.last?.url).toContain(
+        `/runs/TEST-001/${running.run}/events`,
+      ),
     );
   });
 
@@ -404,9 +405,7 @@ describe('App', () => {
       expect(pill?.getAttribute('title')).toBeNull();
       const info = pill?.querySelector('.pill-info');
       fireEvent.focus(info);
-      expect(screen.getByRole('tooltip').textContent).toContain(
-        'serveur éteint',
-      );
+      expect(screen.getByRole('tooltip').textContent).toContain('serveur éteint');
       fireEvent.keyDown(document, { key: 'Escape' });
     });
     await waitFor(() =>
@@ -418,9 +417,7 @@ describe('App', () => {
       expect(pill?.textContent).toContain('qwen4-35b-a3b-ud-iq4_xs');
       const info = pill?.querySelector('.pill-info');
       fireEvent.focus(info);
-      expect(screen.getByRole('tooltip').textContent).not.toContain(
-        'serveur éteint',
-      );
+      expect(screen.getByRole('tooltip').textContent).not.toContain('serveur éteint');
       fireEvent.keyDown(document, { key: 'Escape' });
     });
     expect(defaultsCalls).toBeGreaterThanOrEqual(2);
@@ -512,9 +509,7 @@ describe('App', () => {
       { timeout: 2000 },
     );
     resolveLaunch(respond({ test_id: 'TEST-001', run: null, pid: 1 }));
-    await waitFor(() =>
-      expect(container.querySelector('.launching-panel')).toBeNull(),
-    );
+    await waitFor(() => expect(container.querySelector('.launching-panel')).toBeNull());
   });
 
   it('affiche la progression du démarrage (phase + timer) pendant le lancement', async () => {
@@ -541,7 +536,7 @@ describe('App', () => {
         return respond({
           test_id: 'TEST-001',
           phase: 'provider_start',
-          message: "Vérification / démarrage du serveur « polystrata »…",
+          message: 'Vérification / démarrage du serveur « polystrata »…',
           provider: 'polystrata',
           elapsed_s: 12.3,
         });
@@ -644,8 +639,7 @@ describe('App', () => {
           ok: false,
           status: 502,
           json: async () => ({
-            detail:
-              "échec du lancement du run : provider 'polystrata' indisponible",
+            detail: "échec du lancement du run : provider 'polystrata' indisponible",
           }),
         });
       }
@@ -662,9 +656,7 @@ describe('App', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: /Lancer/ }));
     await waitFor(() =>
-      expect(
-        screen.getByText(/502 .*provider 'polystrata' indisponible/),
-      ).toBeTruthy(),
+      expect(screen.getByText(/502 .*provider 'polystrata' indisponible/)).toBeTruthy(),
     );
   });
 
@@ -735,9 +727,9 @@ describe('App', () => {
     vi.stubGlobal('fetch', fetchMock);
     render(<App />);
     await waitFor(() =>
-      expect(screen.getByRole('combobox', { name: 'test' }).getAttribute('data-value')).toBe(
-        'TEST-014',
-      ),
+      expect(
+        screen.getByRole('combobox', { name: 'test' }).getAttribute('data-value'),
+      ).toBe('TEST-014'),
     );
     const trigger = screen.getByRole('combobox', { name: 'test' });
     // Libellé court historique (id + scénario sans le sous-titre), plafonné à

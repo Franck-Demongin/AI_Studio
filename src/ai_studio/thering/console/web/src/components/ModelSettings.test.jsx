@@ -117,15 +117,17 @@ describe('ModelSettings', () => {
     fireEvent.click(screen.getByRole('combobox', { name: 'thinking' }));
     fireEvent.click(screen.getByRole('option', { name: 'désactivé' }));
     await waitFor(() => expect(calls.some(([, o]) => o?.method === 'POST')).toBe(true));
-    expect(JSON.parse(calls.find(([, o]) => o?.method === 'POST')[1].body).thinking).toBe(
-      'off',
-    );
+    expect(
+      JSON.parse(calls.find(([, o]) => o?.method === 'POST')[1].body).thinking,
+    ).toBe('off');
     rerender(
       <ModelSettings
         defaults={{ ...defaults, default_thinking: 'off', effective_thinking: 'off' }}
       />,
     );
-    expect(screen.getByRole('combobox', { name: 'thinking' }).getAttribute('data-value')).toBe('off');
+    expect(
+      screen.getByRole('combobox', { name: 'thinking' }).getAttribute('data-value'),
+    ).toBe('off');
     expect(screen.getByText(/effectif : désactivé \(surcharge\)/)).toBeTruthy();
   });
 
@@ -219,7 +221,7 @@ describe('ModelSettings', () => {
     expect(screen.getByRole('combobox', { name: 'thinking' }).disabled).toBe(true);
   });
 
-  it('propose la confirmation quand l\'API la requiert puis la transmet', async () => {
+  it("propose la confirmation quand l'API la requiert puis la transmet", async () => {
     const calls = [];
     vi.stubGlobal(
       'fetch',

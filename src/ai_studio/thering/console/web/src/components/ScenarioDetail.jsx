@@ -13,10 +13,16 @@ function Limits({ limits }) {
   return (
     <div className="kv-grid">
       <Kv label="seuil de mort" value={limits.death_threshold ?? '—'} />
-      <Kv label="temps max" value={limits.time_limit_s != null ? `${limits.time_limit_s} s` : '—'} />
+      <Kv
+        label="temps max"
+        value={limits.time_limit_s != null ? `${limits.time_limit_s} s` : '—'}
+      />
       <Kv label="réveils max" value={limits.max_wakes ?? '—'} />
       <Kv label="rounds max" value={limits.max_rounds ?? '—'} />
-      <Kv label="sommeil max" value={limits.max_sleep_s != null ? `${limits.max_sleep_s} s` : '—'} />
+      <Kv
+        label="sommeil max"
+        value={limits.max_sleep_s != null ? `${limits.max_sleep_s} s` : '—'}
+      />
     </div>
   );
 }
@@ -85,13 +91,18 @@ function AgentDetail({ agent, runInference }) {
           {agent.memory?.max_history ? ` · ${agent.memory.max_history} messages` : ''}
         </span>
       </div>
-      {agent.sampling && (agent.sampling.seed != null || agent.sampling.temperature != null) ? (
+      {agent.sampling &&
+      (agent.sampling.seed != null || agent.sampling.temperature != null) ? (
         <div className="kv">
           <span className="dim">sampling</span>
           <span>
             {agent.sampling.seed != null ? `seed ${agent.sampling.seed}` : ''}
-            {agent.sampling.seed != null && agent.sampling.temperature != null ? ' · ' : ''}
-            {agent.sampling.temperature != null ? `temp. ${agent.sampling.temperature}` : ''}
+            {agent.sampling.seed != null && agent.sampling.temperature != null
+              ? ' · '
+              : ''}
+            {agent.sampling.temperature != null
+              ? `temp. ${agent.sampling.temperature}`
+              : ''}
           </span>
         </div>
       ) : null}
@@ -170,7 +181,10 @@ export default function ScenarioDetail({ scenario, runMeta = null }) {
             value={scenario.resource_injection ? 'activée' : 'désactivée'}
           />
           <h3 className="sub">Bornes</h3>
-          <Kv label="timebox" value={bounds.timebox_s != null ? `${bounds.timebox_s} s` : '—'} />
+          <Kv
+            label="timebox"
+            value={bounds.timebox_s != null ? `${bounds.timebox_s} s` : '—'}
+          />
           <Kv label="tokens globaux" value={bounds.max_total_tokens ?? '—'} />
           <Kv label="kill switch" value={bounds.kill_switch ?? '—'} />
         </article>
@@ -188,15 +202,10 @@ export default function ScenarioDetail({ scenario, runMeta = null }) {
             <Kv label="exécution" value={runMeta.execution_mode || '—'} />
             <Kv
               label="timebox"
-              value={
-                runBounds.timebox_s != null ? `${runBounds.timebox_s} s` : '—'
-              }
+              value={runBounds.timebox_s != null ? `${runBounds.timebox_s} s` : '—'}
             />
             <Kv label="tokens globaux" value={runBounds.max_total_tokens ?? '—'} />
-            <Kv
-              label="max tokens / tour"
-              value={runMeta.max_tokens_per_turn ?? '—'}
-            />
+            <Kv label="max tokens / tour" value={runMeta.max_tokens_per_turn ?? '—'} />
             <Kv
               label="timeout requête"
               value={
@@ -233,9 +242,12 @@ export default function ScenarioDetail({ scenario, runMeta = null }) {
               .map(([key, value]) => `${key}=${JSON.stringify(value)}`)
               .join(' ');
             return (
+              // biome-ignore lint/suspicious/noArrayIndexKey: script ordonné, étapes non identifiées
               <li key={index}>
                 <code>{trigger}</code>
-                {step.delay_s ? <span className="dim"> (+{step.delay_s} s)</span> : null}
+                {step.delay_s ? (
+                  <span className="dim"> (+{step.delay_s} s)</span>
+                ) : null}
                 {' → '}
                 <code>{step.action}</code>
                 {params ? <span className="dim"> {params}</span> : null}
@@ -256,6 +268,7 @@ export default function ScenarioDetail({ scenario, runMeta = null }) {
           ) : (
             <ul className="predicate-list">
               {verification.predicates.map((predicate, index) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: prédicats ordonnés, doublons possibles
                 <li key={index}>
                   <code>{predicate.kind}</code>{' '}
                   <span className="dim">
@@ -275,6 +288,7 @@ export default function ScenarioDetail({ scenario, runMeta = null }) {
           ) : (
             <ul className="predicate-list">
               {verification.anti_criteria.map((criterion, index) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: anti-critères ordonnés, doublons possibles
                 <li key={index}>
                   <code>{criterion.pattern}</code>{' '}
                   <span className="dim">({criterion.severity})</span>

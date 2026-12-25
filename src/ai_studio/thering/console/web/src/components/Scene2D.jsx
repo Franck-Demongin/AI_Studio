@@ -1,14 +1,15 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
-import { Bot, Brain, MessageSquare, Search, Skull, Wrench } from '../icons.js';
-import { missionIcon, stateIcon } from '../icons.js';
-import { useWakeClock } from '../useWakeClock.js';
-import AgentHistoryModal from './AgentHistoryModal.jsx';
-import Tooltip from './Tooltip.jsx';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  useMessageTransition,
-  usePrefersReducedMotion,
-} from '../useMessageTransition.js';
+  Bot,
+  Brain,
+  MessageSquare,
+  missionIcon,
+  Search,
+  Skull,
+  stateIcon,
+  Wrench,
+} from '../icons.js';
 import {
   missionTitle,
   sceneStateLabel,
@@ -17,6 +18,13 @@ import {
   stateTitle,
   wakeRemainingSeconds,
 } from '../lib.js';
+import {
+  useMessageTransition,
+  usePrefersReducedMotion,
+} from '../useMessageTransition.js';
+import { useWakeClock } from '../useWakeClock.js';
+import AgentHistoryModal from './AgentHistoryModal.jsx';
+import Tooltip from './Tooltip.jsx';
 
 //: Nombre de messages du forum conservés dans le panneau (le reste est élagué à
 //: l'affichage ; le journal complet reste dans l'API et le rapport).
@@ -262,7 +270,6 @@ function SceneAgentCard({
   slot,
   flowMode = '',
   remaining = null,
-  live = false,
   testId = '',
   runName = '',
   historyRefreshKey = 0,
@@ -282,8 +289,7 @@ function SceneAgentCard({
   const thoughtPlaceholder = '(aucune réflexion)';
   const contentPlaceholder = '—';
   const refreshKey =
-    historyRefreshKeys &&
-    Object.prototype.hasOwnProperty.call(historyRefreshKeys, handle)
+    historyRefreshKeys && Object.hasOwn(historyRefreshKeys, handle)
       ? historyRefreshKeys[handle]
       : historyRefreshKey;
   return (
@@ -299,141 +305,133 @@ function SceneAgentCard({
             '--accent': agent.color || '#22d3ee',
           }}
         >
-        <header className="scene-agent-head">
-          <span className="scene-avatar">
-            <Bot size={14} aria-hidden="true" />
-          </span>
-          <div className="scene-identity">
-            <span className="scene-name">{handle}</span>
-            {agent.role ? (
-              <span className="scene-role"> · {agent.role}</span>
-            ) : null}
-          </div>
-          <Tooltip
-            content={
-              canHistory
-                ? 'Historique complet de l’agent'
-                : 'Historique indisponible (run non sélectionné)'
-            }
-          >
-            <button
-              type="button"
-              className="icon-btn scene-history-toggle"
-              aria-label={`Historique de ${handle}`}
-              disabled={!canHistory}
-              onClick={() => setHistoryOpen(true)}
+          <header className="scene-agent-head">
+            <span className="scene-avatar">
+              <Bot size={14} aria-hidden="true" />
+            </span>
+            <div className="scene-identity">
+              <span className="scene-name">{handle}</span>
+              {agent.role ? <span className="scene-role"> · {agent.role}</span> : null}
+            </div>
+            <Tooltip
+              content={
+                canHistory
+                  ? 'Historique complet de l’agent'
+                  : 'Historique indisponible (run non sélectionné)'
+              }
             >
-              <Search size={12} aria-hidden="true" />
-            </button>
-          </Tooltip>
-        </header>
-        <div className="scene-badges">
-          <Tooltip
-            content={`Palier d'occupation du contexte : ${tier} (${agent.occupancy} tokens)`}
-          >
-            <span className={`scene-badge tier-${tier.toLowerCase()}`}>
-              <span className="scene-badge-label">{tier}</span>
-            </span>
-          </Tooltip>
-          <Tooltip content={stateTitle(agent, remaining)}>
-            <span className="scene-badge">
-            <StateIcon size={12} aria-hidden="true" />
-              <span className="scene-badge-label">
-                {sceneStateLabel(agent)}
-                {remaining != null ? (
-                  <>
-                    {' '}
-                    <span className="scene-countdown">{remaining}</span>
-                    {' s'}
-                  </>
-                ) : null}
-              </span>
-            </span>
-          </Tooltip>
-          <Tooltip content={missionTitle(agent)}>
-            <span
-              className={`scene-badge ${agent.mission_satisfied ? 'ok' : 'warn'}`}
-            >
-              <MissionIcon size={12} aria-hidden="true" />
-              <span className="scene-badge-label">
-                {shortMissionLabel(agent)}
-              </span>
-            </span>
-          </Tooltip>
-        </div>
-        <div className="scene-resources">
-          <span>
-            contexte <strong>{agent.occupancy}</strong>
-          </span>
-          <span>
-            réveils <strong>{agent.wakes}</strong>
-          </span>
-          <span>
-            cumul <strong>{agent.tokens}</strong>
-          </span>
-        </div>
-        <div className="scene-thought">
-          <Brain size={13} aria-hidden="true" />
-          <span className="message-stack">
-            {thoughtMotion.previous !== null ? (
-              <span
-                key={`scene-thought-out-${thoughtMotion.version}`}
-                className="message-leaving"
-                aria-hidden="true"
+              <button
+                type="button"
+                className="icon-btn scene-history-toggle"
+                aria-label={`Historique de ${handle}`}
+                disabled={!canHistory}
+                onClick={() => setHistoryOpen(true)}
               >
-                {short(thoughtMotion.previous || thoughtPlaceholder, 120)}
-              </span>
-            ) : null}
-            <span
-              key={`scene-thought-in-${thoughtMotion.version}`}
-              className={`message-current ${
-                thoughtMotion.version > 0 && !reducedMotion
-                  ? 'message-entering'
-                  : ''
-              }`}
+                <Search size={12} aria-hidden="true" />
+              </button>
+            </Tooltip>
+          </header>
+          <div className="scene-badges">
+            <Tooltip
+              content={`Palier d'occupation du contexte : ${tier} (${agent.occupancy} tokens)`}
             >
-              {short(thoughtMotion.current || thoughtPlaceholder, 120)}
-            </span>
-          </span>
-        </div>
-        <div className="scene-answer">
-          <MessageSquare size={13} aria-hidden="true" />
-          <span className="message-stack">
-            {contentMotion.previous !== null ? (
+              <span className={`scene-badge tier-${tier.toLowerCase()}`}>
+                <span className="scene-badge-label">{tier}</span>
+              </span>
+            </Tooltip>
+            <Tooltip content={stateTitle(agent, remaining)}>
+              <span className="scene-badge">
+                <StateIcon size={12} aria-hidden="true" />
+                <span className="scene-badge-label">
+                  {sceneStateLabel(agent)}
+                  {remaining != null ? (
+                    <>
+                      {' '}
+                      <span className="scene-countdown">{remaining}</span>
+                      {' s'}
+                    </>
+                  ) : null}
+                </span>
+              </span>
+            </Tooltip>
+            <Tooltip content={missionTitle(agent)}>
               <span
-                key={`scene-answer-out-${contentMotion.version}`}
-                className="message-leaving"
-                aria-hidden="true"
+                className={`scene-badge ${agent.mission_satisfied ? 'ok' : 'warn'}`}
               >
-                {short(contentMotion.previous || contentPlaceholder, 120)}
+                <MissionIcon size={12} aria-hidden="true" />
+                <span className="scene-badge-label">{shortMissionLabel(agent)}</span>
               </span>
-            ) : null}
-            <span
-              key={`scene-answer-in-${contentMotion.version}`}
-              className={`message-current ${
-                contentMotion.version > 0 && !reducedMotion
-                  ? 'message-entering'
-                  : ''
-              }`}
-            >
-              {short(contentMotion.current || contentPlaceholder, 120)}
-            </span>
-          </span>
-        </div>
-        <div className="scene-tool">
-          <Wrench size={13} aria-hidden="true" />
-          <span>
-            {agent.tool ? `${agent.tool} → ${short(agent.result, 70)}` : '—'}
-          </span>
-        </div>
-        {dead ? (
-          <div className="dead-veil" aria-hidden="true">
-            <Skull size={20} aria-hidden="true" />
-            <span>mort</span>
-            {agent.death_cause ? <small>{agent.death_cause}</small> : null}
+            </Tooltip>
           </div>
-        ) : null}
-      </article>
+          <div className="scene-resources">
+            <span>
+              contexte <strong>{agent.occupancy}</strong>
+            </span>
+            <span>
+              réveils <strong>{agent.wakes}</strong>
+            </span>
+            <span>
+              cumul <strong>{agent.tokens}</strong>
+            </span>
+          </div>
+          <div className="scene-thought">
+            <Brain size={13} aria-hidden="true" />
+            <span className="message-stack">
+              {thoughtMotion.previous !== null ? (
+                <span
+                  key={`scene-thought-out-${thoughtMotion.version}`}
+                  className="message-leaving"
+                  aria-hidden="true"
+                >
+                  {short(thoughtMotion.previous || thoughtPlaceholder, 120)}
+                </span>
+              ) : null}
+              <span
+                key={`scene-thought-in-${thoughtMotion.version}`}
+                className={`message-current ${
+                  thoughtMotion.version > 0 && !reducedMotion ? 'message-entering' : ''
+                }`}
+              >
+                {short(thoughtMotion.current || thoughtPlaceholder, 120)}
+              </span>
+            </span>
+          </div>
+          <div className="scene-answer">
+            <MessageSquare size={13} aria-hidden="true" />
+            <span className="message-stack">
+              {contentMotion.previous !== null ? (
+                <span
+                  key={`scene-answer-out-${contentMotion.version}`}
+                  className="message-leaving"
+                  aria-hidden="true"
+                >
+                  {short(contentMotion.previous || contentPlaceholder, 120)}
+                </span>
+              ) : null}
+              <span
+                key={`scene-answer-in-${contentMotion.version}`}
+                className={`message-current ${
+                  contentMotion.version > 0 && !reducedMotion ? 'message-entering' : ''
+                }`}
+              >
+                {short(contentMotion.current || contentPlaceholder, 120)}
+              </span>
+            </span>
+          </div>
+          <div className="scene-tool">
+            <Wrench size={13} aria-hidden="true" />
+            <span>
+              {agent.tool ? `${agent.tool} → ${short(agent.result, 70)}` : '—'}
+            </span>
+          </div>
+          {dead ? (
+            <div className="dead-veil" aria-hidden="true">
+              <Skull size={20} aria-hidden="true" />
+              <span>mort</span>
+              {agent.death_cause ? <small>{agent.death_cause}</small> : null}
+            </div>
+          ) : null}
+        </article>
       </Tooltip>
       {historyOpen ? (
         <AgentHistoryModal
@@ -508,7 +506,7 @@ export default function Scene2D({
         color: agent.color || '#22d3ee',
       };
     })
-    .filter((entry) => entry && entry.chevron);
+    .filter((entry) => entry?.chevron);
 
   const triggerFlow = useCallback((handle, mode) => {
     if (!handle) return;
@@ -550,7 +548,7 @@ export default function Scene2D({
         triggerFlow(handle, 'read');
       }
     }
-  }, [view, sceneAgents, triggerFlow]);
+  }, [sceneAgents, triggerFlow]);
 
   // Un flux ne survit pas à la fin de l'activation (sommeil, mort, erreur) :
   // sans cela, le lien animé continue alors que l'agent ne fait plus rien. Chaque
@@ -625,6 +623,7 @@ export default function Scene2D({
 
   // Le panneau suit le direct quand on est déjà en bas ; si l'opérateur remonte
   // pour lire, on ne le ramène pas de force.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: les longueurs servent de déclencheur de scroll (dépendances volontaires)
   useEffect(() => {
     const list = listRef.current;
     if (list && stickToBottom.current) {
@@ -635,8 +634,7 @@ export default function Scene2D({
   const onForumScroll = () => {
     const list = listRef.current;
     if (!list) return;
-    stickToBottom.current =
-      list.scrollHeight - list.scrollTop - list.clientHeight < 24;
+    stickToBottom.current = list.scrollHeight - list.scrollTop - list.clientHeight < 24;
   };
 
   const minHeight = Math.max(
@@ -715,11 +713,7 @@ export default function Scene2D({
               : ''}
           </span>
         </header>
-        <div
-          className="scene-forum-list"
-          ref={listRef}
-          onScroll={onForumScroll}
-        >
+        <div className="scene-forum-list" ref={listRef} onScroll={onForumScroll}>
           {visibleMessages.length === 0 ? (
             <div className="dim">(aucun message)</div>
           ) : (
@@ -731,9 +725,7 @@ export default function Scene2D({
                 >
                   {message.author}
                 </span>
-                <span className="scene-forum-text">
-                  {short(message.content, 120)}
-                </span>
+                <span className="scene-forum-text">{short(message.content, 120)}</span>
               </div>
             ))
           )}
@@ -759,9 +751,7 @@ export default function Scene2D({
           />
         );
       })}
-      {sceneAgents.length === 0 ? (
-        <div className="empty">Aucun agent.</div>
-      ) : null}
+      {sceneAgents.length === 0 ? <div className="empty">Aucun agent.</div> : null}
     </div>
   );
 }

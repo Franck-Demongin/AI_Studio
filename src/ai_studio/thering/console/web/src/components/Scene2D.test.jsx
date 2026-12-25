@@ -1,11 +1,18 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { missionTitle, stateTitle } from '../lib.js';
 import Scene2D, {
   chevronAnchor,
   layoutSlots,
   requiredSceneHeight,
 } from './Scene2D.jsx';
-import { missionTitle, stateTitle } from '../lib.js';
 
 afterEach(() => {
   cleanup();
@@ -63,9 +70,7 @@ describe('Scene2D', () => {
       },
     };
     const first = [{ seq: 1, author: 'alice', content: 'bonjour' }];
-    const { rerender, container } = render(
-      <Scene2D view={baseView} forum={first} />,
-    );
+    const { rerender, container } = render(<Scene2D view={baseView} forum={first} />);
     expect(container.querySelector('.scene-link-active')).toBeNull();
     rerender(
       <Scene2D
@@ -158,9 +163,7 @@ describe('Scene2D', () => {
       author: 'brouhaha',
       content: `message ${index + 1}`,
     }));
-    const { container } = render(
-      <Scene2D view={{ agents: {} }} forum={many} />,
-    );
+    const { container } = render(<Scene2D view={{ agents: {} }} forum={many} />);
     expect(screen.getByText(/100 message/)).toBeTruthy();
     expect(screen.getByText(/derniers 40/)).toBeTruthy();
     const rows = container.querySelectorAll('.scene-forum-msg');
@@ -276,10 +279,7 @@ describe('Scene2D — géométrie des agents (3+)', () => {
       agents: Object.fromEntries(
         Array.from({ length: 10 }, (_, index) => {
           const handle = `agent-${String(index + 1).padStart(2, '0')}`;
-          return [
-            handle,
-            { handle, role: 'Rôle', state: 'active', color: 'cyan' },
-          ];
+          return [handle, { handle, role: 'Rôle', state: 'active', color: 'cyan' }];
         }),
       ),
     };
@@ -338,9 +338,7 @@ describe('Scene2D — badges d’agent', () => {
     expect(stateTitle({ state: 'dead', death_cause: 'max_wakes' })).toBe(
       'État : mort — cause : max_wakes',
     );
-    expect(stateTitle({ state: 'active' })).toBe(
-      'État : actif — activation en cours',
-    );
+    expect(stateTitle({ state: 'active' })).toBe('État : actif — activation en cours');
     expect(missionTitle({ artifact_seen: false })).toBe(
       'Mission : aucun artefact observé',
     );
@@ -369,9 +367,7 @@ describe('Scene2D — compte à rebours du réveil', () => {
   it('compte à rebours live quand le run est actif, plafonné à 0 (imminent)', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-12-20T10:16:44+00:00'));
-    const { container, unmount } = render(
-      <Scene2D view={view} forum={[]} active />,
-    );
+    const { container, unmount } = render(<Scene2D view={view} forum={[]} active />);
     const stateBadge = () => container.querySelectorAll('.scene-badge')[1];
     const stateTooltip = () => {
       fireEvent.focus(stateBadge());
@@ -455,14 +451,28 @@ describe('Scene2D — chevron de direction des flux', () => {
   });
 
   it('affiche le chevron pendant un flux et le retire à la fin', () => {
-    const active = { handle: 'worker', state: 'active', last_action: 'pense', tool: '', color: 'cyan' };
+    const active = {
+      handle: 'worker',
+      state: 'active',
+      last_action: 'pense',
+      tool: '',
+      color: 'cyan',
+    };
     const { rerender, container } = render(
       <Scene2D view={{ agents: { worker: active } }} forum={[]} />,
     );
     expect(container.querySelector('.scene-chevron')).toBeNull();
     rerender(
       <Scene2D
-        view={{ agents: { worker: { ...active, last_action: 'read_forum → 2 message(s)', tool: 'read_forum' } } }}
+        view={{
+          agents: {
+            worker: {
+              ...active,
+              last_action: 'read_forum → 2 message(s)',
+              tool: 'read_forum',
+            },
+          },
+        }}
         forum={[]}
       />,
     );
@@ -472,7 +482,16 @@ describe('Scene2D — chevron de direction des flux', () => {
     // Sommeil : le flux (et son chevron) s'arrêtent immédiatement.
     rerender(
       <Scene2D
-        view={{ agents: { worker: { ...active, state: 'waiting_timer', last_action: 'arrêt yield', tool: 'read_forum' } } }}
+        view={{
+          agents: {
+            worker: {
+              ...active,
+              state: 'waiting_timer',
+              last_action: 'arrêt yield',
+              tool: 'read_forum',
+            },
+          },
+        }}
         forum={[]}
       />,
     );
@@ -525,13 +544,19 @@ describe('Scene2D — flux concurrents (PRD-024/T06)', () => {
       artifact_seen: false,
     });
     const first = { agents: { a: agent('a', 'cyan'), b: agent('b', 'magenta') } };
-    const { rerender, container } = render(
-      <Scene2D view={first} forum={[]} />,
-    );
+    const { rerender, container } = render(<Scene2D view={first} forum={[]} />);
     const reading = {
       agents: {
-        a: { ...first.agents.a, last_action: 'read_forum → 2 message(s)', tool: 'read_forum' },
-        b: { ...first.agents.b, last_action: 'read_forum → 1 message(s)', tool: 'read_forum' },
+        a: {
+          ...first.agents.a,
+          last_action: 'read_forum → 2 message(s)',
+          tool: 'read_forum',
+        },
+        b: {
+          ...first.agents.b,
+          last_action: 'read_forum → 1 message(s)',
+          tool: 'read_forum',
+        },
       },
     };
     rerender(<Scene2D view={reading} forum={[]} />);
@@ -590,11 +615,19 @@ describe('Scene2D — réponse agent et loupe historique (PRD-030/T01)', () => {
     );
     const cards = [...container.querySelectorAll('.scene-agent')];
     expect(cards).toHaveLength(2);
-    const worker = cards.find((card) => card.querySelector('.scene-name').textContent === 'worker');
-    expect(worker.querySelector('.scene-thought').textContent).toContain('je réfléchis');
-    expect(worker.querySelector('.scene-answer').textContent).toContain('réponse finale visible');
+    const worker = cards.find(
+      (card) => card.querySelector('.scene-name').textContent === 'worker',
+    );
+    expect(worker.querySelector('.scene-thought').textContent).toContain(
+      'je réfléchis',
+    );
+    expect(worker.querySelector('.scene-answer').textContent).toContain(
+      'réponse finale visible',
+    );
     expect(worker.querySelector('.scene-tool').textContent).toContain('read_forum');
-    const empty = cards.find((card) => card.querySelector('.scene-name').textContent === 'empty');
+    const empty = cards.find(
+      (card) => card.querySelector('.scene-name').textContent === 'empty',
+    );
     expect(empty.querySelector('.scene-answer').textContent).toBe('—');
   });
 
@@ -609,9 +642,9 @@ describe('Scene2D — réponse agent et loupe historique (PRD-030/T01)', () => {
         forum={[]}
       />,
     );
-    expect(
-      screen.getByRole('button', { name: 'Historique de worker' }).disabled,
-    ).toBe(true);
+    expect(screen.getByRole('button', { name: 'Historique de worker' }).disabled).toBe(
+      true,
+    );
   });
 
   it('ouvre la modal historique depuis la loupe avec les props du run', async () => {
@@ -636,7 +669,13 @@ describe('Scene2D — réponse agent et loupe historique (PRD-030/T01)', () => {
       <Scene2D
         view={{
           agents: {
-            worker: { handle: 'worker', role: 'Exécutant', state: 'active', occupancy: 0, color: 'cyan' },
+            worker: {
+              handle: 'worker',
+              role: 'Exécutant',
+              state: 'active',
+              occupancy: 0,
+              color: 'cyan',
+            },
           },
         }}
         forum={[]}
@@ -701,12 +740,7 @@ describe('Scene2D — géométrie avec cartes hautes (PRD-030/T02)', () => {
             const slots = layoutSlots(count, width, height, dims);
             expect(slots).toHaveLength(count);
             const cards = slots.map((slot) =>
-              rect(
-                (slot.x / 100) * width,
-                (slot.y / 100) * height,
-                dims.nodeW,
-                nodeH,
-              ),
+              rect((slot.x / 100) * width, (slot.y / 100) * height, dims.nodeW, nodeH),
             );
             for (const card of cards) {
               expect(card.left).toBeGreaterThanOrEqual(8 - 0.001);
@@ -733,9 +767,7 @@ describe('Scene2D — géométrie avec cartes hautes (PRD-030/T02)', () => {
     expect(requiredSceneHeight(0)).toBe(0);
     expect(requiredSceneHeight(10, { nodeH: 170, forumH: 180 })).toBe(568);
     expect(requiredSceneHeight(10, { nodeH: 190, forumH: 180 })).toBe(618);
-    expect(requiredSceneHeight(10, { nodeH: 200, forumH: 180 })).toBeGreaterThan(
-      600,
-    );
+    expect(requiredSceneHeight(10, { nodeH: 200, forumH: 180 })).toBeGreaterThan(600);
     const { container } = render(
       <Scene2D
         view={{
@@ -746,7 +778,9 @@ describe('Scene2D — géométrie avec cartes hautes (PRD-030/T02)', () => {
         forum={[]}
       />,
     );
-    expect(parseFloat(container.querySelector('.scene-stage').style.minHeight)).toBeGreaterThanOrEqual(600);
+    expect(
+      parseFloat(container.querySelector('.scene-stage').style.minHeight),
+    ).toBeGreaterThanOrEqual(600);
   });
 
   it('conserve les positions nominales à 800 px et les colonnes collées au forum', () => {
@@ -865,7 +899,13 @@ describe('Scene2D — rafraîchissement live de la modal (PRD-030/T04)', () => {
     const scene = {
       view: {
         agents: {
-          worker: { handle: 'worker', role: '', state: 'active', occupancy: 0, color: 'cyan' },
+          worker: {
+            handle: 'worker',
+            role: '',
+            state: 'active',
+            occupancy: 0,
+            color: 'cyan',
+          },
         },
       },
       forum: [],

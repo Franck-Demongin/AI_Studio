@@ -114,7 +114,6 @@ describe('Tooltip', () => {
     expect(tooltip.style.left).toBe('916px');
   });
 
-
   it('aligne l’infobulle sur le bord gauche du trigger quand la place suffit', () => {
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
       function rect() {
@@ -148,7 +147,6 @@ describe('Tooltip', () => {
     expect(tooltip.style.left).toBe('300px');
     expect(tooltip.style.top).toBe('128px');
   });
-
 
   it('ancre l’infobulle à la position du curseur (+ gap) au survol', () => {
     vi.useFakeTimers();

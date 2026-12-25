@@ -1,9 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bot, Brain, MessageSquare, Search, Skull, Wrench } from '../icons.js';
-import { feedIcon, feedText, missionIcon, stateIcon } from '../icons.js';
-import AgentHistoryModal from './AgentHistoryModal.jsx';
-import Tooltip from './Tooltip.jsx';
-import { useMessageTransition, usePrefersReducedMotion } from '../useMessageTransition.js';
+import {
+  Bot,
+  Brain,
+  feedIcon,
+  feedText,
+  MessageSquare,
+  missionIcon,
+  Search,
+  Skull,
+  stateIcon,
+  Wrench,
+} from '../icons.js';
 import {
   inferenceLabel,
   missionLabel,
@@ -12,6 +19,12 @@ import {
   stateTitle,
   wakeRemainingSeconds,
 } from '../lib.js';
+import {
+  useMessageTransition,
+  usePrefersReducedMotion,
+} from '../useMessageTransition.js';
+import AgentHistoryModal from './AgentHistoryModal.jsx';
+import Tooltip from './Tooltip.jsx';
 
 export default function AgentPanel({
   agent,
@@ -31,9 +44,7 @@ export default function AgentPanel({
   const StateIcon = stateIcon(agent.state);
   const MissionIcon = missionIcon(agent);
   const remaining = wakeRemainingSeconds(agent, now, live);
-  const artefact = agent.artifact_seen
-    ? ` · artefact (${agent.artifact_changes})`
-    : '';
+  const artefact = agent.artifact_seen ? ` · artefact (${agent.artifact_changes})` : '';
   const dead = agent.state === 'dead';
   const reducedMotion = usePrefersReducedMotion();
   const thoughtMotion = useMessageTransition(agent.thought || '', reducedMotion);
@@ -42,6 +53,7 @@ export default function AgentPanel({
 
   // La pensée scrolle en bas quand elle s'allonge, sauf si l'opérateur est remonté
   // pour la lire (même principe que le forum de la scène).
+  // biome-ignore lint/correctness/useExhaustiveDependencies: agent.thought est un déclencheur de scroll volontaire
   useEffect(() => {
     const el = thoughtRef.current;
     if (el && stickToBottom.current) {
@@ -52,8 +64,7 @@ export default function AgentPanel({
   const onThoughtScroll = () => {
     const el = thoughtRef.current;
     if (!el) return;
-    stickToBottom.current =
-      el.scrollHeight - el.scrollTop - el.clientHeight < 24;
+    stickToBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 24;
   };
   return (
     <>
@@ -81,110 +92,111 @@ export default function AgentPanel({
             </button>
           </Tooltip>
         </h3>
-      {agent.provider || agent.model ? (
+        {agent.provider || agent.model ? (
+          <div className="row">
+            <span className="k">infér.</span>
+            <Tooltip content={inferenceLabel(agent)}>
+              <span>{inferenceLabel(agent)}</span>
+            </Tooltip>
+          </div>
+        ) : null}
         <div className="row">
-          <span className="k">infér.</span>
-          <Tooltip content={inferenceLabel(agent)}>
-            <span>{inferenceLabel(agent)}</span>
+          <span className="k">état</span>
+          <Tooltip content={stateTitle(agent, remaining)}>
+            <span>
+              <StateIcon size={14} className="icon" aria-hidden="true" />
+              {stateLabel[agent.state] || agent.state}
+              {remaining != null ? (
+                <>
+                  {' '}
+                  · <span className="agent-countdown">{remaining} s</span>
+                </>
+              ) : null}
+              {' · '}
+              <MissionIcon size={14} className="icon" aria-hidden="true" />
+              mission {missionLabel(agent)}
+              {artefact}
+            </span>
           </Tooltip>
         </div>
-      ) : null}
-      <div className="row">
-        <span className="k">état</span>
-        <Tooltip content={stateTitle(agent, remaining)}>
+        <div className="row">
+          <span className="k">ress.</span>
           <span>
-            <StateIcon size={14} className="icon" aria-hidden="true" />
-            {stateLabel[agent.state] || agent.state}
-            {remaining != null ? (
-              <>
-                {' '}
-                · <span className="agent-countdown">{remaining} s</span>
-              </>
-            ) : null}
-            {' · '}
-            <MissionIcon size={14} className="icon" aria-hidden="true" />
-            mission {missionLabel(agent)}
-            {artefact}
+            contexte {agent.occupancy} · palier {agent.tier || '—'} · réveils{' '}
+            {agent.wakes} · cumul {agent.tokens}
           </span>
-        </Tooltip>
-      </div>
-      <div className="row">
-        <span className="k">ress.</span>
-        <span>
-          contexte {agent.occupancy} · palier {agent.tier || '—'} · réveils{' '}
-          {agent.wakes} · cumul {agent.tokens}
-        </span>
-      </div>
-      <div className="row agent-section">
-        <span className="k">pensée</span>
-        <span className="thought" ref={thoughtRef} onScroll={onThoughtScroll}>
-          <Brain size={13} className="icon" aria-hidden="true" />
-          <span className="message-stack">
-            {thoughtMotion.previous !== null ? (
-              <span
-                key={`thought-out-${thoughtMotion.version}`}
-                className="message-leaving"
-                aria-hidden="true"
-              >
-                {thoughtMotion.previous || thoughtPlaceholder}
-              </span>
-            ) : null}
-            <span
-              key={`thought-in-${thoughtMotion.version}`}
-              className={`message-current ${
-                thoughtMotion.version > 0 && !reducedMotion ? 'message-entering' : ''
-              }`}
-            >
-              {thoughtMotion.current || thoughtPlaceholder}
-            </span>
-          </span>
-        </span>
-      </div>
-      <div className="row agent-section">
-        <span className="k">réponse</span>
-        <span className="answer">
-          <MessageSquare size={13} className="icon" aria-hidden="true" />
-          <span className="message-stack">
-            {contentMotion.previous !== null ? (
-              <span
-                key={`content-out-${contentMotion.version}`}
-                className="message-leaving"
-                aria-hidden="true"
-              >
-                {contentMotion.previous || '—'}
-              </span>
-            ) : null}
-            <span
-              key={`content-in-${contentMotion.version}`}
-              className={`message-current ${
-                contentMotion.version > 0 && !reducedMotion ? 'message-entering' : ''
-              }`}
-            >
-              {contentMotion.current || '—'}
-            </span>
-          </span>
-        </span>
-      </div>
-      <div className="row agent-section">
-        <span className="k">outil</span>
-        <span>
-          <Wrench size={13} className="icon" aria-hidden="true" />
-          {agent.tool ? `${agent.tool} → ${short(agent.result, 90)}` : '—'}
-        </span>
-      </div>
-      {feed.length > 0 ? (
-        <div className="feed">
-          {feed.map((entry, index) => {
-            const Icon = feedIcon(entry);
-            return (
-              <div key={index} className={`entry ${entry.kind}`}>
-                <Icon size={12} className="entry-icon" aria-hidden="true" />
-                <span>{feedText(entry)}</span>
-              </div>
-            );
-          })}
         </div>
-      ) : null}
+        <div className="row agent-section">
+          <span className="k">pensée</span>
+          <span className="thought" ref={thoughtRef} onScroll={onThoughtScroll}>
+            <Brain size={13} className="icon" aria-hidden="true" />
+            <span className="message-stack">
+              {thoughtMotion.previous !== null ? (
+                <span
+                  key={`thought-out-${thoughtMotion.version}`}
+                  className="message-leaving"
+                  aria-hidden="true"
+                >
+                  {thoughtMotion.previous || thoughtPlaceholder}
+                </span>
+              ) : null}
+              <span
+                key={`thought-in-${thoughtMotion.version}`}
+                className={`message-current ${
+                  thoughtMotion.version > 0 && !reducedMotion ? 'message-entering' : ''
+                }`}
+              >
+                {thoughtMotion.current || thoughtPlaceholder}
+              </span>
+            </span>
+          </span>
+        </div>
+        <div className="row agent-section">
+          <span className="k">réponse</span>
+          <span className="answer">
+            <MessageSquare size={13} className="icon" aria-hidden="true" />
+            <span className="message-stack">
+              {contentMotion.previous !== null ? (
+                <span
+                  key={`content-out-${contentMotion.version}`}
+                  className="message-leaving"
+                  aria-hidden="true"
+                >
+                  {contentMotion.previous || '—'}
+                </span>
+              ) : null}
+              <span
+                key={`content-in-${contentMotion.version}`}
+                className={`message-current ${
+                  contentMotion.version > 0 && !reducedMotion ? 'message-entering' : ''
+                }`}
+              >
+                {contentMotion.current || '—'}
+              </span>
+            </span>
+          </span>
+        </div>
+        <div className="row agent-section">
+          <span className="k">outil</span>
+          <span>
+            <Wrench size={13} className="icon" aria-hidden="true" />
+            {agent.tool ? `${agent.tool} → ${short(agent.result, 90)}` : '—'}
+          </span>
+        </div>
+        {feed.length > 0 ? (
+          <div className="feed">
+            {feed.map((entry, index) => {
+              const Icon = feedIcon(entry);
+              return (
+                // biome-ignore lint/suspicious/noArrayIndexKey: journal de feed append-only (doublons de texte/type possibles)
+                <div key={index} className={`entry ${entry.kind}`}>
+                  <Icon size={12} className="entry-icon" aria-hidden="true" />
+                  <span>{feedText(entry)}</span>
+                </div>
+              );
+            })}
+          </div>
+        ) : null}
         {dead ? (
           <div className="dead-veil" aria-hidden="true">
             <Skull size={20} aria-hidden="true" />

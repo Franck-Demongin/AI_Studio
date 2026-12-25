@@ -1,4 +1,6 @@
+// biome-ignore-all lint/a11y/noAutofocus: focus initial du dialogue modal (accessibilité clavier)
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { getJson } from '../api.js';
 import {
   Brain,
   ChevronDown,
@@ -10,7 +12,6 @@ import {
   Wrench,
   X,
 } from '../icons.js';
-import { getJson } from '../api.js';
 import { short } from '../lib.js';
 import Select from './Select.jsx';
 import Tooltip from './Tooltip.jsx';
@@ -40,8 +41,7 @@ function toolArguments(entry) {
 function entrySummary(entry) {
   if (entry.kind === 'tool') {
     const args = short(JSON.stringify(entry.arguments ?? {}), 70);
-    const result =
-      entry.result == null ? 'non exécuté' : short(entry.result, 90);
+    const result = entry.result == null ? 'non exécuté' : short(entry.result, 90);
     return `${entry.name || 'outil'}(${args}) → ${result}`;
   }
   if (entry.kind === 'cancelled') {
@@ -141,12 +141,11 @@ export default function AgentHistoryModal({
   if (!options.some((item) => item.handle === handle)) {
     options.unshift({ handle, role, color: '' });
   }
-  const selected =
-    options.find((item) => item.handle === selectedHandle) || options[0];
+  const selected = options.find((item) => item.handle === selectedHandle) || options[0];
   const activeHandle = selected.handle;
   const activeRole = selected.role || '';
   const activeRefreshKey =
-    refreshKeys && Object.prototype.hasOwnProperty.call(refreshKeys, activeHandle)
+    refreshKeys && Object.hasOwn(refreshKeys, activeHandle)
       ? refreshKeys[activeHandle]
       : refreshKey;
   const lastRefreshKey = useRef(activeRefreshKey);
@@ -178,6 +177,10 @@ export default function AgentHistoryModal({
     [testId, runName, activeHandle],
   );
 
+  // activeRefreshKey n'est pas une dépendance ici : le changement d'agent
+  // charge immédiatement, puis les changements de refreshKey déclenchent un
+  // refetch débouncé silencieux (effet suivant).
+  // biome-ignore lint/correctness/useExhaustiveDependencies: rechargement volontaire sur load uniquement (le refreshKey est géré par l'effet débouncé)
   useEffect(() => {
     lastRefreshKey.current = activeRefreshKey;
     setExpanded(new Set());
@@ -185,10 +188,6 @@ export default function AgentHistoryModal({
     return () => {
       requestSeq.current += 1;
     };
-    // activeRefreshKey n'est pas une dépendance ici : le changement d'agent
-    // charge immédiatement, puis les changements de refreshKey déclenchent un
-    // refetch débouncé silencieux.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [load]);
 
   useEffect(() => {
@@ -218,6 +217,8 @@ export default function AgentHistoryModal({
   const activations = Array.isArray(data?.activations) ? data.activations : [];
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: backdrop non interactif au clavier, fermeture par clic extérieur ou Échap
+    // biome-ignore lint/a11y/useKeyWithClickEvents: la fermeture clavier est gérée par le gestionnaire Échap du dialogue
     <div
       className="modal-overlay"
       onClick={(event) => {
@@ -249,18 +250,11 @@ export default function AgentHistoryModal({
         </header>
         <div className="agent-history-switcher">
           {options.length < 5 ? (
-            <div
-              className="agent-history-badges"
-              role="group"
-              aria-label="Choix de l'agent"
-            >
+            <fieldset className="agent-history-badges" aria-label="Choix de l'agent">
               {options.map((agent) => {
                 const isActive = agent.handle === activeHandle;
                 return (
-                  <Tooltip
-                    key={agent.handle}
-                    content={agent.role || agent.handle}
-                  >
+                  <Tooltip key={agent.handle} content={agent.role || agent.handle}>
                     <button
                       type="button"
                       className={`agent-history-badge ${isActive ? 'on' : ''}`}
@@ -277,9 +271,9 @@ export default function AgentHistoryModal({
                   </Tooltip>
                 );
               })}
-            </div>
+            </fieldset>
           ) : (
-            <label className="agent-history-select-label">
+            <div className="agent-history-select-label">
               <span className="dim">agent</span>
               <Select
                 ariaLabel="Choix de l'agent"
@@ -292,13 +286,11 @@ export default function AgentHistoryModal({
                   color: agent.color,
                 }))}
               />
-            </label>
+            </div>
           )}
         </div>
         <div className="agent-history-body">
-          {loading ? (
-            <div className="dim">Chargement de l’historique…</div>
-          ) : null}
+          {loading ? <div className="dim">Chargement de l’historique…</div> : null}
           {error ? (
             <div className="provider-error" role="alert">
               {error}
@@ -321,13 +313,9 @@ export default function AgentHistoryModal({
                     aria-label={activationLabel(activation, activationIndex)}
                   >
                     <div className="history-activation-head">
-                      <strong>
-                        {activationLabel(activation, activationIndex)}
-                      </strong>
+                      <strong>{activationLabel(activation, activationIndex)}</strong>
                       {activation.stopped_reason ? (
-                        <span className="dim">
-                          · arrêt {activation.stopped_reason}
-                        </span>
+                        <span className="dim">· arrêt {activation.stopped_reason}</span>
                       ) : null}
                     </div>
                     {entries.length === 0 ? (
@@ -352,10 +340,7 @@ export default function AgentHistoryModal({
                                 aria-expanded={isOpen}
                                 onClick={() => toggle(key)}
                               >
-                                <span
-                                  className="history-chevron"
-                                  aria-hidden="true"
-                                >
+                                <span className="history-chevron" aria-hidden="true">
                                   {isOpen ? (
                                     <ChevronDown size={13} />
                                   ) : (

@@ -23,12 +23,7 @@ describe('Select', () => {
   it('ouvre la popup et sélectionne une option au clic', () => {
     const onChange = vi.fn();
     render(
-      <Select
-        ariaLabel="Niveau"
-        value="all"
-        options={options}
-        onChange={onChange}
-      />,
+      <Select ariaLabel="Niveau" value="all" options={options} onChange={onChange} />,
     );
     const trigger = screen.getByRole('combobox', { name: 'Niveau' });
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
@@ -48,12 +43,7 @@ describe('Select', () => {
   it('navigue au clavier (flèches, Entrée, Échap) et ignore un select désactivé', () => {
     const onChange = vi.fn();
     const { rerender } = render(
-      <Select
-        ariaLabel="Niveau"
-        value="all"
-        options={options}
-        onChange={onChange}
-      />,
+      <Select ariaLabel="Niveau" value="all" options={options} onChange={onChange} />,
     );
     const trigger = screen.getByRole('combobox', { name: 'Niveau' });
     fireEvent.keyDown(trigger, { key: 'ArrowDown' });
@@ -82,12 +72,7 @@ describe('Select', () => {
     const onChange = vi.fn();
     const { container } = render(
       <div className="sidebar">
-        <Select
-          ariaLabel="Test"
-          value="all"
-          options={options}
-          onChange={onChange}
-        />
+        <Select ariaLabel="Test" value="all" options={options} onChange={onChange} />
       </div>,
     );
     const trigger = screen.getByRole('combobox', { name: 'Test' });

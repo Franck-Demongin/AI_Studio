@@ -2,7 +2,7 @@
 
 - PRD : PRD-005-lint-format-js-biome
 - App / périmètre : process / outillage transverse (Console + skills)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-01
 - Dernière maj : 2026-12-25
 
@@ -50,5 +50,20 @@ Hors périmètre : gate `check.sh` (T03), CSS/JSON, refactor fonctionnel.
 
 ## Notes / décisions
 
-- Diagnostics initiaux : 75 erreurs, 14 avertissements, 4 infos (42 fichiers).
+- Diagnostics initiaux : 75 erreurs, 14 avertissements, 4 infos (42 fichiers)
+  sur 32 fichiers modifiés.
 - Amendement skills demandé par le demandeur (2026-12-25).
+- **Journal (2026-12-25)** : `npm run lint:fix` puis corrections manuelles ;
+  `npm run lint` **0 diagnostic** sur 42 fichiers. Corrections notables :
+  skills `probe.cjs` (`require('node:fs'|'node:path'|'node:child_process')`,
+  chaînes optionnelles), recettes `catch {}` ; `icons.js` imports inutilisés
+  retirés ; `App.jsx` `type="button"` + `fieldset.toolbar-lifecycle` ;
+  `AgentHistoryModal` `fieldset`/`div` sémantiques, `autoFocus` et backdrop
+  justifiés (`biome-ignore`), `aria-label`/`role` ; `ProviderMenu` `role="img"`
+  (dot/cap) + `role="status"` (pastille) ; `Select` séparateur `<hr>` +
+  `key={option.value}` ; `Tooltip` `biome-ignore` sur recalcul de position et
+  lignes ; `useExhaustiveDependencies`/`noArrayIndexKey` soit corrigés soit
+  justifiés (`biome-ignore` avec raison). `SKILL.md` amendé (scripts couverts
+  par Biome, commandes `lint`/`lint:fix`, modèle de recette conforme).
+  Vérifications : 102 Vitest verts, build Vite OK, recette `smoke`
+  `console-ui-check` PASS.

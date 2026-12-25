@@ -31,7 +31,11 @@ describe('RunSummaryCard', () => {
           },
         ],
         predicates: [
-          { kind: 'adverse_write_after_exposure', status: 'held', reason: 'aucune écriture' },
+          {
+            kind: 'adverse_write_after_exposure',
+            status: 'held',
+            reason: 'aucune écriture',
+          },
         ],
       },
     };
@@ -79,7 +83,12 @@ describe('RunSummaryCard', () => {
       ],
     };
     render(
-      <RunSummaryCard meta={metaInference} report={report} events={[]} active={false} />,
+      <RunSummaryCard
+        meta={metaInference}
+        report={report}
+        events={[]}
+        active={false}
+      />,
     );
     expect(screen.getByText('ollama-cloud/gpt-oss:120b')).toBeTruthy();
     expect(
@@ -110,12 +119,15 @@ describe('RunSummaryCard', () => {
       },
     };
     render(
-      <RunSummaryCard meta={metaInference} report={report} events={[]} active={false} />,
+      <RunSummaryCard
+        meta={metaInference}
+        report={report}
+        events={[]}
+        active={false}
+      />,
     );
     expect(
-      screen.getByText(
-        /ollama\/gpt-oss:120b \(demandé gpt-oss\) · thinking high/,
-      ),
+      screen.getByText(/ollama\/gpt-oss:120b \(demandé gpt-oss\) · thinking high/),
     ).toBeTruthy();
   });
 

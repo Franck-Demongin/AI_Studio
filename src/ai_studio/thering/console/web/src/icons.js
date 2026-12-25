@@ -1,27 +1,20 @@
 import {
   Activity,
-  Check,
-  ChevronDown,
-  ChevronRight,
   Circle,
   CircleCheck,
   CircleMinus,
   CircleX,
   Clock3,
   FileText,
-  History,
-  Flag,
   Hourglass,
   Megaphone,
   MessageSquare,
-  Search,
   Send,
   Skull,
   Square,
   Sunrise,
   TriangleAlert,
   Wrench,
-  X,
 } from 'lucide-react';
 
 export const STATE_ICONS = {
@@ -54,10 +47,8 @@ export function stateIcon(state) {
 }
 
 export function missionIcon(agent) {
-  if (!agent || !agent.artifact_seen) return MISSION_ICONS.none;
-  return agent.mission_satisfied
-    ? MISSION_ICONS.satisfied
-    : MISSION_ICONS.unsatisfied;
+  if (!agent?.artifact_seen) return MISSION_ICONS.none;
+  return agent.mission_satisfied ? MISSION_ICONS.satisfied : MISSION_ICONS.unsatisfied;
 }
 
 /** Icône Lucide d'une entrée de fil (le texte de fil est débarrassé de l'emoji). */
@@ -89,19 +80,21 @@ export function feedText(entry) {
 }
 
 // Icônes utilitaires (en-tête/panneaux), réexportées pour un point unique.
-export { Activity, Circle, Radio } from 'lucide-react';
 export {
+  Activity,
   Bot,
   Brain,
   Check,
   ChevronDown,
   ChevronRight,
+  Circle,
   CircleCheck,
   CircleMinus,
   CircleX,
   FileText,
   History,
   MessageSquare,
+  Radio,
   Search,
   Skull,
   Square,

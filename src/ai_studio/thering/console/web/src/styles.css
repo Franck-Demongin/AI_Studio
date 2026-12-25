@@ -46,7 +46,7 @@ aside h2 { font-size: 13px; margin: 14px 0 8px; color: var(--muted); text-transf
 main { padding: 14px 18px; overflow: auto; }
 .toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
 .toolbar .spacer { flex: 1; }
-.toolbar-lifecycle { display: inline-flex; align-items: center; gap: 8px; }
+.toolbar-lifecycle { display: inline-flex; align-items: center; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
 .toolbar-lifecycle:empty { display: none; }
 .empty { color: var(--muted); padding: 24px; }
 .agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; }
@@ -990,7 +990,7 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 
 /* PRD-029 — sélecteur d'agent dans la modal d'historique. */
 .agent-history-switcher { display: flex; flex-wrap: wrap; gap: 6px; }
-.agent-history-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.agent-history-badges { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
 .agent-history-badge {
   display: inline-flex;
   align-items: center;
@@ -1094,7 +1094,7 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
   scrollbar-gutter: stable;
 }
 .select-item-wrap { display: flex; flex-direction: column; gap: 4px; }
-.select-separator { height: 1px; background: var(--line); margin: 2px 4px; }
+.select-separator { height: 1px; border: 0; background: var(--line); margin: 2px 4px; }
 .select-option {
   display: flex;
   align-items: center;

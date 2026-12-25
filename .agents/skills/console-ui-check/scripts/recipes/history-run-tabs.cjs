@@ -25,13 +25,11 @@ module.exports = async ({ page }) => {
   await page.waitForSelector('.sidebar-bottom-bar button[aria-label="Historique"]', {
     timeout: 10000,
   });
-  await page
-    .locator('.sidebar-bottom-bar button[aria-label="Historique"]')
-    .click();
+  await page.locator('.sidebar-bottom-bar button[aria-label="Historique"]').click();
   await page.waitForSelector('.history', { timeout: 10000 });
   try {
     await page.waitForSelector('.history-table tbody tr', { timeout: 10000 });
-  } catch (err) {
+  } catch {
     throw new Error(
       "aucun run affiché dans l'Historique (vérifier AI_STUDIO_RUNS_DIR / --real-config)",
     );

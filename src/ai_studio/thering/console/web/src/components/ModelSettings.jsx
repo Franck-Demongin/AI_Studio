@@ -19,6 +19,7 @@ export default function ModelSettings({ defaults, locked = false, onChanged }) {
   const [error, setError] = useState('');
   const [confirm, setConfirm] = useState(null);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: réinitialise l'erreur à chaque changement des réglages par défaut
   useEffect(() => {
     setError('');
   }, [
@@ -116,9 +117,7 @@ export default function ModelSettings({ defaults, locked = false, onChanged }) {
                 : 'Thinking non supporté par le modèle'
             }
           >
-            <span className="dim">
-              {reasoning ? 'non réglable' : 'non supporté'}
-            </span>
+            <span className="dim">{reasoning ? 'non réglable' : 'non supporté'}</span>
           </Tooltip>
         )}
       </div>
@@ -143,11 +142,7 @@ export default function ModelSettings({ defaults, locked = false, onChanged }) {
           >
             <p>{confirm.message}</p>
             <div className="modal-actions">
-              <button
-                type="button"
-                onClick={() => setConfirm(null)}
-                disabled={pending}
-              >
+              <button type="button" onClick={() => setConfirm(null)} disabled={pending}>
                 Annuler
               </button>
               <button

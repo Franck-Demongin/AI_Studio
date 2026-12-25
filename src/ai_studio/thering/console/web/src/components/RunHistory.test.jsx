@@ -89,9 +89,7 @@ describe('RunHistory', () => {
     expect(screen.getAllByText(/Scénario retiré/).length).toBeGreaterThan(0);
     expect(screen.getAllByText('interrompu').length).toBeGreaterThan(0);
     // Filtre verdict : select custom avec option smoke et filtrage effectif.
-    fireEvent.click(
-      screen.getByRole('combobox', { name: 'Filtrer par verdict' }),
-    );
+    fireEvent.click(screen.getByRole('combobox', { name: 'Filtrer par verdict' }));
     fireEvent.click(screen.getByRole('option', { name: 'smoke' }));
     expect(screen.getByText(/1 run\(s\)/)).toBeTruthy();
     // Live n'est proposé que pour le run actif (pas pour terminé/interrompu).
@@ -108,9 +106,7 @@ describe('RunHistory', () => {
     fireEvent.click(stopButton);
     expect(onStop).toHaveBeenCalledWith(runs[0]);
     // Hors run en cours (filtre remis sur tous les verdicts) : Ouvrir est proposé.
-    fireEvent.click(
-      screen.getByRole('combobox', { name: 'Filtrer par verdict' }),
-    );
+    fireEvent.click(screen.getByRole('combobox', { name: 'Filtrer par verdict' }));
     fireEvent.click(screen.getByRole('option', { name: 'Tous verdicts' }));
     const openButtons = screen.getAllByRole('button', { name: /Ouvrir/ });
     expect(openButtons.length).toBeGreaterThan(0);
@@ -167,9 +163,7 @@ describe('RunHistory', () => {
     const agentsTooltip = tooltipText(agentsTrigger);
     expect(agentsTooltip).toContain('orphelin: défaut');
     expect(agentsTooltip).toContain('worker: polystrata/qwen4-35b-a3b-ud-iq4_xs');
-    expect(agentsTooltip).toContain(
-      'ghost: ollama/deepseek-v4.1-flash:1214-cloud',
-    );
+    expect(agentsTooltip).toContain('ghost: ollama/deepseek-v4.1-flash:1214-cloud');
     expect(screen.getByText('21/12 10:05')).toBeTruthy();
     const cells = Array.from(
       container.querySelectorAll('.provider-name'),
@@ -221,9 +215,9 @@ describe('RunHistory', () => {
         onRefresh={vi.fn()}
       />,
     );
-    expect(
-      tooltipText(container.querySelector('.history-agents span')),
-    ).toBe('alpha: défaut\nbeta: ollama/modele-b');
+    expect(tooltipText(container.querySelector('.history-agents span'))).toBe(
+      'alpha: défaut\nbeta: ollama/modele-b',
+    );
     const providerName = container.querySelector('.provider-name');
     expect(providerName.hasAttribute('title')).toBe(false);
     expect(tooltipText(providerName)).toBe('polystrata/modele-defaut');
