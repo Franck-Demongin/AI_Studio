@@ -59,7 +59,7 @@ async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
         _inference_manager.stop_all()
 
 
-app = FastAPI(title="PolyStrata Console API", version="0.1.0", lifespan=_lifespan)
+app = FastAPI(title="TheRing Console API", version="0.1.0", lifespan=_lifespan)
 _manager = RunManager(inference=_inference_manager)
 
 

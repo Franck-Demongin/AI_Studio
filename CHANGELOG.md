@@ -47,6 +47,13 @@ Version initiale du reboot AI Studio (ETUDE-009, legacy PolyStrata gelé au tag
 - Identité client : User-Agent `ai-studio/<version>` ; variable
   `AI_STUDIO_URL` (ex-`POLYSTRATA_URL`).
 - `pyproject.toml` : `source-exclude` `**/node_modules/**` (wheel ~0,5 Mo).
+- Nettoyage d'identité post-portage : `DEFAULT_MODEL` retiré de
+  `core/contracts.py` (le modèle par défaut vient de `[providers.<id>].default_model`
+  dans les settings ; `ChatSession.model` vaut `""` par défaut, clé `model`
+  omise du payload si vide), façade `core/providers.py` neutralisée (docstrings
+  génériques, `switch_polystrata_model` non ré-exporté), libellés KatIA/TheRing
+  corrigés (help `ai-studio katia`, titre OpenAPI Console, docs `testfile`/
+  `factory`).
 
 ### Notes
 

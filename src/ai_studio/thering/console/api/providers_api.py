@@ -16,7 +16,6 @@ from typing import Any
 
 from dotenv import load_dotenv
 
-from ai_studio.core.contracts import DEFAULT_MODEL
 from ai_studio.core.providers import (
     PROVIDERS_SETTINGS_PATH,
     CapabilitiesSpec,
@@ -139,7 +138,7 @@ def _build_factory(
 
     return ProviderFactory(
         catalog,
-        default_model=DEFAULT_MODEL,
+        default_model="",  # chaque provider déclare son propre default_model
         require_api_keys=False,
         env=environ,
         fetch_json=fetch_adapter,

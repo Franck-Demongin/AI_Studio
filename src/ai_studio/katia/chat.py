@@ -23,7 +23,6 @@ from ai_studio.core.client import (
 )
 from ai_studio.core.contracts import (
     DEFAULT_MAX_HISTORY,
-    DEFAULT_MODEL,
     DEFAULT_TIMEOUT_S,
     DEFAULT_URL,
     ChatError,
@@ -59,7 +58,6 @@ from ai_studio.core.settings import apply_setting, get_settings_defaults
 __all__ = [
     "DEFAULT_CHATS_DIR",
     "DEFAULT_MAX_HISTORY",
-    "DEFAULT_MODEL",
     "DEFAULT_TIMEOUT_S",
     "DEFAULT_URL",
     "SUPPORTED_IMAGE_FORMATS",

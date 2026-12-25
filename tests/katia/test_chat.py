@@ -48,7 +48,6 @@ from ai_studio.katia.chat import (
 # ex. list_models, ne sont pas couverts par ce garde-fou d'identité).
 _BASE_NAMES = [
     "DEFAULT_MAX_HISTORY",
-    "DEFAULT_MODEL",
     "DEFAULT_TIMEOUT_S",
     "DEFAULT_URL",
     "ChatError",

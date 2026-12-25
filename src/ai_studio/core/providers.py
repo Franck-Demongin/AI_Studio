@@ -73,7 +73,6 @@ from ai_studio.core.providers_upstream import (
     list_upstream_models,
     release_ollama_models,
     select_upstream_model,
-    switch_polystrata_model,
 )
 from ai_studio.core.server_lifecycle import (
     ServerLifecycle,
@@ -133,7 +132,6 @@ __all__ = [
     "resolve_thinking_descriptor",
     "select_upstream_model",
     "sort_thinking_values",
-    "switch_polystrata_model",
     "thinking_from_opencode_entry",
     "thinking_payload",
     "thinking_to_dict",
@@ -238,8 +236,8 @@ class ProviderRuntime:
     def launch_with_settings(self, settings: ServerSettings) -> None:
         """Lance le serveur local avec les réglages donnés et attend sa readiness.
 
-        Utilisé par la sélection de run config upstream (polystrata) : délègue la
-        mécanique de lancement/possession à :class:`ServerLifecycle`.
+        Utilisé par la sélection de run config upstream du serveur local lançable :
+        délègue la mécanique de lancement/possession à :class:`ServerLifecycle`.
 
         Args:
             settings: commande + répertoire de lancement.
@@ -341,8 +339,7 @@ def probe_loaded_model(
     """Résout le modèle effectivement chargé d'un serveur local (alias).
 
     Lit ``GET {models_url}`` et rend l'identifiant du modèle marqué ``loaded``
-    (forme polystrata : ``status.value == "loaded"``) ou, à défaut, l'unique modèle
-    exposé. ``None`` si l'inventaire est illisible ou ambigu (ex. catalogue
+    (ex. ``status.value == "loaded"``) ou, à défaut, l'unique modèle exposé. ``None`` si l'inventaire est illisible ou ambigu (ex. catalogue
     multi-modèles) — aucune exception.
 
     Args:
@@ -551,10 +548,10 @@ class ProviderFactory:
     ) -> None:
         """Résout les alias de modèles côté serveur local (providers ``managed``).
 
-        Pour un serveur local qui expose le modèle réellement chargé (``/v1/models``
-        — polystrata : ``qwen4-35b-a3b-ud-iq4_xs`` alors que l'agent demande l'alias
-        ``polystrata``), enregistre la correspondance ``(provider, alias) → modèle
-        chargé`` pour l'affichage/traçabilité (:meth:`effective_model`). Best-effort :
+        Pour un serveur local qui expose le modèle réellement chargé
+        (``/v1/models``) sous un identifiant différent de celui demandé par
+        l'agent (alias), enregistre la correspondance ``(provider, alias) →
+        modèle chargé`` pour l'affichage/traçabilité (:meth:`effective_model`). Best-effort :
         une sonde illisible ou ambiguë laisse le modèle demandé inchangé, et les
         providers non ``managed`` ne sont pas sondés.
 
@@ -934,7 +931,8 @@ class ProviderFactory:
         ``max_concurrent`` (plafond client déclaré) prioritaire ; sinon sonde
         ``capacity_url`` (résultat positif) ; sinon défaut prudent ``1``. Le
         résultat est mis en cache. À ne pas confondre avec ``parallel`` (slots du
-        serveur local lançable, transmis au lancement upstream ``polystrata``).
+        serveur local lançable, transmis au lancement upstream du provider
+        ``managed``).
 
         Args:
             provider_id: identifiant du provider.

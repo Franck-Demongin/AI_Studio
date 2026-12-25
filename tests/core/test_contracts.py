@@ -232,3 +232,10 @@ def test_request_payload_seed_optionnel_retrocompatible() -> None:
     """
     assert "seed" not in ChatSession().request_payload(stream=False)
     assert ChatSession(seed=42).request_payload(stream=False)["seed"] == 42
+
+
+def test_request_payload_modele_omis_si_non_renseigne() -> None:
+    """Sans modèle explicite, la clé ``model`` est absente (le défaut vit dans settings)."""
+    assert "model" not in ChatSession().request_payload(stream=False)
+    payload = ChatSession(model="qwen4-35b-a3b-ud-iq4_xs").request_payload(stream=False)
+    assert payload["model"] == "qwen4-35b-a3b-ud-iq4_xs"
