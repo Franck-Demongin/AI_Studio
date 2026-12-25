@@ -63,7 +63,9 @@ directement l'onglet Console sur ce run ; le header affiche toujours `TheRing`
    `Lancer`). Le clic ne déclenche aucun lancement (`POST /api/runs` non
    appelé).
 4. **Pas de régression** — le contenu et les réglages du Hero restent inchangés
-   (sélecteur de test, réveil, dry-run, durée dry-run, Lancer) ; le
+   (sélecteur de test, réveil, dry-run, durée dry-run, Lancer), hors titre
+   demandé (`TheRing` + sous-titre fun « Le ring des agents : ils débattent, tu
+   observes. » + ligne d'accent colorée sous le sous-titre) ; le
    comportement ≤ 900 px, la sidebar repliable/persistée et le thème restent
    inchangés ; la toolbar réapparaît avec ses onglets dès que l'accueil est
    quitté.

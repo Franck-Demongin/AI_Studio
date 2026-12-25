@@ -1305,11 +1305,27 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
   border-radius: 0;
 }
 .hero h2 {
-  margin: 0 0 14px;
+  margin: 0 0 8px;
   font-size: clamp(30px, 4vw, 44px);
   line-height: 1.05;
   letter-spacing: -0.03em;
   font-weight: 800;
+}
+.hero-subtitle {
+  margin: 0 0 8px;
+  font-size: clamp(16px, 2.2vw, 20px);
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.hero-accent-line {
+  width: 84px;
+  height: 3px;
+  margin: 0 0 24px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #818cf8);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
 }
 .hero-lead {
   margin: 0 0 28px;
