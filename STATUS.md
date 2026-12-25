@@ -29,7 +29,9 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
   `localStorage` extensible, animation ease-out, poussée du contenu, ≤ 900 px
   masqué) ; **T02 validé** (rail icônes Modèle/Run, `SidebarRunSection` extrait,
   pop-up portail équivalentes `ModelSettings`/Run, fermetures extérieur/Échap/
-  re-clic/dépliage) ; T03–T04 à faire.
+  re-clic/dépliage) ; **T03 validé** (bottom bar verticale sticky, icônes
+  ouverture/Modèle/Run/History transparentes sans bordure, zone 34×34, hover
+  couleur, focus-visible) ; T04 à faire.
 - **PRD-006 — Réorganisation de l'UI Console (tab Test point d'entrée)**
   (`docs/prds/thering/PRD-006-reorganisation-ui-console/`, nature `feat`) :
   **validé** (2026-12-25, branche `feat/reorganisation-ui-console`) — points §5
@@ -111,9 +113,8 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-007 en cours (branche `feat/sidebar-repliable`)** — T01–T02 validés ;
-   poursuivre T03 (bottom bar verticale + icônes sans background/border), T04
-   (vérification/clôture).
+1. **PRD-007 en cours (branche `feat/sidebar-repliable`)** — T01–T03 validés ;
+   poursuivre T04 (vérification visuelle `console-ui-check`, gate, clôture).
 2. Sinon, vivier `BACKLOG.md` : option « onglet de destination au lancement »,
    renommage des skills en anglais explicite, UI Console Scène 2D, performance
    des agents parallèles — étude puis PRD, UI Web de KatIA étage 2, capture
@@ -134,7 +135,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | PRD-004 infobulles unifiées Console | **clôturé 3/3** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-005 lint/format JS Biome | **clôturé 3/3** (2026-12-25) — mergé sur `main` |
 | PRD-006 réorganisation UI Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
-| PRD-007 sidebar repliable Console | **en cours** — T01–T02 validés (2026-12-25), T03–T04 à faire |
+| PRD-007 sidebar repliable Console | **en cours** — T01–T03 validés (2026-12-25), T04 à faire |
 
 ## Comment reprendre
 

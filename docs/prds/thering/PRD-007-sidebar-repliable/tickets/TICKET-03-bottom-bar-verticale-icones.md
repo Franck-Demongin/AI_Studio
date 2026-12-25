@@ -2,7 +2,7 @@
 
 - PRD : PRD-007-sidebar-repliable
 - App / périmètre : TheRing / Console
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-01, TICKET-02
 - Dernière maj : 2026-12-25
 
@@ -77,3 +77,12 @@ pop-up (T01/T02), refonte du widget Historique.
   zone d'action équivalente.
 - PRD §3 : conserver `.sidebar-bottom-bar`, `.sidebar-bar-btn` et
   `button[aria-label="Historique"]` pour les tests et recettes existants.
+- **Journal (2026-12-25)** : `.sidebar-bottom-bar` en colonne centrée
+  (`flex-direction: column`, gap 6, padding 6px 0, sticky bottom conservé) ;
+  règle commune `.sidebar-toggle, .sidebar-icon-btn, .sidebar-bar-btn` :
+  34×34, fond transparent, `border: 0`, `border-radius: 8px`, hover couleur
+  accent sans fond/bordure (spécificité supérieure au hover global), outline
+  `focus-visible` accent, état actif `.on` par couleur seule ; styles
+  dupliqués supprimés. Tests App : classes `sidebar-toggle`,
+  `sidebar-icon-btn`, `sidebar-bar-btn` vérifiées. 117 Vitest verts, lint 0
+  diagnostic ; styles calculés à vérifier en T04 (Playwright).

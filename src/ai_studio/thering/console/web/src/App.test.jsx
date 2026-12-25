@@ -782,6 +782,7 @@ describe('App', () => {
     const toggle = await screen.findByRole('button', {
       name: 'Replier la barre latérale',
     });
+    expect(toggle.className).toContain('sidebar-toggle');
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
     expect(first.container.querySelector('.body.sidebar-collapsed')).toBeNull();
     fireEvent.click(toggle);
@@ -874,6 +875,11 @@ describe('App', () => {
     const { container } = render(<App />);
     const modelBtn = await screen.findByRole('button', { name: 'Modèle' });
     const runBtn = screen.getByRole('button', { name: 'Run' });
+    expect(modelBtn.className).toContain('sidebar-icon-btn');
+    expect(runBtn.className).toContain('sidebar-icon-btn');
+    expect(
+      container.querySelector('.sidebar-bottom-bar .sidebar-bar-btn'),
+    ).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Replier|Déplier/ })).toBeTruthy();
     // Widgets retirés du flux replié.
     expect(container.querySelector('.sidebar-scroll .model-settings')).toBeNull();
