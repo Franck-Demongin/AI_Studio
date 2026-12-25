@@ -57,6 +57,21 @@ describe('Hero', () => {
     expect(onLaunch).toHaveBeenCalledTimes(1);
   });
 
+  it('ajuste les champs numériques via les boutons −/+ (sans flèches natives)', () => {
+    render(<Harness />);
+    const wake = screen.getByLabelText('réveil');
+    expect(wake.value).toBe('1');
+    fireEvent.click(screen.getByRole('button', { name: 'Augmenter réveil' }));
+    expect(wake.value).toBe('1.01');
+    fireEvent.click(screen.getByRole('button', { name: 'Diminuer réveil' }));
+    expect(wake.value).toBe('1');
+    fireEvent.click(screen.getByLabelText('dry-run'));
+    const duration = screen.getByLabelText('durée dry-run');
+    expect(duration.value).toBe('10');
+    fireEvent.click(screen.getByRole('button', { name: 'Augmenter durée dry-run' }));
+    expect(duration.value).toBe('11');
+  });
+
   it('affiche la durée dry-run conditionnelle et verrouille sous running', () => {
     const { rerender } = render(<Harness />);
     const dryRun = screen.getByLabelText('dry-run');

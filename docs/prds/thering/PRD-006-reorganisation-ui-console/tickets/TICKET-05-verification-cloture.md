@@ -94,6 +94,21 @@ option « onglet de destination » (reportée au vivier).
     - Mesures Playwright recette ponctuelle `ui-reorg-tweaks` (supprimée) :
       **21 checks PASS** (7 × 1440/1024/900), 0 erreur console ; captures
       `/tmp/console-ui-prd006-tweaks/ui-reorg-tweaks-{1440,1024,900}-{hero,fiche}.png`.
+  - **2e bilan IRL (2026-12-25)** : « c'est bien, on est dans l'esprit » —
+    corrections demandées : centrer le bouton `Lancer` ; revoir l'intégration
+    des flèches des champs numériques (tranchent avec le polish).
+  - **Corrections 2e passe (2026-12-25)** : `.hero-form .form-actions` centré
+    (`justify-content: center`) ; `RunSettings.jsx` remplace les flèches
+    natives par un stepper pill `.number-field` (boutons `Minus`/`Plus` ronds,
+    `aria-label` « Diminuer/Augmenter … », `appearance: textfield` + spinners
+    WebKit masqués, clamps min, pas 0.01/1) partagé Hero + pop-up options ;
+    styles `.number-field`/`.num-step` (pill `999px`, focus accent).
+    Vérification Playwright recette ponctuelle `ui-reorg-stepper` (supprimée) :
+    **12 checks PASS** (4 × 1440/1024/900) — `buttonCenter === formCenter`
+    (770/770, 598/598), `fieldRadius=999px`, `appearance=textfield`, 2 boutons
+    26×26 px, `+` → `1.01` ; captures
+    `/tmp/console-ui-prd006-tweaks/ui-reorg-stepper-{1440,1024,900}.png`.
+    109 Vitest verts (nouveau test stepper), lint 0 diagnostic.
   - **Reste à faire** : validation IRL des ajustements, puis journal de clôture,
     `PRD.md` `terminé`, `CHANGELOG.md`/`STATUS.md` et accord merge explicite
     (C-003).

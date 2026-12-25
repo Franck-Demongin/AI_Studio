@@ -1229,21 +1229,11 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 .hero .select-value { line-height: 1.2; }
 .hero .select-chevron { color: var(--accent); }
 .hero-form .form-section { border-top-color: rgba(42, 51, 82, 0.7); }
-.hero-form .field input[type='number'] {
-  width: 96px;
-  padding: 9px 12px;
-  border-radius: 999px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  color: var(--text);
-  font: inherit;
-  text-align: center;
-}
 .hero-form .form-actions {
   margin-top: 18px;
   padding-top: 0;
   border-top: 0;
-  justify-content: flex-start;
+  justify-content: center;
 }
 .hero-form .form-actions button {
   flex: none;
@@ -1301,3 +1291,56 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
   box-shadow: 0 12px 28px rgba(0, 0, 0, .55);
 }
 .option-popover .form-row { margin: 4px 0; }
+
+/* Champs numériques polis : stepper −/+ pill (flèches natives masquées). */
+.number-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 6px 3px 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  transition: border-color .15s;
+}
+.number-field:focus-within { border-color: var(--accent); }
+.number-field input[type='number'] {
+  width: 52px;
+  padding: 3px 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.number-field input[type='number']:focus { outline: none; }
+.number-field input[type='number']::-webkit-outer-spin-button,
+.number-field input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.num-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+}
+.num-step:hover:not(:disabled) {
+  border-color: var(--line);
+  color: var(--accent);
+  background: rgba(34, 211, 238, .08);
+}
+.num-step:disabled { opacity: .35; cursor: default; }
+.number-field .unit { padding-right: 2px; font-size: 11px; }
+.hero-form .number-field { padding: 4px 8px 4px 5px; gap: 3px; }
+.hero-form .number-field input[type='number'] { width: 64px; font-size: 14px; }
+.hero-form .num-step { width: 26px; height: 26px; }

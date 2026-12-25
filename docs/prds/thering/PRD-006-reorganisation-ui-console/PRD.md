@@ -226,6 +226,11 @@ cause, enrichie de l'objectif en Console) ; champs verrouillés pendant un run ;
   h2 30–44 px/800 vs lead 300, sélecteur et bouton `Lancer` en gros pills
   `border-radius: 999px`, padding généreux, bouton dégradé accent + ombre).
   Vérifié par mesures Playwright (21 checks PASS aux 3 largeurs).
+- **Retours IRL T05 — 2e passe (2026-12-25)** : « c'est bien, on est dans
+  l'esprit » — bouton `Lancer` **centré** dans le Hero ; **flèches des champs
+  numériques** reprises en stepper pill `−`/`+` stylé (flèches natives
+  masquées, `appearance: textfield`, boutons ronds 26 px dans le Hero /
+  22 px dans la pop-up, focus accent) ; vérifié Playwright (12 checks PASS).
 
 ### Arbitrage (tranché par l'agent, signalé)
 
