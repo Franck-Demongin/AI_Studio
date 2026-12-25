@@ -124,7 +124,7 @@ export default function RunHistory({
               <th>Verdict / état</th>
               <th>Arrêt</th>
               <th>Agents</th>
-              <th>Actions</th>
+              <th className="history-actions-head">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -185,13 +185,18 @@ export default function RunHistory({
                   <td className="dim">
                     {short((run.agents || []).join(', '), 36) || '—'}
                   </td>
-                  <td>
+                  <td className="history-actions-cell">
                     <div className="history-actions">
-                      <button onClick={() => onOpen(run)} title="Ouvrir (replay)">
+                      <button
+                        type="button"
+                        onClick={() => onOpen(run)}
+                        title="Ouvrir (replay)"
+                      >
                         <Eye size={13} aria-hidden="true" /> Ouvrir
                       </button>
                       {running ? (
                         <button
+                          type="button"
                           onClick={() => onLive(run)}
                           title="Suivre le flux SSE (run en cours)"
                         >
@@ -200,11 +205,13 @@ export default function RunHistory({
                       ) : null}
                       {activeRow ? (
                         <button
-                          className="danger"
-                          onClick={() => onStop(run)}
+                          type="button"
+                          className="danger history-action-icon"
+                          aria-label="Arrêter"
                           title="Arrêter ce run"
+                          onClick={() => onStop(run)}
                         >
-                          <Square size={13} aria-hidden="true" /> Arrêter
+                          <Square size={13} aria-hidden="true" />
                         </button>
                       ) : null}
                     </div>

@@ -91,3 +91,9 @@ Hors périmètre : API (T01), navigation/bottom bar (T02), replay/restauration (
   1440×900 / 1440×600 / 1024×600 : scroll interne du tableau (≈ 111–419 px),
   `tab-content` ne défile plus, `th` reste à 182 px et la toolbar à 135–169 px
   après scroll ; capture 600 px OK.
+- **Retouche IRL (2026-12-25, actions)** : `Arrêter` devient une icône seule
+  (`aria-label`/`title` « Arrêter », 26×26, classe `history-action-icon`) ;
+  cellule Actions contrainte (`white-space: nowrap; width: 1%`) et
+  `.history-actions` en `nowrap` → `Ouvrir` + `Live` + `Arrêter` tiennent sur
+  une ligne (vérifié Playwright avec run actif mocké, 1440 et 1024 px : 3
+  boutons même ligne, cellule 200 px = contenu). Gate `./check.sh` vert.

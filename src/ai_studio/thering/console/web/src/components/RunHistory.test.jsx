@@ -57,6 +57,7 @@ describe('RunHistory', () => {
   it('affiche le contexte des runs et déclenche Ouvrir/Live', () => {
     const onOpen = vi.fn();
     const onLive = vi.fn();
+    const onStop = vi.fn();
     render(
       <RunHistory
         runs={runs}
@@ -65,7 +66,7 @@ describe('RunHistory', () => {
         active={{ test_id: 'TEST-003', run: '20261220-0109_abc' }}
         onOpen={onOpen}
         onLive={onLive}
-        onStop={vi.fn()}
+        onStop={onStop}
         onRefresh={vi.fn()}
       />,
     );
@@ -82,11 +83,18 @@ describe('RunHistory', () => {
     expect(screen.getByText(/1 run\(s\)/)).toBeTruthy();
     // Live n'est proposé que pour le run actif (pas pour terminé/interrompu).
     expect(screen.getAllByRole('button', { name: /Live/ })).toHaveLength(1);
-    expect(screen.getAllByRole('button', { name: /Arrêter/ })).toHaveLength(1);
+    const stopButton = screen.getAllByRole('button', { name: /Arrêter/ })[0];
+    expect(stopButton).toBeTruthy();
+    // Arrêter est une simple icône (pas de texte visible).
+    expect(stopButton.textContent).toBe('');
+    expect(stopButton.classList.contains('history-action-icon')).toBe(true);
+    expect(screen.getAllByRole('button', { name: /Ouvrir/ })[0]).toBeTruthy();
     fireEvent.click(screen.getAllByRole('button', { name: /Ouvrir/ })[0]);
     expect(onOpen).toHaveBeenCalledWith(runs[0]);
     fireEvent.click(screen.getAllByRole('button', { name: /Live/ })[0]);
     expect(onLive).toHaveBeenCalledWith(runs[0]);
+    fireEvent.click(stopButton);
+    expect(onStop).toHaveBeenCalledWith(runs[0]);
   });
 
   it('affiche provider/modèle principal, +N et la date issue de started_at', () => {

@@ -594,8 +594,23 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 .history-table tr:hover { background: rgba(34, 211, 238, .04); }
 .history-test strong { color: var(--text); }
 .history-run-id { font-size: 11px; }
-.history-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-.history-actions button { padding: 4px 8px; font-size: 12px; }
+.history-actions-head { white-space: nowrap; }
+.history-actions-cell { white-space: nowrap; width: 1%; }
+.history-actions { display: flex; gap: 6px; flex-wrap: nowrap; align-items: center; }
+.history-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.history-actions button.history-action-icon {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  justify-content: center;
+}
 .history-table .tag { font-size: 11px; }
 .history-table .chip { font-size: 11px; }
 
