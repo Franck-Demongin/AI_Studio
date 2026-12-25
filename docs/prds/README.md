@@ -68,8 +68,9 @@ de périmètre** (C-008) :
     IRL, mergé sur `main` (branche `feat/refonte-historique-console`).
   - **PRD-004-infobulles-unifiees-console** — Infobulles unifiées de la Console
     TheRing (nature `feat`) : composant `Tooltip` dédié (portail, clamp viewport,
-    focus/Échap, thème via variables CSS) et migration des 33 `title` natifs —
-    **brouillon** (2026-12-25), sans tickets (C-013).
+    alignement souris/focus, thème via variables CSS) et migration des 35
+    `title` natifs (12 fichiers) — **clos 3/3 le 2026-12-25**, validé IRL,
+    **en attente d'accord de merge** (branche `feat/infobulles-unifiees-console`).
 - **`process/`**
   - **PRD-003-skill-verification-visuelle-console** — Skill `console-ui-check`
     (Playwright global/Firefox, Console isolée + fixtures ou données réelles en

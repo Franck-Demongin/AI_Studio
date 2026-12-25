@@ -7,7 +7,7 @@
 >
 > **Historique** : jalons dans `git log STATUS.md`, les dossiers `docs/prds/` et
 > `CHANGELOG.md`. Legacy gelé : `docs/LEGACY.md`.
-> Gates `main` : **verts** — 914 pytest / 1 skipped, ruff/format/mypy ✓, 93 Vitest
+> Gates `main` : **verts** — 914 pytest / 1 skipped, ruff/format/mypy ✓, 102 Vitest
 > + build Vite ✓ ; version `0.1.0` **tagguée `v0.1.0`** (annoté, `main`).
 
 ## État courant
@@ -24,10 +24,11 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 - **PRD-004 — Infobulles unifiées de la Console TheRing**
   (`docs/prds/thering/PRD-004-infobulles-unifiees-console/`, nature `feat`) :
-  **validé** (2026-12-25, branche `feat/infobulles-unifiees-console`) — points
-  §5 confirmés par le demandeur, **T01 validé** (composant `Tooltip` + styles +
-  6 tests Vitest) ; **T02–T03 à faire** : migration des 33 `title` natifs
-  (12 fichiers), vérification visuelle `console-ui-check` + clôture.
+  **clôturé 3/3 (2026-12-25)**, validé IRL — composant `Tooltip` dédié
+  (portail, clamp, alignement souris au survol / trigger au focus, thème
+  `var(--bg)`, min 140 px / max 320 px, ellipsis par ligne) et migration des 35
+  `title` natifs (12 fichiers) ; **en attente d'accord de merge** (branche
+  `feat/infobulles-unifiees-console`).
 - **PRD-002 — Refonte de l'Historique de la Console TheRing**
   (`docs/prds/thering/PRD-002-refonte-historique-console/`, nature `feat`) :
   **clôturé 5/5 (2026-12-25)**, validé IRL, **mergé sur `main`** (merge
@@ -84,11 +85,14 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-004 — tests IRL utilisateur** (branche `feat/infobulles-unifiees-console`, T01–T02 validés, T03 en attente IRL) : vérifier les infobulles dans la Console (Historique, header, Scène, ProviderMenu, modales) ; après feu vert, clore T03/PRD et proposer le merge (accord explicite requis).
-2. Vivier : lint/format JS Console (nouvelle entrée), renommage des skills
-   existants en anglais explicite, UI Console Scène 2D, performance des agents
-   parallèles — étude puis PRD, UI Web de KatIA étage 2, capture des marqueurs
-   de session, outils shell sandbox, etc.
+1. **PRD-004 clos — accord de merge attendu** (C-003) : branche
+   `feat/infobulles-unifiees-console` (T01–T03, gate vert, validé IRL) prête à
+   fusionner sur `main` après accord explicite.
+2. Ensuite : lancer le lint/format JS Console (**Biome**, entrée vivier
+   `BACKLOG.md`), puis vivier : renommage des skills existants en anglais
+   explicite, UI Console Scène 2D, performance des agents parallèles — étude puis
+   PRD, UI Web de KatIA étage 2, capture des marqueurs de session, outils shell
+   sandbox, etc.
 
 ## Situation des chantiers
 
@@ -102,7 +106,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | Refonte `CONVENTIONS.md` + procédure PRD (C-013 et gate) | **terminé** (2026-12-25) |
 | PRD-002 refonte Historique Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-003 skill vérification visuelle Console | **clôturé 6/6** (2026-12-25, validé IRL) — mergé sur `main` |
-| PRD-004 infobulles unifiées Console | **validé** (2026-12-25) — T01–T03 à faire, aucun code encore |
+| PRD-004 infobulles unifiées Console | **clôturé 3/3** (2026-12-25, validé IRL) — en attente d'accord de merge |
 
 ## Comment reprendre
 

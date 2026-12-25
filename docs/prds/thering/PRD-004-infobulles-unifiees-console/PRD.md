@@ -2,8 +2,8 @@
 
 > Exigences d'une initiative `feat` (`docs/prds/thering/`). Dossier : `PRD.md` +
 > `tickets/TICKET-NN-*.md`.
-> État : **en cours** (2026-12-25 — T01–T02 validés, T03 en cours : vérification
-> visuelle faite, validation IRL utilisateur en attente).
+> État : **terminé** (2026-12-25 — 3/3 tickets, validé IRL, en attente d'accord
+> de merge vers `main`).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Origine : vivier `BACKLOG.md` (« Console — Infobulles unifiées — feat —
 > 2026-12-25 »), défaut observé en validation IRL de PRD-002.
@@ -185,3 +185,24 @@ vérifié visuellement (dont 100/133/166 %).
   reste de la Console.
 - Le composant ne dépend pas du skill `console-ui-check` dans le dépôt ;
   vérification visuelle via les recettes existantes.
+
+## 6. Journal de clôture (2026-12-25)
+
+- **T01–T03 validés** (`1e2f3b6`, `780278f`, `e67904e`, `9e42d11`) sur la
+  branche `feat/infobulles-unifiees-console` : composant `Tooltip` dédié
+  (portail, clamp, focus/Échap, thème via variables CSS), migration des 35
+  `title` natifs (12 fichiers), puis retours IRL (fond `var(--bg)`, alignement
+  relatif au curseur au survol + gap 8 px / ancrage trigger au focus clavier,
+  `min-width` 140 px / `max-width` 320 px, ellipsis par ligne).
+- **Vérification visuelle** : `smoke`/`history`/`provider-menu` PASS (1440/
+  1024/900) + recette ponctuelle infobulles PASS 33 checks (mesures consignées
+  dans TICKET-03 ; captures `/tmp/console-ui-prd004-irl/`, `/tmp/console-ui-prd004/`).
+- **Validation IRL demandeur (2026-12-25)** : « c'est propre, pas de défaut
+  fonctionnel », puis après ajustements « Ok, tout est valide, tu peux clore ce
+  PRD » — mission remplie (plus aucun `title` natif, infobulles conformes au
+  thème, viewport-safe).
+- **Gate final** : `./check.sh` vert (914 pytest / 1 skipped, **102 Vitest**,
+  ruff/format/mypy ✓).
+- **Hors périmètre** : lint/format JS de la Console (Biome retenu au vivier
+  `BACKLOG.md`).
+- **Merge** : en attente d'accord explicite du demandeur (C-003).

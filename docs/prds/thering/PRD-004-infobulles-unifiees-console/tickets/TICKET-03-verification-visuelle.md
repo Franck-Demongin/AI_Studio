@@ -2,7 +2,7 @@
 
 - PRD : PRD-004-infobulles-unifiees-console
 - App / périmètre : TheRing / Console (frontend)
-- Statut : en cours
+- Statut : validé
 - Dépend de : TICKET-02
 - Dernière maj : 2026-12-25
 
@@ -28,10 +28,10 @@ ajout d'une recette automatisée au skill (écarté au PRD §4).
 
 ## Critères d'acceptation
 
-- [ ] Captures/checks `console-ui-check` consignés (recettes `smoke`/`history`/
-      `provider-menu`, largeurs/zooms).
-- [ ] Défaut de rognage disparu ; rendu conforme au thème ; focus/Échap OK.
-- [ ] `./check.sh` au vert ; validation IRL ; PRD clôturé (`terminé`) et
+- [x] Captures/checks `console-ui-check` consignés (recettes `smoke`/`history`/
+      `provider-menu`, largeurs/zooms + recette ponctuelle infobulles).
+- [x] Défaut de rognage disparu ; rendu conforme au thème ; focus/Échap OK.
+- [x] `./check.sh` au vert ; validation IRL ; PRD clôturé (`terminé`) et
       `STATUS.md` à jour ; commit référencé `[PRD-004/TICKET-03]`.
 
 ## Plan d'attaque
@@ -96,6 +96,7 @@ ajout d'une recette automatisée au skill (écarté au PRD §4).
     - focus clavier sur l'icône Historique : `left=14 = triggerLeft`, pas de
       régression ; clamp bord droit `rightGap=8 px` aux 3 largeurs ;
     - aucun attribut `title` natif résiduel ; 0 erreur console.
-  - **Reste à faire** : validation IRL des ajustements, puis journal de clôture,
-    `PRD.md` état `terminé`, `STATUS.md`/`CHANGELOG.md` et accord merge explicite
-    (C-003).
+  - **Validation IRL des ajustements (2026-12-25)** : demandeur — « Ok, tout est
+    valide, tu peux clore ce PRD ». Clôture effectuée : `PRD.md` état `terminé`,
+    `STATUS.md`/`CHANGELOG.md` à jour ; **merge vers `main` en attente d'accord
+    explicite (C-003)**.

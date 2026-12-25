@@ -8,6 +8,14 @@ versionnage : [SemVer](https://semver.org/lang/fr/).
 
 ### Ajouté
 
+- **Console — infobulles unifiées (PRD-004, T01–T03)** : composant `Tooltip`
+  dédié (portail `document.body`, `position: fixed`, clamp viewport + bascule
+  au-dessus, survol souris et focus clavier, Échap, `role="tooltip"` +
+  `aria-describedby`), thème via variables CSS (fond `--bg`, texte `--text`,
+  bordure `--line`), alignement au curseur (+ gap 8 px) au survol et au trigger
+  au focus clavier, `min-width` 140 px / `max-width` 320 px avec ellipsis par
+  ligne trop longue ; migration des 35 `title` natifs de la Console
+  (12 fichiers, prop `Select.tooltip`), une seule infobulle ouverte à la fois.
 - **Console — Historique refondu (PRD-002, T01–T05)** : bottom bar sticky de la
   sidebar avec icône `Historique` (onglet et bouton de la section Run retirés) ;
   colonne `Provider / modèle` = couple sélectionné au niveau de l'app
