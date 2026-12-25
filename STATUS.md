@@ -37,8 +37,9 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
   `provider-menu` 49, 121 Vitest, 914 pytest / 1 skipped) ; **correction IRL
   header** (badge provider/modèle aligné en haut à droite, sélecteur intégré
   dans le badge, recette ponctuelle 9 checks PASS) ; **titre Hero** (`TheRing`
-  + sous-titre fun + ligne d'accent, recette ponctuelle 9 checks PASS) —
-  **validation IRL demandeur attendue**, aucun merge.
+  + sous-titre « LÂCHEZ VOS AGENTS IA DANS L'ARÈNE » muted/light/spacing +
+  ligne d'accent, recette ponctuelle 9 checks PASS) — **validation IRL
+  demandeur attendue**, aucun merge.
 - **PRD-007 — Sidebar repliable de la Console TheRing**
   (`docs/prds/thering/PRD-007-sidebar-repliable/`, nature `feat`, branche
   `feat/sidebar-repliable`) : **validé** (2026-12-25) — points §5 tranchés

@@ -35,8 +35,8 @@ describe('Hero', () => {
   it('résume l’objectif de TheRing en 2–3 phrases et expose sélecteur, réglages et Lancer', () => {
     const { container } = render(<Harness />);
     expect(container.querySelector('.hero h2').textContent).toBe('TheRing');
-    expect(container.querySelector('.hero-subtitle').textContent.trim()).toContain(
-      'Le ring des agents',
+    expect(container.querySelector('.hero-subtitle').textContent.trim()).toBe(
+      "LÂCHEZ VOS AGENTS IA DANS L'ARÈNE",
     );
     expect(container.querySelector('.hero-accent-line')).toBeTruthy();
     const lead = container.querySelector('.hero-lead').textContent.trim();

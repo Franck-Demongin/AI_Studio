@@ -19,8 +19,8 @@ versionnage : [SemVer](https://semver.org/lang/fr/).
   unique `TheRing` + sous-titre contextuel (fallback `Console`) sur toutes les
   pages ; badge provider/modèle aligné en haut à droite du header avec le
   sélecteur de modèle (chevron) intégré dans le badge ; Hero titré `TheRing`
-  avec sous-titre fun (« Le ring des agents : ils débattent, tu observes. »)
-  et ligne d'accent colorée sous le sous-titre.
+  avec sous-titre fun (« LÂCHEZ VOS AGENTS IA DANS L'ARÈNE », muted, light,
+  letter-spacing élargi) et ligne d'accent colorée sous le sous-titre.
 - **Console — sidebar repliable (PRD-007, T01–T04)** : sidebar escamotable
   (300 px ↔ rail 52 px) animée en ease-out (désactivée en
   `prefers-reduced-motion`), poussant le contenu ; état persisté dans

@@ -64,8 +64,8 @@ directement l'onglet Console sur ce run ; le header affiche toujours `TheRing`
    appelé).
 4. **Pas de régression** — le contenu et les réglages du Hero restent inchangés
    (sélecteur de test, réveil, dry-run, durée dry-run, Lancer), hors titre
-   demandé (`TheRing` + sous-titre fun « Le ring des agents : ils débattent, tu
-   observes. » + ligne d'accent colorée sous le sous-titre) ; le
+   demandé (`TheRing` + sous-titre fun « LÂCHEZ VOS AGENTS IA DANS L'ARÈNE »
+   muted/light/letter-spacing élargi + ligne d'accent colorée sous le sous-titre) ; le
    comportement ≤ 900 px, la sidebar repliable/persistée et le thème restent
    inchangés ; la toolbar réapparaît avec ses onglets dès que l'accueil est
    quitté.

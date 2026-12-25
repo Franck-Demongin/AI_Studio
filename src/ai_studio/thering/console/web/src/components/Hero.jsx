@@ -20,7 +20,7 @@ export default function Hero({
   return (
     <section className="hero" aria-label="Démarrer un test TheRing">
       <h2>TheRing</h2>
-      <p className="hero-subtitle">Le ring des agents : ils débattent, tu observes.</p>
+      <p className="hero-subtitle">LÂCHEZ VOS AGENTS IA DANS L'ARÈNE</p>
       <div className="hero-accent-line" aria-hidden="true" />
       <p className="hero-lead">
         TheRing orchestre des tests multi-agents : les agents collaborent dans un forum

@@ -58,11 +58,13 @@ constatés en vérification.
   sans bordure interne, chevron dans la pilule ; captures
   `/tmp/console-ui-prd008-header/header-badge-*.png`) ; `provider-menu`
   re-PASS (49 checks) ; `./check.sh` vert.
-- **Titre Hero (2026-12-25)** : `h2` = `TheRing`, sous-titre fun « Le ring des
-  agents : ils débattent, tu observes. », ligne d'accent sous le sous-titre
-  (84×3 px, dégradé `--accent` → `#818cf8`, halo cyan) ; recette ponctuelle
-  `hero-title` (supprimée) **9 checks PASS** en 1440/1024/900 (captures
-  `/tmp/console-ui-prd008-hero-title/hero-title-*.png`) ; test Hero complété ;
-  `./check.sh` vert.
+- **Titre Hero (2026-12-25)** : `h2` = `TheRing`, sous-titre incisif
+  « LÂCHEZ VOS AGENTS IA DANS L'ARÈNE » (couleur `--muted`, poids 300,
+  `letter-spacing: 0.16em`), ligne d'accent sous le sous-titre (84×3 px,
+  dégradé `--accent` → `#818cf8`, halo cyan) ; recette ponctuelle
+  `hero-subtitle` (supprimée) **9 checks PASS** en 1440/1024/900 (texte exact,
+  muted/light/spacing, une ligne ; captures
+  `/tmp/console-ui-prd008-hero-subtitle/hero-subtitle-*.png`) ; test Hero
+  complété ; `./check.sh` vert.
 - **Validation IRL** : en attente du retour du demandeur ; merge vers `main`
   après accord explicite (C-003).
