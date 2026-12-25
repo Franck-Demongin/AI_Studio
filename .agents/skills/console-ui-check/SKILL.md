@@ -46,6 +46,10 @@ uv run python .agents/skills/console-ui-check/scripts/run_check.py \
 uv run python .agents/skills/console-ui-check/scripts/run_check.py \
   --recipe smoke
 
+# Pop-up de sélection providers/modèles (routes mockées, capture ciblée)
+uv run python .agents/skills/console-ui-check/scripts/run_check.py \
+  --recipe provider-menu
+
 # Cibler des largeurs / un dossier de captures / sauter le build
 uv run python .agents/skills/console-ui-check/scripts/run_check.py \
   --recipe history --widths 1440,1024,900,800 --out /tmp/mon-probe --no-build
@@ -94,6 +98,11 @@ Options : `--recipe` (défaut `history`), `--widths`
 - `scripts/recipes/history.cjs` — invariants de l'Historique : bandeau sur une
   ligne à `width >= 1024`, wrap à `width <= 900`, bottom bar sticky, scroll
   vertical interne du tableau (en-tête sticky visible), zéro erreur console.
+- `scripts/recipes/provider-menu.cjs` — pop-up ProviderMenu : ouverture, deux
+  colonnes, providers listés (badge `défaut`), modèles et capacités, sélection
+  d'un autre provider avec rechargement des modèles, zéro mutation d'API ;
+  `/api/providers` et `/api/providers/*/models` sont mockés dans la recette
+  (hors ligne, aucun POST) ; captures viewport + pop-up ciblé.
 
 ## Ajouter une recette
 
@@ -125,6 +134,13 @@ module.exports = async ({ page, width, height, baseUrl, outputDir }) => ({
   le layout CSS / les largeurs de référence.
 
 Le probe ajoute automatiquement le check `no_console_errors` et les captures.
+
+## Recettes
+
+- `history` — invariants layout de l'Historique (recette par défaut).
+- `smoke` — chargement Console, absence de débordement horizontal global.
+- `provider-menu` — pop-up providers/modèles (routes mockées, action de
+  changement de provider, capture ciblée du pop-up).
 
 ## Limites
 

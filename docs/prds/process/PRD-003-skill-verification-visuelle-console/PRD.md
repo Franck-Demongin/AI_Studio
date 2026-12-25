@@ -3,8 +3,7 @@
 > Exigences d'une initiative `process` (outillage transverse). Dossier : `PRD.md`
 > + `tickets/TICKET-NN-*.md` (aucun ticket avant validation, C-013).
 > Emplacement : `docs/prds/process/PRD-003-skill-verification-visuelle-console/`.
-> État : **en cours (2026-12-25)** — T01–T03 validés ; amendement
-> « captures ciblées/DPR + recette `provider-menu` » validé (T05–T06) ; T04 en
+> État : **en cours (2026-12-25)** — T01–T03 et T05–T06 validés ; T04 en
 > attente de confirmation IRL en session Pi vierge (invocation du skill +
 > capture du pop-up) ; branche `feat/skill-console-ui-check` (aucun merge sans
 > accord explicite, C-003).
@@ -234,6 +233,14 @@ Les tickets T01–T06 sont créés dans `tickets/` (C-013).
   génériques de capture ciblée/DPR et de la recette `provider-menu` (T05–T06) —
   le skill reste un socle générique + recettes courtes, sans DSL ; validation
   IRL finale (T04) toujours en attente en session Pi vierge.
+- **T05–T06 validés (2026-12-25)** : T05 (`a2313ea`) captures génériques
+  multiples (`selector`/`clip`/`padding`) + `--device-scale-factor` (vérifié
+  DPR 2 : PNG 2880×1800, bar 614×102/2, clip 600×400 ; échec capture → FAIL
+  code 1 ; compatibilité `history` conservée) ; T06 recette `provider-menu`
+  (routes mockées, 2 colonnes, providers/modèles/capacités, changement de
+  provider, zéro mutation, captures viewport + `.provider-popup` 696×406 ;
+  PASS 2 largeurs / 14 checks, DPR 2 vérifié, échec FAIL code 1). T04 reste la
+  seule étape ouverte (IRL en session Pi vierge).
 - **Validation des scripts par l'agent (2026-12-25)** :
   - `--recipe history` (largeurs par défaut, build par défaut) : **PASS 7
     largeurs / 28 checks / 0 échec** — bandeau 1 ligne à 1600→1024 (34 px),

@@ -2,7 +2,7 @@
 
 - PRD : prd-003-skill-verification-visuelle-console
 - App / périmètre : transverse (skill process `console-ui-check`)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-05
 - Dernière maj : 2026-12-25
 
@@ -39,19 +39,19 @@ de la config, nouvelle dépendance, CI.
 
 ## Critères d'acceptation
 
-- [ ] `run_check.py --recipe provider-menu --no-build --widths 1440,1024`
+- [x] `run_check.py --recipe provider-menu --no-build --widths 1440,1024`
       passe : stdout direct lisible, checks PASS, captures `viewport` et
       `provider-menu-<largeur>-popup.png` (recadrée sur `.provider-popup`),
       code 0.
-- [ ] La recette vérifie l'ouverture, les deux colonnes, les providers/modèles,
+- [x] La recette vérifie l'ouverture, les deux colonnes, les providers/modèles,
       les capacités et le **changement de provider** avec mise à jour des
       modèles ; aucune requête réseau réelle ni POST `/api/defaults`.
-- [ ] `--recipe provider-menu` aux largeurs par défaut (ou largeurs
+- [x] `--recipe provider-menu` aux largeurs par défaut (ou largeurs
       significatives) + `--device-scale-factor 2` vérifié (capture nette, mêmes
       checks).
-- [ ] Un cas d'échec (recette/assertion adaptée ou élément absent) produit
+- [x] Un cas d'échec (recette/assertion adaptée ou élément absent) produit
       `FAIL` + code 1 ; cleanup inchangé.
-- [ ] `SKILL.md`, `CHANGELOG.md`, `STATUS.md`, `PRD.md`, tickets à jour ;
+- [x] `SKILL.md`, `CHANGELOG.md`, `STATUS.md`, `PRD.md`, tickets à jour ;
       `./check.sh` au vert ; commit référencé `[PRD-003/TICKET-06]`.
 
 ## Plan d'attaque
@@ -71,3 +71,12 @@ de la config, nouvelle dépendance, CI.
   spécifique dans le probe ; réutilisation directe de `captures`/DPR de T05.
 - Permet la confirmation IRL demandée : capture du pop-up via le skill sans
   script ad hoc, en session Pi vierge (T04).
+- **Journal (2026-12-25)** : `recipes/provider-menu.cjs` (routes mockées,
+  providers fixture/remote-alt + modèles/capacités, clic provider et attente
+  des modèles, check `no_api_mutation`, captures `viewport` + `popup`
+  `.provider-popup` padding 8). Vérifié : 1440/1024 **PASS 2 largeurs /
+  14 checks**, captures pop-up 696×406 ; DPR 2 (`1440`) **PASS 7 checks**,
+  PNG viewport 2880×1800 / popup 1392×812 ; cas d'échec (recette temporaire
+  inversant un check) → FAIL + code 1, recette supprimée ; `mockedProviderCalls=3`
+  (aucune requête réseau réelle, aucun POST). `SKILL.md`/`CHANGELOG.md`/
+  `STATUS.md`/`PRD.md` à jour ; T04 reste ouverte (IRL session Pi vierge).

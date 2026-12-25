@@ -69,8 +69,7 @@ de périmètre** (C-008) :
 - **`process/`**
   - **PRD-003-skill-verification-visuelle-console** — Skill `console-ui-check`
     (Playwright global/Firefox, Console isolée + fixtures, probe mesures/captures,
-    réponse directe sans `report.json`) — **en cours (2026-12-25)** : T01–T03
-    validés (scripts vérifiés) ; amendement captures ciblées/DPR + recette
-    `provider-menu` validé (T05–T06) ; T04 en attente de confirmation IRL en
-    session Pi vierge (invocation du skill + capture pop-up) ; branche
-    `feat/skill-console-ui-check`.
+    réponse directe sans `report.json`) — **en cours (2026-12-25)** : T01–T03,
+    T05–T06 validés (dont captures ciblées/DPR et recette `provider-menu`) ; T04
+    en attente de confirmation IRL en session Pi vierge (invocation du skill +
+    capture pop-up) ; branche `feat/skill-console-ui-check`.
