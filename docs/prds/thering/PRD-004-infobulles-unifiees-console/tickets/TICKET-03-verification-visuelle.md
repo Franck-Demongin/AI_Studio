@@ -2,7 +2,7 @@
 
 - PRD : PRD-004-infobulles-unifiees-console
 - App / périmètre : TheRing / Console (frontend)
-- Statut : à faire
+- Statut : en cours
 - Dépend de : TICKET-02
 - Dernière maj : 2026-12-25
 
@@ -47,3 +47,27 @@ ajout d'une recette automatisée au skill (écarté au PRD §4).
 
 - Skill : `.agents/skills/console-ui-check/SKILL.md` ; Playwright/Firefox
   global requis.
+- **Journal (2026-12-25)** : vérification visuelle exécutée sur Console isolée
+  (fixtures), largeurs 1440/1024/900 px (plages 100/133/166 %), sortie
+  `/tmp/console-ui-prd004/` :
+  - `smoke` (1440/1024/900) : PASS 9 checks, 0 erreur console ;
+  - `history` (1440/1024/900) : PASS 12 checks (bandeau 1 ligne ≥ 1024,
+    bottom bar sticky, scroll tableau, 0 erreur console) ;
+  - `provider-menu` (1440/1024) : PASS 14 checks (popup 2 colonnes, capacités,
+    0 mutation API) ;
+  - recette ponctuelle temporaire `tooltip-check` (non conservée dans le dépôt,
+    supprimée après exécution) : PASS 27 checks — `no_native_title_attr` (0
+    attribut `title`), portail `BODY`/`position: fixed`/`z-index: 300`,
+    `role="tooltip"`, infobulle dans le viewport, thème exact (`bg=rgb(21,27,48)`,
+    `color=rgb(230,235,255)`, `border=rgb(42,51,82)`), clamp bord droit
+    (`r=1429/1013/889` pour `vw=1440/1024/900`, marge 8), focus clavier +
+    `aria-describedby` = id de l'infobulle, Échap ferme, pastille header
+    (contenu `Serveur : … · modèle par défaut : …`).
+  - Captures : `tooltip-check-{1440,1024,900}-{agents,stop}.png`,
+    `history-{...}.png`, `provider-menu-{...}-{viewport,popup}.png`,
+    `smoke-{...}.png` dans `/tmp/console-ui-prd004/`.
+  - Défaut historique de rognage au bord droit (infobulle `title` native) :
+    disparu (portail + clamp).
+  - **Reste à faire** : validation IRL utilisateur (attente session demandeur),
+    puis journal de clôture, `PRD.md` état `terminé`, `STATUS.md`/`CHANGELOG.md`
+    et accord merge explicite (C-003).

@@ -2,8 +2,8 @@
 
 > Exigences d'une initiative `feat` (`docs/prds/thering/`). Dossier : `PRD.md` +
 > `tickets/TICKET-NN-*.md`.
-> État : **validé** (2026-12-25 — points 1–2 et défauts non bloquants
-> confirmés par le demandeur ; tickets T01–T03 créés).
+> État : **en cours** (2026-12-25 — T01–T02 validés, T03 en cours : vérification
+> visuelle faite, validation IRL utilisateur en attente).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Origine : vivier `BACKLOG.md` (« Console — Infobulles unifiées — feat —
 > 2026-12-25 »), défaut observé en validation IRL de PRD-002.

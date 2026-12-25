@@ -84,9 +84,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-004 en cours** — T01–T02 validés, enchaînement T03 sur la branche
-   `feat/infobulles-unifiees-console` (mode autonomie acté, arrêt après T03 pour
-   tests IRL utilisateur).
+1. **PRD-004 — tests IRL utilisateur** (branche `feat/infobulles-unifiees-console`, T01–T02 validés, T03 en attente IRL) : vérifier les infobulles dans la Console (Historique, header, Scène, ProviderMenu, modales) ; après feu vert, clore T03/PRD et proposer le merge (accord explicite requis).
 2. Vivier : lint/format JS Console (nouvelle entrée), renommage des skills
    existants en anglais explicite, UI Console Scène 2D, performance des agents
    parallèles — étude puis PRD, UI Web de KatIA étage 2, capture des marqueurs
