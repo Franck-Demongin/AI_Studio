@@ -4,6 +4,37 @@ Toutes les évolutions notables d'AI Studio sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ;
 versionnage : [SemVer](https://semver.org/lang/fr/).
 
+## [Unreleased]
+
+### Ajouté
+
+- **Console — Historique refondu (PRD-002, T01–T05)** : bottom bar sticky de la
+  sidebar avec icône `Historique` (onglet et bouton de la section Run retirés) ;
+  colonne `Provider / modèle` = couple sélectionné au niveau de l'app
+  (ellipsis) ; colonne `Agents` avec infobulle par agent (`provider/modèle` ou
+  `défaut` selon la fiche) ; tri global par `started_at` décroissant ; `Quand`
+  issu de `started_at` ; bandeau de filtres sur une ligne aux largeurs usuelles
+  (wrap ≤ 900 px) ; actions `Live` + icône `Arrêter` pour un run en cours,
+  `Ouvrir` sinon ; scroll vertical limité au tableau (en-tête sticky, filtres
+  fixes).
+- **Console API / replay** : `/api/runs` expose `provider`, `model`,
+  `inference`, `test_file_sha256` et trie globalement par date ;
+  `/api/scenarios` expose `agent_specs` et `test_file_sha256` ; la vue de replay
+  restitue `requested_model` et `thinking` par agent ; les vues de replay
+  affichent les réglages archivés du run (y compris modèle disparu/config
+  globale changée), en lecture seule, et distinguent la config globale courante.
+- **Process** : `CONVENTIONS.md` refondu (entrées bornées, triage bloquant /
+  non bloquant / arbitrage, C-013 « un PRD brouillon ne porte pas de tickets »
+  + gate pytest) ; procédure de lancement PRD corrigée (cadrage → PRD brouillon
+  → validation → tickets) ; snapshot temporaire
+  `_pending/conventions-avant-refonte.md`.
+
+### Modifié
+
+- `CONVENTIONS.md` C-001…C-012 consolidées (format Application / Déclencheur /
+  Règle / Bornes / Vérification / Origine), `AGENTS.md`, templates et `BACKLOG.md`
+  alignés.
+
 ## [0.1.0] — 2026-12-25
 
 Version initiale du reboot AI Studio (ETUDE-009, legacy PolyStrata gelé au tag

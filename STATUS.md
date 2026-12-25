@@ -2,7 +2,8 @@
 
 > **Point de reprise unique du projet.** Protocole : `AGENTS.md` § « Organisation du
 > travail ». Vivier : `BACKLOG.md`. Conventions : `CONVENTIONS.md` (lire avant toute
-> modification de code). Dernière mise à jour : 2026-12-25 (agent, `main`).
+> modification de code). Dernière mise à jour : 2026-12-25 (agent,
+> `feat/refonte-historique-console`).
 >
 > **Historique** : jalons dans `git log STATUS.md`, les dossiers `docs/prds/` et
 > `CHANGELOG.md`. Legacy gelé : `docs/LEGACY.md`.
@@ -23,11 +24,10 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 - **PRD-002 — Refonte de l'Historique de la Console TheRing**
   (`docs/prds/thering/PRD-002-refonte-historique-console/`, nature `feat`) :
-  **validé (2026-12-25)** — **T01–T04 validés** (API `/api/runs` ; sortie des
-  onglets + bottom bar sticky sidebar ; tableau/bandeau/libellés Historique ;
-  replay des réglages archivés en lecture seule) ; **T05 (validation IRL +
-  clôture) en attente** sur branche `feat/refonte-historique-console` (aucun
-  merge `main` sans accord explicite, C-003).
+  **clôturé 5/5 (2026-12-25)**, validé IRL — API `/api/runs`, bottom bar sticky
+  sidebar (Historique sorti des onglets), tableau/bandeau/libellés, replay des
+  réglages archivés en lecture seule. Branche `feat/refonte-historique-console`
+  prête pour merge (**accord explicite requis, C-003**).
 - **Dépôt AI Studio** (`/home/franck/Dev/python/AI_Studio`, paquet `ai-studio`) :
   structure cible remplie — `core/`, `katia/`, `thering/` (`runtime/`,
   `scenarios/`, `console/{api,web}/`), dispatcher `ai-studio`, `check.sh`
@@ -70,13 +70,14 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-002 — Refonte de l'Historique de la Console** : T01–T04 validés (gate
-   vert) sur `feat/refonte-historique-console` — **tests IRL utilisateur** puis
-   clôture T05 (PRD `terminé`, CHANGELOG, rapport, merge sur accord explicite).
-   Sinon, piocher dans `BACKLOG.md` (vérification visuelle Playwright/skill, UI
-   Console Scène 2D, performance des agents parallèles — étude puis PRD, UI Web
-   de KatIA étage 2, capture des marqueurs de session, outils shell sandbox,
-   etc.).
+1. **PRD-002 clôturé 5/5** (validé IRL, gate vert) — branche
+   `feat/refonte-historique-console` prête ; **en attente de l'accord explicite
+   de l'utilisateur pour le merge sur `main`** (C-003).
+2. Sinon, vivier `BACKLOG.md` : « Console — Infobulles unifiées » (défaut de
+   rendu natif `title` reporté de PRD-002), vérification visuelle Playwright
+   (skill), UI Console Scène 2D, performance des agents parallèles (étude puis
+   PRD), UI Web de KatIA étage 2, capture des marqueurs de session, outils shell
+   sandbox, etc.
 
 ## Situation des chantiers
 
@@ -88,7 +89,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | Legacy PolyStrata | **gelé** (`legacy-final`, 2026-12-25) |
 | Post-cutover : gate, traçabilité legacy, carte providers, tag `v0.1.0` | **terminé** (commit + tag annoté) |
 | Refonte `CONVENTIONS.md` + procédure PRD (C-013 et gate) | **terminé** (2026-12-25) |
-| PRD-002 refonte Historique Console | **en cours** — T01–T04 validés ; T05 (IRL + clôture) en attente |
+| PRD-002 refonte Historique Console | **clôturé 5/5** (2026-12-25, validé IRL) — branche en attente d'accord de merge |
 
 ## Comment reprendre
 
