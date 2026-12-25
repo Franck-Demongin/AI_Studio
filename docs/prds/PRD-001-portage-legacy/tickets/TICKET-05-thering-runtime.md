@@ -2,7 +2,7 @@
 
 - PRD : PRD-001-portage-legacy
 - App / périmètre : TheRing
-- Statut : à faire
+- Statut : fait
 - Dépend de : TICKET-01, TICKET-02, TICKET-03
 - Dernière maj : 2026-12-25
 
@@ -38,4 +38,20 @@ PoC gelé et `test_autonomous.py` associé.
 
 ## Notes / décisions
 
-- Journal de reprise à remplir (cartographie `forum_poc`).
+- Journal de reprise — cartographie `forum_poc` :
+  - **Portés** dans `thering/runtime/` : `agent_loop`, `audit`,
+    `autonomous_tools`, `budget`, `journal`, `orchestrator`, `persistence`,
+    `poc_tools`, `presentation`, `tasks`. Raisons : `orchestrator` importe
+    `tasks`/`presentation` et `test_forum_poc` (oracle) couvre
+    `default_config`, `run_stage1/2`, `render_run_dir` ; `presentation` est un
+    rendu pur (sans dépendance lourde).
+  - **Laissés legacy (gelés)** : `run.py` (CLI PoC), `autonomous.py`,
+    `autonomous_tasks.py` (PoC autonome ETUDE-003), `__init__.py` legacy,
+    `test_autonomous.py` associé.
+  - Renommages mécaniques : `AI_STUDIO_URL` (ex-`POLYSTRATA_URL` dans
+    `default_config`), préfixe temp `ai-studio-run-`, docstrings redirigées.
+  - Typage strict rattrapé (annotations locales, `Any` ciblé) sans changement
+    de comportement.
+  - Tests portés : `tests/thering/test_runtime.py` (ex-`test_forum_poc.py`),
+    `test_persistence.py`, `test_autonomous_tools.py` — 519 passed,
+    1 skipped.
