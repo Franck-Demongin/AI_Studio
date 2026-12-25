@@ -5,7 +5,7 @@
 > Emplacement : `docs/prds/process/PRD-003-skill-verification-visuelle-console/`.
 > État : **brouillon (2026-12-25)** — en attente de validation des points ouverts §5.
 > Point de reprise global : `STATUS.md` (racine du dépôt).
-> Branche prévue : `feat/skill-verificateur-ui-console`.
+> Branche prévue : `feat/skill-verificateur`.
 > Origine : vivier `BACKLOG.md` (« Vérification visuelle de l'UI Console via
 > Playwright (skill) — process — 2026-12-25 »), cadrage 2026-12-25.
 
@@ -46,22 +46,23 @@
 
 Disposer d'un **outil hôte réutilisable** pour vérifier visuellement et mesurer
 l'UI Console à chaque ticket/revue IRL : lancer une Console isolée avec des
-fixtures déterministes, exécuter des recettes pré-écrites dans Firefox, produire
-une preuve JSON + captures, sans toucher aux runs/config utilisateur ni au
-serveur de dev.
+fixtures déterministes, exécuter des recettes pré-écrites dans Firefox, obtenir
+une réponse directe (mesures + PASS/FAIL + captures) sans toucher aux
+runs/config utilisateur ni au serveur de dev.
 
 ### Objectif
 
 Un agent (ou un utilisateur) peut, via un skill projet documenté et **sans
 redécouvrir la configuration fragile**, lancer une Console isolée avec fixtures,
-exécuter le probe Playwright aux largeurs de référence et obtenir un rapport
-JSON + captures + code de sortie exploitable dans un journal de ticket/PRD.
+exécuter le probe Playwright aux largeurs de référence et obtenir une réponse
+directe et lisible (mesures, checks PASS/FAIL, chemins des captures, code de
+sortie) exploitable dans un journal de ticket/PRD, sans fichier annexe imposé.
 
 ## 2. Périmètre
 
 ### Inclus
 
-1. **Skill projet** `.agents/skills/verificateur-ui-console/` (nom proposé N1) :
+1. **Skill projet** `.agents/skills/verificateur/` (nom proposé N1) :
    - `SKILL.md` (frontmatter Pi, mission unique, déclencheurs, prérequis et
      vérifications, workflow, commandes, format de preuve, limites, dépannage) ;
    - pointage dans `AGENTS.md` (section « Fichiers ressources »).
@@ -83,17 +84,20 @@ JSON + captures + code de sortie exploitable dans un journal de ticket/PRD.
      lancement Firefox headless sans `executablePath`, boucle de largeurs de
      référence (défaut `1600,1440,1280,1024,900,800,700`, hauteur 900,
      surchargables), recettes pré-écrites, captures d'écran, collecte des
-     erreurs console, rapport JSON ;
+     erreurs console, **sortie standard lisible directement** (mesures + checks
+     + chemins captures) ; `--json` optionnel pour debug uniquement ;
    - **recettes initiales** : `history` (référence PRD-002 : bandeau sur une ligne
      ≥ 1024 px, wrap ≤ 900 px, bottom bar sticky, scroll interne du tableau,
      zéro erreur console) et `smoke` (chargement Console, absence de débordement
      horizontal global, zéro erreur console). Extensibles par ajout d'un petit
      module de recette, sans modifier le probe.
-3. **Contrat de preuve** (B2) : rapport `report.json` structuré (largeurs,
-   mesures, vérifications pass/fail, captures, erreurs console) + captures dans
-   un dossier de sortie (`/tmp/console-ui-probe/<horodatage>/` par défaut,
-   `--out` surchargeable, rien de versionné) ; code de sortie `0` si toutes les
-   vérifications passent, `1` sinon ; résumé copiable dans le journal du ticket.
+3. **Contrat de réponse** (B2) : sortie standard lisible directement (largeurs,
+   mesures, vérifications PASS/FAIL, chemins des captures, erreurs console) +
+   captures dans un dossier de sortie (`/tmp/console-ui-probe/<horodatage>/` par
+   défaut, `--out` surchargeable, rien de versionné) ; code de sortie `0` si
+   toutes les vérifications passent, `1` sinon ; **aucun `report.json` imposé**
+   (`--json` optionnel pour debug/automatisation future) ; le résumé stdout est
+   copiable tel quel dans le journal du ticket.
 4. **Vérification d'acceptation** de l'outil : exécution réelle sur la Console
    actuelle (recette `history` conforme aux mesures PRD-002), cas d'échec
    volontaire (code de sortie non nul), absence de fuite de processus/port, non
@@ -158,21 +162,22 @@ JSON + captures + code de sortie exploitable dans un journal de ticket/PRD.
 
 ### Décisions proposées (triées — cf. en-tête de `CONVENTIONS.md`)
 
-- **B1 — Périmètre livré (bloquant)** : skill `verificateur-ui-console` +
+- **B1 — Périmètre livré (bloquant)** : skill `verificateur` +
   orchestrateur Python + générateur de fixtures + probe Node CJS + recettes
   `history` et `smoke` + `SKILL.md`/`AGENTS.md`/`CHANGELOG.md` + vérification
   d'acceptation. Pas de Playwright en dépendance, pas de CI, pas d'autres
   écrans. **Validez-vous ce périmètre ?**
-- **B2 — Contrat de preuve et verdict (bloquant)** : le probe écrit
-  `report.json` (mesures + checks pass/fail + captures + erreurs console) dans un
-  dossier de sortie, affiche un résumé lisible et sort `0`/`1` ; les checks de la
-  recette `history` reprennent les invariants validés du PRD-002 (bandeau 1 ligne
-  ≥ 1024 px, wrap ≤ 900 px, bottom bar sticky, scroll interne du tableau) et
-  l'absence d'erreur console. **Validez-vous ce contrat (y compris la sortie non
-  nulle sur check en échec, réutilisable tel quel en preuve de ticket) ?**
+- **B2 — Contrat de réponse et verdict (bloquant)** : le probe répond
+  directement sur stdout (mesures + checks PASS/FAIL + chemins des captures +
+  erreurs console) et sort `0`/`1` ; les checks de la recette `history`
+  reprennent les invariants validés du PRD-002 (bandeau 1 ligne ≥ 1024 px, wrap
+  ≤ 900 px, bottom bar sticky, scroll interne du tableau) et l'absence d'erreur
+  console. **Validez-vous ce contrat (sortie directe sans `report.json`, code
+  non nul sur check en échec, résumé copiable en preuve de ticket) ?**
 - **N1 — Nom et emplacement du skill (non bloquant, veto-able)** :
-  `.agents/skills/verificateur-ui-console/`, frontmatter `name:
-  verificateur-ui-console`, description en français, pointage dans `AGENTS.md`.
+  `.agents/skills/verificateur/`, frontmatter `name: verificateur`, description
+  en français (« Vérificateur visuel de la Console (Playwright) »), pointage dans
+  `AGENTS.md`.
 - **N2 — Résolution Playwright (non bloquant, veto-able)** : Playwright global
   uniquement (`npm root -g`, surcharge d'environnement), Firefox sans
   `executablePath` (révision gérée par le paquet global), aucun fallback
