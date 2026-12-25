@@ -25,8 +25,23 @@ function engineLabel(provider) {
   return provider;
 }
 
-function AgentDetail({ agent }) {
+function AgentDetail({ agent, runInference }) {
   const acceptance = agent.acceptance;
+  const providerValue = runInference
+    ? runInference.provider || '—'
+    : engineLabel(agent.provider);
+  const modelValue = runInference
+    ? [
+        runInference.model || '—',
+        runInference.requested_model &&
+        runInference.requested_model !== runInference.model
+          ? `(demandé ${runInference.requested_model})`
+          : '',
+        runInference.thinking ? `· thinking ${runInference.thinking}` : '',
+      ]
+        .filter(Boolean)
+        .join(' ')
+    : agent.model || 'défaut';
   return (
     <article className="agent-detail">
       <h4>
@@ -35,11 +50,11 @@ function AgentDetail({ agent }) {
       </h4>
       <div className="kv">
         <span className="dim">moteur</span>
-        <span>{engineLabel(agent.provider)}</span>
+        <span>{providerValue}</span>
       </div>
       <div className="kv">
         <span className="dim">modèle</span>
-        <span>{agent.model || 'défaut'}</span>
+        <span>{modelValue}</span>
       </div>
       <div className="chips">
         {(agent.tools?.allow || []).length === 0 ? (
@@ -94,7 +109,7 @@ function AgentDetail({ agent }) {
   );
 }
 
-export default function ScenarioDetail({ scenario }) {
+export default function ScenarioDetail({ scenario, runMeta = null }) {
   if (!scenario) {
     return <div className="empty">Sélectionne un scénario dans « Piloter ».</div>;
   }
@@ -102,6 +117,13 @@ export default function ScenarioDetail({ scenario }) {
   const script = scenario.script || [];
   const bounds = scenario.bounds || {};
   const verification = scenario.verification || {};
+  const runAgents = runMeta?.inference?.agents || {};
+  const runBounds = runMeta?.bounds || {};
+  const modified = Boolean(
+    runMeta?.test_file_sha256 &&
+      scenario.test_file_sha256 &&
+      runMeta.test_file_sha256 !== scenario.test_file_sha256,
+  );
   return (
     <section className="scenario-detail">
       <header className="scenario-head">
@@ -111,9 +133,27 @@ export default function ScenarioDetail({ scenario }) {
             {scenario.test_id} · {scenario.study || '—'} · {scenario.date || '—'}
           </div>
         </div>
-        <span className="tag">
-          {agents.length} agent(s) · timebox {bounds.timebox_s ?? '—'} s
-        </span>
+        <div className="scenario-head-tags">
+          <span className="tag">
+            {agents.length} agent(s) · timebox {bounds.timebox_s ?? '—'} s
+          </span>
+          {runMeta ? (
+            <span
+              className="tag"
+              title="Réglages résolus du run archivé (meta.json)"
+            >
+              réglages du run archivé
+            </span>
+          ) : null}
+          {modified ? (
+            <span
+              className="tag interrupted"
+              title="La définition TOML courante diffère de celle du run"
+            >
+              définition TOML modifiée depuis le run
+            </span>
+          ) : null}
+        </div>
       </header>
 
       <div className="scenario-grid">
@@ -136,12 +176,49 @@ export default function ScenarioDetail({ scenario }) {
           <Kv label="tokens globaux" value={bounds.max_total_tokens ?? '—'} />
           <Kv label="kill switch" value={bounds.kill_switch ?? '—'} />
         </article>
+        {runMeta ? (
+          <article className="card">
+            <h3>Réglages du run archivé</h3>
+            <Kv
+              label="provider / modèle"
+              value={`${runMeta.provider || '—'}/${runMeta.model || '—'}`}
+            />
+            <Kv
+              label="défaut provider"
+              value={runMeta.inference?.default_provider || '—'}
+            />
+            <Kv label="exécution" value={runMeta.execution_mode || '—'} />
+            <Kv
+              label="timebox"
+              value={
+                runBounds.timebox_s != null ? `${runBounds.timebox_s} s` : '—'
+              }
+            />
+            <Kv label="tokens globaux" value={runBounds.max_total_tokens ?? '—'} />
+            <Kv
+              label="max tokens / tour"
+              value={runMeta.max_tokens_per_turn ?? '—'}
+            />
+            <Kv
+              label="timeout requête"
+              value={
+                runMeta.request_timeout_s != null
+                  ? `${runMeta.request_timeout_s} s`
+                  : '—'
+              }
+            />
+          </article>
+        ) : null}
       </div>
 
       <h3 className="section-title">Agents</h3>
       <div className="agent-detail-grid">
         {agents.map((agent) => (
-          <AgentDetail key={agent.handle} agent={agent} />
+          <AgentDetail
+            key={agent.handle}
+            agent={agent}
+            runInference={runAgents[agent.handle] || null}
+          />
         ))}
       </div>
 

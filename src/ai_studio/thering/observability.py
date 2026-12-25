@@ -125,6 +125,8 @@ class AgentView:
     color: str = ""
     provider: str = ""
     model: str = ""
+    requested_model: str = ""
+    thinking: str = ""
     state: str = "attente"
     wakes: int = 0
     tokens: int = 0
@@ -158,6 +160,8 @@ class AgentView:
             "color": self.color,
             "provider": self.provider,
             "model": self.model,
+            "requested_model": self.requested_model,
+            "thinking": self.thinking,
             "state": self.state,
             "wakes": self.wakes,
             "tokens": self.tokens,
@@ -471,8 +475,11 @@ def view_from_events(
     for handle, info in inference_agents.items():
         agent = view.agents.get(str(handle))
         if agent is not None and isinstance(info, dict):
-            agent.provider = str(info.get("provider", ""))
-            agent.model = str(info.get("model", ""))
+            agent.provider = str(info.get("provider") or "")
+            agent.model = str(info.get("model") or "")
+            agent.requested_model = str(info.get("requested_model") or "")
+            raw_thinking = info.get("thinking")
+            agent.thinking = "" if raw_thinking is None else str(raw_thinking)
     for record in events:
         view.on_event(str(record.get("event", "")), record)
     return view

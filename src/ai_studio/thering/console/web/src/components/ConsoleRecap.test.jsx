@@ -60,6 +60,39 @@ describe('ConsoleRecap', () => {
     expect(screen.getByText(/tokens 1\s?200 \/ 48\s?000/)).toBeTruthy();
   });
 
+  it('affiche les réglages d’inférence archivés du run (dont thinking)', () => {
+    const metaInference = {
+      ...meta,
+      inference: {
+        default_provider: 'polystrata',
+        agents: {
+          archivist: {
+            provider: 'polystrata',
+            model: 'modele-supprime',
+            thinking: 'high',
+          },
+          operator: { provider: 'ollama', model: 'gpt-oss:120b' },
+        },
+      },
+    };
+    render(
+      <ConsoleRecap
+        meta={metaInference}
+        report={{}}
+        scenario={scenario}
+        view={{ agents: {} }}
+        events={[]}
+        active={false}
+      />,
+    );
+    expect(
+      screen.getByText(
+        /infér\. : archivist: polystrata\/modele-supprime · thinking high/,
+      ),
+    ).toBeTruthy();
+    expect(screen.getByText(/operator: ollama\/gpt-oss:120b/)).toBeTruthy();
+  });
+
   it('formate les durées', () => {
     expect(formatDuration(12.4)).toBe('12 s');
     expect(formatDuration(92)).toBe('1 min 32 s');

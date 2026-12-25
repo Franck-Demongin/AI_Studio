@@ -3,6 +3,7 @@ import { runStateIcon } from '../icons.js';
 import {
   fmtNumber,
   formatDuration,
+  inferenceLabel,
   latestEventTs,
   runStatusInfo,
   short,
@@ -113,7 +114,7 @@ export default function RunSummaryCard({ meta, report, events, active }) {
                     <strong>{outcome.handle}</strong>
                     {inference ? (
                       <span className="dim summary-provider">
-                        {inference.provider}/{inference.model}
+                        {inferenceLabel(inference)}
                       </span>
                     ) : null}
                     <span className={`tag ${outcome.status}`}>{outcome.status}</span>

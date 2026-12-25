@@ -536,7 +536,10 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 }
 .selected-run-info { display: grid; gap: 3px; margin-top: 6px; }
 .selected-run-id { font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+.selected-run-inference { font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .selected-run .pill { margin-top: 6px; }
+.scenario-head-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.model-scope { font-size: 11px; margin: -4px 0 4px; }
 
 /* Historique des runs (onglet) */
 .history { display: flex; flex-direction: column; gap: 12px; }
@@ -596,6 +599,7 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 .recap-status.on { color: #86efac; }
 .recap-sub { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 11px; min-width: 0; }
 .recap-objective { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.recap-inference { min-width: 0; overflow-wrap: anywhere; }
 
 /* Carte de conclusion du run (onglet Console, sous les agents). */
 .run-summary {

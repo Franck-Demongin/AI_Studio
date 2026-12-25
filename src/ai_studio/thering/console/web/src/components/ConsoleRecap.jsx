@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fmtNumber, formatDuration, latestEventTs, short } from '../lib.js';
+import { inferenceLabel, fmtNumber, formatDuration, latestEventTs, short } from '../lib.js';
 
 export { formatDuration } from '../lib.js';
 
@@ -36,6 +36,7 @@ export default function ConsoleRecap({
       ? meta.agents
       : (scenario?.agents || []).map((agent) => agent.handle);
   const bounds = meta?.bounds || scenario?.bounds || {};
+  const inferenceEntries = Object.entries(meta?.inference?.agents || {});
   const verdict = report?.verification?.verdict;
   const stopped = report?.lifecycle?.stopped_reason;
   const dryRun = meta?.dry_run ?? scenario?.dry_run;
@@ -77,6 +78,14 @@ export default function ConsoleRecap({
           </span>
         ) : null}
         <span>agents : {agents.length > 0 ? agents.join(', ') : '—'}</span>
+        {inferenceEntries.length > 0 ? (
+          <span className="recap-inference">
+            infér. :{' '}
+            {inferenceEntries
+              .map(([handle, inf]) => `${handle}: ${inferenceLabel(inf)}`)
+              .join(' · ')}
+          </span>
+        ) : null}
         {timebox != null ? (
           <span>
             {elapsed ? `temps ${elapsed} / ${timebox} s` : `timebox ${timebox} s`}

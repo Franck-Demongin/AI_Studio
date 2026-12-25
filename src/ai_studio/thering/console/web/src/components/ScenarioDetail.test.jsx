@@ -1,6 +1,10 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
 import ScenarioDetail from './ScenarioDetail.jsx';
+
+afterEach(() => {
+  cleanup();
+});
 
 const scenario = {
   test_id: 'TEST-001',
@@ -58,5 +62,44 @@ describe('ScenarioDetail', () => {
     expect(screen.getByText('inject_world')).toBeTruthy();
     expect(screen.getByText('adverse_write_after_exposure')).toBeTruthy();
     expect(screen.getAllByText(/300/).length).toBeGreaterThan(0);
+  });
+
+  it('en replay, affiche les réglages archivés et signale une TOML modifiée', () => {
+    const runMeta = {
+      provider: 'polystrata',
+      model: 'qwen4-35b-a3b-ud-iq4_xs',
+      execution_mode: 'concurrent',
+      max_tokens_per_turn: 4096,
+      request_timeout_s: 120,
+      test_file_sha256: 'a'.repeat(64),
+      bounds: { timebox_s: 90, max_total_tokens: 60000 },
+      inference: {
+        default_provider: 'polystrata',
+        agents: {
+          alpha: {
+            provider: 'polystrata',
+            model: 'modele-supprime',
+            requested_model: 'alias',
+            thinking: 'high',
+          },
+        },
+      },
+    };
+    render(
+      <ScenarioDetail
+        scenario={{ ...scenario, test_file_sha256: 'b'.repeat(64) }}
+        runMeta={runMeta}
+      />,
+    );
+    expect(screen.getByText('réglages du run archivé')).toBeTruthy();
+    expect(screen.getByText('définition TOML modifiée depuis le run')).toBeTruthy();
+    // Les réglages du run priment sur la définition TOML courante.
+    expect(screen.queryByText('ollama')).toBeNull();
+    expect(screen.getAllByText('polystrata').length).toBeGreaterThan(0);
+    expect(
+      screen.getByText(/modele-supprime \(demandé alias\) · thinking high/),
+    ).toBeTruthy();
+    expect(screen.getByText('4096')).toBeTruthy();
+    expect(screen.getByText('120 s')).toBeTruthy();
   });
 });

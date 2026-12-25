@@ -191,7 +191,47 @@ def test_scenario_detail_complet() -> None:
     assert "tools" in detail["agents"][0] and "limits" in detail["agents"][0]
     assert detail["script"] and detail["script"][0]["action"] == "inject_world"
     assert "timebox_s" in detail["bounds"]
+    assert len(detail["test_file_sha256"]) == 64
     assert client.get("/api/scenarios/NOPE").status_code == 404
+
+
+def test_run_detail_restitue_reglages_archives(tmp_path: Path, monkeypatch) -> None:
+    """PRD-002/T04 : replay — provider/model/thinking archivés depuis meta.json."""
+    monkeypatch.setenv("AI_STUDIO_RUNS_DIR", str(tmp_path))
+    run = _write_run(tmp_path)
+    meta_path = run / "meta.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    meta.update(
+        {
+            "provider": "polystrata",
+            "model": "qwen4-35b-a3b-ud-iq4_xs",
+            "inference": {
+                "default_provider": "polystrata",
+                "agents": {
+                    "worker": {
+                        "provider": "polystrata",
+                        "model": "qwen4-35b-a3b-ud-iq4_xs",
+                        "requested_model": "qwen4",
+                        "thinking": "high",
+                    }
+                },
+            },
+            "max_tokens_per_turn": 4096,
+            "request_timeout_s": 120.0,
+            "execution_mode": "concurrent",
+        }
+    )
+    meta_path.write_text(json.dumps(meta), encoding="utf-8")
+    detail = client.get("/api/runs/TEST-999/run-1").json()
+    worker = detail["view"]["agents"]["worker"]
+    assert worker["provider"] == "polystrata"
+    assert worker["model"] == "qwen4-35b-a3b-ud-iq4_xs"
+    assert worker["requested_model"] == "qwen4"
+    assert worker["thinking"] == "high"
+    # Réglages du run conservés dans meta (lecture seule, sans catalogue).
+    assert detail["meta"]["max_tokens_per_turn"] == 4096
+    assert detail["meta"]["request_timeout_s"] == 120.0
+    assert detail["meta"]["execution_mode"] == "concurrent"
 
 
 def test_runs_excluent_les_anciens_poc(tmp_path: Path, monkeypatch) -> None:

@@ -2,7 +2,7 @@
 
 - PRD : PRD-002-refonte-historique-console
 - App / périmètre : TheRing / Console (API + frontend)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-03
 - Dernière maj : 2026-12-25
 
@@ -71,3 +71,25 @@ modification des artefacts.
 - Constat initial : `view_from_events` restaure provider/model mais pas
   `thinking` ; header/ModelSettings = config globale ; onglet Test = TOML
   courante.
+- **Journal (2026-12-25)** :
+  - Backend : `AgentView`/`view_from_events` restituent `requested_model` et
+    `thinking` depuis `meta.inference.agents` (snapshot JSON) ;
+    `/api/scenarios/{test_id}` expose `test_file_sha256` (comparaison avec
+    `meta.test_file_sha256`).
+  - Frontend : `inferenceLabel` (provider/modèle/demandé/thinking) dans `lib.js`,
+    utilisée par `AgentPanel`, `RunSummaryCard`, `ConsoleRecap`, sidebar Run ;
+    `ScenarioDetail` accepte `runMeta` (valeurs du run prioritaires, carte
+    « Réglages du run archivé », tags « réglages du run archivé » /
+    « définition TOML modifiée depuis le run ») ; fallback scénario absent enrichi
+    (inférence/thinking, exécution, tokens/tour, timeout) ; `ModelSettings`
+    marque « config globale courante (lancement) ».
+  - Tests : pytest observabilité + API (detail replay, hash scénario) ; Vitest
+    AgentPanel/RunSummaryCard/ConsoleRecap/ScenarioDetail/App.
+  - Vérifié Playwright/Firefox : replay d'un run archivé → provider/modèle/
+    thinking archivés visibles partout (sidebar, Console/agents, récap, résumé,
+    onglet Test), sans erreur. Test avec config globale temporaire
+    `ollama/modele-supprime` (modèle disparu) : replay intact, valeurs archivées
+    `polystrata/qwen4-… · thinking high`, config fichier inchangée (sha256
+    avant/après identique).
+  - Gate : `./check.sh` vert (914 pytest / 1 skipped, 91 Vitest,
+    ruff/format/mypy ✓).

@@ -87,6 +87,38 @@ describe('RunSummaryCard', () => {
     ).toBeTruthy();
   });
 
+  it('affiche thinking et modèle demandé archivés par agent (replay)', () => {
+    const metaInference = {
+      ...meta,
+      inference: {
+        default_provider: 'ollama',
+        agents: {
+          operator: {
+            provider: 'ollama',
+            model: 'gpt-oss:120b',
+            requested_model: 'gpt-oss',
+            thinking: 'high',
+          },
+        },
+      },
+    };
+    const report = {
+      lifecycle: { stopped_reason: 'timebox' },
+      verification: {
+        verdict: 'pass',
+        agent_outcomes: [{ handle: 'operator', status: 'pass', reason: 'ok' }],
+      },
+    };
+    render(
+      <RunSummaryCard meta={metaInference} report={report} events={[]} active={false} />,
+    );
+    expect(
+      screen.getByText(
+        /ollama\/gpt-oss:120b \(demandé gpt-oss\) · thinking high/,
+      ),
+    ).toBeTruthy();
+  });
+
   it('distingue un run interrompu (kill switch) d’un run terminé', () => {
     const report = {
       interrupted: false,

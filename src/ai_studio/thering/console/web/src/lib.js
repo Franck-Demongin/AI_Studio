@@ -110,6 +110,22 @@ export function runDate(run) {
   return run?.run || '—';
 }
 
+/** Libellé d'un couple d'inférence archivé (provider/modèle + thinking). */
+export function inferenceLabel(info) {
+  if (!info) return '—';
+  const provider = info.provider || '—';
+  const model = info.model ? `/${info.model}` : '';
+  const requested =
+    info.requested_model && info.requested_model !== info.model
+      ? ` (demandé ${info.requested_model})`
+      : '';
+  const thinking =
+    info.thinking != null && info.thinking !== ''
+      ? ` · thinking ${info.thinking}`
+      : '';
+  return `${provider}${model}${requested}${thinking}`;
+}
+
 /** Résumé provider/modèle d'un run (principal + détail par agent pour infobulle). */
 export function runInferenceSummary(run) {
   const agents = run?.inference?.agents || {};
@@ -136,17 +152,7 @@ export function runInferenceSummary(run) {
     pairs.length - (pairs.includes(principal) ? 1 : 0),
   );
   const detail = entries
-    .map((entry) => {
-      const requested =
-        entry.requested_model && entry.requested_model !== entry.model
-          ? ` (demandé ${entry.requested_model})`
-          : '';
-      const thinking =
-        entry.thinking != null && entry.thinking !== ''
-          ? ` · thinking ${entry.thinking}`
-          : '';
-      return `${entry.handle}: ${entry.provider || '—'}/${entry.model || '—'}${requested}${thinking}`;
-    })
+    .map((entry) => `${entry.handle}: ${inferenceLabel(entry)}`)
     .join('\n');
   return { principal, additional, detail, entries };
 }

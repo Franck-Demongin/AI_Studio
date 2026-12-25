@@ -37,6 +37,20 @@ describe('App', () => {
         started_at: '2026-12-18T12:00:00+00:00',
         dry_run: false,
         model: 'm',
+        execution_mode: 'concurrent',
+        max_tokens_per_turn: 4096,
+        request_timeout_s: 120,
+        inference: {
+          default_provider: 'polystrata',
+          agents: {
+            x: {
+              provider: 'ollama',
+              model: 'modele-archive',
+              requested_model: 'alias',
+              thinking: 'high',
+            },
+          },
+        },
       },
       report: {},
       view: { agents: {} },
@@ -102,6 +116,10 @@ describe('App', () => {
     fireEvent.click(screen.getAllByRole('button', { name: 'Test' })[0]);
     expect(screen.getByText('définition introuvable')).toBeTruthy();
     expect(screen.getByText('Fiche du run')).toBeTruthy();
+    expect(
+      screen.getByText(/x: ollama\/modele-archive \(demandé alias\) · thinking high/),
+    ).toBeTruthy();
+    expect(screen.getByText('4096')).toBeTruthy();
     expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-OLD');
     fireEvent.click(screen.getByRole('combobox'));
     expect(

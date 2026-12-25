@@ -9,6 +9,7 @@ Aucun contrôle des agents ni écriture dans les sandboxes.
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -223,7 +224,9 @@ def scenario_detail(test_id: str) -> dict[str, Any]:
         test_file = load_test_file(path)
     except TestFileError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-    return asdict(test_file)
+    payload = asdict(test_file)
+    payload["test_file_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return payload
 
 
 @app.get("/api/runs")
