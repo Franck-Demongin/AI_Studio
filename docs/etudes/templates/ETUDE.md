@@ -1,7 +1,7 @@
 # ETUDE-NNN — <Titre de l'étude>
 
 > Mécanisme « Étude » : demandes exploratoires, plus légères qu'un PRD
-> (`docs/prds/`, `docs/process/`). Un ticket n'existe pas ; le livrable est le
+> (`docs/prds/{core,katia,thering,process}/`). Un ticket n'existe pas ; le livrable est le
 > document ci-dessous + l'implémentation si validée. Numérotation au lancement
 > (cf. BACKLOG pour le vivier projet). Conduite du mécanisme (lancement, cycle de
 > vie, frontière étude-vs-PRD) : `docs/etudes/README.md`.

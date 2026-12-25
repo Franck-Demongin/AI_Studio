@@ -35,12 +35,16 @@ implémentée telle quelle. Noter la suite suggérée au corps de l'entrée.
 > Procédure pour un **PRD**. Le lancement d'une **étude** suit
 > `docs/etudes/README.md` (compteur `ETUDE-NNN` propre, distinct du `PRD-NNN`).
 
-1. Vérifier le prochain `PRD-NNN` libre (max des dossiers de `docs/prds/` **et**
-   de `docs/process/` + 1 ; les numéros ne se réutilisent pas — numérotation
-   globale partagée, cf. C-008).
-2. Créer le dossier depuis `docs/templates/` (PRD + tickets atomiques) :
-   `docs/process/PRD-NNN-<slug>/` si nature `process` (méthode/outillage
-   transverse), sinon `docs/prds/PRD-NNN-<slug>/` (apps, `feat`/`tech`/`docs`).
+1. Vérifier le prochain `PRD-NNN` libre : max des dossiers des **4 sous-dossiers**
+   `core/`, `katia/`, `thering/`, `process/` de `docs/prds/` + 1 (les numéros ne
+   se réutilisent pas — numérotation globale partagée, cf. C-008).
+2. Choisir le **périmètre** (C-008, `docs/prds/README.md`) et créer le dossier
+   depuis `docs/templates/` (PRD + tickets atomiques) :
+   `docs/prds/core|katia|thering|process/PRD-NNN-<slug>/` — `core/` pour le socle
+   partagé et le transverse/multi-apps (doute → `core/`), `katia/` et
+   `thering/` (Console incluse) pour les apps, `process/` pour la méthode et
+   l'outillage transverse (y compris skills, `AGENTS.md`, `STATUS.md`). La nature
+   (`feat`/`tech`/`docs`/`process`) reste une métadonnée du PRD, pas un dossier.
 3. Retirer l'entrée de ce fichier.
 4. Mettre à jour `STATUS.md`.
 
@@ -114,7 +118,7 @@ retours — entrée de travail, **pas source de vérité** — et on les **fruct
 exécutant/observateur, agent relecteur/correcteur. **Validé en fait 2026-12-16** :
 l'exécution IRL du chatbot a repéré la fuite de chemin (revue statique manquée →
 fix) + 4 initiatives au vivier. **Stade balbutiant** — réitérer/capturer avant
-formalisation (`CONVENTIONS.md` C-NNN ou `docs/process/`) ; le retour du chatbot
+formalisation (`CONVENTIONS.md` C-NNN ou `docs/prds/process/`) ; le retour du chatbot
 suit les mêmes règles que nos procédures : confronter les hypothèses au concret.
 
 ### Boucle d'agent autonome — orchestrateur multi-agents ? — feat — 2026-12-16

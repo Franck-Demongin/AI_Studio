@@ -17,7 +17,7 @@ rappelle la conduite ; il **oriente et renvoie** — il ne duplique ni
 
 ## Quand une étude, quand un PRD ?
 
-| | **Étude** (ici) | **PRD** (`docs/prds/`, `docs/process/`) |
+| | **Étude** (ici) | **PRD** (`docs/prds/{core,katia,thering,process}/`) |
 | --- | --- | --- |
 | Intention | creuser, comprendre, arbitrer (exploratoire) | construire une initiative définie |
 | Périmètre | méthode, outillage transverse, design d'app à trancher | apps produit (KatIA, TheRing, Console) ou process transverse |
@@ -30,6 +30,12 @@ l'étude ne doit pas devenir le moyen de *différer* une décision qu'on pourrai
 trancher maintenant. Le choix étude-vs-PRD émerge de la discussion à la saisie
 (jugement, pas règle mécanique) ; une entrée du `BACKLOG.md` peut porter une
 « suite suggérée » (PRD direct ou étude préalable).
+
+**Pourquoi les études restent à plat** — contrairement aux PRD, `docs/etudes/`
+n'est **pas** segmenté par périmètre : chaque étude définit son propre périmètre,
+qui peut être transverse à plusieurs dossiers PRD (`core/`, `katia/`, `thering/`,
+`process/`) et déboucher sur plusieurs PRD distincts. Une segmentation symétrique
+serait donc artificielle (et overkill).
 
 **Étude de capacité** — si l'objet de l'étude est une *capacité* qui pourrait
 devenir produit (ex. une boucle d'agent autonome), l'étude reste légitime : le

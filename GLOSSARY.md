@@ -63,7 +63,8 @@ tavily, confirmation, cycle de vie serveur. **N'importe ni KatIA ni TheRing**
 (règles : `docs/ARCHITECTURE.md`, `tests/test_architecture.py`).
 
 **Process** — La **méthode et l'outillage transverse** : brain, skills,
-conventions, templates, hook, gate (`docs/process/`). Ne désigne plus le harness
+conventions, templates, hook, gate, skills, organisation du travail
+(`docs/prds/process/`). Ne désigne plus le harness
 ni la Console (qui sont des apps produit, cf. C-008).
 - À éviter : « process » pour TheRing/la Console (legacy).
 
@@ -240,8 +241,9 @@ désigne jamais AI Studio.
 **MoE** — Mixture of Experts (architecture du modèle servi).
 
 **PRD** — *Product/Process Requirements Document* : initiative **définie** à
-construire (apps et `feat`/`tech`/`docs` → `docs/prds/`, process transverse →
-`docs/process/`), avec tickets atomiques. Numérotation `PRD-NNN` **partagée** (C-008).
+construire, classé par périmètre dans `docs/prds/{core,katia,thering,process}/`
+(nature `feat`/`tech`/`docs`/`process` en métadonnée), avec tickets atomiques.
+Numérotation `PRD-NNN` **globale partagée** (C-008).
 
 **Étude** — Demande exploratoire, **plus légère qu'un PRD** : pas de tickets,
 livrable = document de synthèse (+ implémentation si validée). Dossier

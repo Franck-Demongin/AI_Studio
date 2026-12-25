@@ -71,10 +71,10 @@ Détail de la cible : `docs/ARCHITECTURE.md`. Legacy gelé : `docs/LEGACY.md`.
 - `.agents/skills/documentaliste/` et `.agents/skills/relecteur/` — skills projet.
 - `docs/etudes/` — études (ETUDE-NNN, hors PRD), depuis
   `docs/etudes/templates/ETUDE.md` ; mécanisme : `docs/etudes/README.md`.
-- `docs/prds/` — PRD des apps produit (KatIA, TheRing, Console) et des natures
-  `feat`/`tech`/`docs` ; `docs/process/` — PRD de méthode et d'outillage
-  transverse (brain, skills, conventions, templates). Numérotation `PRD-NNN`
-  partagée (C-008).
+- `docs/prds/` — PRD classés par périmètre : `core/` (socle partagé et
+  transverse/multi-apps), `katia/`, `thering/` (TheRing + Console), `process/`
+  (méthode et outillage transverse : skills, AGENTS/STATUS, brain, conventions,
+  templates, hook, gate). Numérotation `PRD-NNN` globale partagée (C-008).
 - `docs/ARCHITECTURE.md` — structure cible et règles de dépendance.
 - `docs/LEGACY.md` — pointeur vers le legacy PolyStrata gelé (chemin, tag, date,
   règles).
@@ -92,10 +92,11 @@ Détail de la cible : `docs/ARCHITECTURE.md`. Legacy gelé : `docs/LEGACY.md`.
 ## Organisation du travail
 
 - L'état du projet vit dans le dépôt : `STATUS.md` (racine) est le **point de
-  reprise unique** ; `docs/prds/PRD-NNN-<slug>/` (apps, `feat`/`tech`/`docs`) et
-  `docs/process/PRD-NNN-<slug>/` (méthode/outillage transverse) contiennent un
-  dossier par initiative (PRD + `tickets/TICKET-NN-<slug>.md`, un ticket = une
-  action atomique ≈ un commit) — détail et numérotation partagée : C-008.
+  reprise unique** ; `docs/prds/<périmètre>/PRD-NNN-<slug>/` avec `périmètre` ∈
+  `core` | `katia` | `thering` | `process` contient un dossier par initiative
+  (PRD + `tickets/TICKET-NN-<slug>.md`, un ticket = une action atomique ≈ un
+  commit) — règles de classement, périmètres et numérotation partagée : C-008
+  et `docs/prds/README.md`.
 - PRD et tickets se rédigent depuis `docs/templates/`.
 - Les initiatives non lancées vivent dans `BACKLOG.md` (racine), **anonymes** :
   le numéro `PRD-NNN` est attribué **au lancement**, jamais à l'idéation. Une

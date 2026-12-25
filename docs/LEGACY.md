@@ -24,7 +24,7 @@ gelé ni renommé : il reste la cible du provider `kind = "polystrata"`.
 - Le legacy est **lecture seule** : on ne le modifie pas, on ne le renomme pas, on
   ne le déplace pas. Son `.venv` et son historique Git sont conservés.
 - **Aucun import implicite** de son code : le portage se fait famille par famille,
-  par tickets atomiques du PRD-001 (`docs/prds/PRD-001-portage-legacy/`), avec les
+  par tickets atomiques du PRD-001 (`docs/prds/core/PRD-001-portage-legacy/`), avec les
   tests legacy comme **oracle** (mêmes assertions, cibles de monkeypatch
   redirigées) et validation IRL aux jalons.
 - Les entrées historiques citées par le brain (`PRD-NNN`, `ETUDE-NNN`) désignent

@@ -328,8 +328,8 @@ TAVILY_API_KEY=...
 - **Gate racine** : `./check.sh` — Python (ruff check + format, mypy `--strict`,
   pytest) puis frontend Console (`npm ci && npm run build && npm test` dans
   `src/ai_studio/thering/console/web/`).
-- **Travail** : PRD dans `docs/prds/` (apps, `feat`/`tech`/`docs`) et
-  `docs/process/` (méthode/outillage transverse), études dans `docs/etudes/`,
+- **Travail** : PRD dans `docs/prds/{core,katia,thering,process}/` (périmètre
+  puis nature en métadonnée, C-008), études à plat dans `docs/etudes/`,
   vivier dans `BACKLOG.md`, point de reprise `STATUS.md`, règles de code dans
   `CONVENTIONS.md`, vocabulaire dans `GLOSSARY.md`, connaissances dans `brain/`.
 - **Skills projet** : `.agents/skills/documentaliste/` (second cerveau) et

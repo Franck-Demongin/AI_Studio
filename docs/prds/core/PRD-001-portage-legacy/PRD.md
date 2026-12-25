@@ -1,6 +1,6 @@
 # PRD-001 — Portage du legacy PolyStrata vers AI Studio (P2–P6)
 
-> Exigences d'initiative `tech` (docs/prds/). Dossier : `PRD.md` +
+> Exigences d'initiative `tech` (docs/prds/core/). Dossier : `PRD.md` +
 > `tickets/TICKET-NN-*.md`.
 > État : **clôturé (2026-12-25) — 10/10 tickets, validé IRL utilisateur,
 > mergé sur `main`** (pas de tag `v0.1.0` : décision utilisateur, non jugé

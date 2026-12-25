@@ -204,25 +204,43 @@
   d'initiative n'y est dépôtée)
 - Statut : active
 
-## C-008 — Séparation des PRD apps (`docs/prds/`) et process (`docs/process/`)
+## C-008 — Classement des PRD par périmètre (`docs/prds/{core,katia,thering,process}/`)
 
 - Date / Origine : 2026-12-15 — discussion « où stocker les PRD d'outillage/harness »
   (ex. futur skill relecteur de brain) ; QA du brain (fiches post-ingest).
   Adaptée au reboot AI Studio (2026-12-25, ETUDE-009 §5.5).
-- Règle : **`process` est réservé à la méthode et à l'outillage transverse**
-  (brain, skills, conventions, templates, hook, gate) → `docs/process/PRD-NNN-<slug>/`.
-  Les **apps produit** (KatIA, TheRing — Console incluse) et les natures
-  `feat`/`tech`/`docs` vont dans `docs/prds/PRD-NNN-<slug>/`. **Numérotation globale
-  partagée** : un seul compteur `PRD-NNN` sur les deux arbres (prochain numéro =
-  max des deux + 1 ; non réutilisable) — le dossier porte la nature, pas un
-  préfixe. Template réutilisé : `docs/templates/PRD.md`. Les PRD historiques
-  (legacy) restent dans le legacy (cf. `docs/LEGACY.md`).
-- Pourquoi : mélanger PRD produit et PRD d'outillage dans `docs/prds/` brouille la
-  lecture du produit ; à l'inverse, classer TheRing/Console en « process »
-  (legacy) contredisait leur statut d'apps produit (ETUDE-009 §1.1). Dossier
-  séparé + numérotation partagée = lisibilité sans collision ni rupture.
-- Application : checklist (à tout lancement d'initiative : vérifier la nature et
-  l'arbre de destination ; vérifier que le numéro = max global + 1)
+- Révision : 2026-12-25 — segmentation `docs/prds/{core,katia,thering,process}/`,
+  suppression de `docs/process/`, études laissées à plat (décision utilisateur).
+- Règle : tout PRD vit dans **`docs/prds/<périmètre>/PRD-NNN-<slug>/`**, avec
+  `périmètre` ∈ `core` | `katia` | `thering` | `process` :
+  - `core/` — socle partagé (`ai_studio.core`) et sujets **transverses /
+    multi-apps** (doute ou plusieurs apps → `core/`) ;
+  - `katia/` — évolutions spécifiques de KatIA ;
+  - `thering/` — évolutions spécifiques de TheRing (runtime, harness, scénarios,
+    **Console incluse**) ;
+  - `process/` — **méthode et outillage transverse** (brain, skills, conventions,
+    templates, hook, gate, `AGENTS.md`, `STATUS.md`, organisation du travail) —
+    jamais du TheRing applicatif.
+  **Un seul axe de classement : le périmètre** ; la **nature**
+  (`feat`/`tech`/`docs`/`process`) est une métadonnée de l'en-tête du PRD, pas un
+  dossier. Un PRD = un seul dossier (jamais dupliqué). **Numérotation globale
+  partagée** : un seul compteur `PRD-NNN` sur les 4 sous-dossiers (prochain numéro
+  = max global + 1 ; non réutilisable) — le dossier porte le périmètre, pas un
+  préfixe. `docs/process/` n'existe plus. Les **études** (`docs/etudes/`) restent
+  **à plat** avec leur compteur propre `ETUDE-NNN` : chaque étude définit son
+  propre périmètre, potentiellement transverse et débouchant sur plusieurs PRD.
+  Template réutilisé : `docs/templates/PRD.md`. Les PRD historiques (legacy)
+  restent dans le legacy (cf. `docs/LEGACY.md`).
+- Pourquoi : mélanger PRD produit et PRD d'outillage brouille la lecture du
+  produit ; à l'inverse, classer TheRing/Console en « process » (legacy)
+  contredisait leur statut d'apps produit (ETUDE-009 §1.1). La segmentation par
+  périmètre (miroir de `src/ai_studio/{core,katia,thering}` + `process`) donne
+  une lecture par app sans perdre le transverse (`core/`), avec un arbre unique
+  et une numérotation partagée = lisibilité sans collision ni rupture. Les études
+  ne sont pas segmentées : leur périmètre propre peut être transverse et nourrir
+  plusieurs PRD de dossiers différents.
+- Application : checklist (à tout lancement d'initiative : choisir le périmètre →
+  sous-dossier de `docs/prds/` ; vérifier que le numéro = max global + 1)
 - Statut : active
 
 ## C-009 — Mise à jour de `STATUS.md` inconditionnelle à chaque jalon

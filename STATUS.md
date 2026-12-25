@@ -4,8 +4,8 @@
 > travail ». Vivier : `BACKLOG.md`. Conventions : `CONVENTIONS.md` (lire avant toute
 > modification de code). Dernière mise à jour : 2026-12-25 (agent, `main`).
 >
-> **Historique** : jalons dans `git log STATUS.md`, les dossiers `docs/prds/`,
-> `docs/process/` et `CHANGELOG.md`. Legacy gelé : `docs/LEGACY.md`.
+> **Historique** : jalons dans `git log STATUS.md`, les dossiers `docs/prds/` et
+> `CHANGELOG.md`. Legacy gelé : `docs/LEGACY.md`.
 > Gates `main` : **verts** — 910 pytest / 1 skipped, ruff/format/mypy ✓, 84 Vitest
 > + build Vite ✓ ; version `0.1.0` (**non tagguée**, décision utilisateur).
 
@@ -13,7 +13,9 @@
 
 **PRD-001 (portage legacy) clôturé — 10/10 tickets, validé IRL, mergé sur `main`.
 Version 0.1.0 opérationnelle (non tagguée). Nettoyage d'identité effectué
-(références PolyStrata limitées à l'adaptateur/settings/moteur).**
+(références PolyStrata limitées à l'adaptateur/settings/moteur). PRD segmentés
+par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
+`docs/process/` supprimé, études à plat).**
 
 - **Dépôt AI Studio** (`/home/franck/Dev/python/AI_Studio`, paquet `ai-studio`) :
   structure cible remplie — `core/`, `katia/`, `thering/` (`runtime/`,
@@ -35,8 +37,8 @@ Version 0.1.0 opérationnelle (non tagguée). Nettoyage d'identité effectué
 - **Legacy PolyStrata** (`~/Dev/python/PolyStrata`) : gelé, tag `legacy-final`
   (2026-12-25, commit `9801bb7`), intact — lecture seule.
 - **PRD-001 — Portage du legacy vers AI Studio** (nature `tech` →
-  `docs/prds/PRD-001-portage-legacy/`, branche `feat/portage-legacy` mergée sur
-  `main`) : **clôturé 10/10** — core, KatIA, TheRing (runtime + harness +
+  `docs/prds/core/PRD-001-portage-legacy/`, branche `feat/portage-legacy` mergée
+  sur `main`) : **clôturé 10/10** — core, KatIA, TheRing (runtime + harness +
   scénarios), Console (API + frontend React/Vite), garde-fous étendus, cutover.
   Validation IRL utilisateur : **bilan vert** (KatIA : providers, models, chat
   sur les 3 providers, tools ; TheRing : scénarios principaux sur les 3

@@ -7,7 +7,7 @@
 ## Le constat de l'utilisateur
 
 - On a des outils de collaboration, skills, procédures (CONVENTIONS, BACKLOG,
-  STATUS, brain, docs/process, PRD/tickets) et ça fonctionne bien.
+  STATUS, brain, docs/prds/process, PRD/tickets) et ça fonctionne bien.
 - **Mais rien ne retient la nature de nos échanges** : quand l'agent fait du bon
   boulot, l'utilisateur le dit ; quand il se met à déconner, idem. Ces retours sont
   des **marqueurs de bonnes/mauvaises pratiques** qu'on analyse et pérennise

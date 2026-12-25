@@ -1,8 +1,9 @@
 # PRD-NNN — <titre de l'initiative>
 
 > Exigences d'une initiative. Dossier : `PRD.md` + `tickets/TICKET-NN-*.md`.
-> Emplacement : `docs/prds/` (apps KatIA/TheRing/Console, natures `feat`/`tech`/
-> `docs`) ou `docs/process/` (méthode/outillage transverse) — C-008.
+> Emplacement : `docs/prds/<périmètre>/PRD-NNN-<slug>/` avec `périmètre` ∈
+> `core` | `katia` | `thering` | `process` (règles : `docs/prds/README.md`,
+> C-008). La nature (`feat`/`tech`/`docs`/`process`) est une métadonnée.
 > État : brouillon | validé | en cours | terminé.
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 
