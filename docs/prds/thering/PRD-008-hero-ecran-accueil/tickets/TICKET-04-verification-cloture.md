@@ -70,5 +70,14 @@ constatés en vérification.
   60 px (écart sous le header) ; vérifié par recette ponctuelle (supprimée)
   3 largeurs, capture `/tmp/console-ui-prd008-hero-margin/hero-margin-1440.png` ;
   `./check.sh` vert.
+- **Tooltip résumé sélecteur de test (2026-12-25)** : chaque option du
+  sélecteur de test porte `tooltip: scenario.question` (API existante) ;
+  `Select` enveloppe l'option dans le `Tooltip` unifié (contenu `.tooltip-summary`
+  multiligne, max 320 px, pas de `title` natif) ; tests `Select.test.jsx`
+  (5) + `App.test.jsx` (17) ; recette ponctuelle `test-selector-tooltip`
+  (supprimée) **6 checks PASS** en 1440/1024/900 (texte résumé, 2 lignes,
+  largeur 320, `aria-describedby` ; captures
+  `/tmp/console-ui-prd008-select-tooltip/select-tooltip-*.png`) ; `./check.sh`
+  vert (122 Vitest, 914 pytest / 1 skipped).
 - **Validation IRL** : en attente du retour du demandeur ; merge vers `main`
   après accord explicite (C-003).

@@ -886,6 +886,47 @@ describe('App', () => {
     ).toBeTruthy();
   });
 
+  it('Sélecteur de test : tooltip au survol d’une entrée avec le résumé du test', async () => {
+    const scenarioA = {
+      test_id: 'TEST-001',
+      name: 'Scénario A — course',
+      question: 'Objectif résumé du test A : prouver la coopération.',
+      agents: [],
+      script: [],
+      bounds: {},
+      verification: {},
+    };
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url) => {
+        const target = String(url);
+        if (target.endsWith('/api/scenarios')) return respond([scenarioA]);
+        if (target.endsWith('/api/runs')) return respond([]);
+        if (target.endsWith('/api/active')) return respond(null);
+        if (target.includes('/api/scenarios/TEST-001')) return respond(scenarioA);
+        return respond([]);
+      }),
+    );
+    render(<App />);
+    await waitFor(() =>
+      expect(screen.getByRole('combobox', { name: 'test' })).toBeTruthy(),
+    );
+    fireEvent.click(screen.getByRole('combobox', { name: 'test' }));
+    const option = screen.getByRole('option', { name: /TEST-001/ });
+    expect(option.hasAttribute('title')).toBe(false);
+    fireEvent.mouseEnter(option, { clientX: 300, clientY: 300 });
+    await waitFor(
+      () =>
+        expect(screen.getByRole('tooltip').textContent).toBe(
+          'Objectif résumé du test A : prouver la coopération.',
+        ),
+      { timeout: 1000 },
+    );
+    fireEvent.mouseLeave(option);
+    expect(screen.queryByRole('tooltip')).toBeNull();
+  });
+
   it('sidebar repliable : dépliée par défaut, état persisté et restauré', async () => {
     const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
     vi.stubGlobal(

@@ -1,10 +1,11 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Brain, FileText, Square } from '../icons.js';
 import Select from './Select.jsx';
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
 });
 
 const options = [
@@ -112,5 +113,35 @@ describe('Select', () => {
     const selected = screen.getByRole('option', { name: 'beta' });
     expect(selected.getAttribute('aria-selected')).toBe('true');
     expect(selected.querySelector('.select-check')).toBeTruthy();
+  });
+
+  it('affiche le résumé en tooltip au survol d’une option', () => {
+    vi.useFakeTimers();
+    const withTooltip = [
+      {
+        value: 'a',
+        label: 'alpha',
+        tooltip: 'Résumé du test alpha : objectif et attendu.',
+      },
+      { value: 'b', label: 'beta' },
+    ];
+    render(
+      <Select ariaLabel="Test" value="a" options={withTooltip} onChange={() => {}} />,
+    );
+    fireEvent.click(screen.getByRole('combobox', { name: 'Test' }));
+    const option = screen.getByRole('option', { name: 'alpha' });
+    expect(option.hasAttribute('title')).toBe(false);
+    fireEvent.mouseEnter(option, { clientX: 120, clientY: 140 });
+    expect(screen.queryByRole('tooltip')).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
+    const tooltip = screen.getByRole('tooltip');
+    expect(tooltip.textContent).toBe('Résumé du test alpha : objectif et attendu.');
+    expect(tooltip.querySelector('.tooltip-summary')).toBeTruthy();
+    expect(option.getAttribute('aria-describedby')).toBe(tooltip.id);
+    fireEvent.mouseLeave(option);
+    expect(screen.queryByRole('tooltip')).toBeNull();
+    expect(option.hasAttribute('aria-describedby')).toBe(false);
   });
 });

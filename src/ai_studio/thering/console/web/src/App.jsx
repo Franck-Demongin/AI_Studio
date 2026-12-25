@@ -420,6 +420,7 @@ export default function App() {
     value: scenario.test_id,
     label: `${scenario.test_id} — ${short(shortName(scenario.name), 14)}`,
     icon: FileText,
+    tooltip: scenario.question || '',
   }));
   if (
     form.test_id &&

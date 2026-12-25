@@ -20,7 +20,9 @@ versionnage : [SemVer](https://semver.org/lang/fr/).
   pages ; badge provider/modèle aligné en haut à droite du header avec le
   sélecteur de modèle (chevron) intégré dans le badge ; Hero titré `TheRing`
   avec sous-titre fun (« LÂCHEZ VOS AGENTS IA DANS L'ARÈNE », muted, light,
-  letter-spacing élargi) et ligne d'accent colorée sous le sous-titre.
+  letter-spacing élargi) et ligne d'accent colorée sous le sous-titre ;
+  tooltip de résumé du test (`question`) au survol des entrées du sélecteur de
+  test (Hero et fiche Test, texte multiligne max 320 px).
 - **Console — sidebar repliable (PRD-007, T01–T04)** : sidebar escamotable
   (300 px ↔ rail 52 px) animée en ease-out (désactivée en
   `prefers-reduced-motion`), poussant le contenu ; état persisté dans

@@ -78,6 +78,11 @@ directement l'onglet Console sur ce run ; le header affiche toujours `TheRing`
    provider/modèle est aligné en haut à droite du header et intègre le
    sélecteur de modèle dans son propre bouton-pilule (chevron intégré, plus de
    bouton séparé à côté).
+6. **Résumé au survol des entrées du sélecteur de test** — dans le sélecteur
+   de test (Hero et fiche Test), le survol d'une entrée affiche le tooltip
+   unifié contenant le résumé du test (`question` fournie par
+   `/api/scenarios`), sans `title` natif ; texte multiligne (pas d'ellipsis),
+   largeur plafonnée à 320 px.
 
 ### Exclus (hors périmètre)
 

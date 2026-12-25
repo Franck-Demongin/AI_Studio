@@ -1294,6 +1294,12 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
   text-overflow: ellipsis;
   max-width: 100%;
 }
+.tooltip-summary {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
 
 /* Hero du tab Test — point d'entrée PRD-006/T03 (intégré au fond de page). */
 .hero {
