@@ -2,7 +2,8 @@
 
 > **Point de reprise unique du projet.** Protocole : `AGENTS.md` § « Organisation du
 > travail ». Vivier : `BACKLOG.md`. Conventions : `CONVENTIONS.md` (lire avant toute
-> modification de code). Dernière mise à jour : 2026-12-25 (agent, `main`).
+> modification de code). Dernière mise à jour : 2026-12-25 (agent,
+> `feat/infobulles-unifiees-console`).
 >
 > **Historique** : jalons dans `git log STATUS.md`, les dossiers `docs/prds/` et
 > `CHANGELOG.md`. Legacy gelé : `docs/LEGACY.md`.
@@ -21,6 +22,12 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 `PRD-NNN`/`ETUDE-NNN` non qualifiées dans le code = legacy), carte
 `core/providers*` dans `docs/ARCHITECTURE.md`, tag `v0.1.0` posé.**
 
+- **PRD-004 — Infobulles unifiées de la Console TheRing**
+  (`docs/prds/thering/PRD-004-infobulles-unifiees-console/`, nature `feat`) :
+  **brouillon** (2026-12-25, branche `feat/infobulles-unifiees-console`, sans
+  ticket — C-013) — composant `Tooltip` dédié pour toute la Console (portail,
+  clamp viewport, survol/focus/Échap, thème via variables CSS) + migration des
+  33 `title` natifs (12 fichiers) ; en attente de validation du demandeur (§5).
 - **PRD-002 — Refonte de l'Historique de la Console TheRing**
   (`docs/prds/thering/PRD-002-refonte-historique-console/`, nature `feat`) :
   **clôturé 5/5 (2026-12-25)**, validé IRL, **mergé sur `main`** (merge
@@ -77,11 +84,13 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **Rien d'engagé** — PRD-003 clos et mergé sur `main`. Suite possible :
-   piocher dans `BACKLOG.md` : « Console — Infobulles unifiées », renommage des
-   skills existants en anglais explicite, UI Console Scène 2D, performance des
-   agents parallèles — étude puis PRD, UI Web de KatIA étage 2, capture des
-   marqueurs de session, outils shell sandbox, etc.
+1. **PRD-004 brouillon à valider** — cadrage et points ouverts §5
+   (API/périmètre de migration) à trancher par le demandeur (C-003/C-013) avant
+   création des tickets ; branche `feat/infobulles-unifiees-console`.
+2. Sinon piocher dans `BACKLOG.md` : renommage des skills existants en anglais
+   explicite, UI Console Scène 2D, performance des agents parallèles — étude
+   puis PRD, UI Web de KatIA étage 2, capture des marqueurs de session, outils
+   shell sandbox, etc.
 
 ## Situation des chantiers
 
@@ -95,6 +104,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | Refonte `CONVENTIONS.md` + procédure PRD (C-013 et gate) | **terminé** (2026-12-25) |
 | PRD-002 refonte Historique Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-003 skill vérification visuelle Console | **clôturé 6/6** (2026-12-25, validé IRL) — mergé sur `main` |
+| PRD-004 infobulles unifiées Console | **brouillon** (2026-12-25) — en attente de validation, sans tickets |
 
 ## Comment reprendre
 

@@ -160,18 +160,6 @@ cohérent (à vérifier plus en détail).
 **Suite suggérée** : PRD court de finitions UI, avec tests de rendu aux
 résolutions/zooms concernés.
 
-### Console — Infobulles unifiées (remplacement des tooltips natifs) — feat — 2026-12-25
-
-Constat IRL (PRD-002, 2026-12-25) : les infobulles de la Console sont des `title`
-natifs rendus par Firefox/GTK — non stylables en CSS/JS, avec un défaut de rendu
-observé (bordure droite rognée quand la largeur de la boîte tombe sur un arrondi,
-ex. 3 agents en `défaut` dans l'Historique) et sans comportement uniforme
-(focus clavier, position clampée, portail). Les `title` sont utilisés un peu
-partout dans la Console (cellules de l'Historique, boutons d'action, sidebar,
-scène, modales, provider menu…). Idée : composant d'infobulle unifié (portail,
-clamp viewport, focus/Échap, style charte) et migration progressive des `title`.
-**Suite suggérée** : PRD `feat` (ou étude UI courte) transverse Console.
-
 ### Renommage des skills existants en anglais explicite (`documentaliste`, `relecteur`) — process — 2026-12-25
 
 Convention actée au cadrage PRD-003 (2026-12-25) : les futurs skills portent un
