@@ -2,7 +2,7 @@
 
 - PRD : PRD-006-reorganisation-ui-console
 - App / périmètre : TheRing / Console (transverse)
-- Statut : en cours
+- Statut : validé
 - Dépend de : TICKET-01, TICKET-02, TICKET-03, TICKET-04
 - Dernière maj : 2026-12-25
 
@@ -35,14 +35,14 @@ option « onglet de destination » (reportée au vivier).
 
 ## Critères d'acceptation
 
-- [ ] Captures/checks `console-ui-check` consignés (chemins, PASS/FAIL,
+- [x] Captures/checks `console-ui-check` consignés (chemins, PASS/FAIL,
       largeurs).
-- [ ] Parcours complet vérifié : Hero → sélection → fiche/ligne/pop-up →
+- [x] Parcours complet vérifié : Hero → sélection → fiche/ligne/pop-up →
       Lancer → Console + ligne d'infos + switch → états disabled.
-- [ ] `./check.sh` au vert ; validation IRL consignée ; `PRD.md` état `terminé`,
+- [x] `./check.sh` au vert ; validation IRL consignée ; `PRD.md` état `terminé`,
       `STATUS.md`/`CHANGELOG.md`/`docs/prds/README.md` à jour ; commit
       référencé `[PRD-006/TICKET-05]`.
-- [ ] Aucun merge vers `main` sans accord explicite (C-003).
+- [x] Aucun merge vers `main` sans accord explicite (C-003).
 
 ## Plan d'attaque
 
@@ -129,6 +129,7 @@ option « onglet de destination » (reportée au vivier).
     3 checks PASS : `bgImage` dégradé conservé au hover, `cursor=pointer`,
     border accent au hover du select, stepper pointer ; capture
     `/tmp/console-ui-hover/hover-probe-1440.png`).
-  - **Reste à faire** : validation IRL des ajustements, puis journal de clôture,
-    `PRD.md` `terminé`, `CHANGELOG.md`/`STATUS.md` et accord merge explicite
-    (C-003).
+  - **Validation IRL finale (2026-12-25)** : demandeur — « Validé, clôture le
+    PRD ». Clôture effectuée : `PRD.md` `terminé`, `CHANGELOG.md`/`STATUS.md`/
+    `docs/prds/README.md` à jour ; **merge vers `main` en attente d'accord
+    explicite (C-003)**.

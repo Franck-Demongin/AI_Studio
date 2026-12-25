@@ -2,8 +2,8 @@
 
 > Exigences d'une initiative `feat` (`docs/prds/thering/`). Dossier : `PRD.md` +
 > `tickets/TICKET-NN-*.md`.
-> État : **en cours** (2026-12-25 — T01–T04 validés, T05 en cours : vérification
-> visuelle faite, validation IRL utilisateur en attente).
+> État : **terminé** (2026-12-25 — 5/5 tickets, validé IRL, en attente d'accord
+> de merge vers `main`).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Origine : vivier `BACKLOG.md` — entrée prioritaire « Réorganisation de l'UI
 > Console » (2026-12-25, demande explicite du demandeur) ; cadrage 2026-12-25.
@@ -249,3 +249,37 @@ cause, enrichie de l'objectif en Console) ; champs verrouillés pendant un run ;
   (aucun nouveau state ni API).
 - `selectRun` garde sa bascule Console (lancement ET Historique) ;
   l'option « onglet de destination » est hors périmètre.
+
+## 6. Journal de clôture (2026-12-25)
+
+- **T01–T05 validés** (`17e68b3`, `bc3b6ea`, `165a540`, `65f7561`, `c04db61`,
+  `b406056`, `faeb3a1`, `ef011bf`, `ff582e6`) sur la branche
+  `feat/reorganisation-ui-console` :
+  - `RunInfoBar` partagé Console/Scène/Timeline/Forum (Console = résumé enrichi
+    objectif + métriques ; autres = ligne compacte ; tons par état
+    running/paused/pass/fail/warning/interrupted) ;
+  - toolbar : switch unique `Lancer`/`Arrêter` + `Reload` conservé sur la ligne
+    des onglets, pills/tags lifecycle retirées ;
+  - Hero tab Test (plus de présélection auto, objectif TheRing, sélecteur,
+    réglages, `Lancer` centré, pills 999px, stepper −/+ sans flèches natives,
+    ligne de séparation sous dry-run/avant le bouton, hover dégradé + lift) ;
+  - sidebar « Piloter » commentée dans le code (styles conservés), ModelSettings
+    + Run + bottom bar ;
+  - fiche Test : ligne sélecteur + bouton `option` entre titre et contenu,
+    pop-up réveil/dry-run/durée conditionnelle (portail, Échap/clic extérieur),
+    champs verrouillés pendant un run ;
+  - badges déplacés sous le sous-titre alignés à gauche (fiche Test + RunInfoBar).
+- **Vérification visuelle** : `smoke`/`history`/`provider-menu` PASS +
+  recettes ponctuelles (39 checks réorg, 21 checks tweaks, 12 checks
+  stepper/centrage, 6 checks ligne de séparation, 3 checks hover) ; captures
+  `/tmp/console-ui-prd006/`, `/tmp/console-ui-prd006-tweaks/`,
+  `/tmp/console-ui-hover/`.
+- **Validation IRL demandeur (2026-12-25)** : « presque parfait » puis retours
+  intégrés (badges sous sous-titre, Hero modernisé, `Lancer` centré, stepper
+  numérique, ligne de séparation, hover/cursor) ; validation finale « Validé,
+  clôture le PRD » — mission remplie.
+- **Gate final** : `./check.sh` vert (109 Vitest, 914 pytest / 1 skipped,
+  ruff/format/mypy ✓, lint Biome ✓, build Vite ✓).
+- **Hors périmètre / vivier** : option « onglet de destination au lancement »
+  reportée (§4).
+- **Merge** : en attente d'accord explicite du demandeur (C-003).

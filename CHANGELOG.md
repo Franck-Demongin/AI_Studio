@@ -8,6 +8,16 @@ versionnage : [SemVer](https://semver.org/lang/fr/).
 
 ### Ajouté
 
+- **Console — réorganisation UI (PRD-006, T01–T05)** : tab Test point d'entrée
+  avec Hero modernisé (objectif TheRing, sélecteur pill, réglages avec stepper
+  −/+, `Lancer` centré) ; plus de présélection auto ; sidebar allégée (carte
+  « Piloter » commentée dans le code) ; fiche Test avec ligne sélecteur +
+  bouton `option` (pop-up réveil/dry-run/durée conditionnelle, champs
+  verrouillés pendant un run) ; toolbar : switch unique `Lancer`/`Arrêter` +
+  `Reload` conservé, pills/tags lifecycle retirées ; ligne d'infos commune
+  `RunInfoBar` sur Console/Scène/Timeline/Forum (Console = résumé objectif +
+  métriques, autres = compacte, tons selon l'état running/paused/pass/fail/
+  warning/interrupted, badges sous le sous-titre alignés à gauche).
 - **Outillage — lint/format JS Console et skills (PRD-005, T01–T03)** :
   `@biomejs/biome` 2.6.12 en devDependency de la Console, `biome.json` racine
   couvrant `console/web/src/**/*.{js,jsx}`, `vite.config.js` et
