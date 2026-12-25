@@ -47,6 +47,24 @@ src/ai_studio/
                      # vite.config.js, index.html, src/, public/ ; dist/ ignoré
 ```
 
+## Carte du cluster `core/providers*`
+
+Six modules, un rôle chacun. `core/providers.py` est la **façade publique**
+(runtime + ré-exports) ; les cinq autres sont des extraits dédiés :
+
+| Module | Rôle |
+| --- | --- |
+| `providers.py` | Façade + runtime : `ProviderRuntime` / `ProviderFactory` (sessions, disponibilité, concurrence, dégradations) ; ré-exporte config, thinking et helpers upstream. |
+| `providers_adapters.py` | Contrat d'adaptateur, registre en allowlist et adaptateurs par famille d'API (transport/streaming, inventaire des modèles, sondes, disponibilité). |
+| `providers_config.py` | Configuration : constantes, modèles de données, validation TOML, persistance atomique, résolution. |
+| `providers_http.py` | Requêtes JSON best-effort (sondes, inventaires, déchargement) et dérivation d'URL/endpoints. |
+| `providers_thinking.py` | Descripteur thinking : résolution canonique, décision d'application, cache borné, dialectes de payload. |
+| `providers_upstream.py` | Cycle de vie upstream PolyStrata : inventaire/run-config, bascule à chaud, libération VRAM Ollama. |
+
+`core/ollama_native.py` (frère, hors cluster) porte le transport natif Ollama
+`/api/chat`. Ne pas créer de sous-paquet `core/providers/` sans PRD dédié :
+façade + cette carte suffisent tant que le cluster tient en six modules.
+
 ## Points d'entrée
 
 - `ai-studio` — dispatcher unique (`ai-studio.cli:main`).

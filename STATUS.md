@@ -7,24 +7,29 @@
 > **Historique** : jalons dans `git log STATUS.md`, les dossiers `docs/prds/` et
 > `CHANGELOG.md`. Legacy gelé : `docs/LEGACY.md`.
 > Gates `main` : **verts** — 910 pytest / 1 skipped, ruff/format/mypy ✓, 84 Vitest
-> + build Vite ✓ ; version `0.1.0` (**non tagguée**, décision utilisateur).
+> + build Vite ✓ ; version `0.1.0` **tagguée `v0.1.0`** (annoté, `main`).
 
 ## État courant
 
 **PRD-001 (portage legacy) clôturé — 10/10 tickets, validé IRL, mergé sur `main`.
-Version 0.1.0 opérationnelle (non tagguée). Nettoyage d'identité effectué
+Version 0.1.0 opérationnelle, tagguée `v0.1.0` (annoté). Nettoyage d'identité effectué
 (références PolyStrata limitées à l'adaptateur/settings/moteur). PRD segmentés
 par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
-`docs/process/` supprimé, études à plat ; templates dans `docs/prds/templates/`).**
+`docs/process/` supprimé, études à plat ; templates dans `docs/prds/templates/`).
+**Post-cutover (2026-12-25, validé par le demandeur)** : gate réordonné
+(frontend buildé avant pytest), C-012 + `docs/LEGACY.md` (références
+`PRD-NNN`/`ETUDE-NNN` non qualifiées dans le code = legacy), carte
+`core/providers*` dans `docs/ARCHITECTURE.md`, tag `v0.1.0` posé.**
 
 - **Dépôt AI Studio** (`/home/franck/Dev/python/AI_Studio`, paquet `ai-studio`) :
   structure cible remplie — `core/`, `katia/`, `thering/` (`runtime/`,
   `scenarios/`, `console/{api,web}/`), dispatcher `ai-studio`, `check.sh`
-  (Python + frontend), `tests/test_architecture.py` + `tests/test_garde_fous.py`.
+  (frontend buildé puis Python), `tests/test_architecture.py` +
+  `tests/test_garde_fous.py`.
 - **Packaging** : wheel `ai-studio` (~0,5 Mo) embarque `scenarios/` (16 TOML)
   et `console/web/` (sources + `dist/`, sans `node_modules`) via
   `source-include`/`source-exclude` (`tests/test_garde_fous.py`).
-- **Procédures et savoir transportés** : `AGENTS.md`, `CONVENTIONS.md` (C-001…C-011
+- **Procédures et savoir transportés** : `AGENTS.md`, `CONVENTIONS.md` (C-001…C-012
   adaptées), `GLOSSARY.md` (refondu : AI Studio, KatIA, TheRing, Console = UI de
   TheRing, Core, Process = transverse), templates PRD/TICKET
   (`docs/prds/templates/`) et ETUDE (`docs/etudes/templates/`),
@@ -65,6 +70,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | PRD-001 portage legacy (T01–T10) | **clôturé 10/10** — mergé sur `main`, IRL vert |
 | Config utilisateur AI Studio | **en place** (settings XDG + `.env`) — 3 providers validés IRL |
 | Legacy PolyStrata | **gelé** (`legacy-final`, 2026-12-25) |
+| Post-cutover : gate, traçabilité legacy, carte providers, tag `v0.1.0` | **terminé** (commit + tag annoté) |
 
 ## Comment reprendre
 

@@ -41,9 +41,9 @@ Détail de la cible : `docs/ARCHITECTURE.md`. Legacy gelé : `docs/LEGACY.md`.
 - Docstrings Google-style sur les modules et fonctions publiques.
 - Code async uniquement pour le scheduler ; le reste est synchrone.
 - Tests : pytest, un fichier par module (`tests/<famille>/test_<module>.py`).
-- Chaque PR : `./check.sh` (ou `uv run ruff check . && uv run ruff format --check .
-  && uv run mypy --strict src/ai_studio && uv run pytest` ; frontend inclus dès
-  T08).
+- Chaque PR : `./check.sh` — gate unique, ordre imposé : ruff, format, mypy
+  `--strict`, frontend Console buildé + Vitest, puis pytest (le test wheel
+  exige `console/web/dist/`, gitignoré — d'où le build frontend avant pytest).
 
 ## Politique de versionning
 
@@ -61,7 +61,7 @@ Détail de la cible : `docs/ARCHITECTURE.md`. Legacy gelé : `docs/LEGACY.md`.
 ## Fichiers ressources
 
 - `pyproject.toml` — métadonnées, dépendances, config uv/ruff/mypy/pytest.
-- `check.sh` — gate racine unifié (Python, puis frontend).
+- `check.sh` — gate racine unifié (frontend Console buildé, puis Python).
 - `README.md` — présentation, installation, config, usage.
 - `STATUS.md` (racine) — point de reprise ; `BACKLOG.md` (racine) — vivier
   d'initiatives anonymes, numérotation au lancement.

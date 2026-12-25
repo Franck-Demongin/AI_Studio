@@ -4,7 +4,7 @@ Toutes les évolutions notables d'AI Studio sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ;
 versionnage : [SemVer](https://semver.org/lang/fr/).
 
-## [Unreleased] — 0.1.0 (non taggué)
+## [0.1.0] — 2026-12-25
 
 Version initiale du reboot AI Studio (ETUDE-009, legacy PolyStrata gelé au tag
 `legacy-final`) : nouveau dépôt local, socle revu, portage complet du legacy
@@ -41,8 +41,12 @@ Version initiale du reboot AI Studio (ETUDE-009, legacy PolyStrata gelé au tag
 
 ### Modifié
 
-- Gate racine `./check.sh` : Python (ruff, format, mypy `--strict`, pytest)
-  puis frontend Console (`npm ci`, build Vite, Vitest).
+- Gate racine `./check.sh` : frontend Console d'abord (`npm ci`, build Vite,
+  Vitest), puis Python (ruff, format, mypy `--strict`, pytest) — ordre imposé
+  par le test wheel (`console/web/dist/` est gitignoré).
+- `CONVENTIONS.md` : C-012 (références `PRD-NNN`/`ETUDE-NNN` non qualifiées
+  dans le code = legacy) ; `docs/ARCHITECTURE.md` : carte du cluster
+  `core/providers*`.
 - Dépendances dev ajoutées pour les tests/app : `httpx2`, `fastapi`, `uvicorn`.
 - Identité client : User-Agent `ai-studio/<version>` ; variable
   `AI_STUDIO_URL` (ex-`POLYSTRATA_URL`).
@@ -57,11 +61,10 @@ Version initiale du reboot AI Studio (ETUDE-009, legacy PolyStrata gelé au tag
 
 ### Notes
 
-- `0.1.0` n'est pas taggué (décision utilisateur 2026-12-25 : tag jugé non
-  nécessaire).
+- Taggé **`v0.1.0`** (annoté) sur `main` le 2026-12-25 — reprise de la
+  politique AGENTS.md (« tag initial `v0.1.0` au cutover »).
 - Legacy `~/Dev/python/PolyStrata` intact au tag `legacy-final`.
 - Validation IRL : KatIA (providers, models par provider, chat sur les 3
   providers, tools date/web/filesystem) et TheRing (scénarios principaux sur
   les 3 providers) — **bilan vert**.
 
-[Unreleased]: https://example.invalid/ai-studio — dépôt local sans remote

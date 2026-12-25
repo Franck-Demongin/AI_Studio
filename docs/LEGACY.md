@@ -27,8 +27,11 @@ gelé ni renommé : il reste la cible du provider `kind = "polystrata"`.
   par tickets atomiques du PRD-001 (`docs/prds/core/PRD-001-portage-legacy/`), avec les
   tests legacy comme **oracle** (mêmes assertions, cibles de monkeypatch
   redirigées) et validation IRL aux jalons.
-- Les entrées historiques citées par le brain (`PRD-NNN`, `ETUDE-NNN`) désignent
-  les dossiers du legacy, consultables sur place.
+- Les entrées historiques citées par le brain **ou par un commentaire/docstring
+  de code** (`PRD-NNN`, `ETUDE-NNN` non qualifiés) désignent les dossiers du
+  legacy, consultables sur place. La numérotation AI Studio (neuve, depuis
+  `PRD-001`) réutilisera des numéros déjà employés là-bas : en cas
+  d'ambiguïté, la référence non qualifiée dans le code est legacy (cf. C-012).
 - Toute exception (correction urgente, besoin ponctuel) serait décidée
   explicitement et tracée ici.
 

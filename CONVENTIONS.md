@@ -302,3 +302,20 @@
   absolue.
 - Application : jugement
 - Statut : active
+
+## C-012 — Références `PRD-NNN`/`ETUDE-NNN` non qualifiées dans le code : legacy
+
+- Date / Origine : 2026-12-25 — introspection post-portage : 99 références
+  legacy (`PRD-015`, `ETUDE-004`…) dans les docstrings de `src/`, alors que la
+  numérotation AI Studio redémarrera à `PRD-001`.
+- Règle : dans un commentaire ou docstring de code, une référence
+  `PRD-NNN`/`ETUDE-NNN` **non qualifiée désigne le legacy** (cf.
+  `docs/LEGACY.md`). Pour désigner une initiative AI Studio, la qualifier
+  (« PRD-002 AI Studio ») ou citer le chemin `docs/prds/…`. Les références
+  legacy existantes ne sont pas renommées (churn sans bénéfice ; valeur
+  historique conservée).
+- Pourquoi : la numérotation AI Studio réutilisera des numéros déjà employés
+  dans le legacy ; sans règle d'interprétation, « PRD-015 » dans
+  `thering/testfile.py` deviendra ambigu dès le prochain PRD-015.
+- Application : jugement
+- Statut : active

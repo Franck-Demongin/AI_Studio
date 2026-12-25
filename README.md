@@ -325,9 +325,10 @@ TAVILY_API_KEY=...
 
 ## Qualité et gouvernance
 
-- **Gate racine** : `./check.sh` — Python (ruff check + format, mypy `--strict`,
-  pytest) puis frontend Console (`npm ci && npm run build && npm test` dans
-  `src/ai_studio/thering/console/web/`).
+- **Gate racine** : `./check.sh` — frontend Console d'abord (`npm ci &&
+  npm run build && npm test` dans `src/ai_studio/thering/console/web/`), puis
+  Python (ruff check + format, mypy `--strict`, pytest). L'ordre compte : le
+  test wheel (`tests/test_garde_fous.py`) exige `dist/` buildé (gitignoré).
 - **Travail** : PRD dans `docs/prds/{core,katia,thering,process}/` (périmètre
   puis nature en métadonnée, C-008), études à plat dans `docs/etudes/`,
   vivier dans `BACKLOG.md`, point de reprise `STATUS.md`, règles de code dans
