@@ -2,8 +2,8 @@
 
 > Exigences d'une initiative `feat` (`docs/prds/thering/`). Dossier : `PRD.md` +
 > `tickets/TICKET-NN-*.md`.
-> État : **terminé** (2026-12-25 — 5/5 tickets, validé IRL, en attente d'accord
-> de merge vers `main`).
+> État : **terminé** (2026-12-25 — 5/5 tickets, validé IRL, **mergé sur `main`**
+> (merge `9c2bba9`)).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Origine : vivier `BACKLOG.md` — entrée prioritaire « Réorganisation de l'UI
 > Console » (2026-12-25, demande explicite du demandeur) ; cadrage 2026-12-25.
@@ -282,4 +282,5 @@ cause, enrichie de l'objectif en Console) ; champs verrouillés pendant un run ;
   ruff/format/mypy ✓, lint Biome ✓, build Vite ✓).
 - **Hors périmètre / vivier** : option « onglet de destination au lancement »
   reportée (§4).
-- **Merge** : en attente d'accord explicite du demandeur (C-003).
+- **Merge** : effectué sur `main` le 2026-12-25 après accord explicite (C-003) —
+  merge commit `9c2bba9`.

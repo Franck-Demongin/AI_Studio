@@ -56,6 +56,15 @@ implémentée telle quelle. Noter la suite suggérée au corps de l'entrée.
 
 ## Entrées
 
+### Option — onglet de destination au lancement d'un test — feat — 2026-12-25
+
+Après `Lancer`, la Console bascule aujourd'hui systématiquement sur l'onglet
+Console (PRD-006 §4, reporté). Ajouter une option permettant de choisir l'onglet
+de destination au lancement d'un test (Console par défaut ; Scène/Timeline/Forum
+au choix), sans changer le comportement par défaut. **Suite suggérée** : PRD
+`thering` court (UI Console), à évaluer après usage de la réorganisation
+PRD-006.
+
 ### UI Web de KatIA (étage 2) — feat — 2026-12-13
 
 Interface web du chatbot KatIA (étage 2 du périmètre produit). Réutilisera les

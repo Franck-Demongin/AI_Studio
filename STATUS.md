@@ -8,8 +8,7 @@
 > **Historique** : jalons dans `git log STATUS.md`, les dossiers `docs/prds/` et
 > `CHANGELOG.md`. Legacy gelé : `docs/LEGACY.md`.
 > Gates `main` : **verts** — 914 pytest / 1 skipped, ruff/format/mypy ✓, lint
-> Biome ✓, 109 Vitest + build Vite ✓ (branche `feat/reorganisation-ui-console`, en
-> attente merge) ; version `0.1.0` **tagguée `v0.1.0`** (annoté, `main`).
+> Biome ✓, 109 Vitest + build Vite ✓ ; version `0.1.0` **tagguée `v0.1.0`** (annoté, `main`).
 
 ## État courant
 
@@ -32,8 +31,8 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
   champs verrouillés pendant un run) ; **T05 validé — PRD-006 clôturé 5/5
   (2026-12-25)**, validé IRL — vérifications visuelles PASS, retours IRL
   intégrés (badges sous le sous-titre, Hero modernisé, `Lancer` centré, stepper
-  −/+, ligne de séparation, hover/cursors) ; **en attente d'accord de merge**
-  (branche `feat/reorganisation-ui-console`).
+  −/+, ligne de séparation, hover/cursors) ; **mergé sur `main`** (merge
+  `9c2bba9`, branche `feat/reorganisation-ui-console`).
 - **PRD-005 — Lint et format JS de la Console avec Biome**
   (`docs/prds/process/PRD-005-lint-format-js-biome/`, nature `process`) :
   **clôturé 3/3 (2026-12-25)** — `@biomejs/biome` 2.6.12, `biome.json` racine
@@ -104,9 +103,11 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-006 clos — accord de merge attendu** (C-003) : branche
-   `feat/reorganisation-ui-console` (T01–T05, gate vert, validé IRL) prête à
-   fusionner sur `main` après accord explicite.
+1. **Rien d'engagé** — PRD-006 clos et mergé sur `main`. Suite possible :
+   vivier `BACKLOG.md` — option « onglet de destination au lancement »
+   (nouvelle entrée), renommage des skills en anglais explicite, UI Console
+   Scène 2D, performance des agents parallèles — étude puis PRD, UI Web de
+   KatIA étage 2, capture des marqueurs de session, outils shell sandbox, etc.
 2. Sinon piocher au vivier : renommage des skills existants en anglais explicite,
    UI Console Scène 2D, performance des agents parallèles — étude puis PRD,
    UI Web de KatIA étage 2, capture des marqueurs de session, outils shell
@@ -126,7 +127,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | PRD-003 skill vérification visuelle Console | **clôturé 6/6** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-004 infobulles unifiées Console | **clôturé 3/3** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-005 lint/format JS Biome | **clôturé 3/3** (2026-12-25) — mergé sur `main` |
-| PRD-006 réorganisation UI Console | **clôturé 5/5** (2026-12-25, validé IRL) — en attente d'accord de merge |
+| PRD-006 réorganisation UI Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
 
 ## Comment reprendre
 
