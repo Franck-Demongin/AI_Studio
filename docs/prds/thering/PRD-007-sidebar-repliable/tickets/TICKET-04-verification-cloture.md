@@ -106,3 +106,14 @@ mobile complète.
     `rgb(139,149,181)`, opacité 0.55, centrage replié, ≤ 900 px bouton masqué
     + History left=14) ; `smoke` 21 checks et `history` 28 checks PASS ;
     captures `/tmp/console-ui-prd007-irl/sidebar-irl-{1440,1024,900}-*.png`.
+  - **Ajustements finaux (2026-12-25)** — validés IRL (hors PRD strict, liés
+    sidebar/Console) : (1) icônes `Brain`/`Activity` reprises dans les titres
+    des cartes Modèle et Run dépliées (et pop-up, composants partagés) ;
+    (2) Hero tab Test recentré sur le contenu (`max-width: 600px`, children à
+    100 % : titre/lead/form centrés sur `main`, `center=870` pour `main.center=870`
+    à 1440) ; (3) en-tête de fiche Test sans padding hérité du `header` global
+    (`.scenario-head { padding: 0; border-bottom: 0 }` → titre, sous-titre et
+    badges alignés à `tab-content.left=318` au lieu de 336). Vérifié par
+    recette ponctuelle (supprimée) : **15 checks PASS** en 1440/1024/900 ;
+    `smoke` 21 checks et `history` 28 checks PASS ; captures
+    `/tmp/console-ui-prd007-final/measure-{1440,1024,900}-detail-visible.png`.

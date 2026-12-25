@@ -293,5 +293,12 @@ conservé (bouton de repli masqué) ; `./check.sh` vert + vérification visuelle
   fermeture alignée à droite et icône Historique alignée à gauche (centrées
   repliées) — vérifié `sidebar-irl` 13 checks PASS (1440/1024/900) + `smoke` /
   `history` PASS, captures `/tmp/console-ui-prd007-irl/`.
+- **Ajustements finaux (2026-12-25, validés IRL)** : icônes `Brain`/`Activity`
+  reprises dans les cartes Modèle/Run dépliées (et pop-up) ; Hero tab Test
+  recentré sur le contenu (`max-width: 600px`, titre/lead/form centrés sur
+  `main`) ; en-tête de fiche Test débarrassé du padding hérité du `header`
+  global (`.scenario-head { padding: 0; border-bottom: 0 }`) — recette
+  ponctuelle 15 checks PASS (1440/1024/900) + `smoke`/`history` PASS, captures
+  `/tmp/console-ui-prd007-final/`.
 - **Validation IRL** : **en attente du retour du demandeur** (C-003) ; aucun
   merge vers `main` sans accord explicite.

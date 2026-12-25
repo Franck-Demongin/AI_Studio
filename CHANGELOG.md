@@ -19,7 +19,9 @@ versionnage : [SemVer](https://semver.org/lang/fr/).
   re-clic/dépliage ; bottom bar verticale sticky en bas ; icônes
   ouverture/fermeture, Modèle, Run et Historique sans fond ni bordure (zone
   34×34, hover couleur, `focus-visible`) ; ≤ 900 px : bouton de repli masqué,
-  sidebar dépliée, préférence persistée conservée.
+  sidebar dépliée, préférence persistée conservée ; icônes `Brain`/`Activity`
+  reprises dans les cartes Modèle/Run, Hero tab Test recentré sur le contenu,
+  en-tête de fiche Test sans padding hérité.
 - **Console — réorganisation UI (PRD-006, T01–T05)** : tab Test point d'entrée
   avec Hero modernisé (objectif TheRing, sélecteur pill, réglages avec stepper
   −/+, `Lancer` centré) ; plus de présélection auto ; sidebar allégée (carte

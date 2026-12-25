@@ -325,6 +325,8 @@ button.danger:not(:disabled) { border-color: #7f1d1d; color: #fca5a5; }
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
+  padding: 0;
+  border-bottom: 0;
 }
 .scenario-head > div:first-child { flex: none; width: 100%; min-width: 0; }
 .scenario-head .tag { flex: 0 0 auto; margin-left: 0; white-space: nowrap; }
@@ -441,11 +443,23 @@ aside {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
 }
 .sidebar-popover h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 13px;
   margin: 0 0 8px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
+}
+.sidebar-card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sidebar-card-title svg,
+.sidebar-popover h2 svg {
+  flex: none;
 }
 .sidebar-popover .model-settings,
 .sidebar-popover .selected-run {
@@ -1274,7 +1288,7 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 
 /* Hero du tab Test — point d'entrée PRD-006/T03 (intégré au fond de page). */
 .hero {
-  max-width: 760px;
+  max-width: 600px;
   margin: 42px auto 0;
   padding: 0;
   background: none;
@@ -1290,13 +1304,13 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 }
 .hero-lead {
   margin: 0 0 28px;
-  max-width: 620px;
+  max-width: 100%;
   color: var(--muted);
   font-size: 16px;
   line-height: 1.6;
   font-weight: 300;
 }
-.hero-form { display: grid; gap: 10px; max-width: 560px; }
+.hero-form { display: grid; gap: 10px; max-width: 100%; }
 .hero-form .form-row { margin: 0; }
 .hero-form .form-row > label {
   color: var(--muted);

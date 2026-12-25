@@ -19,7 +19,9 @@ export default function SidebarRunSection({
   return (
     <section className="selected-run">
       <div className="section-head">
-        <h2>Run</h2>
+        <h2 className="sidebar-card-title">
+          <Activity size={14} aria-hidden="true" /> Run
+        </h2>
       </div>
       {active ? (
         <div className="pill">

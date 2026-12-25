@@ -36,8 +36,10 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
   en 1440/1024/900, correctif bottom bar repliée `margin-top: auto`, 117
   Vitest, 914 pytest / 1 skipped) ; **retours IRL intégrés** (toggle adouci
   `--muted` opacité 0.55, fermeture alignée à droite dépliée, History alignée
-  à gauche dépliée) — **validation IRL demandeur en attente** (C-003), PRD en
-  cours, aucun merge.
+  à gauche dépliée) ; **ajustements finaux intégrés** (icônes Brain/Activity
+  dans les cartes Modèle/Run dépliées, Hero recentré sur le contenu, en-tête
+  fiche Test sans padding hérité) — **validation IRL demandeur en attente**
+  (C-003), PRD en cours, aucun merge.
 - **PRD-006 — Réorganisation de l'UI Console (tab Test point d'entrée)**
   (`docs/prds/thering/PRD-006-reorganisation-ui-console/`, nature `feat`) :
   **validé** (2026-12-25, branche `feat/reorganisation-ui-console`) — points §5
