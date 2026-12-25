@@ -2,7 +2,7 @@
 
 - PRD : PRD-001-portage-legacy
 - App / périmètre : transverse
-- Statut : à faire
+- Statut : fait
 - Dépend de : TICKET-09
 - Dernière maj : 2026-12-25
 
@@ -39,4 +39,18 @@ Hors périmètre : fonctionnalités nouvelles, performance/UI backlog.
 
 - Le tag `v0.1.0` et le merge vers `main` exigent l'accord explicite de
   l'utilisateur (C-003).
-- Journal de reprise à remplir.
+- Journal de reprise :
+  - **Validation IRL utilisateur (2026-12-25)** — KatIA : affichage providers,
+    models par provider, chat sur chacun des providers, tests complets des tools
+    (date, web, filesystem). TheRing : principaux scénarios avec les 3
+    providers. **Bilan : vert.**
+  - Documentation finalisée : `README.md` (état 0.1.0, commandes KatIA/TheRing/
+    Console + dev Vite, gate frontend), `CHANGELOG.md` (0.1.0 complété),
+    `docs/CONFIG.md` (guide migration), `STATUS.md`, `PRD-001` clôturé.
+  - Contrôle legacy : `~/Dev/python/PolyStrata` propre sur `legacy-final`
+    (`9801bb7`), aucune modification.
+  - **Tag** : aucun tag posé — décision utilisateur 2026-12-25 (« pas de
+    changement de tag, ça ne semble pas justifié ») ; écart assumé au critère
+    initial `v0.1.0`.
+  - Merge `feat/portage-legacy` → `main` (accord explicite utilisateur) ;
+    `./check.sh` vert sur `main`.

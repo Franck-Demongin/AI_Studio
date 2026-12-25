@@ -15,10 +15,10 @@ et [TheRing](#thering--harness--console) (harness, Console incluse).**
 
 ## État du chantier (2026-12-25)
 
-**Bootstrap P1 terminé : la structure de fichiers, les procédures et le brain sont
-en place ; le portage du code legacy est planifié (PRD-001, tickets T01–T10).**
-Les commandes `ai-studio katia` / `ai-studio thering` sont des **squelettes** qui
-répondent « portage à venir » tant que les tickets ne sont pas déroulés.
+**Version 0.1.0 : portage du legacy terminé (PRD-001, T01–T10 clos), validé
+IRL.** Le socle `core`, **KatIA** (CLI/REPL) et **TheRing** (harness + Console
+web) sont opérationnels dans la nouvelle structure ; le legacy PolyStrata reste
+gelé comme oracle (`docs/LEGACY.md`).
 
 - Reprise : [`STATUS.md`](STATUS.md) · Vivier : [`BACKLOG.md`](BACKLOG.md) ·
   Conventions : [`CONVENTIONS.md`](CONVENTIONS.md) · Glossaire : [`GLOSSARY.md`](GLOSSARY.md).
@@ -81,10 +81,21 @@ uv sync --all-extras       # + extra console (FastAPI/uvicorn)
 ```bash
 uv run ai-studio --help
 uv run ai-studio katia providers                 # config résolue, sans réseau
-uv run ai-studio katia chat "Explique-moi les MoE en une phrase."
+uv run ai-studio katia models --provider ollama  # inventaire d'un provider
+uv run ai-studio katia chat                      # REPL (ou question en one-shot)
 uv run ai-studio thering --test <scenario.toml> --dry-run
-uv run ai-studio thering console --port 8000     # http://127.0.0.1:8000
+uv run ai-studio thering console --port 8000     # Console : http://127.0.0.1:8000
 ```
+
+Console en développement (front Vite + proxy `/api`) :
+
+```bash
+cd src/ai_studio/thering/console/web
+npm ci && npm run dev                            # http://localhost:5173
+```
+
+Scénarios embarqués : `python -c "from ai_studio.thering.scenarios import scenarios_dir; print(scenarios_dir())"`
+(surcharge `AI_STUDIO_SCENARIOS_DIR`).
 
 ## Configuration
 
@@ -314,8 +325,9 @@ TAVILY_API_KEY=...
 
 ## Qualité et gouvernance
 
-- **Gate racine** : `./check.sh` (ruff check + format, mypy `--strict`,
-  pytest ; frontend console ajouté au portage T08).
+- **Gate racine** : `./check.sh` — Python (ruff check + format, mypy `--strict`,
+  pytest) puis frontend Console (`npm ci && npm run build && npm test` dans
+  `src/ai_studio/thering/console/web/`).
 - **Travail** : PRD dans `docs/prds/` (apps, `feat`/`tech`/`docs`) et
   `docs/process/` (méthode/outillage transverse), études dans `docs/etudes/`,
   vivier dans `BACKLOG.md`, point de reprise `STATUS.md`, règles de code dans

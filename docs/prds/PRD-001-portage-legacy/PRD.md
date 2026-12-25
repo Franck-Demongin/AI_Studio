@@ -2,11 +2,12 @@
 
 > Exigences d'initiative `tech` (docs/prds/). Dossier : `PRD.md` +
 > `tickets/TICKET-NN-*.md`.
-> État : **validé (plan ETUDE-009 §5 accepté sans réserve le 2026-12-25) — en
-> cours (0/10)**.
+> État : **clôturé (2026-12-25) — 10/10 tickets, validé IRL utilisateur,
+> mergé sur `main`** (pas de tag `v0.1.0` : décision utilisateur, non jugé
+> nécessaire).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
-> Branche : `feat/portage-legacy` (merge `main` uniquement après validation IRL
-> utilisateur et accord explicite — C-003).
+> Branche : `feat/portage-legacy` — mergée sur `main` après validation IRL
+> utilisateur et accord explicite (C-003).
 > Référence : legacy `/home/franck/Dev/python/PolyStrata` gelé au tag
 > `legacy-final` (`docs/LEGACY.md`) ; décisions : ETUDE-009 §5 (dans le legacy).
 
