@@ -1,0 +1,187 @@
+# PRD-003 — Skill de vérification visuelle de la Console (Playwright)
+
+> Exigences d'une initiative `process` (outillage transverse). Dossier : `PRD.md`
+> + `tickets/TICKET-NN-*.md` (aucun ticket avant validation, C-013).
+> Emplacement : `docs/prds/process/PRD-003-skill-verification-visuelle-console/`.
+> État : **brouillon (2026-12-25)** — en attente de validation des points ouverts §5.
+> Point de reprise global : `STATUS.md` (racine du dépôt).
+> Branche prévue : `feat/skill-verificateur-ui-console`.
+> Origine : vivier `BACKLOG.md` (« Vérification visuelle de l'UI Console via
+> Playwright (skill) — process — 2026-12-25 »), cadrage 2026-12-25.
+
+## 1. Contexte et objectif
+
+### Constat (vérifié)
+
+- La refonte de l'Historique (PRD-002, 2026-12-25) a été validée par des mesures
+  **Playwright/Firefox réelles** (bounding boxes, retours à la ligne, sticky,
+  scroll, captures) plutôt que par supposition CSS (C-001). Les scripts utilisés
+  sont restés **ad hoc** dans `/tmp/check-*.js` : `require('playwright')` avec
+  `NODE_PATH` emprunté à un autre projet, `executablePath` codé en dur
+  (`firefox-1572`), URL fixe `http://127.0.0.1:8765/`, Console lancée à la main,
+  fixtures/routes mockées au cas par cas, format de preuve non standardisé.
+- **Environnement hôte assaini (2026-12-25)** : `playwright@1.64.0` installé
+  **globalement** via npm (Node `v24.16.0` nvm, `npm root -g`), CLI `playwright`
+  disponible, Firefox `157.0` (`firefox-1555`) installé dans
+  `~/.cache/ms-playwright`. Aucune dépendance Playwright dans le dépôt
+  (`console/web/package.json` inchangé).
+- **Console** : `uv run ai-studio thering console --host 127.0.0.1 --port <p>`
+  sert l'API FastAPI et le build statique `console/web/dist` ;
+  `GET /api/health` renvoie `{status, runs_dir, scenarios_dir, web_built}`.
+  L'isolation est possible par environnement : `AI_STUDIO_RUNS_DIR`,
+  `AI_STUDIO_SCENARIOS_DIR`, `XDG_CONFIG_HOME`, `XDG_DATA_HOME`. L'UI charge au
+  démarrage `/api/scenarios`, `/api/runs`, `/api/active`, `/api/defaults` ;
+  `/api/defaults` peut sonder un provider `managed` toutes les 10 s (à éviter en
+  fixtures).
+- **Patrons existants** : skills projet dans `.agents/skills/<name>/SKILL.md`
+  (frontmatter `name`/`description`, workflow français, scripts sous `scripts/`,
+  références sous `references/`), listés dans `AGENTS.md` ; le skill
+  `documentaliste` fournit l'exemple de scripts pré-écrits réutilisables.
+- Le format Playwright global n'est **pas** résolu par un import ESM nu : il faut
+  passer par CommonJS (`NODE_PATH="$(npm root -g)"` + `require('playwright')`)
+  ou résoudre depuis `$(npm root -g)`. Le global est attaché au Node nvm courant
+  et les navigateurs vivent dans `~/.cache/ms-playwright`.
+
+### Besoin
+
+Disposer d'un **outil hôte réutilisable** pour vérifier visuellement et mesurer
+l'UI Console à chaque ticket/revue IRL : lancer une Console isolée avec des
+fixtures déterministes, exécuter des recettes pré-écrites dans Firefox, produire
+une preuve JSON + captures, sans toucher aux runs/config utilisateur ni au
+serveur de dev.
+
+### Objectif
+
+Un agent (ou un utilisateur) peut, via un skill projet documenté et **sans
+redécouvrir la configuration fragile**, lancer une Console isolée avec fixtures,
+exécuter le probe Playwright aux largeurs de référence et obtenir un rapport
+JSON + captures + code de sortie exploitable dans un journal de ticket/PRD.
+
+## 2. Périmètre
+
+### Inclus
+
+1. **Skill projet** `.agents/skills/verificateur-ui-console/` (nom proposé N1) :
+   - `SKILL.md` (frontmatter Pi, mission unique, déclencheurs, prérequis et
+     vérifications, workflow, commandes, format de preuve, limites, dépannage) ;
+   - pointage dans `AGENTS.md` (section « Fichiers ressources »).
+2. **Scripts pré-écrits** (réutilisables, paramétrables, aucune recopie par
+   ticket) :
+   - **orchestrateur** : lance la Console sur un **port libre** avec un
+     environnement et des dossiers temporaires isolés (`AI_STUDIO_RUNS_DIR`,
+     `AI_STUDIO_SCENARIOS_DIR`, `XDG_CONFIG_HOME`, `XDG_DATA_HOME`), attend
+     `/api/health` (`status=ok`, `web_built=true`), exécute le probe, arrête
+     proprement la Console (y compris sur erreur/signal) et nettoie l'éphémère ;
+     build frontend par défaut avant lancement (N3) ;
+   - **fixtures déterministes** : génèrent un dossier temporaire de scénarios +
+     runs minimalistes couvrant les cas de l'Historique (providers/modèles
+     multiples, run sans `inference`, 3 agents en `défaut`, verdicts variés,
+     run interrompu/sans rapport), avec un `settings.toml` de fixture **sans
+     provider `managed`** (aucun contact réseau/serveur moteur) ;
+   - **probe Playwright** : script Node **CommonJS** (contrainte `NODE_PATH`
+     global), résolution Playwright/Firefox avec erreur explicite si absents,
+     lancement Firefox headless sans `executablePath`, boucle de largeurs de
+     référence (défaut `1600,1440,1280,1024,900,800,700`, hauteur 900,
+     surchargables), recettes pré-écrites, captures d'écran, collecte des
+     erreurs console, rapport JSON ;
+   - **recettes initiales** : `history` (référence PRD-002 : bandeau sur une ligne
+     ≥ 1024 px, wrap ≤ 900 px, bottom bar sticky, scroll interne du tableau,
+     zéro erreur console) et `smoke` (chargement Console, absence de débordement
+     horizontal global, zéro erreur console). Extensibles par ajout d'un petit
+     module de recette, sans modifier le probe.
+3. **Contrat de preuve** (B2) : rapport `report.json` structuré (largeurs,
+   mesures, vérifications pass/fail, captures, erreurs console) + captures dans
+   un dossier de sortie (`/tmp/console-ui-probe/<horodatage>/` par défaut,
+   `--out` surchargeable, rien de versionné) ; code de sortie `0` si toutes les
+   vérifications passent, `1` sinon ; résumé copiable dans le journal du ticket.
+4. **Vérification d'acceptation** de l'outil : exécution réelle sur la Console
+   actuelle (recette `history` conforme aux mesures PRD-002), cas d'échec
+   volontaire (code de sortie non nul), absence de fuite de processus/port, non
+   modification de `~/thering-runs` et `~/.config/ai-studio`, message clair si
+   Playwright/Firefox manquant (C-001).
+5. **Documentation** : `AGENTS.md`, `CHANGELOG.md` (`[Unreleased]`), retrait de
+   l'entrée du vivier `BACKLOG.md` au lancement (déjà fait ici), `STATUS.md`.
+
+### Exclus (hors périmètre)
+
+- Ajouter Playwright aux dépendances npm/python du dépôt ou télécharger des
+  navigateurs depuis le dépôt ; modifier `package.json`/`pyproject.toml`.
+- Intégrer le probe dans `./check.sh` ou une CI ; les régressions durables
+  restent couvertes par Vitest/React et pytest (le skill est un outil de
+  diagnostic/preuve, pas un gate).
+- Tests E2E fonctionnels complets, comparaison pixel à pixel / baseline visuelle,
+  tests d'accessibilité automatisés, tests de performance/charge.
+- Vérification d'autres applications (KatIA) ou d'autres écrans tant que non
+  demandés (Piloter, Scène 2D, Test, modales, AgentPanel) : recettes différées.
+- Navigateurs autres que Firefox (Chromium/WebKit) : pas de besoin identifié.
+- Lancers réels/inférences, contact provider/serveur moteur, écriture dans les
+  runs/config utilisateur, mutation de la config globale, pilotage d'un run.
+- Corriger des défauts UI (ex. infobulles unifiées : vivier séparé) : ce PRD
+  outille la mesure, il ne change pas l'UI.
+
+## 3. Contraintes techniques
+
+- **Stack** : Python 3.13 / `uv` (orchestrateur + fixtures, stdlib et outils du
+  projet, `uv run ai-studio thering console`) ; Node CommonJS pour le probe
+  (`playwright@1.64.0` **global** via `npm root -g`, Firefox cache
+  `~/.cache/ms-playwright`) ; aucune nouvelle dépendance dans le dépôt.
+- **Isolation** : jamais d'écriture dans `~/thering-runs` ni
+  `~/.config/ai-studio` ; répertoires temporaires supprimés en fin d'exécution ;
+  port libre choisi dynamiquement ; Console arrêtée sur succès, échec et signal ;
+  ne jamais toucher aux serveurs de dev (`:8000`, `:5173`, `:8765`) ni perturber
+  l'inférence de l'agent.
+- **Fiabilité** : résolution du Playwright global avec surcharge d'environnement
+  (N2), aucune dépendance à `~/.hermes` ni à une révision Firefox codée en dur ;
+  échec explicite et sans supposition si prérequis absent (C-001) ; build
+  frontend par défaut pour ne pas mesurer un `dist/` périmé (N3).
+- **Style** : scripts Python annotés et docstrings utiles (cohérence projet),
+  script Node lisible et sans dépendance hors Playwright ; `SKILL.md` en français
+  suivant le patron `.agents/skills/`.
+- **Architecture / qualité** : rien ne change dans `src/ai_studio/` ; respect
+  `docs/ARCHITECTURE.md` et `tests/test_architecture.py` ; `./check.sh` au vert ;
+  C-013 ; un ticket = un commit référencé `[PRD-003/TICKET-NN]`, `STATUS.md` à
+  jour à chaque jalon (C-009), arrêts C-003.
+
+## 4. Backlog
+
+| Proposition | Statut | Note |
+| --- | --- | --- |
+| Recettes pour les autres écrans (Piloter, Scène 2D, Test, modales, AgentPanel) | différé | à ajouter au fil des besoins UI ; le mécanisme de recettes est prévu |
+| Tests Playwright versionnés / CI (E2E) | écarté pour ce PRD | exigerait devDependency npm + navigateurs en CI ; Vitest/pytest restent la référence |
+| Comparaison de captures / baseline pixel | différé | utile si les régressions visuelles deviennent fréquentes |
+| Vérification d'accessibilité automatisée | différé | hors outil de mesure layout/captures |
+| Routes API mockées personnalisées par scénario JSON | différé | les fixtures disque couvrent les cas connus ; à ajouter si un cas l'exige |
+| Autres navigateurs (Chromium/WebKit) | écarté | Firefox est l'outil hôte disponible et testé |
+| Correctifs UI (ex. infobulles unifiées) | hors PRD | vivier `BACKLOG.md` séparé |
+
+## 5. Points ouverts
+
+### Décisions proposées (triées — cf. en-tête de `CONVENTIONS.md`)
+
+- **B1 — Périmètre livré (bloquant)** : skill `verificateur-ui-console` +
+  orchestrateur Python + générateur de fixtures + probe Node CJS + recettes
+  `history` et `smoke` + `SKILL.md`/`AGENTS.md`/`CHANGELOG.md` + vérification
+  d'acceptation. Pas de Playwright en dépendance, pas de CI, pas d'autres
+  écrans. **Validez-vous ce périmètre ?**
+- **B2 — Contrat de preuve et verdict (bloquant)** : le probe écrit
+  `report.json` (mesures + checks pass/fail + captures + erreurs console) dans un
+  dossier de sortie, affiche un résumé lisible et sort `0`/`1` ; les checks de la
+  recette `history` reprennent les invariants validés du PRD-002 (bandeau 1 ligne
+  ≥ 1024 px, wrap ≤ 900 px, bottom bar sticky, scroll interne du tableau) et
+  l'absence d'erreur console. **Validez-vous ce contrat (y compris la sortie non
+  nulle sur check en échec, réutilisable tel quel en preuve de ticket) ?**
+- **N1 — Nom et emplacement du skill (non bloquant, veto-able)** :
+  `.agents/skills/verificateur-ui-console/`, frontmatter `name:
+  verificateur-ui-console`, description en français, pointage dans `AGENTS.md`.
+- **N2 — Résolution Playwright (non bloquant, veto-able)** : Playwright global
+  uniquement (`npm root -g`, surcharge d'environnement), Firefox sans
+  `executablePath` (révision gérée par le paquet global), aucun fallback
+  `~/.hermes`, erreur explicite si paquet ou navigateur absent ; rappel du
+  couplage nvm dans `SKILL.md`.
+- **N3 — Build et artefacts (non bloquant, veto-able)** : `npm run build` par
+  défaut avant lancement (option `--no-build`), artefacts par défaut sous
+  `/tmp/console-ui-probe/<horodatage>/` (`--out` surchargeable), aucun artefact
+  versionné, aucun `.gitignore` à modifier.
+
+La validation du demandeur sur **B1/B2** (et veto éventuel sur N1–N3) fait passer
+le PRD à `validé` et autorise la création des tickets (C-013).
