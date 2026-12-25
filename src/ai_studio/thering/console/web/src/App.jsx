@@ -927,8 +927,8 @@ export default function App() {
 
             {!view && !launching && tab !== 'test' && tab !== 'history' ? (
               <div className="empty tab-empty">
-                Aucun run à afficher — ouvre un run depuis l'Historique ou lance un test
-                depuis l'accueil.
+                Aucun run à afficher — Sélectionne un test depuis l'onglet « Test » ou
+                lance le test sélectionné en cliquant sur « Lancer ».
               </div>
             ) : null}
 
