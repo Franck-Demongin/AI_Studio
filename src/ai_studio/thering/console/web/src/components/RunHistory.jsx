@@ -144,8 +144,8 @@ export default function RunHistory({
                     </div>
                     <div className="history-run-id dim">{run.run}</div>
                   </td>
-                  <td>{runDate(run)}</td>
-                  <td>
+                  <td className="history-date">{runDate(run)}</td>
+                  <td className="history-mode">
                     <span className="chip">{run.dry_run ? 'dry-run' : 'live'}</span>
                   </td>
                   <td className="history-provider">

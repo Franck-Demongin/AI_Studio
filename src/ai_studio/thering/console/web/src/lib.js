@@ -112,30 +112,42 @@ export function runDate(run) {
 
 /** Libellé d'un couple d'inférence archivé (provider/modèle + thinking). */
 export function inferenceLabel(info) {
-  if (!info) return '—';
-  const provider = info.provider || '—';
-  const model = info.model ? `/${info.model}` : '';
-  const requested =
-    info.requested_model && info.requested_model !== info.model
-      ? ` (demandé ${info.requested_model})`
-      : '';
+  if (!info) return 'Défaut';
+  const provider = info.provider || '';
+  const model = info.model || '';
   const thinking =
     info.thinking != null && info.thinking !== ''
       ? ` · thinking ${info.thinking}`
       : '';
-  return `${provider}${model}${requested}${thinking}`;
+  if (!provider && !model) return `Défaut${thinking}`;
+  const providerLabel = provider || 'Défaut';
+  const modelLabel = model ? `/${model}` : '';
+  const requested =
+    info.requested_model && info.requested_model !== info.model
+      ? ` (demandé ${info.requested_model})`
+      : '';
+  return `${providerLabel}${modelLabel}${requested}${thinking}`;
 }
 
 /** Résumé provider/modèle d'un run (principal + détail par agent pour infobulle). */
 export function runInferenceSummary(run) {
   const agents = run?.inference?.agents || {};
-  const entries = Object.entries(agents).map(([handle, info]) => ({
-    handle,
-    provider: info?.provider || '',
-    model: info?.model || '',
-    requested_model: info?.requested_model || '',
-    thinking: info?.thinking ?? null,
-  }));
+  const handles = [
+    ...new Set([
+      ...Object.keys(agents),
+      ...(Array.isArray(run?.agents) ? run.agents : []),
+    ]),
+  ];
+  const entries = handles.map((handle) => {
+    const info = agents[handle] || {};
+    return {
+      handle,
+      provider: info?.provider || '',
+      model: info?.model || '',
+      requested_model: info?.requested_model || '',
+      thinking: info?.thinking ?? null,
+    };
+  });
   const pairs = [
     ...new Set(
       entries

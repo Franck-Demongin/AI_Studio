@@ -20,7 +20,7 @@ function Limits({ limits }) {
 }
 
 function engineLabel(provider) {
-  if (!provider) return 'défaut';
+  if (!provider) return 'Défaut';
   if (provider.startsWith('ollama')) return 'ollama';
   return provider;
 }
@@ -28,11 +28,11 @@ function engineLabel(provider) {
 function AgentDetail({ agent, runInference }) {
   const acceptance = agent.acceptance;
   const providerValue = runInference
-    ? runInference.provider || '—'
+    ? runInference.provider || 'Défaut'
     : engineLabel(agent.provider);
   const modelValue = runInference
     ? [
-        runInference.model || '—',
+        runInference.model || 'Défaut',
         runInference.requested_model &&
         runInference.requested_model !== runInference.model
           ? `(demandé ${runInference.requested_model})`
@@ -41,7 +41,7 @@ function AgentDetail({ agent, runInference }) {
       ]
         .filter(Boolean)
         .join(' ')
-    : agent.model || 'défaut';
+    : agent.model || 'Défaut';
   return (
     <article className="agent-detail">
       <h4>

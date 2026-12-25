@@ -595,6 +595,9 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 .history-test strong { color: var(--text); }
 .history-run-id { font-size: 11px; }
 .history-actions-head { white-space: nowrap; }
+.history-date { white-space: nowrap; }
+.history-mode { white-space: nowrap; text-align: left; }
+.history-mode .chip { display: inline-block; white-space: nowrap; }
 .history-actions-cell { white-space: nowrap; width: 1%; }
 .history-actions { display: flex; gap: 6px; flex-wrap: nowrap; align-items: center; }
 .history-actions button {
@@ -611,8 +614,8 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
   padding: 0;
   justify-content: center;
 }
-.history-table .tag { font-size: 11px; }
-.history-table .chip { font-size: 11px; }
+.history-table .tag { font-size: 11px; white-space: nowrap; }
+.history-table .chip { font-size: 11px; white-space: nowrap; }
 
 /* États de run dans l'historique */
 .history-table .tag.running { color: #22d3ee; border-color: rgba(34, 211, 238, .5); }

@@ -102,3 +102,12 @@ Hors périmètre : API (T01), navigation/bottom bar (T02), replay/restauration (
   (replay) reste pour les runs non en cours. Vérifié Playwright (runs mockés) :
   ligne « en cours » → `Live`, `Arrêter` (même y) ; ligne terminée → `Ouvrir`.
   Vitest mis à jour (`RunHistory`, `App`). Gate `./check.sh` vert.
+- **Retouche IRL (2026-12-25, date/mode + pop-up)** : `Quand` et puce `Mode`
+  insécables (`white-space: nowrap` — un seul rect de texte même en 1024 px),
+  badge `Mode` aligné à gauche (`text-align: left`, offset 10 px = padding
+  cellule, `dry-run` sur une ligne) ; infobulle provider/modèle (et libellé
+  d'inférence) : `Défaut` quand l'agent ne précise ni provider ni modèle
+  (agents absents de `inference.agents` inclus dans l'infobulle via
+  `run.agents`) ; `ScenarioDetail` affiche aussi `Défaut` (majuscule) par
+  défaut. Vérifié Playwright 1440/1024 (date 1 ligne, chip 1 ligne, title
+  `orphelin: Défaut`) ; Vitest 92 ; gate `./check.sh` vert.

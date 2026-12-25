@@ -102,4 +102,18 @@ describe('ScenarioDetail', () => {
     expect(screen.getByText('4096')).toBeTruthy();
     expect(screen.getByText('120 s')).toBeTruthy();
   });
+
+  it('affiche « Défaut » si l’agent ne précise pas provider et modèle', () => {
+    render(
+      <ScenarioDetail
+        scenario={{
+          ...scenario,
+          agents: [
+            { ...scenario.agents[0], provider: undefined, model: undefined },
+          ],
+        }}
+      />,
+    );
+    expect(screen.getAllByText('Défaut').length).toBeGreaterThanOrEqual(2);
+  });
 });

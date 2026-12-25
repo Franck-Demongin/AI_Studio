@@ -110,6 +110,7 @@ describe('RunHistory', () => {
     const richRuns = [
       {
         ...runs[0],
+        agents: ['worker', 'ghost', 'orphelin'],
         started_at: '2026-12-21T10:05:00',
         provider: 'polystrata',
         model: 'qwen4-35b-a3b-ud-iq4_xs',
@@ -150,6 +151,7 @@ describe('RunHistory', () => {
     expect(principal.getAttribute('title')).toContain(
       'ghost: ollama/deepseek-v4.1-flash:1214-cloud',
     );
+    expect(principal.getAttribute('title')).toContain('orphelin: Défaut');
     expect(screen.getByText('+1')).toBeTruthy();
     expect(screen.getByText('21/12 10:05')).toBeTruthy();
     const cells = Array.from(
