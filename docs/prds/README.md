@@ -73,6 +73,10 @@ de périmètre** (C-008) :
     **mergé sur `main`** (branche `feat/infobulles-unifiees-console`, merge
     `24239b0`).
 - **`process/`**
+  - **PRD-005-lint-format-js-biome** — Lint et format JS de la Console avec
+    Biome (nature `process`) : `@biomejs/biome` en devDependency, `biome.json`,
+    scripts `lint`/`lint:fix`, rattrapage JS/JSX, branchement au gate
+    `check.sh` — **brouillon** (2026-12-25), sans tickets (C-013).
   - **PRD-003-skill-verification-visuelle-console** — Skill `console-ui-check`
     (Playwright global/Firefox, Console isolée + fixtures ou données réelles en
     copie lecture seule, probe mesures/captures, réponse directe sans
