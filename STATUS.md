@@ -6,7 +6,7 @@
 >
 > **Historique** : jalons dans `git log STATUS.md`, les dossiers `docs/prds/` et
 > `CHANGELOG.md`. Legacy gelé : `docs/LEGACY.md`.
-> Gates `main` : **verts** — 911 pytest / 1 skipped, ruff/format/mypy ✓, 84 Vitest
+> Gates `main` : **verts** — 913 pytest / 1 skipped, ruff/format/mypy ✓, 84 Vitest
 > + build Vite ✓ ; version `0.1.0` **tagguée `v0.1.0`** (annoté, `main`).
 
 ## État courant
@@ -23,9 +23,9 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 - **PRD-002 — Refonte de l'Historique de la Console TheRing**
   (`docs/prds/thering/PRD-002-refonte-historique-console/`, nature `feat`) :
-  **validé (2026-12-25)**, décisions D1–D8/A1–A3 et §5.1 confirmées — **5 tickets
-  T01–T05 créés** sur branche `feat/refonte-historique-console` (aucun ticket
-  implémenté).
+  **validé (2026-12-25)** — **T01 validé** (API `/api/runs` : `provider`/`model`/
+  `inference` réels + tri global `started_at`) ; **T02–T05 à faire** sur branche
+  `feat/refonte-historique-console`.
 - **Dépôt AI Studio** (`/home/franck/Dev/python/AI_Studio`, paquet `ai-studio`) :
   structure cible remplie — `core/`, `katia/`, `thering/` (`runtime/`,
   `scenarios/`, `console/{api,web}/`), dispatcher `ai-studio`, `check.sh`
@@ -68,10 +68,10 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-002 — Refonte de l'Historique de la Console** : implémenter les tickets
-   T01–T05 sur la branche `feat/refonte-historique-console` (T01 API
-   `/api/runs` données réelles + tri chronologique) — enchaînement autonome
-   uniquement sur consigne explicite (C-003). Sinon, piocher dans `BACKLOG.md`
+1. **PRD-002 — Refonte de l'Historique de la Console** : en cours en mode
+   autonome sur `feat/refonte-historique-console` — T01 validé, **T02 à
+   implémenter** (navigation : sortie des onglets + bottom bar sticky sidebar).
+   Arrêt prévu avant validation IRL (T05). Sinon, piocher dans `BACKLOG.md`
    (vérification visuelle Playwright/skill, UI Console Scène 2D, performance des
    agents parallèles — étude puis PRD, UI Web de KatIA étage 2, capture des
    marqueurs de session, outils shell sandbox, etc.).
@@ -86,7 +86,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | Legacy PolyStrata | **gelé** (`legacy-final`, 2026-12-25) |
 | Post-cutover : gate, traçabilité legacy, carte providers, tag `v0.1.0` | **terminé** (commit + tag annoté) |
 | Refonte `CONVENTIONS.md` + procédure PRD (C-013 et gate) | **terminé** (2026-12-25) |
-| PRD-002 refonte Historique Console | **validé** — 5 tickets créés (T01–T05), branche `feat/refonte-historique-console` |
+| PRD-002 refonte Historique Console | **en cours** — T01 validé ; T02–T05 à faire |
 
 ## Comment reprendre
 

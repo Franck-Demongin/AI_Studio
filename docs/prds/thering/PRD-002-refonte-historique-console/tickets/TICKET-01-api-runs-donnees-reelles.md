@@ -2,7 +2,7 @@
 
 - PRD : PRD-002-refonte-historique-console
 - App / périmètre : TheRing / Console (API)
-- Statut : à faire
+- Statut : validé
 - Dépend de : —
 - Dernière maj : 2026-12-25
 
@@ -54,3 +54,9 @@ supplémentaires.
   `started_at`), D6 (fallback).
 - `_runs()` actuel ne renvoie pas `provider`/`model`/`inference` ; constat
   vérifié 2026-12-25.
+- **Journal (2026-12-25)** : `_runs()` expose `provider`/`model`/`inference`
+  (dict ou `null`) et trie globalement via `_run_sort_key` (`started_at` puis nom
+  de run décroissants, fallback chaîne vide). Tests ajoutés dans
+  `tests/console/test_console_api.py` (données réelles + ancien run sans
+  inference ; tri global inter-tests + fallback sans date). Gate :
+  `./check.sh` vert (913 pytest / 1 skipped, Vitest 84, ruff/format/mypy ✓).
