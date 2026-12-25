@@ -68,7 +68,8 @@ Détail de la cible : `docs/ARCHITECTURE.md`. Legacy gelé : `docs/LEGACY.md`.
 - `brain/` (racine) — second cerveau (wiki de connaissances du projet, pattern
   LLM Wiki) : `SCHEMA.md` (conventions), `raw/` (sources immuables),
   `notes/` (wiki), `INDEX.md`, `LOG.md`. Géré par le skill `documentaliste`.
-- `.agents/skills/documentaliste/` et `.agents/skills/relecteur/` — skills projet.
+- `.agents/skills/documentaliste/`, `.agents/skills/relecteur/` et
+  `.agents/skills/console-ui-check/` — skills projet.
 - `docs/etudes/` — études (ETUDE-NNN, hors PRD), depuis
   `docs/etudes/templates/ETUDE.md` ; mécanisme : `docs/etudes/README.md`.
 - `docs/prds/` — PRD classés par périmètre : `core/` (socle partagé et

@@ -350,6 +350,41 @@ def create_fixtures(out: Path) -> Path:
         ),
         report=None,
     )
+
+    # Runs génériques supplémentaires (TEST-102) : le tableau de l'Historique
+    # dépasse la hauteur du viewport à 900 px, ce qui exerce le scroll interne et
+    # l'en-tête sticky dans la recette `history`.
+    generic_verdicts = ("pass", "fail", "abort")
+    for index in range(12):
+        hour = 8 + index // 4
+        minute = (index % 4) * 15
+        run_name = f"20261224-{hour:02d}{minute:02d}_generic_{index:02d}"
+        _write_run(
+            runs_root,
+            test_id=SCENARIO_EXPLICITE,
+            run_name=run_name,
+            meta=_run_meta(
+                test_id=SCENARIO_EXPLICITE,
+                test_name=test_102_name,
+                run_name=run_name,
+                started_at=f"2026-12-24T{hour:02d}:{minute:02d}:00+00:00",
+                provider="remote-alt",
+                model="fixture-alt",
+                agents=["worker"],
+                scenario_sha=sha_102,
+                inference={
+                    "default_provider": "remote-alt",
+                    "agents": {
+                        "worker": {"provider": "remote-alt", "model": "fixture-alt"}
+                    },
+                },
+            ),
+            report=_run_report(
+                verdict=generic_verdicts[index % len(generic_verdicts)],
+                run_status="valid",
+                stopped_reason="all_dead",
+            ),
+        )
     return out
 
 

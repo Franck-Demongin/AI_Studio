@@ -34,8 +34,9 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
   `process`) : **validé (2026-12-25)** — Playwright 1.64.0 global npm + Firefox
   157.0 installés ; décisions B1/B2/N1–N3 tranchées (nom `console-ui-check`,
   réponse directe sans `report.json`), 4 tickets T01–T04 créés (C-013), branche
-  `feat/skill-console-ui-check` — **T01–T02 validés** (fixtures déterministes,
-  orchestrateur isolé + probe Playwright + recette `smoke`), T03–T04 à faire.
+  `feat/skill-console-ui-check` — **T01–T03 validés** (fixtures déterministes,
+  orchestrateur isolé + probe Playwright + recettes `smoke`/`history`, `SKILL.md`
+  + pointage `AGENTS.md`), T04 (validation IRL + clôture) en attente.
 - **Dépôt AI Studio** (`/home/franck/Dev/python/AI_Studio`, paquet `ai-studio`) :
   structure cible remplie — `core/`, `katia/`, `thering/` (`runtime/`,
   `scenarios/`, `console/{api,web}/`), dispatcher `ai-studio`, `check.sh`
@@ -78,9 +79,9 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-003 validé** — 4 tickets T01–T04 à réaliser sur
-   `feat/skill-console-ui-check` (implémentation à lancer ; mode autonome
-   uniquement sur consigne explicite, C-003).
+1. **PRD-003 — T04 (validation IRL + clôture)** : T01–T03 validés ; faire valider
+   le skill `console-ui-check` par l'utilisateur, puis clôturer (PRD `terminé`,
+   `STATUS.md`/`CHANGELOG.md`, merge sur accord explicite — C-003).
 2. Sinon, vivier `BACKLOG.md` : « Console — Infobulles unifiées », renommage des
    skills existants en anglais explicite, UI Console Scène 2D, performance des
    agents parallèles — étude puis PRD, UI Web de KatIA étage 2, capture des
@@ -97,7 +98,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | Post-cutover : gate, traçabilité legacy, carte providers, tag `v0.1.0` | **terminé** (commit + tag annoté) |
 | Refonte `CONVENTIONS.md` + procédure PRD (C-013 et gate) | **terminé** (2026-12-25) |
 | PRD-002 refonte Historique Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
-| PRD-003 skill vérification visuelle Console | **validé** (2026-12-25) — T01–T02 validés, T03–T04 à faire |
+| PRD-003 skill vérification visuelle Console | **validé** (2026-12-25) — T01–T03 validés, T04 (validation IRL + clôture) en attente |
 
 ## Comment reprendre
 

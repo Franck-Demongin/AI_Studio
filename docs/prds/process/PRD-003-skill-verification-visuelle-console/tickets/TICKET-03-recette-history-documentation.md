@@ -2,7 +2,7 @@
 
 - PRD : prd-003-skill-verification-visuelle-console
 - App / périmètre : transverse (skill process `console-ui-check`)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-02
 - Dernière maj : 2026-12-25
 
@@ -40,17 +40,17 @@ Vitest/pytest existants.
 
 ## Critères d'acceptation
 
-- [ ] `run_check.py --recipe history` sur la Console actuelle passe aux largeurs
+- [x] `run_check.py --recipe history` sur la Console actuelle passe aux largeurs
       par défaut (stdout direct lisible, captures, code 0) et les mesures
       confirment les invariants PRD-002 (bandeau 1 ligne ≥ 1024 px, wrap ≤ 900 px,
       bottom bar sticky, scroll interne du tableau).
-- [ ] Un check `history` en échec produit bien un `FAIL` et un code de sortie 1
+- [x] Un check `history` en échec produit bien un `FAIL` et un code de sortie 1
       (cas d'échec vérifié, par exemple largeur/assertion adaptée).
-- [ ] `SKILL.md` est complet, en français, frontmatter valide et nom
+- [x] `SKILL.md` est complet, en français, frontmatter valide et nom
       `console-ui-check` ; il documente les limites et le dépannage (nvm,
       Playwright/Firefox, `--json`).
-- [ ] `AGENTS.md` pointe le skill ; `CHANGELOG.md` et `STATUS.md` à jour.
-- [ ] `./check.sh` au vert ; commit référencé `[PRD-003/TICKET-03]`.
+- [x] `AGENTS.md` pointe le skill ; `CHANGELOG.md` et `STATUS.md` à jour.
+- [x] `./check.sh` au vert ; commit référencé `[PRD-003/TICKET-03]`.
 
 ## Plan d'attaque
 
@@ -70,3 +70,13 @@ Vitest/pytest existants.
 - La convention de nommage des skills (`console-ui-check`, anglais kebab-case)
   et le renvoi du renommage des deux skills existants au `BACKLOG.md` sont
   actés au PRD-003 §5/N1.
+- **Journal (2026-12-25)** : `recipes/history.cjs` + `SKILL.md` + pointage
+  `AGENTS.md`/`CHANGELOG.md`/`STATUS.md`. Fixtures complétées de 12 runs
+  génériques (17 au total) pour que le tableau dépasse réellement la hauteur à
+  900 px et exerce le scroll interne. Vérifié sur largeurs par défaut
+  (1600→700, build par défaut) : **PASS 7 largeurs / 28 checks / 0 échec** —
+  bandeau 1 ligne à 1600→1024 (34 px), wrap 3 lignes à 900 / 4 à 800-700,
+  bottom bar `bottom=900` (899 à ≤ 900, height 47), scroll interne
+  (`thSticky=true`, `outerScroll=0`, ex. 1440 : 483/483). Cas d'échec vérifié
+  via recette temporaire inversant un check : `FAIL` + code 1 (recette
+  supprimée).
