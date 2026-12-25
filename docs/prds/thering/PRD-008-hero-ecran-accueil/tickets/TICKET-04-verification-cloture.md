@@ -66,5 +66,9 @@ constatés en vérification.
   muted/light/spacing, une ligne ; captures
   `/tmp/console-ui-prd008-hero-subtitle/hero-subtitle-*.png`) ; test Hero
   complété ; `./check.sh` vert.
+- **Marge haute Hero (2026-12-25)** : `margin-top` du `.hero` porté de 42 px à
+  60 px (écart sous le header) ; vérifié par recette ponctuelle (supprimée)
+  3 largeurs, capture `/tmp/console-ui-prd008-hero-margin/hero-margin-1440.png` ;
+  `./check.sh` vert.
 - **Validation IRL** : en attente du retour du demandeur ; merge vers `main`
   après accord explicite (C-003).

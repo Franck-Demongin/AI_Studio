@@ -1298,7 +1298,7 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 /* Hero du tab Test — point d'entrée PRD-006/T03 (intégré au fond de page). */
 .hero {
   max-width: 600px;
-  margin: 42px auto 0;
+  margin: 60px auto 0;
   padding: 0;
   background: none;
   border: 0;
