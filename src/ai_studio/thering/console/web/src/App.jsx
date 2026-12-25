@@ -448,16 +448,13 @@ export default function App() {
     />
   );
   const historyView = tab === 'history';
-  const headerTitle = historyView
-    ? 'Historique des runs'
-    : testView
-      ? scenarioDetail?.name || detail?.meta?.name || 'Test'
-      : view?.title || selected?.test_id || 'TheRing Console';
+  const headerTitle = 'TheRing';
   const headerSubtitle = historyView
     ? `${runs.length} run(s) — un run = une exécution d'un test`
     : testView
-      ? scenarioDetail?.test_id || form.test_id || ''
-      : `${view?.subtitle || selected?.test_id || ''}${selected ? ` · ${selected.run}` : ''}`;
+      ? scenarioDetail?.test_id || form.test_id || 'Console'
+      : `${view?.subtitle || selected?.test_id || ''}${selected ? ` · ${selected.run}` : ''}` ||
+        'Console';
 
   return (
     <div className="app">

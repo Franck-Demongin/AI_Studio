@@ -685,6 +685,44 @@ describe('App', () => {
     );
   });
 
+  it('Header : titre TheRing fixe et sous-titre contextuel avec fallback Console', async () => {
+    const scenarioA = {
+      test_id: 'TEST-001',
+      name: 'Scénario A — course',
+      question: '?',
+      agents: [],
+      script: [],
+      bounds: {},
+      verification: {},
+    };
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url) => {
+        const target = String(url);
+        if (target.endsWith('/api/scenarios')) return respond([scenarioA]);
+        if (target.endsWith('/api/runs')) return respond([]);
+        if (target.endsWith('/api/active')) return respond(null);
+        if (target.includes('/api/scenarios/TEST-001')) return respond(scenarioA);
+        return respond(null);
+      }),
+    );
+    const { container } = render(<App />);
+    await waitFor(() =>
+      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('TheRing'),
+    );
+    const subtitle = () => container.querySelector('header .dim')?.textContent;
+    expect(subtitle()).toBe('Console');
+    await chooseTest('TEST-001');
+    await waitFor(() => expect(subtitle()).toBe('TEST-001'));
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('TheRing');
+    fireEvent.click(
+      container.querySelector('.sidebar-bottom-bar button[aria-label="Historique"]'),
+    );
+    await waitFor(() => expect(subtitle()).toContain('0 run(s)'));
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('TheRing');
+  });
+
   it('Hero : dry-run décoché par défaut, réveil sous le test, durée dry-run conditionnelle', async () => {
     const scenarioA = {
       test_id: 'TEST-001',
