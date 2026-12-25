@@ -3,8 +3,8 @@
 > Exigences d'une initiative. Dossier : `PRD.md` (+ `tickets/` après validation).
 > Emplacement : `docs/prds/thering/PRD-008-hero-ecran-accueil/` (périmètre
 > `thering`, nature `feat`). Point de reprise global : `STATUS.md`.
-> État : **validé** (2026-12-25) — points §5 tranchés par le demandeur ;
-> tickets T01–T04 créés (C-013).
+> État : **terminé** (2026-12-25 — 4/4 tickets validés, validé IRL ; branche
+> `feat/hero-ecran-accueil`, merge sur `main` autorisé par le demandeur).
 
 ## 1. Contexte et objectif
 
@@ -62,7 +62,9 @@ directement l'onglet Console sur ce run ; le header affiche toujours `TheRing`
    `Lancer`). Le clic ne déclenche aucun lancement (`POST /api/runs` non
    appelé).
 4. **Pas de régression** — le contenu et les réglages du Hero restent inchangés
-   (sélecteur de test, réveil, dry-run, durée dry-run, Lancer) ; le
+   (sélecteur de test, réveil, dry-run, durée dry-run, Lancer), hors titre
+   demandé (`TheRing` + sous-titre fun « LÂCHEZ VOS AGENTS IA DANS L'ARÈNE »
+   muted/light/letter-spacing élargi + ligne d'accent colorée sous le sous-titre) ; le
    comportement ≤ 900 px, la sidebar repliable/persistée et le thème restent
    inchangés ; la toolbar réapparaît avec ses onglets dès que l'accueil est
    quitté.
@@ -71,7 +73,15 @@ directement l'onglet Console sur ce run ; le header affiche toujours `TheRing`
    test ; Console/Scène/Timeline/Forum : sous-titre du run + id run ;
    Historique : nombre de runs), avec fallback `Console` quand il est vide
    (Hero sans test sélectionné, vue sans run). Plus aucun titre de page
-   (`Historique des runs`, nom du scénario, titre du run) en `<h1>`.
+   (`Historique des runs`, nom du scénario, titre du run) en `<h1>`. Le badge
+   provider/modèle est aligné en haut à droite du header et intègre le
+   sélecteur de modèle dans son propre bouton-pilule (chevron intégré, plus de
+   bouton séparé à côté).
+6. **Résumé au survol des entrées du sélecteur de test** — dans le sélecteur
+   de test (Hero et fiche Test), le survol d'une entrée affiche le tooltip
+   unifié contenant le résumé du test (`question` fournie par
+   `/api/scenarios`), sans `title` natif ; texte multiligne (pas d'ellipsis),
+   largeur plafonnée à 320 px.
 
 ### Exclus (hors périmètre)
 
@@ -122,6 +132,9 @@ directement l'onglet Console sur ce run ; le header affiche toujours `TheRing`
    L'Historique depuis l'accueil quitte l'accueil et affiche la toolbar.
 4. **Header** — *tranché* : le header affiche toujours `TheRing` comme titre
    sur toutes les pages, avec le sous-titre contextuel (fallback `Console`).
+   *Correction IRL (2026-12-25)* : badge provider/modèle aligné en haut à
+   droite du header, sélecteur de modèle (chevron) intégré dans le badge
+   (bouton-pilule unique).
 5. **Transition après clic sur Lancer** — *tranché* : l'accueil disparaît
    immédiatement, `LaunchingPanel` s'affiche dans l'onglet Test avec la toolbar
    (onglets + spinner `Lancer`), puis le run créé ouvre l'onglet Console comme

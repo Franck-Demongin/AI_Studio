@@ -65,8 +65,10 @@ de périmètre** (C-008) :
     Console TheRing (nature `feat`) : Hero affiché uniquement au
     chargement/rechargement, sans onglets ni Lancer redondant, lien discret
     « Afficher le test » sous `Lancer` ouvrant la fiche Test sans lancer, header
-    `TheRing` + sous-titre, run actif → Console, retour Hero via Test sans test —
-    **validé** (2026-12-25), T01–T04 à faire.
+    `TheRing` + sous-titre, run actif → Console, retour Hero via Test sans test,
+    correction IRL header/badge et titre Hero, tooltip résumé du test au survol
+    du sélecteur — **clos 4/4 le 2026-12-25**, validé IRL ; merge sur `main`
+    autorisé (branche `feat/hero-ecran-accueil`).
   - **PRD-007-sidebar-repliable** — Sidebar repliable de la Console TheRing
     (nature `feat`) : bascule dépliée/repliée animée ease-out, persistance
     `localStorage` (JSON extensible), poussée du contenu, rail d'icônes

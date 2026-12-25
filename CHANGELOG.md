@@ -8,6 +8,21 @@ versionnage : [SemVer](https://semver.org/lang/fr/).
 
 ### Ajouté
 
+- **Console — Hero en écran d'accueil hors onglets (PRD-008, T01–T04)** : le
+  Hero (« Bienvenue dans TheRing ») devient un écran d'accueil hors onglets,
+  affiché au chargement/rechargement sans `.toolbar` (onglets et `Lancer`
+  redondant masqués), header et sidebar conservés ; lien discret « Afficher le
+  test » sous `Lancer` (désactivé sans test, style lien texte, hover/focus
+  accent) ouvrant la fiche du test dans l'onglet Test sans lancer de run ;
+  run actif au chargement → retour direct sur Console avec sélection et live
+  rattaché ; clic sur Test sans test sélectionné → retour au Hero ; header
+  unique `TheRing` + sous-titre contextuel (fallback `Console`) sur toutes les
+  pages ; badge provider/modèle aligné en haut à droite du header avec le
+  sélecteur de modèle (chevron) intégré dans le badge ; Hero titré `TheRing`
+  avec sous-titre fun (« LÂCHEZ VOS AGENTS IA DANS L'ARÈNE », muted, light,
+  letter-spacing élargi) et ligne d'accent colorée sous le sous-titre ;
+  tooltip de résumé du test (`question`) au survol des entrées du sélecteur de
+  test (Hero et fiche Test, texte multiligne max 320 px).
 - **Console — sidebar repliable (PRD-007, T01–T04)** : sidebar escamotable
   (300 px ↔ rail 52 px) animée en ease-out (désactivée en
   `prefers-reduced-motion`), poussant le contenu ; état persisté dans

@@ -2,7 +2,7 @@
 
 - PRD : `PRD-008-hero-ecran-accueil`
 - App / périmètre : Console (TheRing)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-01, TICKET-02, TICKET-03
 - Dernière maj : 2026-12-25
 
@@ -41,4 +41,44 @@ constatés en vérification.
 
 ## Notes / décisions
 
-En attente des tickets T01–T03.
+- Vérifications du 2026-12-25 : recette ponctuelle `accueil` (supprimée après
+  usage) **27 checks PASS** en 1440/1024/900 (Hero sans toolbar, header
+  `TheRing`/`Console`, lien sous Lancer transparent/0 bordure/désactivé puis
+  actif après sélection, lien → fiche Test sans lancement, Historique, Hero au
+  rechargement, retour Hero via Test sans test, 0 erreur console ; captures
+  `/tmp/console-ui-prd008-accueil/accueil-{1440,1024,900}-*.png`) ; recettes
+  `smoke` 21 checks, `history` 28 checks, `provider-menu` 49 checks PASS ;
+  `./check.sh` vert (121 Vitest, 914 pytest / 1 skipped).
+- **Correction IRL header (2026-12-25)** : badge provider/modèle aligné en
+  haut à droite (`head-right` `align-self: flex-start`) et sélecteur de modèle
+  intégré dans le badge (bouton-pilule unique `.provider-menu-toggle`
+  contenant `.pill-default` + chevron, plus de bouton séparé) ; recette
+  ponctuelle `header-badge` (supprimée) **9 checks PASS** en 1440/1024/900
+  (haut=14 = padding header, droite=1422/1006/882, 1 seul bouton, pastille
+  sans bordure interne, chevron dans la pilule ; captures
+  `/tmp/console-ui-prd008-header/header-badge-*.png`) ; `provider-menu`
+  re-PASS (49 checks) ; `./check.sh` vert.
+- **Titre Hero (2026-12-25)** : `h2` = `TheRing`, sous-titre incisif
+  « LÂCHEZ VOS AGENTS IA DANS L'ARÈNE » (couleur `--muted`, poids 300,
+  `letter-spacing: 0.16em`), ligne d'accent sous le sous-titre (84×3 px,
+  dégradé `--accent` → `#818cf8`, halo cyan) ; recette ponctuelle
+  `hero-subtitle` (supprimée) **9 checks PASS** en 1440/1024/900 (texte exact,
+  muted/light/spacing, une ligne ; captures
+  `/tmp/console-ui-prd008-hero-subtitle/hero-subtitle-*.png`) ; test Hero
+  complété ; `./check.sh` vert.
+- **Marge haute Hero (2026-12-25)** : `margin-top` du `.hero` porté de 42 px à
+  60 px (écart sous le header) ; vérifié par recette ponctuelle (supprimée)
+  3 largeurs, capture `/tmp/console-ui-prd008-hero-margin/hero-margin-1440.png` ;
+  `./check.sh` vert.
+- **Tooltip résumé sélecteur de test (2026-12-25)** : chaque option du
+  sélecteur de test porte `tooltip: scenario.question` (API existante) ;
+  `Select` enveloppe l'option dans le `Tooltip` unifié (contenu `.tooltip-summary`
+  multiligne, max 320 px, pas de `title` natif) ; tests `Select.test.jsx`
+  (5) + `App.test.jsx` (17) ; recette ponctuelle `test-selector-tooltip`
+  (supprimée) **6 checks PASS** en 1440/1024/900 (texte résumé, 2 lignes,
+  largeur 320, `aria-describedby` ; captures
+  `/tmp/console-ui-prd008-select-tooltip/select-tooltip-*.png`) ; `./check.sh`
+  vert (122 Vitest, 914 pytest / 1 skipped).
+- **Validation IRL (2026-12-25)** : « Très très bien, ça fait super pro. On a
+  une UI fonctionnelle et belle. PRD clos puis merge. » — clôture effectuée
+  sur la branche ; merge vers `main` autorisé explicitement (C-003).

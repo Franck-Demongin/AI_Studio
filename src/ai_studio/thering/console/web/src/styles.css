@@ -31,7 +31,7 @@ header {
 }
 header h1 { margin: 0; font-size: 16px; }
 .dim { color: var(--muted); }
-.head-right { display: flex; gap: 12px; align-items: center; }
+.head-right { display: flex; gap: 12px; align-items: center; justify-content: flex-end; align-self: flex-start; }
 .tag { font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; }
 .tag.pass { color: #86efac; border-color: #166534; }
 .tag.fail, .tag.abort, .tag.invalid { color: #fca5a5; border-color: #7f1d1d; }
@@ -870,17 +870,26 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 .scene-body { flex: 1; min-height: 0; overflow: auto; }
 
 /* PRD-026/T03 — menu providers/modèles du header (deux colonnes). */
-.provider-menu { position: relative; display: inline-flex; align-items: center; gap: 4px; }
+.provider-menu { position: relative; display: inline-flex; align-items: center; }
 .provider-menu-toggle {
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 2px 4px; border-radius: 999px; background: transparent;
-  border: 1px solid var(--line); color: var(--muted);
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 999px; background: transparent;
+  border: 1px solid #166534; color: #86efac; font-size: 12px;
 }
+.provider-menu-toggle .pill {
+  padding: 0; border: 0; border-radius: 0; background: transparent;
+  color: inherit; font-size: inherit;
+}
+.provider-menu-chevron { flex: none; color: var(--muted); }
 .provider-menu-toggle:hover:not(:disabled),
 .provider-menu-toggle[aria-expanded='true'] {
-  border-color: var(--line);
+  border-color: #166534;
   background: rgba(148, 163, 184, .12);
-  color: var(--text);
+  color: #86efac;
+}
+.provider-menu-toggle:hover:not(:disabled) .provider-menu-chevron,
+.provider-menu-toggle[aria-expanded='true'] .provider-menu-chevron {
+  color: var(--accent);
 }
 .provider-popup {
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 20;
@@ -1285,22 +1294,44 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
   text-overflow: ellipsis;
   max-width: 100%;
 }
+.tooltip-summary {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
 
 /* Hero du tab Test — point d'entrée PRD-006/T03 (intégré au fond de page). */
 .hero {
   max-width: 600px;
-  margin: 42px auto 0;
+  margin: 60px auto 0;
   padding: 0;
   background: none;
   border: 0;
   border-radius: 0;
 }
 .hero h2 {
-  margin: 0 0 14px;
+  margin: 0 0 8px;
   font-size: clamp(30px, 4vw, 44px);
   line-height: 1.05;
   letter-spacing: -0.03em;
   font-weight: 800;
+}
+.hero-subtitle {
+  margin: 0 0 8px;
+  font-size: clamp(14px, 1.8vw, 18px);
+  line-height: 1.4;
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+.hero-accent-line {
+  width: 84px;
+  height: 3px;
+  margin: 0 0 24px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #818cf8);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
 }
 .hero-lead {
   margin: 0 0 28px;
@@ -1344,9 +1375,12 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
   margin-top: 18px;
   padding-top: 14px;
   border-top: 1px solid rgba(42, 51, 82, 0.7);
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
+  gap: 12px;
 }
-.hero-form .form-actions button {
+.hero-form .form-actions > button.primary {
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -1363,7 +1397,7 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
   cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
 }
-.hero-form .form-actions button:hover:not(:disabled) {
+.hero-form .form-actions > button.primary:hover:not(:disabled) {
   background: linear-gradient(135deg, #22d3ee, #67e8f9);
   border-color: rgba(165, 243, 252, 0.95);
   color: #041018;
@@ -1372,16 +1406,57 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
   box-shadow: 0 16px 38px rgba(34, 211, 238, 0.5);
   cursor: pointer;
 }
-.hero-form .form-actions button:active:not(:disabled) {
+.hero-form .form-actions > button.primary:active:not(:disabled) {
   transform: translateY(0);
   box-shadow: 0 6px 18px rgba(34, 211, 238, 0.3);
 }
-.hero-form .form-actions button:disabled {
+.hero-form .form-actions > button.primary:disabled {
   color: var(--muted);
   background: var(--panel);
   border-color: var(--line);
   box-shadow: none;
   opacity: 0.55;
+  cursor: not-allowed;
+}
+.hero-form .form-actions > .hero-show-test {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-decoration-color: rgba(139, 149, 181, 0.55);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.hero-form .form-actions > .hero-show-test:hover:not(:disabled),
+.hero-form .form-actions > .hero-show-test:focus-visible {
+  color: var(--accent);
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  filter: none;
+  text-decoration-color: var(--accent);
+  transform: none;
+}
+.hero-form .form-actions > .hero-show-test:focus-visible {
+  outline: 2px solid rgba(34, 211, 238, 0.55);
+  outline-offset: 2px;
+}
+.hero-form .form-actions > .hero-show-test:disabled {
+  color: var(--muted);
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  opacity: 0.45;
+  text-decoration: none;
   cursor: not-allowed;
 }
 

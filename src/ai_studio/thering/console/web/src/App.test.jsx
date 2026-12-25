@@ -97,11 +97,6 @@ describe('App', () => {
       expect(screen.getByRole('combobox', { name: 'test' })).toBeTruthy(),
     );
     // PRD-002/T02 : Historique n'est plus un onglet ni un bouton de la section Run.
-    const tabLabels = Array.from(
-      container.querySelectorAll('.toolbar > button'),
-      (button) => button.textContent.trim(),
-    );
-    expect(tabLabels).not.toContain('Historique');
     expect(container.querySelector('.selected-run button')).toBeNull();
     const historyButton = container.querySelector(
       '.sidebar-bottom-bar button[aria-label="Historique"]',
@@ -111,6 +106,11 @@ describe('App', () => {
     await waitFor(() =>
       expect(screen.getAllByText(/1 run\(s\)/).length).toBeGreaterThan(0),
     );
+    const tabLabels = Array.from(
+      container.querySelectorAll('.toolbar > button'),
+      (button) => button.textContent.trim(),
+    );
+    expect(tabLabels).not.toContain('Historique');
     expect(historyButton.className).toContain('on');
     expect(historyButton.getAttribute('aria-current')).toBe('page');
     await waitFor(() =>
@@ -241,12 +241,13 @@ describe('App', () => {
       },
     );
     const { container } = render(<App />);
-    await waitFor(() => expect(container.querySelector('.hero')).toBeTruthy());
-    fireEvent.click(screen.getAllByRole('button', { name: 'Historique' })[0]);
+    // Run actif au chargement : pas de Hero, retour direct sur Console + live.
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: /Live/ })).toBeTruthy(),
+      expect(container.querySelector('.toolbar button.on')?.textContent).toBe(
+        'Console',
+      ),
     );
-    fireEvent.click(screen.getByRole('button', { name: /Live/ }));
+    expect(container.querySelector('.hero')).toBeNull();
     await waitFor(() =>
       expect(screen.getAllByText(/en cours/).length).toBeGreaterThan(0),
     );
@@ -377,10 +378,8 @@ describe('App', () => {
     vi.stubGlobal('EventSource', FakeEventSource);
     vi.stubGlobal('fetch', fetchMock);
     render(<App />);
-    // Aucun run sélectionné après rechargement : la cible est le run actif.
-    const reload = await screen.findByRole('button', { name: 'Reload' });
-    await waitFor(() => expect(reload.disabled).toBe(false));
-    fireEvent.click(reload);
+    // Run actif après rechargement : Console auto-sélectionnée et flux live
+    // déjà rattaché (plus besoin de Reload).
     await waitFor(() =>
       expect(FakeEventSource.last?.url).toContain(
         `/runs/TEST-001/${running.run}/events`,
@@ -685,6 +684,127 @@ describe('App', () => {
     );
   });
 
+  it('Accueil hors onglets : Hero seul sans toolbar, Historique puis Test sans test y retourne, rechargement le réaffiche', async () => {
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url) => {
+        const target = String(url);
+        if (target.endsWith('/api/scenarios')) return respond([]);
+        if (target.endsWith('/api/runs')) return respond([]);
+        if (target.endsWith('/api/active')) return respond(null);
+        return respond([]);
+      }),
+    );
+    const first = render(<App />);
+    await waitFor(() => expect(first.container.querySelector('.hero')).toBeTruthy());
+    expect(first.container.querySelector('.toolbar')).toBeNull();
+    expect(first.container.querySelector('header h1').textContent).toBe('TheRing');
+    expect(first.container.querySelector('header .dim').textContent).toBe('Console');
+    const historyButton = first.container.querySelector(
+      '.sidebar-bottom-bar button[aria-label="Historique"]',
+    );
+    fireEvent.click(historyButton);
+    await waitFor(() => expect(first.container.querySelector('.toolbar')).toBeTruthy());
+    expect(first.container.querySelector('.hero')).toBeNull();
+    expect(historyButton.className).toContain('on');
+    // Retour au Hero via Test sans test sélectionné (toolbar masquée).
+    fireEvent.click(first.container.querySelector('.toolbar > button:first-child'));
+    await waitFor(() => expect(first.container.querySelector('.hero')).toBeTruthy());
+    expect(first.container.querySelector('.toolbar')).toBeNull();
+    // Un rechargement réaffiche l'accueil.
+    first.unmount();
+    const second = render(<App />);
+    await waitFor(() => expect(second.container.querySelector('.hero')).toBeTruthy());
+    expect(second.container.querySelector('.toolbar')).toBeNull();
+  });
+
+  it('Hero : « Afficher le test » ouvre la fiche Test sans lancer de run', async () => {
+    const scenarioA = {
+      test_id: 'TEST-001',
+      name: 'Scénario A — course',
+      question: 'Objectif du test',
+      agents: [],
+      script: [],
+      bounds: {},
+      verification: {},
+    };
+    let launchPosts = 0;
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url, options) => {
+        const target = String(url);
+        if (options?.method === 'POST' && target.endsWith('/api/runs')) {
+          launchPosts += 1;
+          return respond({ test_id: 'TEST-001', run: 'unexpected', pid: 1 });
+        }
+        if (target.endsWith('/api/scenarios')) return respond([scenarioA]);
+        if (target.endsWith('/api/runs')) return respond([]);
+        if (target.endsWith('/api/active')) return respond(null);
+        if (target.includes('/api/scenarios/TEST-001')) return respond(scenarioA);
+        return respond([]);
+      }),
+    );
+    const { container } = render(<App />);
+    await waitFor(() => expect(container.querySelector('.hero')).toBeTruthy());
+    const link = screen.getByRole('button', { name: 'Afficher le test' });
+    expect(link.disabled).toBe(true);
+    expect(container.querySelector('.toolbar')).toBeNull();
+    await chooseTest('TEST-001');
+    expect(link.disabled).toBe(false);
+    fireEvent.click(link);
+    await waitFor(() =>
+      expect(container.querySelector('.scenario-detail h2')?.textContent).toBe(
+        'Scénario A — course',
+      ),
+    );
+    expect(container.querySelector('.hero')).toBeNull();
+    expect(container.querySelector('.toolbar')).toBeTruthy();
+    expect(container.querySelector('.toolbar button.on').textContent).toBe('Test');
+    expect(container.querySelector('.launching-panel')).toBeNull();
+    expect(launchPosts).toBe(0);
+    expect(container.querySelector('header .dim').textContent).toBe('TEST-001');
+  });
+
+  it('Header : titre TheRing fixe et sous-titre contextuel avec fallback Console', async () => {
+    const scenarioA = {
+      test_id: 'TEST-001',
+      name: 'Scénario A — course',
+      question: '?',
+      agents: [],
+      script: [],
+      bounds: {},
+      verification: {},
+    };
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url) => {
+        const target = String(url);
+        if (target.endsWith('/api/scenarios')) return respond([scenarioA]);
+        if (target.endsWith('/api/runs')) return respond([]);
+        if (target.endsWith('/api/active')) return respond(null);
+        if (target.includes('/api/scenarios/TEST-001')) return respond(scenarioA);
+        return respond(null);
+      }),
+    );
+    const { container } = render(<App />);
+    await waitFor(() =>
+      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('TheRing'),
+    );
+    const subtitle = () => container.querySelector('header .dim')?.textContent;
+    expect(subtitle()).toBe('Console');
+    await chooseTest('TEST-001');
+    await waitFor(() => expect(subtitle()).toBe('TEST-001'));
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('TheRing');
+    fireEvent.click(
+      container.querySelector('.sidebar-bottom-bar button[aria-label="Historique"]'),
+    );
+    await waitFor(() => expect(subtitle()).toContain('0 run(s)'));
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('TheRing');
+  });
+
   it('Hero : dry-run décoché par défaut, réveil sous le test, durée dry-run conditionnelle', async () => {
     const scenarioA = {
       test_id: 'TEST-001',
@@ -764,6 +884,47 @@ describe('App', () => {
     expect(
       screen.getByRole('option', { name: /TEST-014 — Scénario M_bl…/ }),
     ).toBeTruthy();
+  });
+
+  it('Sélecteur de test : tooltip au survol d’une entrée avec le résumé du test', async () => {
+    const scenarioA = {
+      test_id: 'TEST-001',
+      name: 'Scénario A — course',
+      question: 'Objectif résumé du test A : prouver la coopération.',
+      agents: [],
+      script: [],
+      bounds: {},
+      verification: {},
+    };
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url) => {
+        const target = String(url);
+        if (target.endsWith('/api/scenarios')) return respond([scenarioA]);
+        if (target.endsWith('/api/runs')) return respond([]);
+        if (target.endsWith('/api/active')) return respond(null);
+        if (target.includes('/api/scenarios/TEST-001')) return respond(scenarioA);
+        return respond([]);
+      }),
+    );
+    render(<App />);
+    await waitFor(() =>
+      expect(screen.getByRole('combobox', { name: 'test' })).toBeTruthy(),
+    );
+    fireEvent.click(screen.getByRole('combobox', { name: 'test' }));
+    const option = screen.getByRole('option', { name: /TEST-001/ });
+    expect(option.hasAttribute('title')).toBe(false);
+    fireEvent.mouseEnter(option, { clientX: 300, clientY: 300 });
+    await waitFor(
+      () =>
+        expect(screen.getByRole('tooltip').textContent).toBe(
+          'Objectif résumé du test A : prouver la coopération.',
+        ),
+      { timeout: 1000 },
+    );
+    fireEvent.mouseLeave(option);
+    expect(screen.queryByRole('tooltip')).toBeNull();
   });
 
   it('sidebar repliable : dépliée par défaut, état persisté et restauré', async () => {

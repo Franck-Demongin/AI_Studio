@@ -161,38 +161,6 @@ export default function ProviderMenu({ defaults, locked = false, onChanged }) {
 
   return (
     <div className="provider-menu" ref={rootRef}>
-      <span
-        className="pill pill-default"
-        role="status"
-        aria-label={`Serveur ${current.default_provider}, modèle ${
-          current.default_model || 'chargé par le serveur'
-        }`}
-      >
-        {current.server_state ? (
-          <Tooltip
-            content={
-              current.server_state === 'ready' ? 'Serveur prêt' : 'Serveur arrêté'
-            }
-          >
-            <span
-              role="img"
-              className={`server-dot ${current.server_state}`}
-              aria-label={
-                current.server_state === 'ready' ? 'Serveur prêt' : 'Serveur arrêté'
-              }
-            />
-          </Tooltip>
-        ) : null}
-        <Tooltip content={currentTitle(current)}>
-          <span className="pill-info">
-            <Server size={12} aria-hidden="true" />
-            {current.default_provider}
-            <span className="pill-sep">·</span>
-            <Cpu size={12} aria-hidden="true" />
-            {current.default_model || 'chargé par le serveur'}
-          </span>
-        </Tooltip>
-      </span>
       <Tooltip
         content={
           locked
@@ -208,7 +176,39 @@ export default function ProviderMenu({ defaults, locked = false, onChanged }) {
           aria-label="Changer le serveur et le modèle par défaut"
           aria-expanded={open}
         >
-          <ChevronDown size={14} aria-hidden="true" />
+          <span
+            className="pill pill-default"
+            role="status"
+            aria-label={`Serveur ${current.default_provider}, modèle ${
+              current.default_model || 'chargé par le serveur'
+            }`}
+          >
+            {current.server_state ? (
+              <Tooltip
+                content={
+                  current.server_state === 'ready' ? 'Serveur prêt' : 'Serveur arrêté'
+                }
+              >
+                <span
+                  role="img"
+                  className={`server-dot ${current.server_state}`}
+                  aria-label={
+                    current.server_state === 'ready' ? 'Serveur prêt' : 'Serveur arrêté'
+                  }
+                />
+              </Tooltip>
+            ) : null}
+            <Tooltip content={currentTitle(current)}>
+              <span className="pill-info">
+                <Server size={12} aria-hidden="true" />
+                {current.default_provider}
+                <span className="pill-sep">·</span>
+                <Cpu size={12} aria-hidden="true" />
+                {current.default_model || 'chargé par le serveur'}
+              </span>
+            </Tooltip>
+          </span>
+          <ChevronDown size={14} className="provider-menu-chevron" aria-hidden="true" />
         </button>
       </Tooltip>
       {open ? (

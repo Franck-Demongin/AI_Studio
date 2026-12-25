@@ -2,7 +2,7 @@
 
 - PRD : `PRD-008-hero-ecran-accueil`
 - App / périmètre : Console (TheRing)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-01
 - Dernière maj : 2026-12-25
 
@@ -67,3 +67,11 @@ navigation par URL.
 
 Points §5.1, §5.3 et §5.5 du PRD-008. Conserver les sélecteurs `.hero`,
 `.toolbar`, `.tab-content` pour les tests et `console-ui-check`.
+
+- Implémenté le 2026-12-25 : `heroVisible` + `booted` (premier `refresh`),
+  `heroMode` hors onglets, toolbar masquée (`showToolbar`), redirection
+  automatique du run actif vers Console + live (`useLayoutEffect`),
+  `setHeroVisible(false)` sur `launch`/`selectRun`/Historique, retour au Hero
+  sur clic Test sans `form.test_id`. Tests App adaptés (15 tests) + test dédié
+  « Accueil hors onglets… » ; `./check.sh` vert (118 Vitest, 914 pytest /
+  1 skipped).

@@ -243,45 +243,58 @@ export default function Select({
                   {normalized.map((option, index) => {
                     const isSelected = option.value === value;
                     const isActive = index === activeIndex;
+                    const optionButton = (
+                      <button
+                        id={`${selectId}-option-${index}`}
+                        type="button"
+                        role="option"
+                        className={`select-option ${isSelected ? 'selected' : ''} ${
+                          isActive ? 'active' : ''
+                        }`}
+                        aria-selected={isSelected}
+                        disabled={Boolean(option.disabled)}
+                        data-value={option.value}
+                        onMouseEnter={() => {
+                          if (!option.disabled) setActiveIndex(index);
+                        }}
+                        onClick={() => selectOption(option)}
+                      >
+                        {hasIcons ? (
+                          <span className="select-option-icon">
+                            {iconOf(option) || <span className="select-icon-space" />}
+                          </span>
+                        ) : null}
+                        <span className="select-option-label">
+                          {option.label}
+                          {option.hint ? (
+                            <span className="select-option-hint">{option.hint}</span>
+                          ) : null}
+                        </span>
+                        {isSelected ? (
+                          <Check
+                            size={13}
+                            className="select-check"
+                            aria-hidden="true"
+                          />
+                        ) : null}
+                      </button>
+                    );
                     return (
                       <div key={option.value} className="select-item-wrap">
                         {option.separatorBefore && index > 0 ? (
                           <hr className="select-separator" />
                         ) : null}
-                        <button
-                          id={`${selectId}-option-${index}`}
-                          type="button"
-                          role="option"
-                          className={`select-option ${isSelected ? 'selected' : ''} ${
-                            isActive ? 'active' : ''
-                          }`}
-                          aria-selected={isSelected}
-                          disabled={Boolean(option.disabled)}
-                          data-value={option.value}
-                          onMouseEnter={() => {
-                            if (!option.disabled) setActiveIndex(index);
-                          }}
-                          onClick={() => selectOption(option)}
-                        >
-                          {hasIcons ? (
-                            <span className="select-option-icon">
-                              {iconOf(option) || <span className="select-icon-space" />}
-                            </span>
-                          ) : null}
-                          <span className="select-option-label">
-                            {option.label}
-                            {option.hint ? (
-                              <span className="select-option-hint">{option.hint}</span>
-                            ) : null}
-                          </span>
-                          {isSelected ? (
-                            <Check
-                              size={13}
-                              className="select-check"
-                              aria-hidden="true"
-                            />
-                          ) : null}
-                        </button>
+                        {option.tooltip ? (
+                          <Tooltip
+                            content={
+                              <span className="tooltip-summary">{option.tooltip}</span>
+                            }
+                          >
+                            {optionButton}
+                          </Tooltip>
+                        ) : (
+                          optionButton
+                        )}
                       </div>
                     );
                   })}

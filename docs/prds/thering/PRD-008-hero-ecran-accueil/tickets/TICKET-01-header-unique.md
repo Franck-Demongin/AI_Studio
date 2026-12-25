@@ -2,7 +2,7 @@
 
 - PRD : `PRD-008-hero-ecran-accueil`
 - App / périmètre : Console (TheRing)
-- Statut : à faire
+- Statut : validé
 - Dépend de : —
 - Dernière maj : 2026-12-25
 
@@ -38,3 +38,8 @@ de la fiche Test / `RunInfoBar`.
 
 Décision §5.4 PRD-008 : titre toujours `TheRing`, sous-titre contextuel actuel
 conservé, fallback `Console` quand vide.
+
+- Implémenté le 2026-12-25 : `headerTitle = 'TheRing'`, sous-titre contextuel
+  avec fallback `Console` ; test dédié `Header : titre TheRing fixe et sous-titre
+  contextuel avec fallback Console` ; `./check.sh` vert (14 Vitest App,
+  118 Vitest au total, 914 pytest / 1 skipped).

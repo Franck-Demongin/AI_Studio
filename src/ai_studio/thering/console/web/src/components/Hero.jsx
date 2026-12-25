@@ -15,10 +15,13 @@ export default function Hero({
   scenarioOptions = [],
   running = false,
   onLaunch,
+  onShowTest,
 }) {
   return (
     <section className="hero" aria-label="Démarrer un test TheRing">
-      <h2>Bienvenue dans TheRing</h2>
+      <h2>TheRing</h2>
+      <p className="hero-subtitle">LÂCHEZ VOS AGENTS IA DANS L'ARÈNE</p>
+      <div className="hero-accent-line" aria-hidden="true" />
       <p className="hero-lead">
         TheRing orchestre des tests multi-agents : les agents collaborent dans un forum
         et une sandbox pendant que tu observes leur progression. Choisis un test, ajuste
@@ -47,6 +50,14 @@ export default function Hero({
             disabled={!form.test_id || running}
           >
             <Play size={14} aria-hidden="true" /> Lancer
+          </button>
+          <button
+            type="button"
+            className="hero-show-test"
+            onClick={onShowTest}
+            disabled={!form.test_id || running}
+          >
+            Afficher le test
           </button>
         </div>
       </div>
