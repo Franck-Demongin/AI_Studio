@@ -2,7 +2,8 @@
 
 > Exigences d'une initiative `feat` (`docs/prds/thering/`). Dossier : `PRD.md` +
 > `tickets/TICKET-NN-*.md`.
-> État : **brouillon** (aucun ticket avant validation, C-013).
+> État : **validé** (2026-12-25 — points 1–2 et défauts non bloquants
+> confirmés par le demandeur ; tickets T01–T03 créés).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Origine : vivier `BACKLOG.md` (« Console — Infobulles unifiées — feat —
 > 2026-12-25 »), défaut observé en validation IRL de PRD-002.
@@ -112,7 +113,7 @@ vérifié visuellement (dont 100/133/166 %).
   dépendance.
 - **Qualité** : `./check.sh` au vert à chaque ticket (frontend buildé avant
   pytest) ; tests Vitest dédiés ; style CSS dans `styles.css` (patron
-  `.select-popup`), ligne ≤ 88 si formaté par le lint applicable.
+  `.select-popup`). Aucun lint/format JS dans le gate à ce jour (voir §4).
 - **Architecture** : `docs/ARCHITECTURE.md` / `tests/test_architecture.py` ;
   aucun nom/chemin legacy (`docs/LEGACY.md`, C-012).
 - **C-001/C-006** : inventorier la forme réelle des appelants (déjà fait :
@@ -132,6 +133,7 @@ vérifié visuellement (dont 100/133/166 %).
 | Mécanisme clair/sombre (thème basculable) | écarté | aucun thème alternatif dans la Console à ce jour |
 | Migration des `title` hors Console (KatIA, autres) | écarté | pas d'UI web KatIA implémentée |
 | Vérification automatisée des tooltips dans `console-ui-check` | non retenu | vérif visuelle ponctuelle suffisante ; recette dédiée possible plus tard |
+| Lint/format JS de la Console (ESLint/Prettier ou Biome) | hors périmètre, vivier | `ruff` est Python-only ; le gate frontend ne fait que build + Vitest — initiative transverse séparée (BACKLOG) |
 
 ## 5. Points ouverts
 
@@ -154,6 +156,13 @@ vérifié visuellement (dont 100/133/166 %).
   rayon 8 px, ombre douce, `max-width` ~300 px, padding compact, `font-size`
   12 px — aligné sur `.select-popup`.
 - Contenu texte simple + nœud accepté ; textes longs retournés à la ligne.
+
+### Validation (2026-12-25)
+
+- **Points 1 et 2 confirmés** par le demandeur ; défauts non bloquants validés
+  (délai ~200 ms, style `.select-popup`, contenu texte/nœud, max-width ~300 px).
+- **Lint/format JS** : question demandeur sur `ruff.js` — `ruff` est Python-only
+  (aucun lint JS dans le gate) ; piste transverse notée au vivier, hors PRD-004.
 
 ### Arbitrage (tranché par l'agent, signalé)
 

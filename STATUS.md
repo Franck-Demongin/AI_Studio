@@ -24,10 +24,11 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 - **PRD-004 — Infobulles unifiées de la Console TheRing**
   (`docs/prds/thering/PRD-004-infobulles-unifiees-console/`, nature `feat`) :
-  **brouillon** (2026-12-25, branche `feat/infobulles-unifiees-console`, sans
-  ticket — C-013) — composant `Tooltip` dédié pour toute la Console (portail,
-  clamp viewport, survol/focus/Échap, thème via variables CSS) + migration des
-  33 `title` natifs (12 fichiers) ; en attente de validation du demandeur (§5).
+  **validé** (2026-12-25, branche `feat/infobulles-unifiees-console`) — points
+  §5 confirmés par le demandeur, **T01–T03 à faire** : composant `Tooltip` dédié
+  (portail, clamp viewport, survol/focus/Échap, thème via variables CSS),
+  migration des 33 `title` natifs (12 fichiers), vérification visuelle
+  `console-ui-check` + clôture.
 - **PRD-002 — Refonte de l'Historique de la Console TheRing**
   (`docs/prds/thering/PRD-002-refonte-historique-console/`, nature `feat`) :
   **clôturé 5/5 (2026-12-25)**, validé IRL, **mergé sur `main`** (merge
@@ -84,13 +85,13 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-004 brouillon à valider** — cadrage et points ouverts §5
-   (API/périmètre de migration) à trancher par le demandeur (C-003/C-013) avant
-   création des tickets ; branche `feat/infobulles-unifiees-console`.
-2. Sinon piocher dans `BACKLOG.md` : renommage des skills existants en anglais
-   explicite, UI Console Scène 2D, performance des agents parallèles — étude
-   puis PRD, UI Web de KatIA étage 2, capture des marqueurs de session, outils
-   shell sandbox, etc.
+1. **PRD-004 validé — prêt pour T01** (`tickets/TICKET-01-composant-tooltip.md`)
+   sur la branche `feat/infobulles-unifiees-console` (attente feu vert travaux/
+   mode autonomie, C-003).
+2. Vivier : lint/format JS Console (nouvelle entrée), renommage des skills
+   existants en anglais explicite, UI Console Scène 2D, performance des agents
+   parallèles — étude puis PRD, UI Web de KatIA étage 2, capture des marqueurs
+   de session, outils shell sandbox, etc.
 
 ## Situation des chantiers
 
@@ -104,7 +105,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | Refonte `CONVENTIONS.md` + procédure PRD (C-013 et gate) | **terminé** (2026-12-25) |
 | PRD-002 refonte Historique Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-003 skill vérification visuelle Console | **clôturé 6/6** (2026-12-25, validé IRL) — mergé sur `main` |
-| PRD-004 infobulles unifiées Console | **brouillon** (2026-12-25) — en attente de validation, sans tickets |
+| PRD-004 infobulles unifiées Console | **validé** (2026-12-25) — T01–T03 à faire, aucun code encore |
 
 ## Comment reprendre
 
