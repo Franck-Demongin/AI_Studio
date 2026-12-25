@@ -2,7 +2,7 @@
 
 - PRD : prd-003-skill-verification-visuelle-console
 - App / périmètre : transverse (skill process `console-ui-check`)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-01
 - Dernière maj : 2026-12-25
 
@@ -51,19 +51,19 @@ Playwright dans le dépôt, autres écrans.
 
 ## Critères d'acceptation
 
-- [ ] `uv run python .agents/skills/console-ui-check/scripts/run_check.py --recipe smoke --no-build`
+- [x] `uv run python .agents/skills/console-ui-check/scripts/run_check.py --recipe smoke --no-build`
       (ou avec build) passe sur la Console actuelle : stdout lisible, captures
       présentes dans `--out`, code 0.
-- [ ] Les options `--widths`, `--height`, `--out`, `--no-build`, `--json` sont
+- [x] Les options `--widths`, `--height`, `--out`, `--no-build`, `--json` sont
       honorées ; les largeurs par défaut sont bien celles du PRD.
-- [ ] Un check en échec produit un code de sortie 1 (cas vérifié, par ex. check
+- [x] Un check en échec produit un code de sortie 1 (cas vérifié, par ex. check
       volontairement faux ou largeur/recette adaptée) sans masquer la sortie.
-- [ ] Playwright ou Firefox absent → message d'erreur explicite et code non nul
+- [x] Playwright ou Firefox absent → message d'erreur explicite et code non nul
       (C-001), sans trace confuse ni fallback `~/.hermes`.
-- [ ] Après exécution : aucun processus Console résiduel, port libéré, dossier
+- [x] Après exécution : aucun processus Console résiduel, port libéré, dossier
       temporaire de fixtures supprimé, `~/thering-runs` et
       `~/.config/ai-studio` inchangés.
-- [ ] `./check.sh` au vert ; commit référencé `[PRD-003/TICKET-02]`.
+- [x] `./check.sh` au vert ; commit référencé `[PRD-003/TICKET-02]`.
 
 ## Plan d'attaque
 
@@ -85,3 +85,10 @@ Playwright dans le dépôt, autres écrans.
   uniquement, build par défaut, captures sous `/tmp/console-ui-probe/...`.
 - Ne jamais toucher aux serveurs de dev (`:8000`, `:5173`, `:8765`) ni lancer
   d'inférence/serveur moteur.
+- **Journal (2026-12-25)** : `run_check.py` (orchestrateur), `probe.cjs` (Node
+  CJS, résolution Playwright global via `npm root -g`/`PLAYWRIGHT_GLOBAL_ROOT`,
+  Firefox sans `executablePath`, sortie directe + `--json` debug) et
+  `recipes/smoke.cjs`. Vérifié : smoke 3 largeurs PASS (code 0), build par
+  défaut PASS, `--json` valide, échec check/URL injoignable → FAIL code 1,
+  Playwright absent (override) → message explicite code 1, fixtures temporaires
+  supprimées et aucun processus Console laissé par l'outil.
