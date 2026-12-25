@@ -111,3 +111,12 @@ Hors périmètre : API (T01), navigation/bottom bar (T02), replay/restauration (
   `run.agents`) ; `ScenarioDetail` affiche aussi `Défaut` (majuscule) par
   défaut. Vérifié Playwright 1440/1024 (date 1 ligne, chip 1 ligne, title
   `orphelin: Défaut`) ; Vitest 92 ; gate `./check.sh` vert.
+- **Retouche IRL (2026-12-25, infobulle Agents + en-tête)** : l'infobulle de
+  la colonne `Agents` liste `handle: provider/modèle` (ou `handle: Défaut` si
+  la fiche de l'agent ne mentionne ni provider ni modèle — specs exposées par
+  `/api/scenarios` avec `test_file_sha256`, comparées au
+  `test_file_sha256` du run exposé par `/api/runs` ; fallback meta si hash
+  divergent/absent) ; en-tête `Verdict / état` → `Verdict` (1 ligne, 34 px).
+  Vérifié Playwright : TEST-001 → `alpha: Défaut` (fiche sans provider/modèle),
+  en-tête `Verdict` sur 1 ligne ; Vitest 93, pytest 21 console ; gate
+  `./check.sh` vert.

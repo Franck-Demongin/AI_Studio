@@ -6,7 +6,7 @@
 >
 > **Historique** : jalons dans `git log STATUS.md`, les dossiers `docs/prds/` et
 > `CHANGELOG.md`. Legacy gelé : `docs/LEGACY.md`.
-> Gates `main` : **verts** — 914 pytest / 1 skipped, ruff/format/mypy ✓, 91 Vitest
+> Gates `main` : **verts** — 914 pytest / 1 skipped, ruff/format/mypy ✓, 93 Vitest
 > + build Vite ✓ ; version `0.1.0` **tagguée `v0.1.0`** (annoté, `main`).
 
 ## État courant

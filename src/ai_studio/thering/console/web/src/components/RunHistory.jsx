@@ -11,7 +11,13 @@ import {
   TriangleAlert,
 } from 'lucide-react';
 import Select from './Select.jsx';
-import { runDate, runInferenceSummary, short, shortName } from '../lib.js';
+import {
+  runAgentsDetail,
+  runDate,
+  runInferenceSummary,
+  short,
+  shortName,
+} from '../lib.js';
 
 export default function RunHistory({
   runs,
@@ -26,8 +32,15 @@ export default function RunHistory({
   const [testFilter, setTestFilter] = useState('all');
   const [modeFilter, setModeFilter] = useState('all');
   const [verdictFilter, setVerdictFilter] = useState('all');
+  const scenarioById = useMemo(
+    () => Object.fromEntries(scenarios.map((s) => [s.test_id, s])),
+    [scenarios],
+  );
   const scenarioShortById = useMemo(
-    () => Object.fromEntries(scenarios.map((s) => [s.test_id, shortName(s.name)])),
+    () =>
+      Object.fromEntries(
+        scenarios.map((s) => [s.test_id, shortName(s.name)]),
+      ),
     [scenarios],
   );
   const testIds = useMemo(
@@ -121,7 +134,7 @@ export default function RunHistory({
               <th>Quand</th>
               <th>Mode</th>
               <th>Provider / modèle</th>
-              <th>Verdict / état</th>
+              <th>Verdict</th>
               <th>Arrêt</th>
               <th>Agents</th>
               <th className="history-actions-head">Actions</th>
@@ -134,6 +147,10 @@ export default function RunHistory({
               const activeRow = isActive(run);
               const running = activeRow && !run.report;
               const inference = runInferenceSummary(run);
+              const agentsDetail = runAgentsDetail(
+                run,
+                scenarioById[run.test_id] || null,
+              );
               return (
                 <tr key={key} className={selectedRow ? 'selected' : ''}>
                   <td className="history-test">
@@ -182,7 +199,7 @@ export default function RunHistory({
                     )}
                   </td>
                   <td className="dim">{run.stopped_reason || '—'}</td>
-                  <td className="dim">
+                  <td className="dim history-agents" title={agentsDetail || undefined}>
                     {short((run.agents || []).join(', '), 36) || '—'}
                   </td>
                   <td className="history-actions-cell">

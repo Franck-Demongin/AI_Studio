@@ -129,6 +129,33 @@ export function inferenceLabel(info) {
   return `${providerLabel}${modelLabel}${requested}${thinking}`;
 }
 
+/** Infobulle de la colonne Agents : ``handle: provider/modèle`` ou ``Défaut``. */
+export function runAgentsDetail(run, scenario = null) {
+  const agents = run?.inference?.agents || {};
+  const handles = [
+    ...new Set([
+      ...Object.keys(agents),
+      ...(Array.isArray(run?.agents) ? run.agents : []),
+    ]),
+  ];
+  const specs = scenario?.agent_specs || {};
+  const hashMatches =
+    scenario?.test_file_sha256 &&
+    run?.test_file_sha256 &&
+    scenario.test_file_sha256 === run.test_file_sha256;
+  return handles
+    .map((handle) => {
+      const info = agents[handle] || {};
+      const spec = hashMatches ? specs[handle] : null;
+      if (spec && !spec.provider && !spec.model) return `${handle}: Défaut`;
+      const provider = info?.provider || spec?.provider || '';
+      const model = info?.model || spec?.model || '';
+      if (!provider && !model) return `${handle}: Défaut`;
+      return `${handle}: ${provider || 'Défaut'}/${model || 'Défaut'}`;
+    })
+    .join('\n');
+}
+
 /** Résumé provider/modèle d'un run (principal + détail par agent pour infobulle). */
 export function runInferenceSummary(run) {
   const agents = run?.inference?.agents || {};

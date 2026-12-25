@@ -82,6 +82,9 @@ def test_health_et_scenarios() -> None:
     assert "runs_dir" in health
     scenarios = client.get("/api/scenarios").json()
     assert any(item["test_id"] == "TEST-001" for item in scenarios)
+    test001 = next(item for item in scenarios if item["test_id"] == "TEST-001")
+    assert test001["agent_specs"]["alpha"] == {"provider": None, "model": None}
+    assert len(test001["test_file_sha256"]) == 64
 
 
 def test_runs_detail_view_forum(tmp_path: Path, monkeypatch) -> None:

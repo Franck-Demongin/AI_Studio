@@ -181,6 +181,7 @@ def _runs() -> list[dict[str, Any]]:
                     "test_name": meta.get("name"),
                     "run": run_dir.name,
                     "started_at": meta.get("started_at"),
+                    "test_file_sha256": meta.get("test_file_sha256"),
                     "dry_run": meta.get("dry_run"),
                     "provider": meta.get("provider"),
                     "model": meta.get("model"),

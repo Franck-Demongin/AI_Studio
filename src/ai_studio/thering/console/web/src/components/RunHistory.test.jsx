@@ -71,6 +71,8 @@ describe('RunHistory', () => {
       />,
     );
     expect(screen.getByText('TEST-003')).toBeTruthy();
+    expect(screen.queryByText('Verdict / état')).toBeNull();
+    expect(screen.getByText('Verdict')).toBeTruthy();
     expect(screen.getAllByText(/Scénario C/).length).toBeGreaterThan(0);
     expect(screen.getByText('20/12 01:09')).toBeTruthy();
     expect(screen.getAllByText(/Scénario retiré/).length).toBeGreaterThan(0);
@@ -152,6 +154,13 @@ describe('RunHistory', () => {
       'ghost: ollama/deepseek-v4.1-flash:1214-cloud',
     );
     expect(principal.getAttribute('title')).toContain('orphelin: Défaut');
+    const agentsCell = container.querySelector('.history-agents');
+    expect(agentsCell.getAttribute('title')).toContain(
+      'orphelin: Défaut',
+    );
+    expect(agentsCell.getAttribute('title')).toContain(
+      'worker: polystrata/qwen4-35b-a3b-ud-iq4_xs',
+    );
     expect(screen.getByText('+1')).toBeTruthy();
     expect(screen.getByText('21/12 10:05')).toBeTruthy();
     const cells = Array.from(
@@ -159,5 +168,51 @@ describe('RunHistory', () => {
       (node) => node.textContent,
     );
     expect(cells).toContain('—');
+  });
+
+  it('infobulle Agents : « Défaut » si la fiche de l’agent ne mentionne rien', () => {
+    const run = {
+      test_id: 'TEST-003',
+      run: '20261225-1700_x',
+      dry_run: false,
+      verdict: 'pass',
+      stopped_reason: 'all_dead',
+      agents: ['alpha', 'beta'],
+      report: true,
+      test_file_sha256: 'hash-1',
+      inference: {
+        default_provider: 'polystrata',
+        agents: {
+          alpha: { provider: 'polystrata', model: 'modele-defaut' },
+          beta: { provider: 'ollama', model: 'modele-b' },
+        },
+      },
+    };
+    const scenarioWithSpecs = [
+      {
+        test_id: 'TEST-003',
+        name: 'Scénario C',
+        test_file_sha256: 'hash-1',
+        agent_specs: {
+          alpha: { provider: null, model: null },
+          beta: { provider: 'ollama', model: 'modele-b' },
+        },
+      },
+    ];
+    const { container } = render(
+      <RunHistory
+        runs={[run]}
+        scenarios={scenarioWithSpecs}
+        selected={null}
+        active={null}
+        onOpen={vi.fn()}
+        onLive={vi.fn()}
+        onStop={vi.fn()}
+        onRefresh={vi.fn()}
+      />,
+    );
+    expect(container.querySelector('.history-agents').getAttribute('title')).toBe(
+      'alpha: Défaut\nbeta: ollama/modele-b',
+    );
   });
 });
