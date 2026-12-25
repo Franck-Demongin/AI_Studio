@@ -12,7 +12,7 @@
 
 ## État courant
 
-**PRD-001 (portage legacy) en cours, 2/10 tickets (T01–T02 core faits).**
+**PRD-001 (portage legacy) en cours, 3/10 tickets (T01–T03 core faits).**
 
 - **Dépôt AI Studio créé** (`/home/franck/Dev/python/AI_Studio`, `git init`, `main`,
   `uv init --package --name ai-studio --build-backend uv`) : squelette
@@ -37,8 +37,8 @@
   (2026-12-25, commit `9801bb7`), intact — lecture seule.
 - **PRD-001 — Portage du legacy vers AI Studio** (nature `tech` →
   `docs/prds/PRD-001-portage-legacy/`, branche `feat/portage-legacy`) : PRD +
-  10 tickets T01–T10 (core → KatIA → TheRing → Console → cutover), **2/10 faits**
-  (T01 core contrats & config, T02 core providers/client).
+  10 tickets T01–T10 (core → KatIA → TheRing → Console → cutover), **3/10 faits**
+  (T01 core contrats & config, T02 core providers/client, T03 core outils).
 - **Environnement** : config AI Studio **en place** —
   `~/.config/ai-studio/settings.toml` (copie de `docs/exemples/settings.toml`,
   à personnaliser au besoin) et `.env` racine (`TAVILY_API_KEY`,
@@ -47,8 +47,7 @@
 ## Prochaine action
 
 1. **Agent** (mode autonome accordé 2026-12-25, arrêt avant T10) : dérouler
-   PRD-001 sur `feat/portage-legacy` — T03 core
-   outils, T04 KatIA, T05 TheRing runtime, T06 TheRing app, T07 Console API,
+   PRD-001 sur `feat/portage-legacy` — T04 KatIA, T05 TheRing runtime, T06 TheRing app, T07 Console API,
    T08 Console web, T09 garde-fous étendus ; T10 cutover laissé à la validation
    IRL utilisateur.
 2. Merge `feat/portage-legacy` → `main` et tag `v0.1.0` : après validation IRL
@@ -61,7 +60,7 @@
 | Chantier | État |
 | --- | --- |
 | Bootstrap P1 (structure, procédures, brain) | **terminé** (commit initial + PRD-001) |
-| PRD-001 portage legacy (T01–T10) | **en cours, 2/10** (T01–T02 faits) |
+| PRD-001 portage legacy (T01–T10) | **en cours, 3/10** (T01–T03 faits) |
 | Config utilisateur AI Studio | **créée** (copie de l'exemple, à personnaliser au besoin) |
 | Legacy PolyStrata | **gelé** (`legacy-final`, 2026-12-25) |
 
