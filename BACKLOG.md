@@ -160,21 +160,6 @@ cohérent (à vérifier plus en détail).
 **Suite suggérée** : PRD court de finitions UI, avec tests de rendu aux
 résolutions/zooms concernés.
 
-### Vérification visuelle de l'UI Console via Playwright (skill) — process — 2026-12-25
-
-Constat (cadrage PRD-002, 2026-12-25) : Playwright et Firefox sont disponibles sur
-le poste (`/home/franck/.hermes/hermes-agent/node_modules/playwright`, binaire
-`~/.cache/ms-playwright/firefox-1572/firefox/firefox` — à passer explicitement via
-`executablePath`, le package 1.64 attendant `firefox-1555` par défaut). Utilisé
-pour mesurer le layout réel de l'onglet Historique (bounding boxes, retours à la
-ligne aux largeurs/zooms de référence, captures) au lieu de supposer le CSS
-(C-001). Idée : automatiser/simplifier via un **skill** (lancer la Console sur un
-port isolé avec fixtures de runs, charger l'UI, mesurer/capturer aux largeurs de
-référence, arrêter proprement) et définir le format de preuve réutilisable dans
-les critères d'acceptation UI.
-**Suite suggérée** : PRD `process` court (ou skill direct si le périmètre se
-stabilise).
-
 ### Console — Infobulles unifiées (remplacement des tooltips natifs) — feat — 2026-12-25
 
 Constat IRL (PRD-002, 2026-12-25) : les infobulles de la Console sont des `title`
@@ -186,3 +171,15 @@ partout dans la Console (cellules de l'Historique, boutons d'action, sidebar,
 scène, modales, provider menu…). Idée : composant d'infobulle unifié (portail,
 clamp viewport, focus/Échap, style charte) et migration progressive des `title`.
 **Suite suggérée** : PRD `feat` (ou étude UI courte) transverse Console.
+
+### Renommage des skills existants en anglais explicite (`documentaliste`, `relecteur`) — process — 2026-12-25
+
+Convention actée au cadrage PRD-003 (2026-12-25) : les futurs skills portent un
+nom anglais explicite en kebab-case (ex. `console-ui-check`), la description
+restant en français. Les deux skills existants gardent leurs noms français
+hérités (`documentaliste`, `relecteur`), jugés peu explicites hors contexte.
+À traiter : renommer les dossiers et le frontmatter `name`, et toutes les
+références (`AGENTS.md`, `brain/`, `docs/`, hooks/gates éventuels, invocations
+`/skill:...`), sans casser le brain ni les conventions.
+**Suite suggérée** : PRD `process` court (ou ticket de housekeeping dédié), hors
+PRD-003.

@@ -2,7 +2,8 @@
 
 > **Point de reprise unique du projet.** Protocole : `AGENTS.md` § « Organisation du
 > travail ». Vivier : `BACKLOG.md`. Conventions : `CONVENTIONS.md` (lire avant toute
-> modification de code). Dernière mise à jour : 2026-12-25 (agent, `main`).
+> modification de code). Dernière mise à jour : 2026-12-25 (agent,
+> `feat/skill-console-ui-check`).
 >
 > **Historique** : jalons dans `git log STATUS.md`, les dossiers `docs/prds/` et
 > `CHANGELOG.md`. Legacy gelé : `docs/LEGACY.md`.
@@ -27,6 +28,15 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
   `b28f6a0`) — API `/api/runs`, bottom bar sticky sidebar (Historique sorti des
   onglets), tableau/bandeau/libellés, replay des réglages archivés en lecture
   seule.
+- **PRD-003 — Skill de vérification visuelle de la Console
+  (`console-ui-check`)**
+  (`docs/prds/process/PRD-003-skill-verification-visuelle-console/`, nature
+  `process`) : **clôturé 6/6 (2026-12-25)**, validé IRL en session Pi vierge —
+  fixtures, orchestrateur + probe, recettes `smoke`/`history`/`provider-menu`,
+  `--real-config` + `provider-menu-live` + `history-run-tabs` (captures
+  Console/Scène sur `TEST-015`), hook `prepare`, cas d'échec Playwright absent
+  (message explicite + code 1) ; **merge sur `main` en attente de l'accord
+  explicite du demandeur (C-003)** (branche `feat/skill-console-ui-check`).
 - **Dépôt AI Studio** (`/home/franck/Dev/python/AI_Studio`, paquet `ai-studio`) :
   structure cible remplie — `core/`, `katia/`, `thering/` (`runtime/`,
   `scenarios/`, `console/{api,web}/`), dispatcher `ai-studio`, `check.sh`
@@ -69,11 +79,12 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **Rien d'engagé** — PRD-002 clos et mergé sur `main`. Suite possible :
-   piocher dans `BACKLOG.md` (« Console — Infobulles unifiées », vérification
-   visuelle Playwright/skill, UI Console Scène 2D, performance des agents
-   parallèles — étude puis PRD, UI Web de KatIA étage 2, capture des marqueurs
-   de session, outils shell sandbox, etc.).
+1. **PRD-003 — accord de merge** : demander l'accord explicite du demandeur
+   pour fusionner `feat/skill-console-ui-check` sur `main` (C-003).
+2. Sinon, vivier `BACKLOG.md` : « Console — Infobulles unifiées », renommage des
+   skills existants en anglais explicite, UI Console Scène 2D, performance des
+   agents parallèles — étude puis PRD, UI Web de KatIA étage 2, capture des
+   marqueurs de session, outils shell sandbox, etc.
 
 ## Situation des chantiers
 
@@ -86,6 +97,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | Post-cutover : gate, traçabilité legacy, carte providers, tag `v0.1.0` | **terminé** (commit + tag annoté) |
 | Refonte `CONVENTIONS.md` + procédure PRD (C-013 et gate) | **terminé** (2026-12-25) |
 | PRD-002 refonte Historique Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
+| PRD-003 skill vérification visuelle Console | **clôturé 6/6** (2026-12-25, validé IRL) — merge en attente accord explicite |
 
 ## Comment reprendre
 

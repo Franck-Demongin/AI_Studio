@@ -66,4 +66,9 @@ de périmètre** (C-008) :
     sidebar, données exactes (provider/modèle réel, ordre chronologique), bandeau
     de filtres, replay des réglages archivés — **clos 5/5 le 2026-12-25**, validé
     IRL, mergé sur `main` (branche `feat/refonte-historique-console`).
-- **`process/`** — _aucune initiative au 2026-12-25._
+- **`process/`**
+  - **PRD-003-skill-verification-visuelle-console** — Skill `console-ui-check`
+    (Playwright global/Firefox, Console isolée + fixtures ou données réelles en
+    copie lecture seule, probe mesures/captures, réponse directe sans
+    `report.json`) — **clos 6/6 le 2026-12-25**, validé IRL en session Pi vierge,
+    branche `feat/skill-console-ui-check` en attente d'accord de merge.
