@@ -2,7 +2,8 @@
 
 > **Point de reprise unique du projet.** Protocole : `AGENTS.md` § « Organisation du
 > travail ». Vivier : `BACKLOG.md`. Conventions : `CONVENTIONS.md` (lire avant toute
-> modification de code). Dernière mise à jour : 2026-12-25 (agent, `main`).
+> modification de code). Dernière mise à jour : 2026-12-25 (agent,
+> `feat/portage-legacy`).
 >
 > **Historique** : jalons dans `git log STATUS.md`, les dossiers `docs/prds/`,
 > `docs/process/` et `CHANGELOG.md`. Legacy gelé : `docs/LEGACY.md`.
@@ -11,8 +12,8 @@
 
 ## État courant
 
-**Bootstrap P1 en place. PRD-001 (portage legacy) ouvert, 0/10 ticket. En attente
-de la config utilisateur (`~/.config/ai-studio/settings.toml` + `.env`).**
+**Bootstrap P1 en place. Config utilisateur créée. PRD-001 (portage legacy)
+ouvert, 0/10 ticket — prêt à démarrer.**
 
 - **Dépôt AI Studio créé** (`/home/franck/Dev/python/AI_Studio`, `git init`, `main`,
   `uv init --package --name ai-studio --build-backend uv`) : squelette
@@ -38,22 +39,20 @@ de la config utilisateur (`~/.config/ai-studio/settings.toml` + `.env`).**
 - **PRD-001 — Portage du legacy vers AI Studio** (nature `tech` →
   `docs/prds/PRD-001-portage-legacy/`, branche `feat/portage-legacy`) : PRD +
   10 tickets T01–T10 (core → KatIA → TheRing → Console → cutover), 0/10 fait.
-- **Environnement** : config AI Studio **pas encore créée** —
-  `~/.config/ai-studio/settings.toml` et `.env` à créer par l'utilisateur
-  (`docs/CONFIG.md`) ; legacy `~/.polystrata/` intact en consultation.
+- **Environnement** : config AI Studio **en place** —
+  `~/.config/ai-studio/settings.toml` (copie de `docs/exemples/settings.toml`,
+  à personnaliser au besoin) et `.env` racine (`TAVILY_API_KEY`,
+  `OPENCODE_API_KEY`) ; legacy `~/.polystrata/` intact en consultation.
 
 ## Prochaine action
 
-1. **Utilisateur** : créer `~/.config/ai-studio/settings.toml` (copie/édition de
-   `docs/exemples/settings.toml` ou de `~/.polystrata/settings.toml`) et `.env` à
-   la racine (`docs/CONFIG.md`).
-2. **Agent** : dérouler PRD-001 sur `feat/portage-legacy` — T01 core contrats &
+1. **Agent** : dérouler PRD-001 sur `feat/portage-legacy` — T01 core contrats &
    config, T02 core providers/client, T03 core outils, T04 KatIA, T05 TheRing
    runtime, T06 TheRing app, T07 Console API, T08 Console web, T09 garde-fous
    étendus, T10 cutover (IRL utilisateur + tag `v0.1.0`).
-3. Merge `feat/portage-legacy` → `main` et tag `v0.1.0` : après validation IRL
+2. Merge `feat/portage-legacy` → `main` et tag `v0.1.0` : après validation IRL
    utilisateur (accord explicite, C-003).
-4. Ensuite : vivier `BACKLOG.md` (UI Console Scène/Historique, performance agents
+3. Ensuite : vivier `BACKLOG.md` (UI Console Scène/Historique, performance agents
    parallèles — étude, capture des marqueurs, etc.).
 
 ## Situation des chantiers
@@ -62,7 +61,7 @@ de la config utilisateur (`~/.config/ai-studio/settings.toml` + `.env`).**
 | --- | --- |
 | Bootstrap P1 (structure, procédures, brain) | **terminé** (commit initial + PRD-001) |
 | PRD-001 portage legacy (T01–T10) | **ouvert, 0/10** — prêt à démarrer |
-| Config utilisateur AI Studio | **à créer** (utilisateur) |
+| Config utilisateur AI Studio | **créée** (copie de l'exemple, à personnaliser au besoin) |
 | Legacy PolyStrata | **gelé** (`legacy-final`, 2026-12-25) |
 
 ## Comment reprendre
