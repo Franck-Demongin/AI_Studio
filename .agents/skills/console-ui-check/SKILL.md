@@ -56,7 +56,8 @@ uv run python .agents/skills/console-ui-check/scripts/run_check.py --recipe smok
 
 Options : `--recipe` (défaut `history`), `--widths`
 (défaut `1600,1440,1280,1024,900,800,700`), `--height` (défaut `900`), `--out`
-(défaut `/tmp/console-ui-probe/<horodatage>/`), `--no-build`, `--json`.
+(défaut `/tmp/console-ui-probe/<horodatage>/`), `--device-scale-factor`
+(défaut `1` — DPR/netteté des captures), `--no-build`, `--json`.
 
 ## Workflow
 
@@ -84,8 +85,10 @@ Options : `--recipe` (défaut `history`), `--widths`
 - `scripts/run_check.py` — orchestrateur isolé (port libre, build par défaut,
   attente `/api/health`, arrêt propre y compris sur signal, nettoyage).
 - `scripts/probe.cjs` — probe Playwright/Firefox (CommonJS, résolution globale
-  npm), boucle de largeurs, captures, collecte des erreurs console, réponse
-  directe et code `0`/`1` ; `--json` pour debug.
+  npm), boucle de largeurs, captures (viewport par défaut ou multiples ciblées
+  `selector`/`clip` + `padding` demandées par la recette, DPR via
+  `--device-scale-factor`), collecte des erreurs console, réponse directe et
+  code `0`/`1` ; `--json` pour debug.
 - `scripts/recipes/smoke.cjs` — chargement Console, absence de débordement
   horizontal global.
 - `scripts/recipes/history.cjs` — invariants de l'Historique : bandeau sur une
@@ -100,11 +103,28 @@ Créer `scripts/recipes/<nom>.cjs` exportant une fonction asynchrone :
 module.exports = async ({ page, width, height, baseUrl, outputDir }) => ({
   measures: { /* valeurs mesurées lisibles */ },
   checks: [{ name: 'mon_check', ok: true, detail: 'détail lisible' }],
+  captures: [
+    { name: 'viewport' },
+    { name: 'popup', selector: '.provider-popup', padding: 8 },
+    // ou une zone : { name: 'zone', clip: { x: 20, y: 20, width: 300, height: 200 } }
+  ],
 });
 ```
 
-Le probe ajoute automatiquement le check `no_console_errors` et la capture
-`<nom>-<largeur>.png` dans le dossier de sortie.
+- Sans `captures`, le probe prend une capture **viewport** unique
+  `<recette>-<largeur>.png` (comportement historique).
+- Avec `captures`, chaque entrée produit `<recette>-<largeur>-<nom>.png` :
+  - `selector` : cadrage sur l'élément visible (+ `padding` autour, défaut 0),
+    clippé au viewport ;
+  - `clip` : `{ x, y, width, height }` (+ `padding`), clippé au viewport ;
+  - ni l'un ni l'autre : viewport complet ;
+  - `selector` et `clip` sont mutuellement exclusifs (une entrée qui combine
+    les deux est un `FAIL`) ; un élément introuvable ou un clip invalide produit un check
+    `capture_<nom>` en `FAIL` et un code de sortie 1.
+- `--device-scale-factor 2` double la résolution des PNG (netteté) sans changer
+  le layout CSS / les largeurs de référence.
+
+Le probe ajoute automatiquement le check `no_console_errors` et les captures.
 
 ## Limites
 

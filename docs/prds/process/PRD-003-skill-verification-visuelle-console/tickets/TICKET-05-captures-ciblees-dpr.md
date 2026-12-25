@@ -2,7 +2,7 @@
 
 - PRD : prd-003-skill-verification-visuelle-console
 - App / périmètre : transverse (skill process `console-ui-check`)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-03
 - Dernière maj : 2026-12-25
 
@@ -41,16 +41,16 @@ par défaut inchangée).
 
 ## Critères d'acceptation
 
-- [ ] `smoke` et `history` restent compatibles : même nom de capture
+- [x] `smoke` et `history` restent compatibles : même nom de capture
       `<recipe>-<largeur>.png`, même sortie lisible, gate vert.
-- [ ] Une recette de test (temporaire) demandant `captures` multiples
+- [x] Une recette de test (temporaire) demandant `captures` multiples
       (viewport + `selector` avec padding + `clip`) produit les fichiers attendus
       aux noms prévus, avec dimensions cohérentes.
-- [ ] `--device-scale-factor 2` produit une capture viewport deux fois plus large
+- [x] `--device-scale-factor 2` produit une capture viewport deux fois plus large
       en pixels (dimensions PNG vérifiées) sans changer le layout CSS.
-- [ ] Un `selector` inexistant ou un `clip` invalide produit un `FAIL` explicite
+- [x] Un `selector` inexistant ou un `clip` invalide produit un `FAIL` explicite
       et un code de sortie 1.
-- [ ] Aucun sélecteur/écran codé en dur dans le probe ; `./check.sh` au vert ;
+- [x] Aucun sélecteur/écran codé en dur dans le probe ; `./check.sh` au vert ;
       commit référencé `[PRD-003/TICKET-05]`.
 
 ## Plan d'attaque
@@ -72,6 +72,15 @@ par défaut inchangée).
 
 - Amendement PRD-003 A1 validé (2026-12-25) : primitives génériques uniquement,
   pas de logique métier dans le probe.
-- `padding` par défaut 0 ; `clip` et `selector` mutuellement exclusifs dans une
-  même entrée (priorité selector, ou erreur explicite — trancher à
-  l'implémentation et documenter).
+- `padding` par défaut 0 ; `selector` + `clip` dans une même entrée → `FAIL`
+  explicite (`capture_<n>`), tranché à l'implémentation.
+- **Journal (2026-12-25)** : `probe.cjs` (captures génériques, DPR, JSON avec
+  `screenshots`+`screenshot`, réponse humaine `capture [nom]`/
+  `capture:` compatible) + option `--device-scale-factor` dans `run_check.py`
+  + documentation `SKILL.md`. Vérifié : `history` 1440×900 toujours PASS avec
+  `history-1440.png` ; recette temporaire multi-captures + DPR 2 → noms
+  `_capture_test-1440-{viewport,bar,clip}.png`, PNG 2880×1800 (viewport DPR 2),
+  614×102 (bar selector+padding), 600×400 (clip) ; recette d'échec
+  (clip 0 + selector inexistant) → `FAIL capture_clipbad`/
+  `FAIL capture_missing` + code 1 ; `--json` valide (`deviceScaleFactor`,
+  `screenshots`, `screenshot`). Recettes temporaires supprimées.

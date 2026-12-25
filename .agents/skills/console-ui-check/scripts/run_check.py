@@ -193,6 +193,12 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         help="dossier des captures (défaut : /tmp/console-ui-probe/<horodatage>/)",
     )
     parser.add_argument(
+        "--device-scale-factor",
+        type=float,
+        default=1.0,
+        help="ratio de pixels des captures/DPR (défaut : 1)",
+    )
+    parser.add_argument(
         "--no-build",
         action="store_true",
         help="ne pas reconstruire le frontend Console avant lancement",
@@ -265,6 +271,8 @@ def main(argv: list[str] | None = None) -> int:
                     str(args.height),
                     "--out",
                     str(out_dir),
+                    "--device-scale-factor",
+                    str(args.device_scale_factor),
                 ]
                 if args.json:
                     command.append("--json")

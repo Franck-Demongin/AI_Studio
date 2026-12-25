@@ -4,13 +4,19 @@
  *
  * Usage :
  *   node probe.cjs --base-url http://127.0.0.1:PORT --recipe smoke \
- *     [--widths 1600,1440,...] [--height 900] [--out DIR] [--json]
+ *     [--widths 1600,1440,...] [--height 900] [--out DIR] \
+ *     [--device-scale-factor 1] [--json]
  *
  * Répond directement sur stdout : mesures, checks PASS/FAIL, chemins des
  * captures, erreurs console ; code de sortie 0 si tout passe, 1 sinon.
  * Playwright est résolu depuis l'installation npm GLOBALE (`npm root -g`),
  * surchargeable par PLAYWRIGHT_GLOBAL_ROOT ou PLAYWRIGHT_MODULE. Aucun
  * executablePath codé en dur : Firefox est celui du paquet Playwright global.
+ *
+ * Captures : sans `captures` dans le résultat de recette, une capture viewport
+ * unique `<recipe>-<width>.png` (compatibilité). Avec `captures`, chaque entrée
+ * `{ name?, selector? | clip?, padding? }` produit `<recipe>-<width>-<name>.png`
+ * (élément ciblé, zone clippée ou viewport).
  */
 
 'use strict';
@@ -35,6 +41,7 @@ function parseArgs(argv) {
     widths: DEFAULT_WIDTHS,
     height: DEFAULT_HEIGHT,
     out: null,
+    deviceScaleFactor: '1',
     json: false,
   };
   for (let i = 0; i < argv.length; i += 1) {
@@ -57,6 +64,7 @@ function parseArgs(argv) {
     else if (key === 'widths') args.widths = value;
     else if (key === 'height') args.height = value;
     else if (key === 'out') args.out = value;
+    else if (key === 'device-scale-factor') args.deviceScaleFactor = value;
     else throw new Error(`option inconnue : ${token}`);
   }
   if (!args.baseUrl) throw new Error('--base-url requis');
@@ -135,7 +143,11 @@ function loadRecipe(name) {
 
 function normalizeRecipeResult(raw) {
   if (!raw || typeof raw !== 'object') {
-    return { measures: {}, checks: [{ name: 'recipe_result', ok: false, detail: 'résultat vide' }] };
+    return {
+      measures: {},
+      checks: [{ name: 'recipe_result', ok: false, detail: 'résultat vide' }],
+      captures: null,
+    };
   }
   const measures = raw.measures && typeof raw.measures === 'object' ? raw.measures : {};
   const checks = [];
@@ -149,7 +161,136 @@ function normalizeRecipeResult(raw) {
       });
     }
   }
-  return { measures, checks };
+  let captures = null;
+  if (Array.isArray(raw.captures)) captures = raw.captures;
+  else if (raw.capture && typeof raw.capture === 'object') captures = [raw.capture];
+  return { measures, checks, captures };
+}
+
+function sanitizeCaptureName(raw, fallback) {
+  const value = String(raw || fallback || 'capture')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return value || fallback || 'capture';
+}
+
+async function captureScreenshots(page, recipeName, width, outputDir, rawCaptures) {
+  const explicit = Array.isArray(rawCaptures) && rawCaptures.length > 0;
+  const specs = explicit ? rawCaptures : [null];
+  const usedNames = new Set();
+  const shots = [];
+  const errors = [];
+  for (let index = 0; index < specs.length; index += 1) {
+    const spec = specs[index];
+    if (spec !== null && (typeof spec !== 'object' || Array.isArray(spec))) {
+      errors.push({
+        name: `capture_${index + 1}`,
+        message: 'spécification de capture invalide',
+      });
+      continue;
+    }
+    const target = spec || {};
+    const selector = target.selector ? String(target.selector) : null;
+    const rawClip = target.clip && typeof target.clip === 'object' ? target.clip : null;
+    if (selector && rawClip) {
+      errors.push({
+        name: `capture_${index + 1}`,
+        message: 'selector et clip sont mutuellement exclusifs',
+      });
+      continue;
+    }
+    const padding = target.padding === undefined ? 0 : Number(target.padding);
+    if (!Number.isFinite(padding) || padding < 0) {
+      errors.push({
+        name: `capture_${index + 1}`,
+        message: `padding invalide : ${target.padding}`,
+      });
+      continue;
+    }
+    const defaultName = selector ? 'element' : rawClip ? 'clip' : 'viewport';
+    const baseName = sanitizeCaptureName(target.name, defaultName);
+    let name = baseName;
+    let suffix = 1;
+    while (usedNames.has(name)) {
+      suffix += 1;
+      name = `${baseName}-${suffix}`;
+    }
+    usedNames.add(name);
+    const filename = explicit
+      ? `${recipeName}-${width}-${name}.png`
+      : `${recipeName}-${width}.png`;
+    const filePath = path.join(outputDir, filename);
+    try {
+      let clip = null;
+      if (selector) {
+        const locator = page.locator(selector).first();
+        await locator.waitFor({ state: 'visible', timeout: 5000 });
+        const rect = await locator.evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          return { x: r.left, y: r.top, width: r.width, height: r.height };
+        });
+        if (rect.width <= 0 || rect.height <= 0) {
+          throw new Error(`élément de taille nulle : ${selector}`);
+        }
+        clip = {
+          x: rect.x - padding,
+          y: rect.y - padding,
+          width: rect.width + padding * 2,
+          height: rect.height + padding * 2,
+        };
+      } else if (rawClip) {
+        const x = Number(rawClip.x);
+        const y = Number(rawClip.y);
+        const clipWidth = Number(rawClip.width);
+        const clipHeight = Number(rawClip.height);
+        if (
+          ![x, y, clipWidth, clipHeight].every(Number.isFinite) ||
+          clipWidth <= 0 ||
+          clipHeight <= 0
+        ) {
+          throw new Error('clip invalide (x, y, width > 0, height > 0 requis)');
+        }
+        clip = {
+          x: x - padding,
+          y: y - padding,
+          width: clipWidth + padding * 2,
+          height: clipHeight + padding * 2,
+        };
+      }
+      if (clip) {
+        const viewport = await page.evaluate(() => ({
+          width: window.innerWidth,
+          height: window.innerHeight,
+        }));
+        clip = {
+          x: Math.max(0, clip.x),
+          y: Math.max(0, clip.y),
+          width: Math.min(clip.width, viewport.width - Math.max(0, clip.x)),
+          height: Math.min(clip.height, viewport.height - Math.max(0, clip.y)),
+        };
+        if (clip.width <= 0 || clip.height <= 0) {
+          throw new Error('clip vide après cadrage viewport');
+        }
+      }
+      const options = { path: filePath, fullPage: false };
+      if (clip) options.clip = clip;
+      await page.screenshot(options);
+      shots.push({
+        name,
+        path: filePath,
+        ...(selector ? { selector } : {}),
+        ...(clip ? { clip } : {}),
+      });
+    } catch (err) {
+      errors.push({
+        name: `capture_${name}`,
+        message: String(err && err.message ? err.message : err).split('\n')[0],
+      });
+    }
+  }
+  return { shots, errors };
 }
 
 async function main() {
@@ -158,6 +299,10 @@ async function main() {
     throw new Error(`hauteur invalide : ${args.height}`);
   }
   const height = Number(args.height);
+  const deviceScaleFactor = Number(args.deviceScaleFactor);
+  if (!Number.isFinite(deviceScaleFactor) || deviceScaleFactor <= 0) {
+    throw new Error(`device-scale-factor invalide : ${args.deviceScaleFactor}`);
+  }
   const widths = parseWidths(args.widths);
   const outputDir = path.resolve(
     args.out || path.join('/tmp', 'console-ui-probe', new Date().toISOString().replace(/[:.]/g, '-')),
@@ -183,7 +328,10 @@ async function main() {
 
   try {
     for (const width of widths) {
-      const context = await browser.newContext({ viewport: { width, height } });
+      const context = await browser.newContext({
+        viewport: { width, height },
+        deviceScaleFactor,
+      });
       const page = await context.newPage();
       const consoleErrors = [];
       page.on('console', (msg) => {
@@ -195,7 +343,7 @@ async function main() {
 
       let measures = {};
       let checks = [];
-      let screenshot = null;
+      let captures = null;
       try {
         await page.goto(args.baseUrl, { waitUntil: 'networkidle', timeout: 30000 });
         const raw = await recipe({
@@ -208,6 +356,7 @@ async function main() {
         const normalized = normalizeRecipeResult(raw);
         measures = normalized.measures;
         checks = normalized.checks;
+        captures = normalized.captures;
       } catch (err) {
         checks.push({
           name: 'recipe_executed',
@@ -227,23 +376,24 @@ async function main() {
                 .join(' | ')}`,
       });
 
-      const screenshotPath = path.join(outputDir, `${args.recipe}-${width}.png`);
-      try {
-        await page.screenshot({ path: screenshotPath, fullPage: false });
-        screenshot = screenshotPath;
-      } catch (err) {
-        checks.push({
-          name: 'screenshot',
-          ok: false,
-          detail: String(err && err.message ? err.message : err).split('\n')[0],
-        });
+      const captured = await captureScreenshots(
+        page,
+        args.recipe,
+        width,
+        outputDir,
+        captures,
+      );
+      for (const error of captured.errors) {
+        checks.push({ name: error.name, ok: false, detail: error.message });
       }
+      const screenshots = captured.shots;
+      const screenshot = screenshots.length > 0 ? screenshots[0].path : null;
 
       for (const check of checks) {
         totalChecks += 1;
         if (!check.ok) failedChecks += 1;
       }
-      results.push({ width, height, measures, checks, screenshot });
+      results.push({ width, height, measures, checks, screenshot, screenshots });
       await context.close();
     }
   } finally {
@@ -256,6 +406,7 @@ async function main() {
     baseUrl: args.baseUrl,
     widths,
     height,
+    deviceScaleFactor,
     passed,
     totalChecks,
     failedChecks,
@@ -275,9 +426,14 @@ async function main() {
         const label = check.ok ? 'PASS' : 'FAIL';
         console.log(`  ${label} ${check.name}${check.detail ? ` — ${check.detail}` : ''}`);
       }
-      console.log(
-        `  capture: ${result.screenshot || '(aucune)'}`,
-      );
+      const shots = result.screenshots || [];
+      if (shots.length <= 1) {
+        console.log(`  capture: ${shots[0] ? shots[0].path : '(aucune)'}`);
+      } else {
+        for (const shot of shots) {
+          console.log(`  capture [${shot.name}]: ${shot.path}`);
+        }
+      }
     }
     console.log(
       `\nRésultat: ${passed ? 'PASS' : 'FAIL'} — ${results.length} largeur(s), ` +
