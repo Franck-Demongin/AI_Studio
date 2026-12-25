@@ -268,6 +268,9 @@ describe('App', () => {
     );
     expect(screen.getByRole('combobox', { name: 'test' }).disabled).toBe(true);
     expect(screen.getByRole('button', { name: 'option' }).disabled).toBe(true);
+    expect(
+      screen.getByRole('button', { name: 'Désélectionner le test' }).disabled,
+    ).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'Console' }));
     // Le CLI se termine seul (all_dead / timebox) : la console doit le détecter.
     finishedOnDisk = true;
@@ -708,6 +711,15 @@ describe('App', () => {
     await waitFor(() => expect(first.container.querySelector('.toolbar')).toBeTruthy());
     expect(first.container.querySelector('.hero')).toBeNull();
     expect(historyButton.className).toContain('on');
+    // Placeholder adapté au flux actuel sur les onglets sans run.
+    for (const label of ['Console', 'Scène', 'Timeline', 'Forum']) {
+      fireEvent.click(screen.getByRole('button', { name: label }));
+      expect(
+        screen.getByText(
+          /Aucun run à afficher — Sélectionne un test depuis l'onglet « Test » ou lance le test sélectionné en cliquant sur « Lancer »\./,
+        ),
+      ).toBeTruthy();
+    }
     // Retour au Hero via Test sans test sélectionné (toolbar masquée).
     fireEvent.click(first.container.querySelector('.toolbar > button:first-child'));
     await waitFor(() => expect(first.container.querySelector('.hero')).toBeTruthy());
@@ -765,6 +777,53 @@ describe('App', () => {
     expect(container.querySelector('.launching-panel')).toBeNull();
     expect(launchPosts).toBe(0);
     expect(container.querySelector('header .dim').textContent).toBe('TEST-001');
+  });
+
+  it('Fiche Test : l’icône de désélection ramène au Hero sans lancer de run', async () => {
+    const scenarioA = {
+      test_id: 'TEST-001',
+      name: 'Scénario A — course',
+      question: 'Objectif du test',
+      agents: [],
+      script: [],
+      bounds: {},
+      verification: {},
+    };
+    let launchPosts = 0;
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url, options) => {
+        const target = String(url);
+        if (options?.method === 'POST' && target.endsWith('/api/runs')) {
+          launchPosts += 1;
+          return respond({ test_id: 'TEST-001', run: 'unexpected', pid: 1 });
+        }
+        if (target.endsWith('/api/scenarios')) return respond([scenarioA]);
+        if (target.endsWith('/api/runs')) return respond([]);
+        if (target.endsWith('/api/active')) return respond(null);
+        if (target.includes('/api/scenarios/TEST-001')) return respond(scenarioA);
+        return respond([]);
+      }),
+    );
+    const { container } = render(<App />);
+    await waitFor(() => expect(container.querySelector('.hero')).toBeTruthy());
+    await chooseTest('TEST-001');
+    fireEvent.click(screen.getByRole('button', { name: 'Afficher le test' }));
+    await waitFor(() =>
+      expect(container.querySelector('.scenario-detail h2')?.textContent).toBe(
+        'Scénario A — course',
+      ),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Désélectionner le test' }));
+    await waitFor(() => expect(container.querySelector('.hero')).toBeTruthy());
+    expect(container.querySelector('.toolbar')).toBeNull();
+    expect(container.querySelector('.scenario-detail')).toBeNull();
+    expect(
+      screen.getByRole('combobox', { name: 'test' }).getAttribute('data-value'),
+    ).toBe('');
+    expect(container.querySelector('header .dim').textContent).toBe('Console');
+    expect(launchPosts).toBe(0);
   });
 
   it('Header : titre TheRing fixe et sous-titre contextuel avec fallback Console', async () => {

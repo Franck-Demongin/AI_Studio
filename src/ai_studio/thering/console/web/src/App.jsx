@@ -16,6 +16,7 @@ import {
 } from 'react';
 import { getJson, openRunStream, postJson } from './api.js';
 import AgentPanel from './components/AgentPanel.jsx';
+import DeselectTestButton from './components/DeselectTestButton.jsx';
 import Hero from './components/Hero.jsx';
 import ModelSettings from './components/ModelSettings.jsx';
 import ProviderMenu from './components/ProviderMenu.jsx';
@@ -460,6 +461,23 @@ export default function App() {
     runActive && tab === 'console',
   );
   const running = Boolean(active) || Boolean(launching);
+  const deselectTest = () => {
+    if (running) return;
+    setError('');
+    stopLive();
+    selectedRef.current = null;
+    setSelected(null);
+    setDetail(null);
+    setView(null);
+    setEvents([]);
+    setForum([]);
+    setScenarioDetail(null);
+    setScenarioMissing(false);
+    setScenarioLoading(false);
+    setForm((previous) => ({ ...previous, test_id: '' }));
+    setHeroVisible(true);
+    setTab('test');
+  };
   const testView = tab === 'test';
   const resolvingActive = Boolean(
     booted && heroVisible && active && !selected && !launching,
@@ -797,6 +815,8 @@ export default function App() {
                   scenario={scenarioDetail}
                   runMeta={replayMeta}
                   controls={selectionBar}
+                  onDeselect={deselectTest}
+                  deselectDisabled={running}
                 />
               ) : scenarioLoading ? (
                 <div className="empty">Chargement de la fiche…</div>
@@ -804,7 +824,13 @@ export default function App() {
                 <section className="scenario-detail">
                   <header className="scenario-head">
                     <div>
-                      <h2>{detail?.meta?.name || 'Scénario introuvable'}</h2>
+                      <div className="scenario-title-row">
+                        <h2>{detail?.meta?.name || 'Scénario introuvable'}</h2>
+                        <DeselectTestButton
+                          disabled={running}
+                          onDeselect={deselectTest}
+                        />
+                      </div>
                       <div className="dim">
                         {form.test_id} · {detail?.meta?.started_at || ''}
                       </div>
@@ -900,8 +926,9 @@ export default function App() {
             ) : null}
 
             {!view && !launching && tab !== 'test' && tab !== 'history' ? (
-              <div className="empty">
-                Choisis un run à gauche (ou lance-en un ci-dessus).
+              <div className="empty tab-empty">
+                Aucun run à afficher — Sélectionne un test depuis l'onglet « Test » ou
+                lance le test sélectionné en cliquant sur « Lancer ».
               </div>
             ) : null}
 

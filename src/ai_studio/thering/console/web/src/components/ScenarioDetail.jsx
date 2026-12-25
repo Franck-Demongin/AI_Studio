@@ -1,3 +1,4 @@
+import DeselectTestButton from './DeselectTestButton.jsx';
 import Tooltip from './Tooltip.jsx';
 
 function Kv({ label, value }) {
@@ -122,7 +123,13 @@ function AgentDetail({ agent, runInference }) {
   );
 }
 
-export default function ScenarioDetail({ scenario, runMeta = null, controls = null }) {
+export default function ScenarioDetail({
+  scenario,
+  runMeta = null,
+  controls = null,
+  onDeselect = null,
+  deselectDisabled = false,
+}) {
   if (!scenario) {
     return <div className="empty">Sélectionne un scénario dans « Piloter ».</div>;
   }
@@ -141,7 +148,12 @@ export default function ScenarioDetail({ scenario, runMeta = null, controls = nu
     <section className="scenario-detail">
       <header className="scenario-head">
         <div>
-          <h2>{scenario.name}</h2>
+          <div className="scenario-title-row">
+            <h2>{scenario.name}</h2>
+            {onDeselect ? (
+              <DeselectTestButton disabled={deselectDisabled} onDeselect={onDeselect} />
+            ) : null}
+          </div>
           <div className="dim">
             {scenario.test_id} · {scenario.study || '—'} · {scenario.date || '—'}
           </div>

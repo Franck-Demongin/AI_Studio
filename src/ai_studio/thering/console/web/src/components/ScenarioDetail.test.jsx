@@ -1,5 +1,5 @@
-import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import ScenarioDetail from './ScenarioDetail.jsx';
 
 afterEach(() => {
@@ -122,5 +122,26 @@ describe('ScenarioDetail', () => {
       />,
     );
     expect(screen.getAllByText('défaut').length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('affiche l’icône de désélection à droite du titre et la verrouille si demandé', () => {
+    const onDeselect = vi.fn();
+    const { rerender } = render(
+      <ScenarioDetail scenario={scenario} onDeselect={onDeselect} />,
+    );
+    const title = screen.getByRole('heading', {
+      name: 'Scénario A — agent autonome',
+    });
+    const button = screen.getByRole('button', { name: 'Désélectionner le test' });
+    expect(title.parentElement.contains(button)).toBe(true);
+    expect(button.classList.contains('scenario-deselect')).toBe(true);
+    fireEvent.click(button);
+    expect(onDeselect).toHaveBeenCalledTimes(1);
+    rerender(
+      <ScenarioDetail scenario={scenario} onDeselect={onDeselect} deselectDisabled />,
+    );
+    expect(
+      screen.getByRole('button', { name: 'Désélectionner le test' }).disabled,
+    ).toBe(true);
   });
 });
