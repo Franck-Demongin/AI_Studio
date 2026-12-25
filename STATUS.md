@@ -23,11 +23,11 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 - **PRD-008 — Hero en écran d'accueil hors onglets (Console TheRing)**
   (`docs/prds/thering/PRD-008-hero-ecran-accueil/`, nature `feat`,
-  périmètre `thering`) : **brouillon** (2026-12-25) — Hero affiché uniquement
-  au chargement/rechargement, hors onglets et sans toolbar ni bouton Lancer
-  redondant ; lien discret « Afficher le test » sous `Lancer` ouvrant l'onglet
-  Test sur la fiche sans lancer ; points ouverts §5 (défauts non bloquants
-  proposés) — **validation du demandeur attendue** (C-013, pas de tickets).
+  périmètre `thering`) : **validé** (2026-12-25) — points §5 tranchés
+  (run actif au rechargement → Console + live ; lien « Afficher le test »
+  désactivé sans test ; retour au Hero si clic Test sans test sélectionné ;
+  header toujours `TheRing` + sous-titre contextuel/fallback `Console` ;
+  Lancer → flux existant) ; tickets **T01–T04 créés** (à faire).
 - **PRD-007 — Sidebar repliable de la Console TheRing**
   (`docs/prds/thering/PRD-007-sidebar-repliable/`, nature `feat`, branche
   `feat/sidebar-repliable`) : **validé** (2026-12-25) — points §5 tranchés
@@ -128,9 +128,9 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-008 brouillon — validation du demandeur attendue** : trancher les
-   points §5 (`docs/prds/thering/PRD-008-hero-ecran-accueil/PRD.md`), puis créer
-   les tickets et implémenter.
+1. **PRD-008 en cours** — tickets T01–T04 à réaliser sur branche
+   `feat/hero-ecran-accueil` (accueil hors onglets, lien « Afficher le test »,
+   header `TheRing`), puis validation IRL et merge après accord explicite.
 2. Sinon, vivier `BACKLOG.md` : option « onglet de destination au lancement »,
    renommage des skills en anglais explicite, UI Console Scène 2D, performance
    des agents parallèles — étude puis PRD, UI Web de KatIA étage 2, capture
@@ -152,7 +152,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | PRD-005 lint/format JS Biome | **clôturé 3/3** (2026-12-25) — mergé sur `main` |
 | PRD-006 réorganisation UI Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-007 sidebar repliable Console | **clôturé 4/4** (2026-12-25, validé IRL) — mergé sur `main` |
-| PRD-008 Hero en écran d'accueil hors onglets | **brouillon** (2026-12-25) — validation attendue |
+| PRD-008 Hero en écran d'accueil hors onglets | **validé** (2026-12-25) — T01–T04 à faire |
 
 ## Comment reprendre
 

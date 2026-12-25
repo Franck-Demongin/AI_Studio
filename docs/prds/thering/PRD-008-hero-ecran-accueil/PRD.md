@@ -3,8 +3,8 @@
 > Exigences d'une initiative. Dossier : `PRD.md` (+ `tickets/` après validation).
 > Emplacement : `docs/prds/thering/PRD-008-hero-ecran-accueil/` (périmètre
 > `thering`, nature `feat`). Point de reprise global : `STATUS.md`.
-> État : **brouillon** (2026-12-25) — en attente de validation du demandeur
-> (C-013 : pas de dossier `tickets/` avant validation).
+> État : **validé** (2026-12-25) — points §5 tranchés par le demandeur ;
+> tickets T01–T04 créés (C-013).
 
 ## 1. Contexte et objectif
 
@@ -24,19 +24,26 @@ du Hero). Le demandeur souhaite :
 Objectif vérifiable : au premier rendu, la zone principale affiche le Hero seul
 (sans `.toolbar` ni onglets) ; le clic sur « Afficher le test » ouvre l'onglet
 Test sur la fiche du test sélectionné, sans appel `POST /api/runs` ; naviguer
-entre les onglets ne réaffiche plus le Hero ; un rechargement le réaffiche.
+entre les onglets ne réaffiche plus le Hero, **sauf clic sur Test sans test
+sélectionné** (retour au Hero) ; un rechargement avec un run actif ouvre
+directement l'onglet Console sur ce run ; le header affiche toujours `TheRing`
+(avec sous-titre contextuel) sur toutes les pages.
 
 ## 2. Périmètre
 
 ### Inclus
 
-1. **Écran d'accueil initial** — au montage de `App` (chargement/rechargement),
-   le Hero est affiché dans la zone principale, **hors système d'onglets** :
-   la `.toolbar` (onglets + Reload/Arrêter/Lancer) est masquée tant que
-   l'écran d'accueil est affiché ; le header (titre + provider) et la sidebar
-   (Modèle, Run, bottom bar Historique) sont conservés.
-2. **Sortie de l'accueil** — l'écran d'accueil disparaît définitivement de la
-   session à la première action qui quitte l'accueil :
+1. **Écran d'accueil initial** — au montage de `App` (chargement/rechargement)
+   sans run actif, le Hero est affiché dans la zone principale, **hors système
+   d'onglets** : la `.toolbar` (onglets + Reload/Arrêter/Lancer) est masquée
+   tant que l'écran d'accueil est affiché ; le header (titre + provider) et la
+   sidebar (Modèle, Run, bottom bar Historique) sont conservés.
+   **Si un run est actif au chargement/rechargement** : pas d'écran d'accueil —
+   sélection automatique du run actif et affichage de l'onglet **Console**
+   (rattachement au flux live), cohérent avec l'impossibilité de lancer un
+   autre test pendant un run actif.
+2. **Sortie de l'accueil** — l'écran d'accueil disparaît à la première action
+   qui quitte l'accueil :
    - clic sur le lien **« Afficher le test »** → ouvre l'onglet `Test` sur la
      fiche du test sélectionné (`ScenarioDetail` + ligne de sélection), sans
      lancer de run ;
@@ -44,18 +51,27 @@ entre les onglets ne réaffiche plus le Hero ; un rechargement le réaffiche.
      sélection du run créé / onglet Console) ;
    - navigation vers **Historique** (bottom bar sidebar) ou sélection d'un run
      existant → affiche la vue correspondante avec la toolbar/les onglets.
-   Ensuite, naviguer entre les onglets ne réaffiche **jamais** le Hero ; seul un
-   rechargement de page le réaffiche.
+   Ensuite, naviguer entre les onglets ne réaffiche **jamais** le Hero, **sauf**
+   un clic sur l'onglet **Test alors qu'aucun test n'est sélectionné**
+   (`!form.test_id`) → retour au Hero (sans toolbar) ; un rechargement de page
+   réaffiche aussi l'accueil (ou Console si run actif).
 3. **Lien « Afficher le test »** — placé **sous le bouton Lancer**, plus discret
    que celui-ci (lien texte sans fond ni bordure, couleur atténuée, hover/focus
-   accent). Toujours présent sous le bouton ; **désactivé** tant qu'aucun test
-   n'est sélectionné (même condition d'activation que `Lancer`). Le clic ne
-   déclenche aucun lancement (`POST /api/runs` non appelé).
+   accent, underline discret). Toujours présent sous le bouton ; **désactivé**
+   tant qu'aucun test n'est sélectionné (même condition d'activation que
+   `Lancer`). Le clic ne déclenche aucun lancement (`POST /api/runs` non
+   appelé).
 4. **Pas de régression** — le contenu et les réglages du Hero restent inchangés
    (sélecteur de test, réveil, dry-run, durée dry-run, Lancer) ; le
    comportement ≤ 900 px, la sidebar repliable/persistée et le thème restent
    inchangés ; la toolbar réapparaît avec ses onglets dès que l'accueil est
    quitté.
+5. **Header unique sur toutes les pages** — le titre `<h1>` affiche toujours
+   `TheRing` ; le sous-titre (`div.dim`) reste contextuel (fiche Test : id du
+   test ; Console/Scène/Timeline/Forum : sous-titre du run + id run ;
+   Historique : nombre de runs), avec fallback `Console` quand il est vide
+   (Hero sans test sélectionné, vue sans run). Plus aucun titre de page
+   (`Historique des runs`, nom du scénario, titre du run) en `<h1>`.
 
 ### Exclus (hors périmètre)
 
@@ -91,28 +107,22 @@ entre les onglets ne réaffiche plus le Hero ; un rechargement le réaffiche.
 | Option « onglet de destination au lancement d'un test » | reste au vivier `BACKLOG.md` | Hors PRD-008 ; à réévaluer après usage. |
 | Mémoriser le choix « ne plus afficher l'accueil » (`localStorage`) | non retenu | Le demandeur veut l'accueil à chaque chargement/rechargement ; `uiPrefs` reste extensible si besoin ultérieur. |
 
-## 5. Points ouverts
+## 5. Points tranchés (validation du 2026-12-25)
 
-1. **Accueil si un run est actif au chargement/rechargement** — *non bloquant*.
-   Proposition : le Hero reste affiché comme écran d'accueil initial ; le bouton
-   `Lancer` est verrouillé (`running`), le run actif reste accessible via
-   l'Historique (bottom bar) et la carte Run de la sidebar ; quitter l'accueil
-   affiche la toolbar. Alternative : basculer directement sur Console. Défaut
-   retenu : Hero affiché.
-2. **Libellé et état du lien** — *non bloquant*. Proposition : libellé
-   « Afficher le test », toujours visible sous `Lancer`, désactivé sans test
-   sélectionné, style lien texte discret (sans fond ni bordure, `--muted`,
-   hover/focus `--accent`). Alternatives : masquer le lien tant qu'aucun test
-   n'est choisi, ou libellé « Voir le test ». Défaut retenu : « Afficher le
-   test », visible et désactivé.
-3. **Historique depuis l'accueil** — *arbitrage*. Le clic sur l'icône Historique
-   de la bottom bar quitte l'accueil, affiche l'Historique et fait réapparaître
-   la toolbar/les onglets (le Hero ne revient pas dans la session). Défaut
-   retenu : comportement naturel décrit ci-dessus.
-4. **Header pendant l'accueil** — *non bloquant*. Le header reste visible avec
-   son titre actuel (nom du test sélectionné s'il y en a un, sinon `Test`) et le
-   menu provider ; pas de nouveau titre d'accueil. Défaut retenu : inchangé.
-5. **Transition après clic sur Lancer** — *non bloquant*. L'accueil disparaît
+1. **Run actif au chargement/rechargement** — *tranché* : pas de Hero ; on
+   revient sur l'onglet **Console** du run actif (sélection automatique +
+   rattachement live), puisque l'on ne peut pas lancer un autre test avec un
+   run en cours.
+2. **Libellé et état du lien** — *tranché* : « Afficher le test », toujours
+   visible sous `Lancer`, désactivé sans test sélectionné, style lien texte
+   discret (sans fond ni bordure, `--muted`, hover/focus `--accent`).
+3. **Test sans test sélectionné** — *tranché* : cliquer sur l'onglet `Test`
+   alors qu'aucun test n'est sélectionné (`!form.test_id`) **retourne au Hero**
+   (toolbar masquée) ; sinon l'onglet Test affiche la fiche du test.
+   L'Historique depuis l'accueil quitte l'accueil et affiche la toolbar.
+4. **Header** — *tranché* : le header affiche toujours `TheRing` comme titre
+   sur toutes les pages, avec le sous-titre contextuel (fallback `Console`).
+5. **Transition après clic sur Lancer** — *tranché* : l'accueil disparaît
    immédiatement, `LaunchingPanel` s'affiche dans l'onglet Test avec la toolbar
    (onglets + spinner `Lancer`), puis le run créé ouvre l'onglet Console comme
-   aujourd'hui. Défaut retenu : comportement existant.
+   aujourd'hui.
