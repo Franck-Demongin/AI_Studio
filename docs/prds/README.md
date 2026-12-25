@@ -66,6 +66,12 @@ de périmètre** (C-008) :
     sidebar, données exactes (provider/modèle réel, ordre chronologique), bandeau
     de filtres, replay des réglages archivés — **clos 5/5 le 2026-12-25**, validé
     IRL, mergé sur `main` (branche `feat/refonte-historique-console`).
+  - **PRD-006-reorganisation-ui-console** — Réorganisation de l'UI Console : tab
+    Test point d'entrée (Hero modernisé), sidebar allégée (« Piloter »
+    commentée), ligne sélecteur + pop-up options, switch Lancer/Arrêter +
+    Reload, ligne d'infos commune `RunInfoBar` (nature `feat`) — **clos 5/5 le
+    2026-12-25**, validé IRL, **en attente d'accord de merge** (branche
+    `feat/reorganisation-ui-console`).
   - **PRD-004-infobulles-unifiees-console** — Infobulles unifiées de la Console
     TheRing (nature `feat`) : composant `Tooltip` dédié (portail, clamp viewport,
     alignement souris/focus, thème via variables CSS) et migration des 35

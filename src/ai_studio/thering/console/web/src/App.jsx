@@ -9,16 +9,16 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getJson, openRunStream, postJson } from './api.js';
 import AgentPanel from './components/AgentPanel.jsx';
-import ConsoleRecap from './components/ConsoleRecap.jsx';
+import Hero from './components/Hero.jsx';
 import ModelSettings from './components/ModelSettings.jsx';
 import ProviderMenu from './components/ProviderMenu.jsx';
 import RunHistory from './components/RunHistory.jsx';
-import RunStatusStrip from './components/RunStatusStrip.jsx';
+import RunInfoBar from './components/RunInfoBar.jsx';
 import RunSummaryCard from './components/RunSummaryCard.jsx';
 import ScenarioDetail from './components/ScenarioDetail.jsx';
 import Scene2D from './components/Scene2D.jsx';
-import Select from './components/Select.jsx';
 import SidebarBottomBar from './components/SidebarBottomBar.jsx';
+import TestSelectionBar from './components/TestSelectionBar.jsx';
 import Tooltip from './components/Tooltip.jsx';
 import {
   formatLaunchElapsed,
@@ -102,11 +102,6 @@ export default function App() {
         selectedRef.current = next;
         return next;
       });
-      setForm((previous) =>
-        previous.test_id || nextScenarios.length === 0
-          ? previous
-          : { ...previous, test_id: nextScenarios[0].test_id },
-      );
     } catch (err) {
       setError(String(err));
     }
@@ -384,8 +379,6 @@ export default function App() {
           : detail?.meta || selected,
       )
     : null;
-  const verdict = detail?.report?.verification?.verdict;
-  const runStatus = detail?.report?.lifecycle?.stopped_reason;
   const runActive = Boolean(
     active &&
       selected &&
@@ -399,6 +392,15 @@ export default function App() {
   );
   const running = Boolean(active) || Boolean(launching);
   const testView = tab === 'test';
+  const heroMode = testView && !selected && !launching;
+  const selectionBar = (
+    <TestSelectionBar
+      form={form}
+      onChange={setForm}
+      disabled={running}
+      scenarioOptions={scenarioOptions}
+    />
+  );
   const historyView = tab === 'history';
   const headerTitle = historyView
     ? 'Historique des runs'
@@ -428,6 +430,7 @@ export default function App() {
       <div className="body">
         <aside>
           <div className="sidebar-scroll">
+            {/* PRD-006/T04 : carte « Piloter » mise en commentaire (sans suppression) — le formulaire vit dans le Hero et la ligne d'options de la fiche Test.
             <section className="pilot">
               <h2>Piloter</h2>
               {running ? (
@@ -528,6 +531,8 @@ export default function App() {
               ) : null}
             </section>
 
+            */}
+
             <ModelSettings
               defaults={defaults}
               locked={running}
@@ -614,24 +619,26 @@ export default function App() {
                 </button>
               </Tooltip>
             ) : null}
-            {launching || active || verdict || runStatus ? (
-              <fieldset className="toolbar-lifecycle" aria-label="Cycle de vie du test">
-                {launching ? (
-                  <span className="pill pill-launch" role="status">
+            {!historyView ? (
+              active ? (
+                <button type="button" className="run-switch danger" onClick={stopRun}>
+                  <Square size={14} aria-hidden="true" /> Arrêter
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="run-switch primary"
+                  onClick={launch}
+                  disabled={!form.test_id || running}
+                >
+                  {launching ? (
                     <span className="spinner" aria-hidden="true" />
-                    démarrage · {formatLaunchElapsed(launching.elapsed_s)} s
-                  </span>
-                ) : null}
-                {active ? (
-                  <Tooltip content={`Run actif : ${active.test_id}/${active.run}`}>
-                    <span className="pill pill-active">
-                      <Activity size={12} aria-hidden="true" /> actif {active.run}
-                    </span>
-                  </Tooltip>
-                ) : null}
-                {verdict ? <span className={`tag ${verdict}`}>{verdict}</span> : null}
-                {runStatus ? <span className="dim">{runStatus}</span> : null}
-              </fieldset>
+                  ) : (
+                    <Play size={14} aria-hidden="true" />
+                  )}{' '}
+                  Lancer
+                </button>
+              )
             ) : null}
           </div>
 
@@ -641,8 +648,22 @@ export default function App() {
             }`}
           >
             {tab === 'test' ? (
-              scenarioDetail ? (
-                <ScenarioDetail scenario={scenarioDetail} runMeta={replayMeta} />
+              launching ? (
+                <LaunchingPanel launching={launching} />
+              ) : heroMode ? (
+                <Hero
+                  form={form}
+                  onChange={setForm}
+                  scenarioOptions={scenarioOptions}
+                  running={running}
+                  onLaunch={launch}
+                />
+              ) : scenarioDetail ? (
+                <ScenarioDetail
+                  scenario={scenarioDetail}
+                  runMeta={replayMeta}
+                  controls={selectionBar}
+                />
               ) : scenarioLoading ? (
                 <div className="empty">Chargement de la fiche…</div>
               ) : form.test_id ? (
@@ -656,6 +677,7 @@ export default function App() {
                     </div>
                     <span className="tag interrupted">définition introuvable</span>
                   </header>
+                  {selectionBar}
                   <article className="card">
                     <h3>Fiche du run</h3>
                     <p className="dim">
@@ -722,7 +744,7 @@ export default function App() {
                   </article>
                 </section>
               ) : (
-                <div className="empty">Sélectionne un scénario dans « Piloter ».</div>
+                <div className="empty">Sélectionne un test à lancer.</div>
               )
             ) : null}
 
@@ -751,7 +773,8 @@ export default function App() {
 
             {view && !launching && tab === 'console' ? (
               <>
-                <ConsoleRecap
+                <RunInfoBar
+                  variant="console"
                   meta={detail?.meta}
                   report={detail?.report}
                   scenario={scenarioDetail}
@@ -785,9 +808,11 @@ export default function App() {
 
             {view && !launching && tab === 'scene' ? (
               <>
-                <RunStatusStrip
+                <RunInfoBar
                   meta={detail?.meta}
                   report={detail?.report}
+                  scenario={scenarioDetail}
+                  view={view}
                   events={events}
                   active={runActive}
                 />
@@ -807,9 +832,11 @@ export default function App() {
 
             {view && !launching && tab === 'timeline' ? (
               <>
-                <RunStatusStrip
+                <RunInfoBar
                   meta={detail?.meta}
                   report={detail?.report}
+                  scenario={scenarioDetail}
+                  view={view}
                   events={events}
                   active={runActive}
                 />
@@ -842,14 +869,24 @@ export default function App() {
             ) : null}
 
             {view && !launching && tab === 'forum' ? (
-              <div className="forum">
-                {forum.map((message) => (
-                  <div key={message.seq} className="message">
-                    <span className="dim">[{message.seq}]</span>{' '}
-                    <strong>{message.author}</strong> {message.content}
-                  </div>
-                ))}
-              </div>
+              <>
+                <RunInfoBar
+                  meta={detail?.meta}
+                  report={detail?.report}
+                  scenario={scenarioDetail}
+                  view={view}
+                  events={events}
+                  active={runActive}
+                />
+                <div className="forum">
+                  {forum.map((message) => (
+                    <div key={message.seq} className="message">
+                      <span className="dim">[{message.seq}]</span>{' '}
+                      <strong>{message.author}</strong> {message.content}
+                    </div>
+                  ))}
+                </div>
+              </>
             ) : null}
           </div>
         </main>

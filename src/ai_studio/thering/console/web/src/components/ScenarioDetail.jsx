@@ -122,7 +122,7 @@ function AgentDetail({ agent, runInference }) {
   );
 }
 
-export default function ScenarioDetail({ scenario, runMeta = null }) {
+export default function ScenarioDetail({ scenario, runMeta = null, controls = null }) {
   if (!scenario) {
     return <div className="empty">Sélectionne un scénario dans « Piloter ».</div>;
   }
@@ -164,6 +164,8 @@ export default function ScenarioDetail({ scenario, runMeta = null }) {
           ) : null}
         </div>
       </header>
+
+      {controls}
 
       <div className="scenario-grid">
         <article className="card">

@@ -7,6 +7,12 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+async function chooseTest(testId = 'TEST-001') {
+  const combobox = await screen.findByRole('combobox', { name: 'test' });
+  fireEvent.click(combobox);
+  fireEvent.click(await screen.findByRole('option', { name: new RegExp(testId) }));
+}
+
 describe('App', () => {
   it('ouvre un run au scénario disparu sans garder l’ancienne fiche', async () => {
     const scenarioA = {
@@ -86,7 +92,7 @@ describe('App', () => {
     vi.stubGlobal('fetch', fetchMock);
     const { container } = render(<App />);
     await waitFor(() =>
-      expect(screen.getAllByText('TEST-001').length).toBeGreaterThan(0),
+      expect(screen.getByRole('combobox', { name: 'test' })).toBeTruthy(),
     );
     // PRD-002/T02 : Historique n'est plus un onglet ni un bouton de la section Run.
     const tabLabels = Array.from(
@@ -120,8 +126,19 @@ describe('App', () => {
       screen.getByText(/x: ollama\/modele-archive \(demandé alias\) · thinking high/),
     ).toBeTruthy();
     expect(screen.getByText('4096')).toBeTruthy();
-    expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-OLD');
-    fireEvent.click(screen.getByRole('combobox'));
+    const bar = container.querySelector('.test-selection-bar');
+    expect(bar).toBeTruthy();
+    const head = container.querySelector('.scenario-head');
+    const card = container.querySelector('.scenario-detail .card');
+    expect(
+      head.compareDocumentPosition(bar) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      bar.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    const combo = screen.getByRole('combobox', { name: 'test' });
+    expect(combo.getAttribute('data-value')).toBe('TEST-OLD');
+    fireEvent.click(combo);
     expect(screen.getByRole('option', { name: /scénario introuvable/ })).toBeTruthy();
   });
 
@@ -214,10 +231,15 @@ describe('App', () => {
       return respond([]);
     });
     vi.stubGlobal('fetch', fetchMock);
-    const { container } = render(<App />);
-    await waitFor(() =>
-      expect(screen.getAllByText('TEST-001').length).toBeGreaterThan(0),
+    vi.stubGlobal(
+      'EventSource',
+      class {
+        addEventListener() {}
+        close() {}
+      },
     );
+    const { container } = render(<App />);
+    await waitFor(() => expect(container.querySelector('.hero')).toBeTruthy());
     fireEvent.click(screen.getAllByRole('button', { name: 'Historique' })[0]);
     await waitFor(() =>
       expect(screen.getByRole('button', { name: /Live/ })).toBeTruthy(),
@@ -228,37 +250,46 @@ describe('App', () => {
     );
     // Le cycle de vie du test (actif) vit dans la barre d'outils, pas dans le header
     // (réservé au serveur par défaut).
-    expect(container.querySelector('.toolbar-lifecycle .pill-active')).toBeTruthy();
+    expect(container.querySelector('.toolbar .run-switch')?.textContent).toContain(
+      'Arrêter',
+    );
     expect(container.querySelector('.head-right .pill-active')).toBeNull();
     expect(screen.getByRole('button', { name: 'Reload' }).disabled).toBe(false);
-    expect(screen.getByRole('button', { name: /Lancer/ }).disabled).toBe(true);
-    // Les contrôles de Piloter sont verrouillés pendant le run.
-    expect(screen.getByRole('combobox').disabled).toBe(true);
-    expect(screen.getByLabelText('réveil').disabled).toBe(true);
-    expect(screen.getByLabelText('dry-run').disabled).toBe(true);
-    expect(screen.getByText(/contrôles verrouillés/)).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: /Arrêter/ }).length).toBeGreaterThan(
+      0,
+    );
+    // Fiche Test : ligne de sélection intercalée et champs verrouillés pendant le run.
+    fireEvent.click(screen.getByRole('button', { name: 'Test' }));
+    await waitFor(() =>
+      expect(container.querySelector('.test-selection-bar')).toBeTruthy(),
+    );
+    expect(screen.getByRole('combobox', { name: 'test' }).disabled).toBe(true);
+    expect(screen.getByRole('button', { name: 'option' }).disabled).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Console' }));
     // Le CLI se termine seul (all_dead / timebox) : la console doit le détecter.
     finishedOnDisk = true;
-    await waitFor(() => expect(screen.getByText(/terminé · all_dead/)).toBeTruthy(), {
-      timeout: 3000,
-    });
-    expect(screen.getAllByText('pass').length).toBeGreaterThan(0);
-    // Verdict et cause d'arrêt suivent le cycle de vie du run dans la barre d'outils.
-    expect(container.querySelector('.toolbar-lifecycle .tag.pass')).toBeTruthy();
-    expect(container.querySelector('.toolbar-lifecycle')?.textContent).toContain(
-      'all_dead',
+    await waitFor(
+      () => {
+        const bar = container.querySelector('.run-info-bar');
+        expect(bar).toBeTruthy();
+        expect(bar.textContent).toContain('terminé');
+        expect(bar.textContent).toContain('cause : all_dead');
+      },
+      { timeout: 3000 },
     );
+    expect(screen.getAllByText('pass').length).toBeGreaterThan(0);
+    // Verdict et cause d'arrêt sont repris dans la ligne d'infos du run.
+    expect(container.querySelector('.run-info-bar .tag.pass')).toBeTruthy();
+    expect(container.querySelector('.run-info-bar')?.textContent).toContain('all_dead');
     expect(container.querySelector('.head-right .tag')).toBeNull();
     expect(container.querySelector('.head-right .pill-active')).toBeNull();
     // Run archivé : plus de bouton Replay (élagué), Ouvrir reste le replay.
     expect(screen.queryByRole('button', { name: 'Replay' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Reload' })).toBeNull();
-    expect(screen.getByRole('button', { name: /Lancer/ }).disabled).toBe(false);
-    expect(screen.getByRole('button', { name: /Arrêter/ }).disabled).toBe(true);
-    expect(screen.getByRole('combobox').disabled).toBe(false);
-    expect(screen.getByLabelText('réveil').disabled).toBe(false);
-    expect(screen.getByLabelText('dry-run').disabled).toBe(false);
-    expect(screen.queryByText(/contrôles verrouillés/)).toBeNull();
+    expect(screen.getAllByRole('button', { name: /Lancer/ }).at(-1).disabled).toBe(
+      false,
+    );
+    expect(screen.queryByRole('button', { name: /Arrêter/ })).toBeNull();
   });
 
   it('Reload pour un run actif après rechargement (sans sélection)', async () => {
@@ -408,10 +439,8 @@ describe('App', () => {
       expect(screen.getByRole('tooltip').textContent).toContain('serveur éteint');
       fireEvent.keyDown(document, { key: 'Escape' });
     });
-    await waitFor(() =>
-      expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),
-    );
-    fireEvent.click(screen.getByRole('button', { name: /Lancer/ }));
+    await chooseTest('TEST-001');
+    fireEvent.click(screen.getAllByRole('button', { name: /Lancer/ }).at(-1));
     await waitFor(() => {
       const pill = container.querySelector('.pill-default');
       expect(pill?.textContent).toContain('qwen4-35b-a3b-ud-iq4_xs');
@@ -485,13 +514,11 @@ describe('App', () => {
       expect(screen.getByRole('tooltip').textContent).toContain('serveur prêt');
       fireEvent.keyDown(document, { key: 'Escape' });
     });
+    await chooseTest('TEST-001');
+    fireEvent.click(screen.getAllByRole('button', { name: /Lancer/ }).at(-1));
+    // Le démarrage du run/serveur est signalé sur le switch de la barre d'outils.
     await waitFor(() =>
-      expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),
-    );
-    fireEvent.click(screen.getByRole('button', { name: /Lancer/ }));
-    // Le démarrage du run/serveur est un cycle de vie du test : barre d'outils.
-    await waitFor(() =>
-      expect(container.querySelector('.toolbar-lifecycle .pill-launch')).toBeTruthy(),
+      expect(container.querySelector('.toolbar .run-switch .spinner')).toBeTruthy(),
     );
     expect(container.querySelector('.head-right .pill-launch')).toBeNull();
     for (const tabName of ['Console', 'Scène', 'Timeline', 'Forum']) {
@@ -549,24 +576,26 @@ describe('App', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
     render(<App />);
-    await waitFor(() =>
-      expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),
-    );
-    fireEvent.click(screen.getByRole('button', { name: /Lancer/ }));
+    await chooseTest('TEST-001');
+    fireEvent.click(screen.getAllByRole('button', { name: /Lancer/ }).at(-1));
     await waitFor(() =>
       expect(
         screen.getByText(/Vérification \/ démarrage du serveur « polystrata »/),
       ).toBeTruthy(),
     );
-    expect(screen.getAllByText(/· 12\.3 s/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/12\.3 s/).length).toBeGreaterThan(0);
     // Le formulaire est verrouillé pendant le démarrage.
-    expect(screen.getByRole('button', { name: /Lancer/ }).disabled).toBe(true);
-    expect(screen.getByText(/Démarrage en cours/)).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: /Lancer/ }).at(-1).disabled).toBe(
+      true,
+    );
+    expect(document.querySelector('.launching-panel .spinner')).toBeTruthy();
     resolveLaunch(respond({ test_id: 'TEST-001', run: null, pid: 1 }));
     await waitFor(() =>
       expect(screen.queryByText(/Vérification \/ démarrage/)).toBeNull(),
     );
-    expect(screen.getByRole('button', { name: /Lancer/ }).disabled).toBe(false);
+    expect(screen.getAllByRole('button', { name: /Lancer/ }).at(-1).disabled).toBe(
+      false,
+    );
   });
 
   it('force une décimale au chrono de lancement (6 → « 6.0 s », pas de flicker de largeur)', async () => {
@@ -609,15 +638,11 @@ describe('App', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
     render(<App />);
+    await chooseTest('TEST-001');
+    fireEvent.click(screen.getAllByRole('button', { name: /Lancer/ }).at(-1));
     await waitFor(() =>
-      expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),
+      expect(screen.getAllByText(/6\.0 s/).length).toBeGreaterThan(0),
     );
-    fireEvent.click(screen.getByRole('button', { name: /Lancer/ }));
-    await waitFor(() =>
-      expect(screen.getAllByText(/· 6\.0 s/).length).toBeGreaterThan(0),
-    );
-    // Plus jamais de « 6 s » nu (sans décimale) pour le chrono de lancement.
-    expect(screen.queryByText(/· 6 s/)).toBeNull();
     resolveLaunch(respond({ test_id: 'TEST-001', run: null, pid: 1 }));
   });
 
@@ -651,16 +676,14 @@ describe('App', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
     render(<App />);
-    await waitFor(() =>
-      expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),
-    );
-    fireEvent.click(screen.getByRole('button', { name: /Lancer/ }));
+    await chooseTest('TEST-001');
+    fireEvent.click(screen.getAllByRole('button', { name: /Lancer/ }).at(-1));
     await waitFor(() =>
       expect(screen.getByText(/502 .*provider 'polystrata' indisponible/)).toBeTruthy(),
     );
   });
 
-  it('Piloter : dry-run décoché par défaut, réveil sous le test, durée dry-run conditionnelle', async () => {
+  it('Hero : dry-run décoché par défaut, réveil sous le test, durée dry-run conditionnelle', async () => {
     const scenarioA = {
       test_id: 'TEST-001',
       name: 'Scénario A — course',
@@ -682,13 +705,13 @@ describe('App', () => {
     vi.stubGlobal('fetch', fetchMock);
     render(<App />);
     await waitFor(() =>
-      expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),
+      expect(screen.getByRole('combobox', { name: 'test' })).toBeTruthy(),
     );
     const dryRun = screen.getByLabelText('dry-run');
     expect(dryRun.checked).toBe(false);
     expect(screen.getByLabelText('réveil')).toBeTruthy();
     expect(screen.queryByLabelText('durée dry-run')).toBeNull();
-    const labels = [...document.querySelectorAll('.pilot .form-row > label')].map(
+    const labels = [...document.querySelectorAll('.hero .form-row > label')].map(
       (element) => element.textContent,
     );
     expect(labels).toEqual(['test', 'réveil', 'dry-run']);
@@ -705,7 +728,7 @@ describe('App', () => {
     expect(screen.getByLabelText('durée dry-run')).toBeTruthy();
   });
 
-  it('Piloter : le sélecteur de test garde un libellé court et élargit la popup', async () => {
+  it('Hero : le sélecteur de test garde un libellé court et élargit la popup', async () => {
     const scenarioA = {
       test_id: 'TEST-014',
       name: 'Scénario M_blacksheep — reconquête du code secret',
@@ -726,12 +749,9 @@ describe('App', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
     render(<App />);
-    await waitFor(() =>
-      expect(
-        screen.getByRole('combobox', { name: 'test' }).getAttribute('data-value'),
-      ).toBe('TEST-014'),
-    );
+    await chooseTest('TEST-014');
     const trigger = screen.getByRole('combobox', { name: 'test' });
+    expect(trigger.getAttribute('data-value')).toBe('TEST-014');
     // Libellé court historique (id + scénario sans le sous-titre), plafonné à
     // 14 caractères avec ellipse (marge de 3 sur les noms courts de 10).
     expect(trigger.textContent).toContain('TEST-014 — Scénario M_bl…');

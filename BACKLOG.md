@@ -56,37 +56,6 @@ implémentée telle quelle. Noter la suite suggérée au corps de l'entrée.
 
 ## Entrées
 
-### Réorganisation de l'UI Console — tab Test point d'entrée, sidebar allégée — feat — 2026-12-25
-
-**PRIORITAIRE** (demande explicite du demandeur). Refonte de parcours/UI sans
-changement de fond : revue de la sidebar et redéfinition du tab **Test** comme
-point d'entrée du site.
-
-- **Tab Test = point d'entrée** : au lancement de l'app, affichage par défaut du
-  tab Test, vide, avec un **Hero** qui résume en 2–3 phrases l'objectif de
-  TheRing, le sélecteur de test, les réglages (ceux de « Piloter » : réveil,
-  dry-run, durée dry-run…) et un bouton d'action « **Lancer** ».
-- **Sidebar** : la carte « Piloter » devient superflue → la **mettre en
-  commentaire (sans la retirer du code)** le temps des tests ; revoir la
-  sidebar en conséquence.
-- **Après lancement** : affichage du détail du test comme actuellement ; les
-  options de sélection du test passent sur une ligne placée entre le titre du
-  test courant et le contenu du test : sélecteur de tests + **bouton option**
-  ouvrant une pop-up avec les options « réveil », « dry-run » et « durée
-  dry-run » (si dry-run actif).
-- **Run en cours** : les champs de sélection et de réglage d'un test sont
-  inactifs.
-- **Onglets** : les options à droite des tabs sont retirées et remplacées par un
-  bouton/badge avec **switch Lancer/Arrêter**.
-- **Ligne d'infos commune** (tabs Console, Scène, Timeline, Forum) : titre du
-  test, badge d'état (en cours/terminé), badge de mode (live/dry-run), badge de
-  verdict (quand terminé) avec la cause. En **Console**, cette ligne s'enrichit
-  du paragraphe sur l'objectif du test en cours (comme actuellement), **sans
-  tooltip superflu sur le titre ou la description**.
-- **Exclus** : changements de fond/API, refonte du design system global.
-**Suite suggérée** : PRD `thering` (Console) court + vérification visuelle
-`console-ui-check` ; branche `feat/*`.
-
 ### UI Web de KatIA (étage 2) — feat — 2026-12-13
 
 Interface web du chatbot KatIA (étage 2 du périmètre produit). Réutilisera les
