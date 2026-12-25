@@ -1344,9 +1344,12 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
   margin-top: 18px;
   padding-top: 14px;
   border-top: 1px solid rgba(42, 51, 82, 0.7);
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
+  gap: 12px;
 }
-.hero-form .form-actions button {
+.hero-form .form-actions > button.primary {
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -1363,7 +1366,7 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
   cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
 }
-.hero-form .form-actions button:hover:not(:disabled) {
+.hero-form .form-actions > button.primary:hover:not(:disabled) {
   background: linear-gradient(135deg, #22d3ee, #67e8f9);
   border-color: rgba(165, 243, 252, 0.95);
   color: #041018;
@@ -1372,16 +1375,57 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
   box-shadow: 0 16px 38px rgba(34, 211, 238, 0.5);
   cursor: pointer;
 }
-.hero-form .form-actions button:active:not(:disabled) {
+.hero-form .form-actions > button.primary:active:not(:disabled) {
   transform: translateY(0);
   box-shadow: 0 6px 18px rgba(34, 211, 238, 0.3);
 }
-.hero-form .form-actions button:disabled {
+.hero-form .form-actions > button.primary:disabled {
   color: var(--muted);
   background: var(--panel);
   border-color: var(--line);
   box-shadow: none;
   opacity: 0.55;
+  cursor: not-allowed;
+}
+.hero-form .form-actions > .hero-show-test {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-decoration-color: rgba(139, 149, 181, 0.55);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.hero-form .form-actions > .hero-show-test:hover:not(:disabled),
+.hero-form .form-actions > .hero-show-test:focus-visible {
+  color: var(--accent);
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  filter: none;
+  text-decoration-color: var(--accent);
+  transform: none;
+}
+.hero-form .form-actions > .hero-show-test:focus-visible {
+  outline: 2px solid rgba(34, 211, 238, 0.55);
+  outline-offset: 2px;
+}
+.hero-form .form-actions > .hero-show-test:disabled {
+  color: var(--muted);
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  opacity: 0.45;
+  text-decoration: none;
   cursor: not-allowed;
 }
 

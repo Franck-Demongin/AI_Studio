@@ -719,6 +719,54 @@ describe('App', () => {
     expect(second.container.querySelector('.toolbar')).toBeNull();
   });
 
+  it('Hero : « Afficher le test » ouvre la fiche Test sans lancer de run', async () => {
+    const scenarioA = {
+      test_id: 'TEST-001',
+      name: 'Scénario A — course',
+      question: 'Objectif du test',
+      agents: [],
+      script: [],
+      bounds: {},
+      verification: {},
+    };
+    let launchPosts = 0;
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url, options) => {
+        const target = String(url);
+        if (options?.method === 'POST' && target.endsWith('/api/runs')) {
+          launchPosts += 1;
+          return respond({ test_id: 'TEST-001', run: 'unexpected', pid: 1 });
+        }
+        if (target.endsWith('/api/scenarios')) return respond([scenarioA]);
+        if (target.endsWith('/api/runs')) return respond([]);
+        if (target.endsWith('/api/active')) return respond(null);
+        if (target.includes('/api/scenarios/TEST-001')) return respond(scenarioA);
+        return respond([]);
+      }),
+    );
+    const { container } = render(<App />);
+    await waitFor(() => expect(container.querySelector('.hero')).toBeTruthy());
+    const link = screen.getByRole('button', { name: 'Afficher le test' });
+    expect(link.disabled).toBe(true);
+    expect(container.querySelector('.toolbar')).toBeNull();
+    await chooseTest('TEST-001');
+    expect(link.disabled).toBe(false);
+    fireEvent.click(link);
+    await waitFor(() =>
+      expect(container.querySelector('.scenario-detail h2')?.textContent).toBe(
+        'Scénario A — course',
+      ),
+    );
+    expect(container.querySelector('.hero')).toBeNull();
+    expect(container.querySelector('.toolbar')).toBeTruthy();
+    expect(container.querySelector('.toolbar button.on').textContent).toBe('Test');
+    expect(container.querySelector('.launching-panel')).toBeNull();
+    expect(launchPosts).toBe(0);
+    expect(container.querySelector('header .dim').textContent).toBe('TEST-001');
+  });
+
   it('Header : titre TheRing fixe et sous-titre contextuel avec fallback Console', async () => {
     const scenarioA = {
       test_id: 'TEST-001',

@@ -2,7 +2,7 @@
 
 - PRD : `PRD-008-hero-ecran-accueil`
 - App / périmètre : Console (TheRing)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-02
 - Dernière maj : 2026-12-25
 
@@ -45,3 +45,10 @@ Hors périmètre : lancement, modification des réglages, navigation URL.
 
 Point §5.2 PRD-008 : libellé « Afficher le test », visible et désactivé sans
 test sélectionné.
+
+- Implémenté le 2026-12-25 : bouton-lien `Afficher le test` sous `Lancer`
+  (`onShowTest`, désactivé sans test/`running`), `.form-actions` en colonne
+  centrée, style `.hero-show-test` discret (muted, underline, focus-visible,
+  disabled) ; `showTest` ferme l'accueil + ouvre Test sans `POST /api/runs`.
+  Tests Hero (5) et App (16) ; `./check.sh` vert (121 Vitest, 914 pytest /
+  1 skipped).

@@ -785,6 +785,11 @@ export default function App() {
                   scenarioOptions={scenarioOptions}
                   running={running}
                   onLaunch={launch}
+                  onShowTest={() => {
+                    if (!form.test_id) return;
+                    setHeroVisible(false);
+                    setTab('test');
+                  }}
                 />
               ) : scenarioDetail ? (
                 <ScenarioDetail

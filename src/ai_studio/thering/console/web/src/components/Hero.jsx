@@ -15,6 +15,7 @@ export default function Hero({
   scenarioOptions = [],
   running = false,
   onLaunch,
+  onShowTest,
 }) {
   return (
     <section className="hero" aria-label="Démarrer un test TheRing">
@@ -47,6 +48,14 @@ export default function Hero({
             disabled={!form.test_id || running}
           >
             <Play size={14} aria-hidden="true" /> Lancer
+          </button>
+          <button
+            type="button"
+            className="hero-show-test"
+            onClick={onShowTest}
+            disabled={!form.test_id || running}
+          >
+            Afficher le test
           </button>
         </div>
       </div>
