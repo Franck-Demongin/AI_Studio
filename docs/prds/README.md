@@ -61,6 +61,11 @@ de périmètre** (C-008) :
     Clos le 2026-12-25.
 - **`katia/`** — _aucune initiative au 2026-12-25._
 - **`thering/`**
+  - **PRD-008-hero-ecran-accueil** — Hero en écran d'accueil hors onglets de la
+    Console TheRing (nature `feat`) : Hero affiché uniquement au
+    chargement/rechargement, sans onglets ni Lancer redondant, lien discret
+    « Afficher le test » sous `Lancer` ouvrant la fiche Test sans lancer —
+    **brouillon** (2026-12-25), validation du demandeur attendue.
   - **PRD-007-sidebar-repliable** — Sidebar repliable de la Console TheRing
     (nature `feat`) : bascule dépliée/repliée animée ease-out, persistance
     `localStorage` (JSON extensible), poussée du contenu, rail d'icônes
