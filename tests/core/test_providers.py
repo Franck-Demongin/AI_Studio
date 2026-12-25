@@ -3458,3 +3458,21 @@ def test_facade_providers_expose_api_publique() -> None:
     for name in attendus:
         assert hasattr(providers, name), name
     assert "ProviderSpec" in providers.__all__
+
+
+def test_readme_documente_toutes_les_cles_providers() -> None:
+    """PRD-033/T05 : chaque clé acceptée (surface + avancé) est documentée."""
+    from ai_studio.core.providers import (
+        ADAPTER_KINDS,
+        ADVANCED_PROVIDER_KEYS,
+        SURFACE_PROVIDER_KEYS,
+    )
+
+    root = Path(__file__).resolve().parents[2]
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    for key in sorted(SURFACE_PROVIDER_KEYS | ADVANCED_PROVIDER_KEYS):
+        assert f"`{key}`" in readme, key
+    for kind in ADAPTER_KINDS:
+        assert f"`{kind}`" in readme, kind
+    assert "ai-studio katia providers" in readme
+    assert "reasoning_effort" in readme  # mention de suppression/migration
