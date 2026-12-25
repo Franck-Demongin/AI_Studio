@@ -19,6 +19,7 @@ from __future__ import annotations
 import math
 import os
 from pathlib import Path
+from typing import Any
 
 from ai_studio.core.contracts import ChatError, ChatSession
 
@@ -146,6 +147,34 @@ def _parse_float(value: str, name: str, expected: str) -> float:
             f"valeur invalide pour {name} : {value!r} (attendu : {expected})."
         )
     return parsed
+
+
+def get_settings_defaults(
+    chat_url: str, token: str | None = None, timeout: float = 10.0
+) -> dict[str, Any]:
+    """Lit les défauts partagés configurés côté serveur (``GET /settings``).
+
+    L'endpoint renvoie ``{"shared": bool, "defaults": {...}}`` ; ``defaults``
+    ne contient que les clés configurées (ex. ``temperature``,
+    ``reasoning_effort``). S'il est vide, les défauts effectifs viennent de la
+    config du modèle et ne sont pas exposés par l'API.
+
+    Args:
+        chat_url: URL du endpoint chat/completions.
+        token: Jeton Bearer optionnel.
+        timeout: Délai maximum de la requête, en secondes.
+
+    Returns:
+        Le dict ``defaults`` (éventuellement vide).
+
+    Raises:
+        ChatError: Serveur injoignable, HTTP en erreur ou JSON invalide.
+    """
+    from ai_studio.core.client import _endpoint, _get_json
+
+    payload = _get_json(_endpoint(chat_url, "/settings"), token, timeout)
+    defaults = payload.get("defaults")
+    return defaults if isinstance(defaults, dict) else {}
 
 
 def apply_setting(session: ChatSession, name: str, raw: str) -> str:

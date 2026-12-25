@@ -2,7 +2,7 @@
 
 - PRD : PRD-001-portage-legacy
 - App / périmètre : Core
-- Statut : à faire
+- Statut : fait
 - Dépend de : TICKET-01
 - Dernière maj : 2026-12-25
 
@@ -43,5 +43,22 @@ vit dans `core`, l'entrée CLI est câblée dans la/les app(s) au ticket concern
 
 ## Notes / décisions
 
-- Journal de reprise à remplir (cartographie des modules providers, cibles de
-  monkeypatch redirigées, tests skipped).
+- Journal de reprise :
+  - Portés dans `core/` : `client.py`, `images.py` (nécessaire au client
+    multimodal ; ses tests restent en T03), `providers.py`, `providers_config.py`,
+    `providers_adapters.py`, `providers_http.py`, `providers_thinking.py`,
+    `providers_upstream.py`, `ollama_native.py`, `server_lifecycle.py`.
+  - `core/settings.py` : `get_settings_defaults` réintégré (dépend de
+    `core.client`) ; `THINKING_VALUES` reste dans `settings` (ré-exporté par
+    `providers`), `PROVIDERS_SETTINGS_PATH = settings_path()` ;
+    `load_providers_config` passe par `require_settings_file` (erreur explicite
+    `[providers]` + exemple, sans fallback legacy).
+  - Cibles de monkeypatch redirigées `polystrata.*` → `ai_studio.core.*`.
+  - Tests portés : `tests/core/test_client.py`, `test_providers.py`,
+    `test_ollama_native.py`, `test_server_lifecycle.py` — 162 passed,
+    1 skipped (test live existant, politique legacy conservée).
+  - 5 tests de `test_providers.py` différés (dépendances hors périmètre T02) :
+    2 × `test_inference_entry_meta_*` (import `harness.cli` → `thering.cli`, T06) ;
+    `test_describe_model_et_inventaire_console_sans_duplication` (console, T07) ;
+    `test_readme_documente_toutes_les_cles_providers` et
+    `test_absence_branches_id_polystrata_dans_appelants` (garde-fous, T09).
