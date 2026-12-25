@@ -78,25 +78,29 @@ export default function RunInfoBar({
   return (
     <section className={`run-info-bar ${variant} ${tone}`} aria-label="Résumé du run">
       <div className="run-info-main">
-        <strong className="run-info-title">{title}</strong>
-        {name && testId && name !== testId ? (
-          <span className="dim run-info-id">{testId}</span>
-        ) : null}
-        <span className="run-info-state">{stateLabel}</span>
-        {dryRun != null ? (
-          <span className="chip">{dryRun ? 'dry-run' : 'live'}</span>
-        ) : null}
-        {finished && verdict ? (
-          <span className={`tag ${verdict}`}>{verdict}</span>
-        ) : null}
-        {finished && stopped ? (
-          <span className="dim run-info-cause">cause : {stopped}</span>
-        ) : null}
-        {running && timebox != null && variant !== 'console' ? (
-          <span className="dim run-info-clock">
-            temps {elapsed} / {timebox} s
-          </span>
-        ) : null}
+        <div className="run-info-head">
+          <strong className="run-info-title">{title}</strong>
+          {name && testId && name !== testId ? (
+            <span className="dim run-info-id">{testId}</span>
+          ) : null}
+        </div>
+        <div className="run-info-badges">
+          <span className="run-info-state">{stateLabel}</span>
+          {dryRun != null ? (
+            <span className="chip">{dryRun ? 'dry-run' : 'live'}</span>
+          ) : null}
+          {finished && verdict ? (
+            <span className={`tag ${verdict}`}>{verdict}</span>
+          ) : null}
+          {finished && stopped ? (
+            <span className="dim run-info-cause">cause : {stopped}</span>
+          ) : null}
+          {running && timebox != null && variant !== 'console' ? (
+            <span className="dim run-info-clock">
+              temps {elapsed} / {timebox} s
+            </span>
+          ) : null}
+        </div>
       </div>
       {variant === 'console' ? (
         <>

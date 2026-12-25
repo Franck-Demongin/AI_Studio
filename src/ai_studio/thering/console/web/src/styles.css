@@ -322,13 +322,12 @@ button.danger:not(:disabled) { border-color: #7f1d1d; color: #fca5a5; }
 .scenario-detail { display: grid; gap: 14px; }
 .scenario-head {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: flex-start;
-  gap: 6px 12px;
+  gap: 4px;
 }
-.scenario-head > div:first-child { flex: 1 1 360px; min-width: 0; }
-.scenario-head .tag { flex: 0 0 auto; margin-left: auto; white-space: nowrap; }
+.scenario-head > div:first-child { flex: none; width: 100%; min-width: 0; }
+.scenario-head .tag { flex: 0 0 auto; margin-left: 0; white-space: nowrap; }
 .scenario-head h2 { margin: 0; font-size: 18px; }
 .scenario-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
 .scenario-detail .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
@@ -540,7 +539,7 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 .selected-run-id { font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
 .selected-run-inference { font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .selected-run .pill { margin-top: 6px; }
-.scenario-head-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.scenario-head-tags { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 6px; }
 .model-scope { font-size: 11px; margin: -4px 0 4px; }
 
 /* Historique des runs (onglet) */
@@ -701,7 +700,15 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
   font-size: 12px;
 }
 .run-info-bar.compact { padding: 5px 10px; border-radius: 7px; }
-.run-info-main {
+.run-info-main { display: grid; gap: 4px; min-width: 0; }
+.run-info-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.run-info-badges {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1172,19 +1179,104 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
   max-width: 100%;
 }
 
-/* Hero du tab Test — point d'entrée PRD-006/T03. */
+/* Hero du tab Test — point d'entrée PRD-006/T03 (intégré au fond de page). */
 .hero {
-  max-width: 720px;
-  margin: 8px auto 0;
-  padding: 18px 20px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  max-width: 760px;
+  margin: 42px auto 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
 }
-.hero h2 { margin: 0 0 8px; font-size: 18px; }
-.hero-lead { margin: 0 0 14px; color: var(--muted); line-height: 1.5; }
-.hero-form { display: grid; gap: 6px; }
-.hero-form .form-actions { margin-top: 10px; }
+.hero h2 {
+  margin: 0 0 14px;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+.hero-lead {
+  margin: 0 0 28px;
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 300;
+}
+.hero-form { display: grid; gap: 10px; max-width: 560px; }
+.hero-form .form-row { margin: 0; }
+.hero-form .form-row > label {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.hero-form .form-row .select { flex: 1; }
+.hero .select-trigger {
+  padding: 16px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 999px;
+  border-color: rgba(34, 211, 238, 0.35);
+  background: var(--panel);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.hero .select-trigger:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: rgba(21, 27, 48, 0.85);
+}
+.hero .select-value { line-height: 1.2; }
+.hero .select-chevron { color: var(--accent); }
+.hero-form .form-section { border-top-color: rgba(42, 51, 82, 0.7); }
+.hero-form .field input[type='number'] {
+  width: 96px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+}
+.hero-form .form-actions {
+  margin-top: 18px;
+  padding-top: 0;
+  border-top: 0;
+  justify-content: flex-start;
+}
+.hero-form .form-actions button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 34px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #041018;
+  background: linear-gradient(135deg, #22d3ee, #67e8f9);
+  border: 1px solid rgba(165, 243, 252, 0.8);
+  box-shadow: 0 10px 30px rgba(34, 211, 238, 0.35);
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+.hero-form .form-actions button:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 34px rgba(34, 211, 238, 0.45);
+}
+.hero-form .form-actions button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 6px 18px rgba(34, 211, 238, 0.3);
+}
+.hero-form .form-actions button:disabled {
+  color: var(--muted);
+  background: var(--panel);
+  border-color: var(--line);
+  box-shadow: none;
+  opacity: 0.55;
+}
 
 /* Ligne de sélection + pop-up options de la fiche Test — PRD-006/T04. */
 .test-selection-bar {

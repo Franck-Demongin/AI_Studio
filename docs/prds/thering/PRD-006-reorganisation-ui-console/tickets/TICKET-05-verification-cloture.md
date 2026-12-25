@@ -73,7 +73,27 @@ option « onglet de destination » (reportée au vivier).
     (`/api/active`) : `.run-info-bar.console.running` « en cours », switch
     `Arrêter`, `Reload` présent, combobox + bouton `option` désactivés ;
     - captures : `ui-reorg-check-{1440,1024,900}-{hero,fiche-options}.png`.
-  - **Reste à faire** : validation IRL utilisateur (parcours Hero → sélection →
-    Lancer → Console/onglets → fiche/pop-up/verrouillage), puis journal de
-    clôture, `PRD.md` `terminé`, `CHANGELOG.md`/`STATUS.md` et accord merge
-    explicite (C-003).
+  - **Premier bilan IRL (2026-12-25)** : « presque parfait », aucun défaut
+    fonctionnel ; deux retours UI à corriger : (1) badges sur la ligne du titre
+    trop encombrants → les déplacer **sous le sous-titre, alignés à gauche** ;
+    (2) **Hero modernisé** — pas de fond ni bordure, typo plus grosse et
+    contrastée en graisses, sélecteur plus travaillé/gros avec plus de padding
+    et `border-radius: 100%`, bouton d'action en gros badge pill accrocheur.
+  - **Corrections appliquées (2026-12-25)** :
+    - `SCENARIO_HEAD` (fiche Test) : `.scenario-head` en colonne, tags
+      `.scenario-head-tags` sous le sous-titre et alignés à gauche
+      (`tagsLeft=titleLeft=336`, `tagsTop=199 >= subBottom=195`) ;
+    - `RunInfoBar` : titre/id sur `.run-info-head`, badges sur
+      `.run-info-badges` en dessous alignés à gauche (`left=332`, `top=164 >=
+      headBottom=160`) — variantes console et compactes ;
+    - CSS Hero : fond transparent (`rgba(0,0,0,0)`), bordure `0px`,
+      `h2` `clamp(30px, 4vw, 44px)` / `font-weight: 800`, lead `16px`/`300`,
+      `.select-trigger` pill `padding: 16px 22px`, `border-radius: 999px`,
+      bouton `Lancer` pill `padding: 16px 34px`, `border-radius: 999px`,
+      `font-weight: 800`, dégradé accent + ombre, états hover/active/disabled.
+    - Mesures Playwright recette ponctuelle `ui-reorg-tweaks` (supprimée) :
+      **21 checks PASS** (7 × 1440/1024/900), 0 erreur console ; captures
+      `/tmp/console-ui-prd006-tweaks/ui-reorg-tweaks-{1440,1024,900}-{hero,fiche}.png`.
+  - **Reste à faire** : validation IRL des ajustements, puis journal de clôture,
+    `PRD.md` `terminé`, `CHANGELOG.md`/`STATUS.md` et accord merge explicite
+    (C-003).

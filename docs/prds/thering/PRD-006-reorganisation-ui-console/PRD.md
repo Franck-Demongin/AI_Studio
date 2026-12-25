@@ -219,6 +219,13 @@ cause, enrichie de l'objectif en Console) ; champs verrouillés pendant un run ;
   sélectionné mais pas encore lancé (sinon son bouton `Lancer` serait toujours
   désactivé) ; la fiche du test (avec la ligne sélecteur/options) s'affiche
   après lancement (bascule Console puis retour Test) ou en replay/historique.
+- **Retours IRL T05 (2026-12-25)** : « presque parfait » — corrections UI :
+  badges déplacés **sous le sous-titre, alignés à gauche** (fiche Test
+  `.scenario-head-tags` et `RunInfoBar` `.run-info-badges`) ; **Hero modernisé**
+  (fond/bordure supprimés, typographie agrandie et graisses contrastées
+  h2 30–44 px/800 vs lead 300, sélecteur et bouton `Lancer` en gros pills
+  `border-radius: 999px`, padding généreux, bouton dégradé accent + ombre).
+  Vérifié par mesures Playwright (21 checks PASS aux 3 largeurs).
 
 ### Arbitrage (tranché par l'agent, signalé)
 
