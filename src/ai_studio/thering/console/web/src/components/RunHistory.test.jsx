@@ -148,12 +148,12 @@ describe('RunHistory', () => {
     const principal = screen.getByText('polystrata/qwen4-35b-a3b-ud-iq4_xs');
     expect(principal).toBeTruthy();
     expect(principal.getAttribute('title')).toContain(
-      'worker: polystrata/qwen4-35b-a3b-ud-iq4_xs',
+      'worker: polystrata/qwen4-35b-a3b-ud-iq4_xs · thinking high',
     );
     expect(principal.getAttribute('title')).toContain(
       'ghost: ollama/deepseek-v4.1-flash:1214-cloud',
     );
-    expect(principal.getAttribute('title')).toContain('orphelin: Défaut');
+    expect(principal.getAttribute('title')).not.toContain('orphelin');
     const agentsCell = container.querySelector('.history-agents');
     expect(agentsCell.getAttribute('title')).toContain(
       'orphelin: Défaut',
@@ -213,6 +213,13 @@ describe('RunHistory', () => {
     );
     expect(container.querySelector('.history-agents').getAttribute('title')).toBe(
       'alpha: Défaut\nbeta: ollama/modele-b',
+    );
+    const providerName = container.querySelector('.provider-name');
+    expect(providerName.getAttribute('title')).toContain(
+      'alpha: polystrata/modele-defaut',
+    );
+    expect(providerName.getAttribute('title')).toContain(
+      'beta: ollama/modele-b',
     );
   });
 });

@@ -125,3 +125,13 @@ Hors périmètre : API (T01), navigation/bottom bar (T02), replay/restauration (
   détail « uniquement agents » que la colonne `Agents` (provider/modèle de la
   fiche ou `Défaut`, sans thinking) — vérifié Playwright sur TEST-001 : les deux
   infobulles affichent `alpha: Défaut`. Gate `./check.sh` vert.
+- **Correction (2026-12-25, infobulle Provider/modèle)** : la retouche précédente
+  avait par erreur remplacé l'infobulle `Provider / modèle` par celle des
+  `Agents` (fiche → `alpha: Défaut`), en perdant le provider/modèle résolu, le
+  `requested_model` et le `thinking` archivés (contradiction avec la cellule
+  affichée). Restauré : l'infobulle `Provider / modèle` (et celle de la sidebar
+  Run) affiche le couple principal + le détail par agent issu de
+  `meta.inference` (avec thinking) ; l'infobulle `Agents` reste seule porteuse
+  de la règle fiche → `Défaut`. Vérifié Playwright : TEST-001 → Agents
+  `alpha: Défaut`, Provider `polystrata/qwen4-…` + `alpha: … · thinking high`.
+  Gate `./check.sh` vert.
