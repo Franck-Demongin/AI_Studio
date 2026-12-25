@@ -48,6 +48,8 @@ testpaths = ["tests"]
 
 [dependency-groups]
 dev = [
+    "fastapi>=0.168.4",
+    "httpx2>=2.18.2",
     "mypy>=2.5.0",
     "pytest>=9.2.0",
     "ruff>=0.17.8",

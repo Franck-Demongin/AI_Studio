@@ -2,7 +2,7 @@
 
 - PRD : PRD-001-portage-legacy
 - App / périmètre : Console
-- Statut : à faire
+- Statut : fait
 - Dépend de : TICKET-06
 - Dernière maj : 2026-12-25
 
@@ -40,4 +40,20 @@ finalisé (câblage CLI/serving au T08).
 
 ## Notes / décisions
 
-- Journal de reprise à remplir.
+- Journal de reprise :
+  - Portés : `thering/console/api/{main,config,providers_api,inference,
+    run_manager,scenarios,defaults_service}.py` + `thering/console/replay.py`.
+    `api/__init__.py` sans `sys.path` ; zéro chemin `apps/console`/`scripts/harness`.
+  - `config.py` : `runs_dir()` → `core.settings.runs_dir` (`AI_STUDIO_RUNS_DIR`,
+    `~/thering-runs`), `scenarios_dir` → `thering.scenarios.scenarios_dir`,
+    `web_dist()` → `console/web/dist` résolu depuis `__file__` ; suppression de
+    `ROOT`/`SCRIPTS`. `run_manager` lance `python -m ai_studio.thering.cli`
+    (plus de `scripts/harness/cli.py`, plus de `cwd=ROOT`).
+  - Tests portés : `tests/console/test_console_*.py` (6 fichiers), env renommés
+    `AI_STUDIO_RUNS_DIR`/`AI_STUDIO_SCENARIOS_DIR`, cibles de monkeypatch
+    redirigées + test `describe_model`/console différé de T02 — 902 passed,
+    1 skipped.
+  - Dépendances dev ajoutées via `uv add --dev` : `httpx2` (requis par
+    `starlette.testclient`) et `fastapi` (importé par les tests de l'API ;
+    l'extra `console` reste la dépendance runtime). Écart assumé au bootstrap
+    (« pas de httpx2 inutilisé ») : désormais utilisé par les tests Console.

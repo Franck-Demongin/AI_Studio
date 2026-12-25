@@ -12,7 +12,7 @@
 # cloud, la résolution provider/modèle par agent, leur traçabilité dans
 # `meta.inference` + les événements d'audit, et la coordination via le forum.
 #
-# Prérequis : `[providers.ollama]` déclaré dans ~/.polystrata/settings.toml
+# Prérequis : `[providers.ollama]` déclaré dans ~/.config/ai-studio/settings.toml
 # (lifecycle external) et les modèles cloud accessibles dans Ollama (`ollama list`).
 # Convention : *absent = désactivé*. Consignes multilignes `"""`.
 
