@@ -118,5 +118,5 @@ mobile complète.
     `smoke` 21 checks et `history` 28 checks PASS ; captures
     `/tmp/console-ui-prd007-final/measure-{1440,1024,900}-detail-visible.png`.
   - **Validation IRL (2026-12-25)** : « Tests IRL au vert, PRD validé. » —
-    clôture effectuée sur la branche ; merge vers `main` en attente d'accord
-    explicite (C-003).
+    clôture effectuée sur la branche ; merge vers `main` effectué le 2026-12-25
+    après accord explicite (C-003) — merge commit `60bb1e9`.

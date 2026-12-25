@@ -2,9 +2,8 @@
 
 > Exigences d'une initiative `feat` (`docs/prds/thering/`). Dossier : `PRD.md` +
 > `tickets/TICKET-NN-*.md`.
-> État : **terminé** (2026-12-25 — 4/4 tickets validés, validé IRL ; branche
-> `feat/sidebar-repliable`, **en attente d'accord explicite de merge vers
-> `main`**, C-003).
+> État : **terminé** (2026-12-25 — 4/4 tickets validés, validé IRL, **mergé sur
+> `main`** (merge `60bb1e9`, branche `feat/sidebar-repliable`)).
 > Point de reprise global : `STATUS.md` (racine du dépôt).
 > Origine : vivier `BACKLOG.md` — « Console — sidebar repliable » (2026-12-25,
 > demande explicite du demandeur) ; cadrage 2026-12-25.
@@ -302,4 +301,5 @@ conservé (bouton de repli masqué) ; `./check.sh` vert + vérification visuelle
   `/tmp/console-ui-prd007-final/`.
 - **Validation IRL** : **validée par le demandeur (2026-12-25)** — « Tests IRL
   au vert, PRD validé. » Clôture effectuée sur la branche ; **merge vers `main`
-  en attente d'accord explicite** (C-003).
+  effectué le 2026-12-25 après accord explicite** (C-003) — merge commit
+  `60bb1e9`.

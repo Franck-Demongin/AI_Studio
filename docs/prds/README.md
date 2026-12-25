@@ -66,8 +66,9 @@ de périmètre** (C-008) :
     `localStorage` (JSON extensible), poussée du contenu, rail d'icônes
     Modèle/Run avec pop-up équivalentes, bottom bar verticale sticky, icônes
     sans background ni border, ≤ 900 px bouton masqué/repli ignoré — **clos
-    4/4 le 2026-12-25**, validé IRL ; branche `feat/sidebar-repliable` en
-    attente d'accord de merge.
+    4/4 le 2026-12-25**, validé IRL, **mergé sur `main`** (branche
+    `feat/sidebar-repliable`, merge `60bb1e9`, réorganisations/ajustements
+    finaux inclus).
   - **PRD-002-refonte-historique-console** — Refonte de l'Historique de la
     Console TheRing (nature `feat`) : sortie des onglets + bottom bar sticky de la
     sidebar, données exactes (provider/modèle réel, ordre chronologique), bandeau

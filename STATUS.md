@@ -39,8 +39,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
   à gauche dépliée) ; **ajustements finaux intégrés** (icônes Brain/Activity
   dans les cartes Modèle/Run dépliées, Hero recentré sur le contenu, en-tête
   fiche Test sans padding hérité) — **clôturé 4/4 (2026-12-25), validé IRL** ;
-  branche `feat/sidebar-repliable` en attente d'accord explicite de merge vers
-  `main` (C-003).
+  **mergé sur `main`** (merge `60bb1e9`, branche `feat/sidebar-repliable`).
 - **PRD-006 — Réorganisation de l'UI Console (tab Test point d'entrée)**
   (`docs/prds/thering/PRD-006-reorganisation-ui-console/`, nature `feat`) :
   **validé** (2026-12-25, branche `feat/reorganisation-ui-console`) — points §5
@@ -122,9 +121,11 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 
 ## Prochaine action
 
-1. **PRD-007 clôturé — accord de merge attendu** (C-003) : branche
-   `feat/sidebar-repliable` (T01–T04 validés, gate vert, validé IRL) prête à
-   fusionner sur `main` après accord explicite.
+1. **Rien d'engagé** — PRD-007 clos et mergé sur `main`. Suite possible :
+   vivier `BACKLOG.md` — option « onglet de destination au lancement »,
+   renommage des skills en anglais explicite, UI Console Scène 2D, performance
+   des agents parallèles — étude puis PRD, UI Web de KatIA étage 2, capture
+   des marqueurs de session, outils shell sandbox, etc.
 2. Sinon, vivier `BACKLOG.md` : option « onglet de destination au lancement »,
    renommage des skills en anglais explicite, UI Console Scène 2D, performance
    des agents parallèles — étude puis PRD, UI Web de KatIA étage 2, capture
@@ -145,7 +146,7 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
 | PRD-004 infobulles unifiées Console | **clôturé 3/3** (2026-12-25, validé IRL) — mergé sur `main` |
 | PRD-005 lint/format JS Biome | **clôturé 3/3** (2026-12-25) — mergé sur `main` |
 | PRD-006 réorganisation UI Console | **clôturé 5/5** (2026-12-25, validé IRL) — mergé sur `main` |
-| PRD-007 sidebar repliable Console | **clôturé 4/4** (2026-12-25, validé IRL) — en attente d'accord de merge |
+| PRD-007 sidebar repliable Console | **clôturé 4/4** (2026-12-25, validé IRL) — mergé sur `main` |
 
 ## Comment reprendre
 
