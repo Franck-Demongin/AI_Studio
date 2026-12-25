@@ -8,7 +8,11 @@ afterEach(() => {
 
 function tooltipText(element) {
   fireEvent.focus(element);
-  const text = screen.getByRole('tooltip').textContent;
+  const tooltip = screen.getByRole('tooltip');
+  const lines = [...tooltip.querySelectorAll('.tooltip-line')];
+  const text = lines.length
+    ? lines.map((line) => line.textContent).join('\n')
+    : tooltip.textContent;
   fireEvent.keyDown(document, { key: 'Escape' });
   return text;
 }

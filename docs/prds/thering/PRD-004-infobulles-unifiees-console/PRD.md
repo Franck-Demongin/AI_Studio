@@ -60,13 +60,20 @@ vérifié visuellement (dont 100/133/166 %).
    - Rendu via **portail** dans `document.body`, `position: fixed`, **clampé**
      au viewport (4 marges, ex. 8 px) avec bascule au-dessus du trigger si la
      place manque en dessous ; jamais rogné par un conteneur `overflow: hidden`
-     ni par le bord de fenêtre.
+     ni par le bord de fenêtre. **Alignement** : au survol souris, bord gauche
+     relatif au curseur (+ gap 8 px) ; au focus clavier, bord gauche du trigger
+     (repli au clamp droit si la place manque — décision IRL 2026-12-25).
    - Accessibilité : `role="tooltip"`, liaison `aria-describedby` sur le trigger
      (sans écraser son nom accessible), contenu non interactif (pas de focus
      piégé, pas de fermeture par clic à l'intérieur).
    - **Intégration thème** : couleurs/bordures/ombre consommées via les variables
-     CSS existantes (`--panel`, `--text`, `--line`, `--muted`, `--accent`),
-     aucune couleur en dur spécifique au composant.
+     CSS existantes (`--bg` pour le fond — plus foncé, comme les champs de
+     formulaire —, `--text`, `--line`, `--muted`, `--accent`), aucune couleur en
+     dur spécifique au composant.
+   - **Dimensions** : `min-width` 140 px (contenu court étendu), `max-width`
+     320 px (ou `100vw - 16px`) ; chaque ligne de contenu texte est une ligne
+     unique tronquée avec **ellipsis** si elle dépasse la largeur max ; les
+     contenus multi-lignes (`\n`) conservent leurs lignes séparées.
    - Cibles désactivées (`disabled`) : le trigger reste survolable via son parent
      ou un wrapper minimal si nécessaire (cas traité dans la migration, sans
      changer l'API du composant).
@@ -152,15 +159,22 @@ vérifié visuellement (dont 100/133/166 %).
 
 - Délai d'apparition **~200 ms** au survol (immédiat au focus clavier),
   disparition immédiate ; pas d'animation.
-- Style : fond `var(--panel)`, texte `var(--text)`, bordure `var(--line)`,
-  rayon 8 px, ombre douce, `max-width` ~300 px, padding compact, `font-size`
-  12 px — aligné sur `.select-popup`.
-- Contenu texte simple + nœud accepté ; textes longs retournés à la ligne.
+- Style : fond `var(--bg)` (amendé IRL 2026-12-25 : plus foncé pour le
+  contraste), texte `var(--text)`, bordure `var(--line)`, rayon 8 px, ombre
+  douce, padding compact, `font-size` 12 px ; `min-width` 140 px, `max-width`
+  320 px, ellipsis par ligne trop longue (amendé IRL 2026-12-25).
+- Contenu texte simple + nœud accepté ; texte découpé par `\n` en lignes
+  ellipsables ; nœud rendu tel quel.
 
 ### Validation (2026-12-25)
 
 - **Points 1 et 2 confirmés** par le demandeur ; défauts non bloquants validés
   (délai ~200 ms, style `.select-popup`, contenu texte/nœud, max-width ~300 px).
+- **Retours IRL (2026-12-25)** : aucun défaut fonctionnel ; prioritaire — fond
+  plus foncé `var(--bg)` ; secondaires — alignement relatif à la souris au survol
+  (+ gap à droite) et ancrage trigger en focus clavier, ellipsis par ligne trop
+  longue, `max-width` 320 px, `min-width` 140 px. Vérifiés par mesures
+  Playwright (33 checks PASS, 3 largeurs) et Vitest (102 tests).
 - **Lint/format JS** : question demandeur sur `ruff.js` — `ruff` est Python-only
   (aucun lint JS dans le gate) ; piste transverse notée au vivier, hors PRD-004.
 

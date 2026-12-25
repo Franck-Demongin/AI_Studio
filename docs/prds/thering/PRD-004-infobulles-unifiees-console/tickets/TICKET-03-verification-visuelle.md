@@ -68,6 +68,34 @@ ajout d'une recette automatisée au skill (écarté au PRD §4).
     `smoke-{...}.png` dans `/tmp/console-ui-prd004/`.
   - Défaut historique de rognage au bord droit (infobulle `title` native) :
     disparu (portail + clamp).
-  - **Reste à faire** : validation IRL utilisateur (attente session demandeur),
-    puis journal de clôture, `PRD.md` état `terminé`, `STATUS.md`/`CHANGELOG.md`
-    et accord merge explicite (C-003).
+  - **Bilan IRL utilisateur (2026-12-25)** : « c'est propre, pas de défaut
+    fonctionnel » ; demandes — fond plus foncé (`var(--bg)`), alignement relatif
+    à la souris au survol avec gap à droite (trigger-left conservé en focus
+    clavier), `max-width` + ellipsis sur lignes trop longues, `min-width`.
+  - **Modifications appliquées (T03, 2026-12-25)** : `.tooltip` fond
+    `var(--bg)` (`rgb(11,16,32)`), `min-width: 140px`, `max-width: 320px`,
+    `.tooltip-line` (`white-space: nowrap; overflow: hidden; text-overflow:
+    ellipsis`) ; `Tooltip.jsx` ancre le bord gauche sur `event.clientX + 8` au
+    survol et sur `trigger.left` au focus, clamp droit conservé (marge 8 px).
+  - **Mesures Playwright après modifications** (Console isolée, fixtures,
+    recette ponctuelle supprimée après exécution, 3 largeurs 1440/1024/900,
+    **33 checks PASS**, captures `/tmp/console-ui-prd004-irl/`) :
+    - fond `rgb(11, 16, 32)`, texte `rgb(230, 235, 255)`, bordure
+      `rgb(42, 51, 82)` sur tous les tooltips ;
+    - `historyAgentsMultiline` « alice: défaut / bob: défaut / carol: défaut » :
+      **3 lignes**, 39 caractères (max ligne 13), largeur **140 px** (min) ;
+    - `historyProvider` « remote-alt/fixture-alt » : 1 ligne, 22 car.,
+      largeur 177 px ;
+    - `historyActionOuvrir` « Ouvrir (replay) » : 1 ligne, 15 car., largeur
+      **140 px** (min imposée) ;
+    - `headerPillLong` « Serveur : fixture · modèle par défaut :
+      fixture-model » : 1 ligne, **53 car.**, largeur **320 px** (max),
+      `truncated=true` (ellipsis appliqué) ;
+    - alignement survol = `triggerLeft + 12` (curseur x=triggerLeft+4 + gap 8)
+      quand la place suffit, sinon clamp à `vw - largeur - 8` (rightGap 8 px) ;
+    - focus clavier sur l'icône Historique : `left=14 = triggerLeft`, pas de
+      régression ; clamp bord droit `rightGap=8 px` aux 3 largeurs ;
+    - aucun attribut `title` natif résiduel ; 0 erreur console.
+  - **Reste à faire** : validation IRL des ajustements, puis journal de clôture,
+    `PRD.md` état `terminé`, `STATUS.md`/`CHANGELOG.md` et accord merge explicite
+    (C-003).

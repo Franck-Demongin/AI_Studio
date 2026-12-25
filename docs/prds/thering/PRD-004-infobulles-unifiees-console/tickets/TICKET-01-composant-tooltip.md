@@ -60,3 +60,7 @@ Hors périmètre : migration des usages existants (T02), vérification visuelle
   (variables du thème, `z-index: 300`, `pointer-events: none`).
   `Tooltip.test.jsx` : 6 tests verts (survol/délai, focus/Échap/blur, contenu
   vide, portail sans `title`, clamp/bascule, composition des handlers).
+- **Amendement (2026-12-25, retours IRL T03)** : fond `var(--bg)` plus foncé ;
+  alignement souris (+ gap 8 px) au survol / trigger-left au focus clavier ;
+  `min-width` 140 px, `max-width` 320 px ; lignes texte découpées par `\n` avec
+  ellipsis par ligne ; tests Vitest complétés (alignement, curseur, multi-lignes).
