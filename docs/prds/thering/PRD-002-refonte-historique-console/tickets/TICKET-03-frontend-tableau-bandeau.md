@@ -77,3 +77,9 @@ Hors périmètre : API (T01), navigation/bottom bar (T02), replay/restauration (
   1024 px (toolbar 34 px), wrap 3 lignes à 900 et 4 à 800 sans débordement ;
   capture 1440 px OK. Gate : `./check.sh` vert (913 pytest / 1 skipped,
   87 Vitest, ruff/format/mypy ✓).
+- **Retouche IRL (2026-12-25)** : bouton `Rafraîchir` en pastille visible
+  (`inline-flex`, `gap: 6px`, hauteur 34 px = selects, `background: var(--panel)`
+  + bordure) — centre aligné sur les filtres (151,95 px) et icône centrée ;
+  `.history { padding-right: 6px }` pour aérer le contenu quand la scrollbar
+  apparaît (table à 6 px du bord contenu). Vérifié Playwright 1440×900,
+  1440×600, 1024×600 ; gate `./check.sh` vert.
