@@ -2,7 +2,7 @@
 
 - PRD : PRD-001-portage-legacy
 - App / périmètre : Core
-- Statut : à faire
+- Statut : fait
 - Dépend de : —
 - Dernière maj : 2026-12-25
 
@@ -49,4 +49,18 @@ contenu de `chat.py` (REPL) qui reste pour T04.
   l'oracle `test_chat_base.py` est redirigé vers `ai_studio.core.contracts`.
 - Les constantes par défaut de provider ne doivent plus appartenir à KatIA
   (corrige la dépendance inversée du legacy, ETUDE-009 §2.2.2).
-- Journal de reprise à remplir au fil du ticket.
+- Journal de reprise :
+  - `core/contracts.py` : port de `chat_base.py` (USER_AGENT `ai-studio/<version>`).
+  - `core/settings.py` : chemins runtime (`settings_path`, `chats_dir`, `runs_dir`,
+    `require_settings_file` → `SettingsError` avec exemple minimal), vocabulaire
+    `THINKING_VALUES` (déplacé ici depuis `providers_config`), réglages de session
+    (`apply_setting`). `get_settings_defaults` est différé à T02 (dépend de
+    `core/client.py`) — seul écart au portage mécanique, documenté.
+  - `core/sessions.py` : `DEFAULT_CHATS_DIR = chats_dir()`, `THINKING_VALUES` lu
+    depuis `settings`.
+  - Tests portés : `tests/core/test_contracts.py`, `tests/core/test_sessions.py`
+    (assertions inchangées) + `tests/core/test_settings.py` (chemins XDG, erreur
+    config absente).
+  - `tests/test_architecture.py` : ajout `test_aucun_import_legacy`
+    (`polystrata.*`/`harness.*`/`forum_poc.*`).
+  - Gate : 38 passed, ruff/format/mypy ✓.

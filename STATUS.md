@@ -12,8 +12,7 @@
 
 ## État courant
 
-**Bootstrap P1 en place. Config utilisateur créée. PRD-001 (portage legacy)
-ouvert, 0/10 ticket — prêt à démarrer.**
+**PRD-001 (portage legacy) en cours, 1/10 ticket (T01 core contrats & config fait).**
 
 - **Dépôt AI Studio créé** (`/home/franck/Dev/python/AI_Studio`, `git init`, `main`,
   `uv init --package --name ai-studio --build-backend uv`) : squelette
@@ -38,7 +37,8 @@ ouvert, 0/10 ticket — prêt à démarrer.**
   (2026-12-25, commit `9801bb7`), intact — lecture seule.
 - **PRD-001 — Portage du legacy vers AI Studio** (nature `tech` →
   `docs/prds/PRD-001-portage-legacy/`, branche `feat/portage-legacy`) : PRD +
-  10 tickets T01–T10 (core → KatIA → TheRing → Console → cutover), 0/10 fait.
+  10 tickets T01–T10 (core → KatIA → TheRing → Console → cutover), **1/10 fait**
+  (T01 core contrats & config).
 - **Environnement** : config AI Studio **en place** —
   `~/.config/ai-studio/settings.toml` (copie de `docs/exemples/settings.toml`,
   à personnaliser au besoin) et `.env` racine (`TAVILY_API_KEY`,
@@ -46,10 +46,11 @@ ouvert, 0/10 ticket — prêt à démarrer.**
 
 ## Prochaine action
 
-1. **Agent** : dérouler PRD-001 sur `feat/portage-legacy` — T01 core contrats &
-   config, T02 core providers/client, T03 core outils, T04 KatIA, T05 TheRing
-   runtime, T06 TheRing app, T07 Console API, T08 Console web, T09 garde-fous
-   étendus, T10 cutover (IRL utilisateur + tag `v0.1.0`).
+1. **Agent** (mode autonome accordé 2026-12-25, arrêt avant T10) : dérouler
+   PRD-001 sur `feat/portage-legacy` — T02 core providers/client, T03 core
+   outils, T04 KatIA, T05 TheRing runtime, T06 TheRing app, T07 Console API,
+   T08 Console web, T09 garde-fous étendus ; T10 cutover laissé à la validation
+   IRL utilisateur.
 2. Merge `feat/portage-legacy` → `main` et tag `v0.1.0` : après validation IRL
    utilisateur (accord explicite, C-003).
 3. Ensuite : vivier `BACKLOG.md` (UI Console Scène/Historique, performance agents
@@ -60,7 +61,7 @@ ouvert, 0/10 ticket — prêt à démarrer.**
 | Chantier | État |
 | --- | --- |
 | Bootstrap P1 (structure, procédures, brain) | **terminé** (commit initial + PRD-001) |
-| PRD-001 portage legacy (T01–T10) | **ouvert, 0/10** — prêt à démarrer |
+| PRD-001 portage legacy (T01–T10) | **en cours, 1/10** (T01 fait) |
 | Config utilisateur AI Studio | **créée** (copie de l'exemple, à personnaliser au besoin) |
 | Legacy PolyStrata | **gelé** (`legacy-final`, 2026-12-25) |
 

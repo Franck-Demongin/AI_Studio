@@ -96,6 +96,15 @@ def test_dependances_autorisees() -> None:
                             )
 
 
+def test_aucun_import_legacy() -> None:
+    """Aucun module importe un paquet legacy top-level (polystrata, harness, forum_poc)."""
+    for path in _source_files():
+        for module in _imported_modules(path):
+            for banned in ("polystrata", "harness", "forum_poc"):
+                if module == banned or module.startswith(banned + "."):
+                    raise AssertionError(f"{path} importe le module legacy {module}")
+
+
 def test_aucune_reference_legacy() -> None:
     """Aucun nom/chemin legacy n'apparaît dans le code source."""
     for path in _source_files():
