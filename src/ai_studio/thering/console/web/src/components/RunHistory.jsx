@@ -11,6 +11,7 @@ import {
   TriangleAlert,
 } from 'lucide-react';
 import Select from './Select.jsx';
+import Tooltip from './Tooltip.jsx';
 import {
   runAgentsDetail,
   runDate,
@@ -166,12 +167,12 @@ export default function RunHistory({
                     <span className="chip">{run.dry_run ? 'dry-run' : 'live'}</span>
                   </td>
                   <td className="history-provider">
-                    <span
+                    <Tooltip
+                      text={inference.principal}
                       className="provider-name"
-                      title={inference.principal}
                     >
                       {inference.principal}
-                    </span>
+                    </Tooltip>
                   </td>
                   <td>
                     {running ? (
@@ -185,8 +186,10 @@ export default function RunHistory({
                     )}
                   </td>
                   <td className="dim">{run.stopped_reason || '—'}</td>
-                  <td className="dim history-agents" title={agentsDetail || undefined}>
-                    {short((run.agents || []).join(', '), 36) || '—'}
+                  <td className="dim history-agents">
+                    <Tooltip text={agentsDetail}>
+                      {short((run.agents || []).join(', '), 36) || '—'}
+                    </Tooltip>
                   </td>
                   <td className="history-actions-cell">
                     <div className="history-actions">

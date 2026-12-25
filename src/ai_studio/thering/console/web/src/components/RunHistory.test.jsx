@@ -147,21 +147,23 @@ describe('RunHistory', () => {
     );
     const principal = screen.getByText('polystrata/qwen4-35b-a3b-ud-iq4_xs');
     expect(principal).toBeTruthy();
-    expect(principal.getAttribute('title')).toBe(
+    // L'infobulle Provider / modèle ne contient que le couple de l'app.
+    fireEvent.mouseEnter(principal);
+    expect(screen.getByRole('tooltip').textContent).toBe(
       'polystrata/qwen4-35b-a3b-ud-iq4_xs',
     );
+    fireEvent.mouseLeave(principal);
+    expect(screen.queryByRole('tooltip')).toBeNull();
     // La colonne Provider / modèle ne montre que le provider/modèle de l'app.
     expect(screen.queryByText('+1')).toBeNull();
-    const agentsCell = container.querySelector('.history-agents');
-    expect(agentsCell.getAttribute('title')).toContain(
-      'orphelin: défaut',
+    const agentsCell = container.querySelector('.history-agents .tooltip-anchor');
+    fireEvent.mouseEnter(agentsCell);
+    expect(screen.getByRole('tooltip').textContent).toBe(
+      'worker: polystrata/qwen4-35b-a3b-ud-iq4_xs\n' +
+        'ghost: ollama/deepseek-v4.1-flash:1214-cloud\n' +
+        'orphelin: défaut',
     );
-    expect(agentsCell.getAttribute('title')).toContain(
-      'worker: polystrata/qwen4-35b-a3b-ud-iq4_xs',
-    );
-    expect(agentsCell.getAttribute('title')).toContain(
-      'ghost: ollama/deepseek-v4.1-flash:1214-cloud',
-    );
+    fireEvent.mouseLeave(agentsCell);
     expect(screen.getByText('21/12 10:05')).toBeTruthy();
     const cells = Array.from(
       container.querySelectorAll('.provider-name'),
@@ -213,12 +215,17 @@ describe('RunHistory', () => {
         onRefresh={vi.fn()}
       />,
     );
-    expect(container.querySelector('.history-agents').getAttribute('title')).toBe(
+    const agentsCell = container.querySelector('.history-agents .tooltip-anchor');
+    fireEvent.mouseEnter(agentsCell);
+    expect(screen.getByRole('tooltip').textContent).toBe(
       'alpha: défaut\nbeta: ollama/modele-b',
     );
+    fireEvent.mouseLeave(agentsCell);
     const providerName = container.querySelector('.provider-name');
-    expect(providerName.getAttribute('title')).toBe(
+    fireEvent.mouseEnter(providerName);
+    expect(screen.getByRole('tooltip').textContent).toBe(
       'polystrata/modele-defaut',
     );
+    fireEvent.mouseLeave(providerName);
   });
 });
