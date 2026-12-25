@@ -109,6 +109,14 @@ option « onglet de destination » (reportée au vivier).
     26×26 px, `+` → `1.01` ; captures
     `/tmp/console-ui-prd006-tweaks/ui-reorg-stepper-{1440,1024,900}.png`.
     109 Vitest verts (nouveau test stepper), lint 0 diagnostic.
+  - **3e passe (2026-12-25)** : demande « déplacer la ligne de séparation sous
+    dry-run et avant le bouton d'action » — `.hero-form .form-section` sans
+    bordure (`margin-top: 2px`, `padding-top: 0`), `.hero-form .form-actions`
+    porte `border-top: 1px solid rgba(42,51,82,.7)` + `padding-top: 14px`.
+    Vérifié Playwright (recette ponctuelle `ui-reorg-line`, 6 checks PASS aux
+    3 largeurs : `sectionBorder=0px`, `actionsBorder=1px`,
+    `actionsTop >= sectionBottom`, `buttonTop >= actionsTop` ; captures
+    `/tmp/console-ui-prd006-tweaks/ui-reorg-line-{1440,1024,900}.png`).
   - **Reste à faire** : validation IRL des ajustements, puis journal de clôture,
     `PRD.md` `terminé`, `CHANGELOG.md`/`STATUS.md` et accord merge explicite
     (C-003).

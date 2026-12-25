@@ -31,8 +31,9 @@ par périmètre : `docs/prds/{core,katia,thering,process}/` (C-008 révisée,
   champs verrouillés pendant un run) ; **T05 en cours** : vérification visuelle
   `console-ui-check` PASS + **retours IRL intégrés** (badges sous le sous-titre
   alignés à gauche, Hero modernisé sans fond/bordure, pills 999px ; 2e passe :
-  `Lancer` centré, stepper numérique pill `−`/`+` sans flèches natives ; 12
-  checks PASS) — **validation IRL des ajustements en attente** avant clôture.
+  `Lancer` centré, stepper numérique pill `−`/`+` sans flèches natives, ligne
+  de séparation sous dry-run/avant le bouton ; checks PASS) — **validation IRL
+  des ajustements en attente** avant clôture.
 - **PRD-005 — Lint et format JS de la Console avec Biome**
   (`docs/prds/process/PRD-005-lint-format-js-biome/`, nature `process`) :
   **clôturé 3/3 (2026-12-25)** — `@biomejs/biome` 2.6.12, `biome.json` racine

@@ -231,6 +231,10 @@ cause, enrichie de l'objectif en Console) ; champs verrouillés pendant un run ;
   numériques** reprises en stepper pill `−`/`+` stylé (flèches natives
   masquées, `appearance: textfield`, boutons ronds 26 px dans le Hero /
   22 px dans la pop-up, focus accent) ; vérifié Playwright (12 checks PASS).
+- **Retour IRL T05 — 3e passe (2026-12-25)** : ligne de séparation déplacée
+  **sous dry-run et avant le bouton d'action** dans le Hero (retirée du haut de
+  `.form-section`, portée par le haut de `.form-actions`, padding 14 px) ;
+  vérifié Playwright (6 checks PASS aux 3 largeurs).
 
 ### Arbitrage (tranché par l'agent, signalé)
 

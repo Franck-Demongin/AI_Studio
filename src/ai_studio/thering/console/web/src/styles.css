@@ -1228,11 +1228,15 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 }
 .hero .select-value { line-height: 1.2; }
 .hero .select-chevron { color: var(--accent); }
-.hero-form .form-section { border-top-color: rgba(42, 51, 82, 0.7); }
-.hero-form .form-actions {
-  margin-top: 18px;
+.hero-form .form-section {
+  margin-top: 2px;
   padding-top: 0;
   border-top: 0;
+}
+.hero-form .form-actions {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(42, 51, 82, 0.7);
   justify-content: center;
 }
 .hero-form .form-actions button {
