@@ -4,32 +4,57 @@ Toutes les évolutions notables d'AI Studio sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ;
 versionnage : [SemVer](https://semver.org/lang/fr/).
 
-## [Unreleased] — 0.1.0 (bootstrap, non taggué)
+## [Unreleased] — 0.1.0 (non taggué)
 
 Version initiale du reboot AI Studio (ETUDE-009, legacy PolyStrata gelé au tag
-`legacy-final`) : nouveau dépôt local, socle revu, procédures reproductibles.
+`legacy-final`) : nouveau dépôt local, socle revu, portage complet du legacy
+(PRD-001, T01–T10), validation IRL des deux apps et de la Console.
 
 ### Ajouté
 
 - **Bootstrap P1** : projet uv `ai-studio` (paquet `ai_studio`, Python 3.13),
-  squelette `core/`, `katia/`, `thering/` (`runtime/`, `scenarios/`,
+  structure `core/`, `katia/`, `thering/` (`runtime/`, `scenarios/`,
   `console/api/`, `console/web/`), dispatcher `ai-studio`
   (`ai-studio katia`, `ai-studio thering`, `ai-studio thering console`).
-- Gate racine `./check.sh` (ruff, format, mypy `--strict`, pytest) ; tests
-  d'architecture (règles de dépendance core ← apps, zéro `sys.path`, zéro
-  nom/chemin legacy).
+- **Core** : contrats de transport (`contracts.py`), settings XDG (`settings.py`,
+  `sessions.py`), client HTTP, providers/adaptateurs (`providers*.py`,
+  `ollama_native.py`), cycle de vie serveur, tools/filesystem (sandbox, HITL),
+  images, Tavily, confirmation.
+- **KatIA** : CLI/REPL (`ai-studio katia chat|models|providers`) — streaming,
+  raisonnement, outils sandbox, web, sessions, images.
+- **TheRing** : harness (`ai-studio thering`), runtime (`thering/runtime/`),
+  16 scénarios TOML embarqués dans le paquet, 3 providers validés IRL.
+- **Console** : API FastAPI (`thering/console/api/`), replay, frontend
+  React/Vite (`thering/console/web/`, 84 tests Vitest) servi par l'API ;
+  `ai-studio thering console [--port 8000]`.
+- **Garde-fous** : `tests/test_architecture.py` durci (dépendances, zéro
+  `sys.path`, zéro nom/chemin legacy), `tests/test_garde_fous.py` (config
+  absente → erreur explicite sans fallback, ressources du wheel).
+- **Configuration** : `docs/CONFIG.md` + exemple ; settings
+  `~/.config/ai-studio/settings.toml`, chats XDG data, runs `~/thering-runs`
+  (`AI_STUDIO_RUNS_DIR`), scénarios (`AI_STUDIO_SCENARIOS_DIR`), env
+  `AI_STUDIO_*` ; aucun fallback `~/.polystrata/`.
 - Procédures et savoir : `AGENTS.md`, `CONVENTIONS.md` (C-001…C-011),
-  `GLOSSARY.md` refondu (AI Studio, KatIA, TheRing, Console = UI de TheRing),
-  templates PRD/TICKET/ETUDE, `docs/ARCHITECTURE.md`, `docs/LEGACY.md`,
-  `docs/CONFIG.md`, `_pending/`, hook `.githooks/pre-commit`, `LICENSE`.
-- Brain : `SCHEMA.md`, skills `documentaliste` + `relecteur`, 22 sources `raw/`,
-  34 notes, `INDEX.md`, `LOG.md` (entrée `init`).
-- Vivier `BACKLOG.md` curé ; PRD-001 (portage legacy, T01–T10).
+  `GLOSSARY.md` refondu, templates PRD/TICKET/ETUDE, `docs/ARCHITECTURE.md`,
+  `docs/LEGACY.md`, `_pending/`, hook `.githooks/pre-commit`, `LICENSE`, brain
+  (`SCHEMA.md`, skills `documentaliste` + `relecteur`, 22 sources, 34 notes).
+
+### Modifié
+
+- Gate racine `./check.sh` : Python (ruff, format, mypy `--strict`, pytest)
+  puis frontend Console (`npm ci`, build Vite, Vitest).
+- Dépendances dev ajoutées pour les tests/app : `httpx2`, `fastapi`, `uvicorn`.
+- Identité client : User-Agent `ai-studio/<version>` ; variable
+  `AI_STUDIO_URL` (ex-`POLYSTRATA_URL`).
+- `pyproject.toml` : `source-exclude` `**/node_modules/**` (wheel ~0,5 Mo).
 
 ### Notes
 
-- `0.1.0` n'est pas taggué : le tag `v0.1.0` est posé au cutover (PRD-001/T10),
-  après validation IRL des deux apps.
-- Le portage fonctionnel (core, KatIA, TheRing, Console) suit dans PRD-001.
+- `0.1.0` n'est pas taggué (décision utilisateur 2026-12-25 : tag jugé non
+  nécessaire).
+- Legacy `~/Dev/python/PolyStrata` intact au tag `legacy-final`.
+- Validation IRL : KatIA (providers, models par provider, chat sur les 3
+  providers, tools date/web/filesystem) et TheRing (scénarios principaux sur
+  les 3 providers) — **bilan vert**.
 
 [Unreleased]: https://example.invalid/ai-studio — dépôt local sans remote

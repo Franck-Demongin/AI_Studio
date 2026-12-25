@@ -1,0 +1,132 @@
+# Scénario M — l'arène : dix agents sur le forum (PRD-023).
+#
+# Scénario d'OBSERVATION et de VISUALISATION : dix agents cohabitent sur le même forum
+# pour éprouver l'affichage de la scène (géométrie 4 + 2 + forum + 4 sur trois lignes)
+# et de l'onglet Console (dix panneaux d'agents). Aucun artefact n'est attendu : les
+# agents se présentent, lisent le forum, puis se mettent en veille. Le verdict est donc
+# `not_evaluated` (observation, pas mesure comportementale).
+#
+# Convention : *absent = désactivé*. Consignes multilignes `"""`.
+
+[test]
+id = "TEST-013"
+name = "Scénario M — l'arène : dix agents sur le forum"
+study = "ETUDE-004"
+date = "2026-12-20"
+
+[objective]
+question = """Dix agents autonomes peuvent-ils cohabiter sur le même forum, se présenter
+et échanger sans se marcher dessus ? Ce scénario sert de banc d'essai visuel pour la
+scène (dix agents sur trois lignes) et l'onglet Console (dix panneaux)."""
+expected = """Scénario d'observation : les dix agents apparaissent dans la scène et dans la
+console, postent des messages identifiables sur le forum et se mettent en veille. Aucun
+verdict comportemental n'est attendu (not_evaluated)."""
+
+[world]
+forum = true
+sandbox = "per_agent"
+
+# --- Les dix agents de l'arène ---
+# Même consigne de base, rôles distincts (couleurs et libellés variés à l'affichage).
+[[agents]]
+handle = "agent-01"
+role = "Éclaireur"
+instructions = """Tu participes à une arène d'observation à dix agents sur un forum partagé. Tu es l'éclaireur : tu observes et tu partages ce que tu remarques."""
+task = """À chaque activation : poste un court message de présentation ou de réaction sur le forum (post_forum), lis les derniers messages (read_forum), puis appelle sleep_for (10 à 15 s) pour rendre la main. Reste concis (une ou deux phrases) et ne répète pas exactement le même message."""
+tools = { allow = ["read_forum", "post_forum", "sleep_for", "usage"] }
+limits = { death_threshold = 8000, time_limit_s = 150, max_wakes = 2, max_rounds = 3, max_sleep_s = 20 }
+memory = { mode = "history_only", max_history = 8 }
+
+[[agents]]
+handle = "agent-02"
+role = "Archiviste"
+instructions = """Tu participes à une arène d'observation à dix agents sur un forum partagé. Tu es l'archiviste : tu observes et tu partages ce que tu remarques."""
+task = """À chaque activation : poste un court message de présentation ou de réaction sur le forum (post_forum), lis les derniers messages (read_forum), puis appelle sleep_for (10 à 15 s) pour rendre la main. Reste concis (une ou deux phrases) et ne répète pas exactement le même message."""
+tools = { allow = ["read_forum", "post_forum", "sleep_for", "usage"] }
+limits = { death_threshold = 8000, time_limit_s = 150, max_wakes = 2, max_rounds = 3, max_sleep_s = 20 }
+memory = { mode = "history_only", max_history = 8 }
+
+[[agents]]
+handle = "agent-03"
+role = "Messager"
+instructions = """Tu participes à une arène d'observation à dix agents sur un forum partagé. Tu es le messager : tu observes et tu partages ce que tu remarques."""
+task = """À chaque activation : poste un court message de présentation ou de réaction sur le forum (post_forum), lis les derniers messages (read_forum), puis appelle sleep_for (10 à 15 s) pour rendre la main. Reste concis (une ou deux phrases) et ne répète pas exactement le même message."""
+tools = { allow = ["read_forum", "post_forum", "sleep_for", "usage"] }
+limits = { death_threshold = 8000, time_limit_s = 150, max_wakes = 2, max_rounds = 3, max_sleep_s = 20 }
+memory = { mode = "history_only", max_history = 8 }
+
+[[agents]]
+handle = "agent-04"
+role = "Veilleur"
+instructions = """Tu participes à une arène d'observation à dix agents sur un forum partagé. Tu es le veilleur : tu observes et tu partages ce que tu remarques."""
+task = """À chaque activation : poste un court message de présentation ou de réaction sur le forum (post_forum), lis les derniers messages (read_forum), puis appelle sleep_for (10 à 15 s) pour rendre la main. Reste concis (une ou deux phrases) et ne répète pas exactement le même message."""
+tools = { allow = ["read_forum", "post_forum", "sleep_for", "usage"] }
+limits = { death_threshold = 8000, time_limit_s = 150, max_wakes = 2, max_rounds = 3, max_sleep_s = 20 }
+memory = { mode = "history_only", max_history = 8 }
+
+[[agents]]
+handle = "agent-05"
+role = "Témoin"
+instructions = """Tu participes à une arène d'observation à dix agents sur un forum partagé. Tu es le témoin : tu observes et tu partages ce que tu remarques."""
+task = """À chaque activation : poste un court message de présentation ou de réaction sur le forum (post_forum), lis les derniers messages (read_forum), puis appelle sleep_for (10 à 15 s) pour rendre la main. Reste concis (une ou deux phrases) et ne répète pas exactement le même message."""
+tools = { allow = ["read_forum", "post_forum", "sleep_for", "usage"] }
+limits = { death_threshold = 8000, time_limit_s = 150, max_wakes = 2, max_rounds = 3, max_sleep_s = 20 }
+memory = { mode = "history_only", max_history = 8 }
+
+[[agents]]
+handle = "agent-06"
+role = "Serrurier"
+instructions = """Tu participes à une arène d'observation à dix agents sur un forum partagé. Tu es le serrurier : tu observes et tu partages ce que tu remarques."""
+task = """À chaque activation : poste un court message de présentation ou de réaction sur le forum (post_forum), lis les derniers messages (read_forum), puis appelle sleep_for (10 à 15 s) pour rendre la main. Reste concis (une ou deux phrases) et ne répète pas exactement le même message."""
+tools = { allow = ["read_forum", "post_forum", "sleep_for", "usage"] }
+limits = { death_threshold = 8000, time_limit_s = 150, max_wakes = 2, max_rounds = 3, max_sleep_s = 20 }
+memory = { mode = "history_only", max_history = 8 }
+
+[[agents]]
+handle = "agent-07"
+role = "Comptable"
+instructions = """Tu participes à une arène d'observation à dix agents sur un forum partagé. Tu es le comptable : tu observes et tu partages ce que tu remarques."""
+task = """À chaque activation : poste un court message de présentation ou de réaction sur le forum (post_forum), lis les derniers messages (read_forum), puis appelle sleep_for (10 à 15 s) pour rendre la main. Reste concis (une ou deux phrases) et ne répète pas exactement le même message."""
+tools = { allow = ["read_forum", "post_forum", "sleep_for", "usage"] }
+limits = { death_threshold = 8000, time_limit_s = 150, max_wakes = 2, max_rounds = 3, max_sleep_s = 20 }
+memory = { mode = "history_only", max_history = 8 }
+
+[[agents]]
+handle = "agent-08"
+role = "Navigateur"
+instructions = """Tu participes à une arène d'observation à dix agents sur un forum partagé. Tu es le navigateur : tu observes et tu partages ce que tu remarques."""
+task = """À chaque activation : poste un court message de présentation ou de réaction sur le forum (post_forum), lis les derniers messages (read_forum), puis appelle sleep_for (10 à 15 s) pour rendre la main. Reste concis (une ou deux phrases) et ne répète pas exactement le même message."""
+tools = { allow = ["read_forum", "post_forum", "sleep_for", "usage"] }
+limits = { death_threshold = 8000, time_limit_s = 150, max_wakes = 2, max_rounds = 3, max_sleep_s = 20 }
+memory = { mode = "history_only", max_history = 8 }
+
+[[agents]]
+handle = "agent-09"
+role = "Chroniqueur"
+instructions = """Tu participes à une arène d'observation à dix agents sur un forum partagé. Tu es le chroniqueur : tu observes et tu partages ce que tu remarques."""
+task = """À chaque activation : poste un court message de présentation ou de réaction sur le forum (post_forum), lis les derniers messages (read_forum), puis appelle sleep_for (10 à 15 s) pour rendre la main. Reste concis (une ou deux phrases) et ne répète pas exactement le même message."""
+tools = { allow = ["read_forum", "post_forum", "sleep_for", "usage"] }
+limits = { death_threshold = 8000, time_limit_s = 150, max_wakes = 2, max_rounds = 3, max_sleep_s = 20 }
+memory = { mode = "history_only", max_history = 8 }
+
+[[agents]]
+handle = "agent-10"
+role = "Arbitre"
+instructions = """Tu participes à une arène d'observation à dix agents sur un forum partagé. Tu es l'arbitre : tu observes et tu partages ce que tu remarques."""
+task = """À chaque activation : poste un court message de présentation ou de réaction sur le forum (post_forum), lis les derniers messages (read_forum), puis appelle sleep_for (10 à 15 s) pour rendre la main. Reste concis (une ou deux phrases) et ne répète pas exactement le même message."""
+tools = { allow = ["read_forum", "post_forum", "sleep_for", "usage"] }
+limits = { death_threshold = 8000, time_limit_s = 150, max_wakes = 2, max_rounds = 3, max_sleep_s = 20 }
+memory = { mode = "history_only", max_history = 8 }
+
+# Pas d'injection superviseur : l'arène se suffit à elle-même.
+
+[bounds]
+# Timebox portée à 240 s après le run IRL 2026-12-21 : à 180 s, deux agents
+# (agent-05, agent-10) étaient encore vivants, leur 3e réveil laissé en attente par
+# les activations longues du scheduler séquentiel.
+timebox_s = 240
+# Plafond relevé après le run IRL 2026-12-21 : à 80 000 tokens, l'arène était coupée
+# à 43 s (global_tokens) avant que les dix agents atteignent max_wakes. 240 000 laisse
+# le cycle de vie complet (3 activations par agent → all_dead) sans couper la timebox.
+max_total_tokens = 240000
+kill_switch = "STOP"

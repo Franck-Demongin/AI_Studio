@@ -29,9 +29,23 @@ build-backend = "uv_build"
 [tool.uv.build-backend]
 # Ressources non-Python embarquées (scénarios TheRing, frontend buildé) :
 # incluses dans le wheel quand présentes (spike packaging F4, PRD-001/T06-T08).
+# Frontend : sources + build (`dist/`), jamais `node_modules/`.
 source-include = [
     "src/ai_studio/thering/scenarios/**",
-    "src/ai_studio/thering/console/web/**",
+    "src/ai_studio/thering/console/web/package.json",
+    "src/ai_studio/thering/console/web/package-lock.json",
+    "src/ai_studio/thering/console/web/vite.config.js",
+    "src/ai_studio/thering/console/web/index.html",
+    "src/ai_studio/thering/console/web/public/**",
+    "src/ai_studio/thering/console/web/src/**",
+    "src/ai_studio/thering/console/web/dist/**",
+]
+# Jamais empaqueté : dépendances frontend et caches.
+source-exclude = [
+    "src/ai_studio/thering/console/web/node_modules/**",
+    "ai_studio/thering/console/web/node_modules/**",
+    "**/node_modules/**",
+    "**/__pycache__/**",
 ]
 
 [tool.ruff]
@@ -48,7 +62,10 @@ testpaths = ["tests"]
 
 [dependency-groups]
 dev = [
+    "fastapi>=0.168.4",
+    "httpx2>=2.18.2",
     "mypy>=2.5.0",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
+    "uvicorn>=0.58.0",
 ]

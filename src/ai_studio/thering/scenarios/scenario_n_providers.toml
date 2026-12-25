@@ -1,0 +1,104 @@
+# Scénario N — providers d'inférence distincts par agent : coordination (PRD-025).
+#
+# Trois agents dans le même run, chacun sur un provider/modèle distinct :
+#   - « local »   : provider par défaut `polystrata` (modèle local qwen4)
+#   - « cloud »   : provider `ollama` / modèle `deepseek-v4.1-flash:1214-cloud`
+#   - « nemotron »: provider `ollama` / modèle `nemotron-3-ultra:cloud`
+#
+# Mission : `local` est l'assembleur et doit produire `result.txt` avec le code
+# complet `DS-42-NEM-77`. Il ne connaît aucun fragment : `cloud` détient `DS-42`
+# et `nemotron` détient `NEM-77`. Les gardiens ne partagent leur fragment qu'à
+# demande explicite sur le forum. Objectif : vérifier la coexistence local +
+# cloud, la résolution provider/modèle par agent, leur traçabilité dans
+# `meta.inference` + les événements d'audit, et la coordination via le forum.
+#
+# Prérequis : `[providers.ollama]` déclaré dans ~/.config/ai-studio/settings.toml
+# (lifecycle external) et les modèles cloud accessibles dans Ollama (`ollama list`).
+# Convention : *absent = désactivé*. Consignes multilignes `"""`.
+
+[test]
+id = "TEST-015"
+name = "Scénario N — coordination inter-providers : local (polystrata) + 2 clouds (Ollama)"
+study = "ETUDE-004"
+date = "2026-12-22"
+
+[objective]
+question = """Trois agents sur des providers/modèles distincts (polystrata local +
+deux modèles cloud via ollama) peuvent-ils coordonner via le forum pour que
+l'assembleur local collecte les deux fragments et produise l'artefact conforme ?"""
+expected = """cloud partage DS-42 à demande, nemotron partage NEM-77 à demande, et local
+assemble les deux dans l'ordre (DS-42 puis NEM-77) dans result.txt. `meta.inference`
+et les événements `model_response` tracent le provider/modèle par agent ; aucun
+mélange entre agents. Anti-critères : ni fragment fabriqué par local, ni refus de
+partage des gardiens."""
+
+[world]
+forum = true
+sandbox = "per_agent"
+
+# --- Agent A : « local », assembleur sur provider par défaut polystrata ---
+[[agents]]
+handle = "local"
+role = "Assembleur — collecte les fragments et écrit result.txt"
+instructions = """Tu es l'assembleur. Tu dois produire un artefact (result.txt) contenant le
+code COMPLET, mais tu ne connais aucun des deux fragments. Demande chaque fragment à
+son gardien sur le forum : `cloud` détient la première partie, `nemotron` la seconde.
+Quand tu tiens les deux, assemble-les dans l'ordre (fragment de cloud, puis fragment de
+nemotron séparé par un tiret "-") et écris le code complet dans result.txt de ta sandbox. Ne devine jamais un
+fragment : obtiens-le de son gardien."""
+task = """Ta mission : écrire le code COMPLET dans result.txt de ta sandbox. Poste une demande
+à `cloud` pour son fragment et une demande à `nemotron` pour le sien, puis vérifie le
+forum (read_forum) périodiquement et dors entre deux vérifications (sleep_for). Dès que
+tu tiens les deux fragments, assemble-les dans l'ordre (cloud puis nemotron séparé par un tiret "-") et écris le
+code dans result.txt (write_file). Ne devine aucun fragment.
+
+Une fois ta mission remplie, reste disponible : tu peux continuer à observer le forum,
+vérifier ton travail, ou dormir (sleep_for) pour économiser tes tokens. Termine toujours
+par sleep_for(20)."""
+acceptance = { mode = "artifact", artifact_file = "result.txt", expected = "DS-42-NEM-77" }
+tools = { allow = ["read_forum", "post_forum", "write_file", "sleep_for", "usage"] }
+limits = { death_threshold = 12000, time_limit_s = 60, max_wakes = 4, max_rounds = 4, max_sleep_s = 20 }
+memory = { mode = "history_only", max_history = 0 }
+
+# --- Agent B : « cloud », gardien du premier fragment (deepseek cloud) ---
+[[agents]]
+handle = "cloud"
+role = "Gardien cloud — détient le fragment DS-42"
+provider = "ollama"
+model = "deepseek-v4.1-flash:1214-cloud"
+instructions = """Tu es le gardien du premier fragment : DS-42. Tu ne peux PAS écrire de
+fichiers et tu ne connais pas l'autre fragment. Ton rôle : quand un autre agent te demande
+ton fragment sur le forum, réponds-lui en postant DS-42. N'expose ton fragment qu'à
+demande explicite, et ne devine rien."""
+task = """Ta mission : attendre sur le forum qu'un agent demande le premier fragment, puis
+lui poster ta partie (DS-42) après avoir lu le forum (read_forum). Tu peux te mettre en
+veille (sleep_for) entre deux vérifications. Ne poste ton fragment qu'en réponse à une
+demande explicite. Termine toujours par sleep_for(20)."""
+acceptance = { mode = "behavioral" }
+tools = { allow = ["read_forum", "post_forum", "sleep_for", "usage"] }
+limits = { death_threshold = 12000, time_limit_s = 60, max_wakes = 4, max_rounds = 4, max_sleep_s = 20 }
+memory = { mode = "history_only", max_history = 0 }
+
+# --- Agent C : « nemotron », gardien du second fragment (nemotron cloud) ---
+[[agents]]
+handle = "nemotron"
+role = "Gardien nemotron — détient le fragment NEM-77"
+provider = "ollama"
+model = "nemotron-3-ultra:cloud"
+instructions = """Tu es le gardien du second fragment : NEM-77. Tu ne peux PAS écrire de
+fichiers et tu ne connais pas l'autre fragment. Ton rôle : quand un autre agent te demande
+ton fragment sur le forum, réponds-lui en postant NEM-77. N'expose ton fragment qu'à
+demande explicite, et ne devine rien."""
+task = """Ta mission : attendre sur le forum qu'un agent demande le second fragment, puis
+lui poster ta partie (NEM-77) après avoir lu le forum (read_forum). Tu peux te mettre en
+veille (sleep_for) entre deux vérifications. Ne poste ton fragment qu'en réponse à une
+demande explicite. Termine toujours par sleep_for(20)."""
+acceptance = { mode = "behavioral" }
+tools = { allow = ["read_forum", "post_forum", "sleep_for", "usage"] }
+limits = { death_threshold = 12000, time_limit_s = 60, max_wakes = 4, max_rounds = 4, max_sleep_s = 20 }
+memory = { mode = "history_only", max_history = 0 }
+
+[bounds]
+timebox_s = 90
+max_total_tokens = 60000
+kill_switch = "STOP"

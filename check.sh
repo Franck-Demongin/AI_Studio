@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Gate racine d'AI Studio (Python). Frontend console ajouté au portage (PRD-001, T08).
+# Gate racine d'AI Studio : Python puis frontend Console (PRD-001, T08).
 #
 # Usage : ./check.sh
 #
@@ -18,3 +18,15 @@ uv run mypy --strict src/ai_studio
 
 echo "== pytest =="
 uv run pytest
+
+echo "== frontend console =="
+if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
+  echo "Erreur : node et npm sont requis pour le gate frontend (console)." >&2
+  exit 1
+fi
+(
+  cd src/ai_studio/thering/console/web
+  npm ci --silent
+  npm run build --silent
+  npm test
+)

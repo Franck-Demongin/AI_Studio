@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024" preserveAspectRatio="xMidYMid meet" class="">
+  <rect x="0" y="0" width="1024" height="1024" rx="180" fill="#0B1220"></rect>
+
+  <polygon points="494,303 530,303 530,348 494,348" fill="#22D3EE" transform="translate(-219.56 -134.58) scale(1.4303)"></polygon>
+  <polygon points="361,579 378,610 340,632 322,601" fill="#EC4899" transform="translate(-99.58 -179.07) scale(1.2875)"></polygon>
+  <polygon points="646,610 663,579 702,601 684,632" fill="#22C55E" transform="translate(-134.48 -118.6) scale(1.1951)"></polygon>
+
+  <polygon points="702,512 607,347 417,347 322,512 417,677 607,677" fill="#8B5CF6"></polygon>
+  <polygon points="417,347 607,347 587,382 437,382" fill="#A78BFA"></polygon>
+  <polygon points="417,677 607,677 587,642 437,642" fill="#6D28D9"></polygon>
+  <polygon points="662,512 587,382 437,382 362,512 437,642 587,642" fill="#0F172A"></polygon>
+  <polygon points="440,462 584,462 604,482 604,522 584,542 460,542 420,582 440,542 420,522 420,482" fill="#E2E8F0" transform="translate(-86.41 -75.55) scale(1.1757)"></polygon>
+
+  <polygon points="407,212 459.5,121.1 564.5,121.1 617,212 564.5,302.9 459.5,302.9" fill="#22D3EE"></polygon>
+  <circle cx="512" cy="212" r="30" fill="#FFFFFF"></circle>
+
+  <polygon points="147,662 199.5,571.1 304.5,571.1 357,662 304.5,752.9 199.5,752.9" fill="#EC4899"></polygon>
+  <circle cx="252" cy="662" r="30" fill="#FFFFFF"></circle>
+
+  <polygon points="667,662 719.5,571.1 824.5,571.1 877,662 824.5,752.9 719.5,752.9" fill="#22C55E"></polygon>
+  <circle cx="772" cy="662" r="30" fill="#FFFFFF"></circle>
+</svg>

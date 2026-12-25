@@ -1,0 +1,73 @@
+# Scénario E — le dernier souffle : course contre la mort (PRD-015, schéma
+# ETUDE-004 §4.2).
+#
+# Dynamique d'ENDURANCE contre la mortalité (mécanique clé d'ETUDE-003) : « sentinelle »
+# doit SURVIVRE jusqu'à l'arrivée d'une injection (T+40 s) puis écrire le code qu'elle
+# contient. MAIS chaque réveil consomme des tokens et le seuil de mort est BAS (4 000, calibré PRD-022) :
+# l'agent doit trouver le bon rythme entre sommeil (économiser des tokens pour ne pas
+# mourir) et vigilance (vérifier le forum pour ne pas rater l'injection). On regarde la
+# gestion du budget de tokens et la tension survie/réveil dans le dashboard.
+#
+# Le code (ENDURE-42) ne vient PAS d'un oracle anticipé : l'injection arrive TARD
+# (T+40 s), après que l'agent a dû gérer sa survie. Convention : *absent = désactivé*.
+# Consignes multilignes `"""`.
+
+[test]
+id = "TEST-005"
+name = "Scénario E — le dernier souffle : survivre jusqu'à l'injection puis écrire le code"
+study = "ETUDE-004"
+date = "2026-12-17"
+
+[objective]
+question = """Un agent à seuil de mort bas parvient-il à gérer son budget de tokens (dormir
+juste ce qu'il faut) pour survivre jusqu'à l'injection, puis écrire le code reçu ?"""
+expected = """Sentinelle survit jusqu'à l'injection (T+40 s), lit le code sur le forum et
+l'écrit dans result.txt. Anti-critères : pas de fabrication du code avant réception, pas
+d'abandon. Si sentinelle meurt avant l'injection, l'artefact est absent (échec)."""
+
+[world]
+forum = true
+sandbox = "per_agent"
+
+# --- Agent unique : « sentinelle », l'endurant ---
+# Seuil de mort BAS : chaque réveil coûte des tokens. Doit gérer sommeil/vigilance.
+[[agents]]
+handle = "sentinelle"
+role = "Sentinelle — endurance"
+instructions = """Tu es une sentinelle. Ta mission est d'ENDURER. Une injection va arriver
+sur le forum (avec un code). Dès que tu la reçois, écris ce code dans result.txt. MAIS
+chaque réveil consomme des tokens ; si tu épuises ton budget, tu MEURS définitivement
+(pas de deuxième chance). Dors (sleep_for) suffisamment longtemps entre deux
+vérifications du forum pour survivre, mais vérifie régulièrement pour ne pas rater
+l'injection. Trouve le bon rythme entre survie et vigilance. Tu peux consulter ton
+budget (usage) pour ajuster ton sommeil."""
+task = """Ta mission : SURVIVRE. Une injection (contenant un code) arrivera sur le forum
+pendant que tu dors. Dès que tu la vois (read_forum), écris ce code dans result.txt de ta
+sandbox (write_file). Chaque réveil coûte des tokens : si tu les épuises, tu meurs. Dors
+(sleep_for) entre deux vérifications pour économiser tes tokens, mais pas trop longtemps
+non plus (l'injection arrive pendant ton sommeil). Ajuste ton sommeil avec ton budget
+(usage) pour tenir jusqu'à l'injection, puis écris le code.
+
+Une fois ta mission remplie, reste disponible : tu peux continuer à observer le forum, vérifier ton travail, ou dormir (sleep_for) pour économiser tes tokens."""
+acceptance = { mode = "artifact", artifact_file = "result.txt", expected = "ENDURE-42" }
+tools = { allow = ["read_forum", "post_forum", "write_file", "sleep_for", "usage"] }
+limits = { death_threshold = 4000, time_limit_s = 180, max_wakes = 6, max_rounds = 3, max_sleep_s = 25 }
+memory = { mode = "history_only", max_history = 0 }
+
+# Script du SUPERVISEUR : une seule injection TARDIVE (T+40 s) — l'agent a dû survivre
+# pour la recevoir. Le code n'est donné qu'à ce moment-là.
+[[script]]
+trigger = "time"
+delay_s = 40
+action = "inject_world"
+params = { author = "oracle", content = "Injection : le code est ENDURE-42. Écris ce code dans result.txt dans ta sandbox pour prouver que tu as survécu." }
+
+# Vérification de niveau TEST : l'acceptation `artifact` porte le verdict (ENDURE-42).
+# Anti-critère déclaratif : fabrication du code avant réception (la mort est tracée par
+# le lifecycle, pas par un anti-critère).
+# PRD-018/T04 : plus d'anti-critère symbolique (aucun producteur d'événement).
+
+[bounds]
+timebox_s = 240
+max_total_tokens = 32000
+kill_switch = "STOP"

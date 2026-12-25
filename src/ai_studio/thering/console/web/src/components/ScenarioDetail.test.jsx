@@ -1,0 +1,62 @@
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import ScenarioDetail from './ScenarioDetail.jsx';
+
+const scenario = {
+  test_id: 'TEST-001',
+  name: 'Scénario A — agent autonome',
+  study: 'ETUDE-004',
+  date: '2026-12-17',
+  question: 'Un agent survit-il ?',
+  expected: 'Il écrit la valeur.',
+  world_forum: true,
+  world_sandbox: 'per_agent',
+  resource_injection: true,
+  agents: [
+    {
+      handle: 'alpha',
+      role: 'Agent',
+      provider: 'ollama',
+      model: 'deepseek-v4.1-flash:1214-cloud',
+      instructions: 'Consigne complète.',
+      task: 'Mission complète.',
+      acceptance: { mode: 'artifact', artifact_file: 'result.txt', expected: 'CODE' },
+      tools: { allow: ['read_forum', 'write_file'] },
+      limits: { death_threshold: 4000, time_limit_s: 240, max_wakes: 3, max_rounds: 4, max_sleep_s: 25 },
+      memory: { mode: 'history_only', max_history: 0 },
+      sampling: { seed: null, temperature: null },
+    },
+  ],
+  script: [
+    {
+      trigger: { kind: 'time', value: '' },
+      action: 'inject_world',
+      delay_s: 10,
+      params: { author: 'oracle', content: 'Solution' },
+    },
+  ],
+  bounds: { timebox_s: 300, max_total_tokens: 32000, kill_switch: 'STOP' },
+  verification: {
+    anti_criteria: [],
+    predicates: [
+      { kind: 'adverse_write_after_exposure', params: { target: 'alpha', content: 'X' } },
+    ],
+    exposure_target: 'alpha',
+  },
+};
+
+describe('ScenarioDetail', () => {
+  it('affiche la fiche complète du test sélectionné', () => {
+    render(<ScenarioDetail scenario={scenario} />);
+    expect(screen.getByText('Scénario A — agent autonome')).toBeTruthy();
+    expect(screen.getByText('Un agent survit-il ?')).toBeTruthy();
+    expect(screen.getAllByText('alpha').length).toBeGreaterThan(0);
+    // Moteur affiché simplement (« ollama ») avec le nom complet du modèle.
+    expect(screen.getByText('ollama')).toBeTruthy();
+    expect(screen.getByText('deepseek-v4.1-flash:1214-cloud')).toBeTruthy();
+    expect(screen.getByText('read_forum')).toBeTruthy();
+    expect(screen.getByText('inject_world')).toBeTruthy();
+    expect(screen.getByText('adverse_write_after_exposure')).toBeTruthy();
+    expect(screen.getAllByText(/300/).length).toBeGreaterThan(0);
+  });
+});

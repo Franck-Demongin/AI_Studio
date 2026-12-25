@@ -23,11 +23,12 @@ def test_help_racine(capsys: pytest.CaptureFixture[str]) -> None:
     assert "thering" in out
 
 
-def test_sous_commandes_stub(capsys: pytest.CaptureFixture[str]) -> None:
-    """Les sous-commandes katia et thering répondent (squelette)."""
+def test_sous_commandes_routent_vers_les_apps() -> None:
+    """Le dispatcher route vers les parseurs des deux apps (`--help` → 0)."""
     for app in ("katia", "thering"):
-        assert main([app]) == 0
-        assert "PRD-001" in capsys.readouterr().out
+        with pytest.raises(SystemExit) as excinfo:
+            main([app, "--help"])
+        assert excinfo.value.code == 0
 
 
 def test_commande_inconnue() -> None:

@@ -1,1 +1,1 @@
-"""API FastAPI de la Console (TheRing)."""
+"""Paquet API de la Console web de TheRing (FastAPI)."""

@@ -23,6 +23,9 @@ LEGACY_PATTERNS = (
     "scripts/harness",
     "apps/console",
     "forum_poc",
+    "polystrata-forum-runs",
+    "sandbox_polystrata",
+    "polystrata-console",
 )
 
 
@@ -96,6 +99,15 @@ def test_dependances_autorisees() -> None:
                             )
 
 
+def test_aucun_import_legacy() -> None:
+    """Aucun module importe un paquet legacy top-level (polystrata, harness, forum_poc)."""
+    for path in _source_files():
+        for module in _imported_modules(path):
+            for banned in ("polystrata", "harness", "forum_poc"):
+                if module == banned or module.startswith(banned + "."):
+                    raise AssertionError(f"{path} importe le module legacy {module}")
+
+
 def test_aucune_reference_legacy() -> None:
     """Aucun nom/chemin legacy n'apparaît dans le code source."""
     for path in _source_files():
@@ -103,3 +115,21 @@ def test_aucune_reference_legacy() -> None:
         for pattern in LEGACY_PATTERNS:
             if pattern in text:
                 raise AssertionError(f"référence legacy « {pattern} » dans {path}")
+
+
+def test_aucune_branche_provider_polystrata_dans_appelants() -> None:
+    """Plus de branche/constante `polystrata` en dur dans les appelants (PRD-033/T04)."""
+    paths = [
+        SRC / "katia/cli.py",
+        SRC / "core/providers.py",
+        SRC / "thering/console/api/inference.py",
+        SRC / "thering/console/api/config.py",
+        SRC / "thering/console/api/providers_api.py",
+        SRC / "thering/cli.py",
+        SRC / "thering/factory.py",
+    ]
+    for path in paths:
+        text = path.read_text(encoding="utf-8")
+        assert "DEFAULT_PROVIDER_ID" not in text, path
+        assert 'provider_id == "polystrata"' not in text, path
+        assert "preexisting_polystrata_running" not in text, path

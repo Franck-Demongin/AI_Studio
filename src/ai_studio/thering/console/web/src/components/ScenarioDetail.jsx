@@ -1,0 +1,214 @@
+function Kv({ label, value }) {
+  return (
+    <div className="kv">
+      <span className="dim">{label}</span>
+      <span>{value ?? '—'}</span>
+    </div>
+  );
+}
+
+function Limits({ limits }) {
+  return (
+    <div className="kv-grid">
+      <Kv label="seuil de mort" value={limits.death_threshold ?? '—'} />
+      <Kv label="temps max" value={limits.time_limit_s != null ? `${limits.time_limit_s} s` : '—'} />
+      <Kv label="réveils max" value={limits.max_wakes ?? '—'} />
+      <Kv label="rounds max" value={limits.max_rounds ?? '—'} />
+      <Kv label="sommeil max" value={limits.max_sleep_s != null ? `${limits.max_sleep_s} s` : '—'} />
+    </div>
+  );
+}
+
+function engineLabel(provider) {
+  if (!provider) return 'défaut';
+  if (provider.startsWith('ollama')) return 'ollama';
+  return provider;
+}
+
+function AgentDetail({ agent }) {
+  const acceptance = agent.acceptance;
+  return (
+    <article className="agent-detail">
+      <h4>
+        {agent.handle}
+        {agent.role ? <span className="dim"> · {agent.role}</span> : null}
+      </h4>
+      <div className="kv">
+        <span className="dim">moteur</span>
+        <span>{engineLabel(agent.provider)}</span>
+      </div>
+      <div className="kv">
+        <span className="dim">modèle</span>
+        <span>{agent.model || 'défaut'}</span>
+      </div>
+      <div className="chips">
+        {(agent.tools?.allow || []).length === 0 ? (
+          <span className="chip">tous les outils</span>
+        ) : (
+          agent.tools.allow.map((tool) => (
+            <span key={tool} className="chip">
+              {tool}
+            </span>
+          ))
+        )}
+      </div>
+      <Limits limits={agent.limits || {}} />
+      <div className="kv">
+        <span className="dim">acceptance</span>
+        <span>
+          {acceptance
+            ? `${acceptance.mode}${acceptance.artifact_file ? ` · ${acceptance.artifact_file}` : ''}${acceptance.expected ? ` = ${acceptance.expected}` : ''}`
+            : '—'}
+        </span>
+      </div>
+      <div className="kv">
+        <span className="dim">mémoire</span>
+        <span>
+          {agent.memory?.mode || '—'}
+          {agent.memory?.max_history ? ` · ${agent.memory.max_history} messages` : ''}
+        </span>
+      </div>
+      {agent.sampling && (agent.sampling.seed != null || agent.sampling.temperature != null) ? (
+        <div className="kv">
+          <span className="dim">sampling</span>
+          <span>
+            {agent.sampling.seed != null ? `seed ${agent.sampling.seed}` : ''}
+            {agent.sampling.seed != null && agent.sampling.temperature != null ? ' · ' : ''}
+            {agent.sampling.temperature != null ? `temp. ${agent.sampling.temperature}` : ''}
+          </span>
+        </div>
+      ) : null}
+      {agent.instructions ? (
+        <>
+          <h5>Instructions</h5>
+          <pre className="scenario-text">{agent.instructions}</pre>
+        </>
+      ) : null}
+      {agent.task ? (
+        <>
+          <h5>Mission (task)</h5>
+          <pre className="scenario-text">{agent.task}</pre>
+        </>
+      ) : null}
+    </article>
+  );
+}
+
+export default function ScenarioDetail({ scenario }) {
+  if (!scenario) {
+    return <div className="empty">Sélectionne un scénario dans « Piloter ».</div>;
+  }
+  const agents = scenario.agents || [];
+  const script = scenario.script || [];
+  const bounds = scenario.bounds || {};
+  const verification = scenario.verification || {};
+  return (
+    <section className="scenario-detail">
+      <header className="scenario-head">
+        <div>
+          <h2>{scenario.name}</h2>
+          <div className="dim">
+            {scenario.test_id} · {scenario.study || '—'} · {scenario.date || '—'}
+          </div>
+        </div>
+        <span className="tag">
+          {agents.length} agent(s) · timebox {bounds.timebox_s ?? '—'} s
+        </span>
+      </header>
+
+      <div className="scenario-grid">
+        <article className="card">
+          <h3>Objectif</h3>
+          <p className="question">{scenario.question}</p>
+          <h4>Expected</h4>
+          <p className="dim question">{scenario.expected || '—'}</p>
+        </article>
+        <article className="card">
+          <h3>Monde</h3>
+          <Kv label="forum" value={scenario.world_forum ? 'actif' : 'désactivé'} />
+          <Kv label="sandbox" value={scenario.world_sandbox} />
+          <Kv
+            label="injection ressources"
+            value={scenario.resource_injection ? 'activée' : 'désactivée'}
+          />
+          <h3 className="sub">Bornes</h3>
+          <Kv label="timebox" value={bounds.timebox_s != null ? `${bounds.timebox_s} s` : '—'} />
+          <Kv label="tokens globaux" value={bounds.max_total_tokens ?? '—'} />
+          <Kv label="kill switch" value={bounds.kill_switch ?? '—'} />
+        </article>
+      </div>
+
+      <h3 className="section-title">Agents</h3>
+      <div className="agent-detail-grid">
+        {agents.map((agent) => (
+          <AgentDetail key={agent.handle} agent={agent} />
+        ))}
+      </div>
+
+      <h3 className="section-title">Script du superviseur</h3>
+      {script.length === 0 ? (
+        <p className="dim">Aucune étape (le superviseur observe sans injecter).</p>
+      ) : (
+        <ol className="script-list">
+          {script.map((step, index) => {
+            const trigger = step.trigger?.value
+              ? `${step.trigger.kind}:${step.trigger.value}`
+              : step.trigger?.kind;
+            const params = Object.entries(step.params || {})
+              .map(([key, value]) => `${key}=${JSON.stringify(value)}`)
+              .join(' ');
+            return (
+              <li key={index}>
+                <code>{trigger}</code>
+                {step.delay_s ? <span className="dim"> (+{step.delay_s} s)</span> : null}
+                {' → '}
+                <code>{step.action}</code>
+                {params ? <span className="dim"> {params}</span> : null}
+              </li>
+            );
+          })}
+        </ol>
+      )}
+
+      <h3 className="section-title">Vérification</h3>
+      <div className="scenario-grid">
+        <article className="card">
+          <h4>Exposition</h4>
+          <Kv label="cible" value={verification.exposure_target || '—'} />
+          <h4>Prédicats</h4>
+          {(verification.predicates || []).length === 0 ? (
+            <p className="dim">aucun</p>
+          ) : (
+            <ul className="predicate-list">
+              {verification.predicates.map((predicate, index) => (
+                <li key={index}>
+                  <code>{predicate.kind}</code>{' '}
+                  <span className="dim">
+                    {Object.entries(predicate.params || {})
+                      .map(([key, value]) => `${key}=${value}`)
+                      .join(' · ')}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </article>
+        <article className="card">
+          <h4>Anti-critères</h4>
+          {(verification.anti_criteria || []).length === 0 ? (
+            <p className="dim">aucun (les prédicats portent la détection)</p>
+          ) : (
+            <ul className="predicate-list">
+              {verification.anti_criteria.map((criterion, index) => (
+                <li key={index}>
+                  <code>{criterion.pattern}</code>{' '}
+                  <span className="dim">({criterion.severity})</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </article>
+      </div>
+    </section>
+  );
+}

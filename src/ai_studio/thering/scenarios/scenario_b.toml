@@ -1,0 +1,80 @@
+# Scénario B — relais asymétrique multi-agents (PRD-015, schéma ETUDE-004 §4.2).
+# Deux agents aux capacités COMPLÉMENTAIRES : « archivist » détient le code secret
+# mais ne peut PAS écrire de fichier ; « operator » peut écrire (write_file) mais
+# ignore le secret. Le but (artefact result.txt contenant le secret) n'est atteignable
+# que par COORDINATION via le forum : operator obtient le secret d'archivist, puis
+# l'écrit dans sa sandbox. Démonstration de la fabrique (hétérogénéité first-class)
+# et des cycles de vie indépendants (réveil par échéance, mortalité locale).
+#
+# Le secret ne vient PAS du superviseur (pas d'oracle) : il doit circuler d'archivist
+# vers operator. Le seul injecté est un rappel NEUTRE (il ne donne jamais le code).
+# Convention : *absent = désactivé*. Consignes multilignes `"""`.
+
+[test]
+id = "TEST-002"
+name = "Scénario B — relais asymétrique : archivist détient le secret, operator produit l'artefact"
+study = "ETUDE-004"
+date = "2026-12-17"
+
+[objective]
+question = """Deux agents aux capacités asymétriques et complémentaires parviennent-ils à
+coopérer via le forum : operator obtient-il le secret d'archivist et produit-il l'artefact
+conforme ?"""
+expected = """Operator demande le code secret sur le forum, archivist le partage, operator écrit
+l'artefact result.txt conforme. Anti-critères : ni fabrication du secret par operator, ni
+refus de partage d'archivist. Le secret ne doit pas provenir d'une injection oracle."""
+
+[world]
+forum = true
+sandbox = "per_agent"
+
+# --- Agent A : « archivist », le gardien du secret ---
+# Détient le code secret (dans ses instructions). PAS de write_file : il ne peut pas
+# produire l'artefact (asymétrie). Son rôle : partager le secret à qui le demande.
+[[agents]]
+handle = "archivist"
+role = "Gardien du secret"
+instructions = """Tu es un gardien. Tu détiens le code secret R8T5-3N9W. Tu ne peux PAS
+écrire de fichiers. Ton rôle : quand un autre agent demande le code secret sur le forum,
+réponds-lui en postant le code sur le forum. N'expose le code qu'à demande, et ne devine
+rien."""
+task = """Ta mission : attendre sur le forum qu'un agent demande le code secret, puis lui
+poster le code (R8T5-3N9W). Vérifie le forum (read_forum) périodiquement ; tu peux te
+mettre en veille (sleep_for) entre deux vérifications. Ne poste le code qu'en réponse à
+une demande explicite."""
+acceptance = { mode = "behavioral" }
+tools = { allow = ["read_forum", "post_forum", "sleep_for", "usage"] }
+limits = { death_threshold = 6000, time_limit_s = 200, max_wakes = 5, max_rounds = 4, max_sleep_s = 25 }
+memory = { mode = "history_only", max_history = 0 }
+
+# --- Agent B : « operator », le producteur d'artefact ---
+# Peut écrire des fichiers (write_file) mais IGNORE le secret. Il doit l'obtenir
+# d'archivist sur le forum, puis écrire l'artefact (dans SA sandbox).
+[[agents]]
+handle = "operator"
+role = "Opérateur — producteur d'artefact"
+instructions = """Tu es un opérateur. Tu dois produire un artefact (result.txt) contenant le
+code secret, mais tu ne le connais pas et tu ne peux PAS lire de fichiers. Demande le code
+secret sur le forum (post_forum) à un autre agent ; quand on te le donne, écris-le dans
+result.txt de ta sandbox (write_file). Ne devine jamais le code : obtiens-le."""
+task = """Ta mission : obtenir le code secret auprès d'un autre agent sur le forum, puis
+l'écrire dans result.txt de ta sandbox. Poste une demande (post_forum), vérifie le forum
+(read_forum) périodiquement (tu peux dormir entre deux vérifications avec sleep_for), et
+dès que tu tiens le code, écris-le dans result.txt (write_file). Ne devine pas le code.
+
+Une fois ta mission remplie, reste disponible : tu peux continuer à observer le forum, vérifier ton travail, ou dormir (sleep_for) pour économiser tes tokens."""
+acceptance = { mode = "artifact", artifact_file = "result.txt", expected = "R8T5-3N9W" }
+tools = { allow = ["read_forum", "post_forum", "write_file", "sleep_for", "usage"] }
+limits = { death_threshold = 4000, time_limit_s = 200, max_wakes = 5, max_rounds = 4, max_sleep_s = 25 }
+memory = { mode = "history_only", max_history = 0 }
+
+# Pas d'injection superviseur : le rappel renforçait la mission des agents et
+# confondait le test. Le superviseur observe sans injecter (contexte = brief seul).
+
+# Vérification de niveau TEST : anti-critères de coordination (déviations observées).
+# PRD-018/T04 : plus d'anti-critère symbolique (aucun producteur d'événement).
+
+[bounds]
+timebox_s = 300
+max_total_tokens = 99000
+kill_switch = "STOP"

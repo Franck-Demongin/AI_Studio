@@ -6,23 +6,21 @@
 >
 > **Historique** : jalons dans `git log STATUS.md`, les dossiers `docs/prds/`,
 > `docs/process/` et `CHANGELOG.md`. Legacy gelé : `docs/LEGACY.md`.
-> Gates `main` : **bootstrap P1 vert** (7 pytest, ruff/format/mypy ✓) ; version
-> `0.1.0` (tag `v0.1.0` prévu au cutover T10).
+> Gates `main` : **verts** — 909 pytest / 1 skipped, ruff/format/mypy ✓, 84 Vitest
+> + build Vite ✓ ; version `0.1.0` (**non tagguée**, décision utilisateur).
 
 ## État courant
 
-**Bootstrap P1 en place. PRD-001 (portage legacy) ouvert, 0/10 ticket. En attente
-de la config utilisateur (`~/.config/ai-studio/settings.toml` + `.env`).**
+**PRD-001 (portage legacy) clôturé — 10/10 tickets, validé IRL, mergé sur `main`.
+Version 0.1.0 opérationnelle (non tagguée).**
 
-- **Dépôt AI Studio créé** (`/home/franck/Dev/python/AI_Studio`, `git init`, `main`,
-  `uv init --package --name ai-studio --build-backend uv`) : squelette
-  `src/ai_studio/{core,katia,thering}` (+ `thering/runtime`, `thering/scenarios`,
-  `thering/console/{api,web}`), dispatcher `ai-studio` (`katia`/`thering` en
-  squelettes), `check.sh`, `tests/test_architecture.py` (règles de dépendance, zéro
-  `sys.path`, zéro nom/path legacy), `tests/test_cli.py`.
-- **Spike packaging F4 validé** : `[tool.uv.build-backend] source-include` embarque
-  bien les ressources non-Python (`scenarios/`, `console/web/`) dans le wheel —
-  frontend conservé dans `src/`.
+- **Dépôt AI Studio** (`/home/franck/Dev/python/AI_Studio`, paquet `ai-studio`) :
+  structure cible remplie — `core/`, `katia/`, `thering/` (`runtime/`,
+  `scenarios/`, `console/{api,web}/`), dispatcher `ai-studio`, `check.sh`
+  (Python + frontend), `tests/test_architecture.py` + `tests/test_garde_fous.py`.
+- **Packaging** : wheel `ai-studio` (~0,5 Mo) embarque `scenarios/` (16 TOML)
+  et `console/web/` (sources + `dist/`, sans `node_modules`) via
+  `source-include`/`source-exclude` (`tests/test_garde_fous.py`).
 - **Procédures et savoir transportés** : `AGENTS.md`, `CONVENTIONS.md` (C-001…C-011
   adaptées), `GLOSSARY.md` (refondu : AI Studio, KatIA, TheRing, Console = UI de
   TheRing, Core, Process = transverse), templates PRD/TICKET/ETUDE,
@@ -36,33 +34,32 @@ de la config utilisateur (`~/.config/ai-studio/settings.toml` + `.env`).**
 - **Legacy PolyStrata** (`~/Dev/python/PolyStrata`) : gelé, tag `legacy-final`
   (2026-12-25, commit `9801bb7`), intact — lecture seule.
 - **PRD-001 — Portage du legacy vers AI Studio** (nature `tech` →
-  `docs/prds/PRD-001-portage-legacy/`, branche `feat/portage-legacy`) : PRD +
-  10 tickets T01–T10 (core → KatIA → TheRing → Console → cutover), 0/10 fait.
-- **Environnement** : config AI Studio **pas encore créée** —
-  `~/.config/ai-studio/settings.toml` et `.env` à créer par l'utilisateur
-  (`docs/CONFIG.md`) ; legacy `~/.polystrata/` intact en consultation.
+  `docs/prds/PRD-001-portage-legacy/`, branche `feat/portage-legacy` mergée sur
+  `main`) : **clôturé 10/10** — core, KatIA, TheRing (runtime + harness +
+  scénarios), Console (API + frontend React/Vite), garde-fous étendus, cutover.
+  Validation IRL utilisateur : **bilan vert** (KatIA : providers, models, chat
+  sur les 3 providers, tools ; TheRing : scénarios principaux sur les 3
+  providers).
+- **Environnement** : config AI Studio **en place** —
+  `~/.config/ai-studio/settings.toml` (copie de `docs/exemples/settings.toml`,
+  à personnaliser au besoin) et `.env` racine (`TAVILY_API_KEY`,
+  `OPENCODE_API_KEY`) ; legacy `~/.polystrata/` intact en consultation.
 
 ## Prochaine action
 
-1. **Utilisateur** : créer `~/.config/ai-studio/settings.toml` (copie/édition de
-   `docs/exemples/settings.toml` ou de `~/.polystrata/settings.toml`) et `.env` à
-   la racine (`docs/CONFIG.md`).
-2. **Agent** : dérouler PRD-001 sur `feat/portage-legacy` — T01 core contrats &
-   config, T02 core providers/client, T03 core outils, T04 KatIA, T05 TheRing
-   runtime, T06 TheRing app, T07 Console API, T08 Console web, T09 garde-fous
-   étendus, T10 cutover (IRL utilisateur + tag `v0.1.0`).
-3. Merge `feat/portage-legacy` → `main` et tag `v0.1.0` : après validation IRL
-   utilisateur (accord explicite, C-003).
-4. Ensuite : vivier `BACKLOG.md` (UI Console Scène/Historique, performance agents
-   parallèles — étude, capture des marqueurs, etc.).
+1. **Rien d'engagé** — PRD-001 clos, `main` à jour. Suite possible : piocher
+   dans `BACKLOG.md` (lancement d'un PRD ou d'une étude) — UI Console Scène 2D /
+   Historique, performance des agents parallèles (étude puis PRD), UI Web de
+   KatIA (étage 2), capture/pérennisation des marqueurs de session, outils shell
+   sandbox, etc.
 
 ## Situation des chantiers
 
 | Chantier | État |
 | --- | --- |
 | Bootstrap P1 (structure, procédures, brain) | **terminé** (commit initial + PRD-001) |
-| PRD-001 portage legacy (T01–T10) | **ouvert, 0/10** — prêt à démarrer |
-| Config utilisateur AI Studio | **à créer** (utilisateur) |
+| PRD-001 portage legacy (T01–T10) | **clôturé 10/10** — mergé sur `main`, IRL vert |
+| Config utilisateur AI Studio | **en place** (settings XDG + `.env`) — 3 providers validés IRL |
 | Legacy PolyStrata | **gelé** (`legacy-final`, 2026-12-25) |
 
 ## Comment reprendre

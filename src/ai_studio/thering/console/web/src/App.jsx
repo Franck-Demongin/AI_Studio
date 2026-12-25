@@ -1,0 +1,799 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Activity,
+  FileText,
+  History,
+  Play,
+  RefreshCw,
+  Square,
+  TriangleAlert,
+} from 'lucide-react';
+import { getJson, openRunStream, postJson } from './api.js';
+import AgentPanel from './components/AgentPanel.jsx';
+import ConsoleRecap from './components/ConsoleRecap.jsx';
+import ModelSettings from './components/ModelSettings.jsx';
+import ProviderMenu from './components/ProviderMenu.jsx';
+import RunHistory from './components/RunHistory.jsx';
+import RunStatusStrip from './components/RunStatusStrip.jsx';
+import RunSummaryCard from './components/RunSummaryCard.jsx';
+import ScenarioDetail from './components/ScenarioDetail.jsx';
+import Select from './components/Select.jsx';
+import Scene2D from './components/Scene2D.jsx';
+import { formatLaunchElapsed, runDate, short, shortName } from './lib.js';
+import { useWakeClock } from './useWakeClock.js';
+
+const TABS = [
+  ['test', 'Test'],
+  ['history', 'Historique'],
+  ['console', 'Console'],
+  ['scene', 'Scène'],
+  ['timeline', 'Timeline'],
+  ['forum', 'Forum'],
+];
+
+function LaunchingPanel({ launching }) {
+  return (
+    <div className="launching-panel" role="status" aria-live="polite">
+      <span className="spinner large" aria-hidden="true" />
+      <div>
+        <div className="launching-title">
+          {launching?.message || 'Démarrage en cours…'}
+        </div>
+        {launching?.elapsed_s != null ? (
+          <div className="dim">{formatLaunchElapsed(launching.elapsed_s)} s</div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+export default function App() {
+  const [scenarios, setScenarios] = useState([]);
+  const [runs, setRuns] = useState([]);
+  const [active, setActive] = useState(null);
+  const [launching, setLaunching] = useState(null);
+  const [defaults, setDefaults] = useState(null);
+  const [selected, setSelected] = useState(null);
+  const [detail, setDetail] = useState(null);
+  const [view, setView] = useState(null);
+  const [events, setEvents] = useState([]);
+  const [forum, setForum] = useState([]);
+  const [tab, setTab] = useState('test');
+  const [scenarioDetail, setScenarioDetail] = useState(null);
+  const [scenarioLoading, setScenarioLoading] = useState(false);
+  const [scenarioMissing, setScenarioMissing] = useState(false);
+  const [error, setError] = useState('');
+  const [live, setLive] = useState(false);
+  const [form, setForm] = useState({
+    test_id: '',
+    dry_run: false,
+    wake_interval_s: 1.0,
+    dry_run_timebox_s: 10,
+  });
+  const closeStream = useRef(null);
+  const selectedRef = useRef(null);
+
+  const refresh = useCallback(async () => {
+    try {
+      const [nextScenarios, nextRuns, nextActive, nextDefaults] = await Promise.all([
+        getJson('/api/scenarios'),
+        getJson('/api/runs'),
+        getJson('/api/active'),
+        getJson('/api/defaults'),
+      ]);
+      setScenarios(nextScenarios);
+      setRuns(nextRuns);
+      setActive(nextActive);
+      setDefaults(nextDefaults);
+      // Le run sélectionné suit l'état frais (verdict, rapport, fin de course).
+      setSelected((current) => {
+        if (!current) return current;
+        const fresh = nextRuns.find(
+          (run) => run.test_id === current.test_id && run.run === current.run,
+        );
+        const next = fresh || current;
+        selectedRef.current = next;
+        return next;
+      });
+      setForm((previous) =>
+        previous.test_id || nextScenarios.length === 0
+          ? previous
+          : { ...previous, test_id: nextScenarios[0].test_id },
+      );
+    } catch (err) {
+      setError(String(err));
+    }
+  }, []);
+
+  useEffect(() => {
+    selectedRef.current = selected;
+  }, [selected]);
+
+  useEffect(() => {
+    refresh();
+    return () => closeStream.current?.();
+  }, [refresh]);
+
+  // Provider/modèle par défaut : re-sonde périodique + au retour de focus (le serveur
+  // local peut démarrer/s'arrêter hors action UI → « serveur éteint » ne doit pas rester
+  // figé dans le header).
+  useEffect(() => {
+    const refreshDefaults = () => {
+      getJson('/api/defaults')
+        .then(setDefaults)
+        .catch(() => {});
+    };
+    const timer = setInterval(refreshDefaults, 10000);
+    window.addEventListener('focus', refreshDefaults);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener('focus', refreshDefaults);
+    };
+  }, []);
+
+  useEffect(() => {
+    const testId = form.test_id;
+    if (!testId) {
+      setScenarioDetail(null);
+      setScenarioMissing(false);
+      setScenarioLoading(false);
+      return undefined;
+    }
+    let cancelled = false;
+    // On **vide** l'ancien détail avant le fetch : ne jamais laisser le scénario
+    // précédent affiché pour un autre test (bug IRL « scénario inconnu »).
+    setScenarioDetail(null);
+    setScenarioMissing(false);
+    setScenarioLoading(true);
+    getJson(`/api/scenarios/${encodeURIComponent(testId)}`)
+      .then((detail) => {
+        if (!cancelled) {
+          setScenarioDetail(detail);
+          setScenarioLoading(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setScenarioDetail(null);
+          setScenarioMissing(true);
+          setScenarioLoading(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [form.test_id]);
+
+  const stopLive = useCallback(() => {
+    closeStream.current?.();
+    closeStream.current = null;
+    setLive(false);
+  }, []);
+
+  // Fin de run : resynchronise l'état global (run actif, historique) et recharge le
+  // rapport du run sélectionné s'il vient de se terminer (PRD-021/T27).
+  const syncAfterRun = useCallback(
+    async (target) => {
+      await refresh();
+      const current = selectedRef.current;
+      if (!target || !current) return;
+      if (current.test_id !== target.test_id || current.run !== target.run) return;
+      try {
+        const data = await getJson(
+          `/api/runs/${encodeURIComponent(target.test_id)}/${encodeURIComponent(target.run)}`,
+        );
+        setDetail(data);
+        setView(data.view);
+        setEvents(data.events || []);
+        setForum(data.forum || []);
+      } catch {
+        /* run disparu : rien à recharger */
+      }
+    },
+    [refresh],
+  );
+
+  const openLive = useCallback(
+    (target) => {
+      stopLive();
+      closeStream.current = openRunStream(
+        target.test_id,
+        target.run,
+        (message) => {
+          setLive(true);
+          if (message.view) setView(message.view);
+          if (message.forum) setForum(message.forum);
+          if (message.event) setEvents((previous) => [...previous, message.event]);
+        },
+        () => {
+          setLive(false);
+          syncAfterRun(target);
+        },
+      );
+    },
+    [stopLive, syncAfterRun],
+  );
+
+  const selectRun = useCallback(
+    async (run, autoLive = false) => {
+      stopLive();
+      selectedRef.current = run;
+      setSelected(run);
+      setForm((previous) => ({ ...previous, test_id: run.test_id }));
+      setTab('console');
+      setError('');
+      try {
+        const data = await getJson(
+          `/api/runs/${encodeURIComponent(run.test_id)}/${encodeURIComponent(run.run)}`,
+        );
+        setDetail(data);
+        setView(data.view);
+        setEvents(data.events || []);
+        setForum(data.forum || []);
+        if (autoLive) openLive(run);
+      } catch (err) {
+        setError(String(err));
+      }
+    },
+    [openLive, stopLive],
+  );
+
+  const startLive = () => {
+    if (!active) return;
+    if (
+      selected &&
+      selected.test_id === active.test_id &&
+      selected.run === active.run
+    ) {
+      openLive(selected);
+      return;
+    }
+    // Après un rechargement de page, aucun run n'est sélectionné mais un run
+    // peut être encore actif : le bouton le sélectionne puis se rattache à lui.
+    selectRun({ test_id: active.test_id, run: active.run }, true);
+  };
+
+  const launch = async () => {
+    setError('');
+    setLaunching({
+      phase: 'starting',
+      message: 'Lancement du run…',
+      elapsed_s: 0,
+    });
+    // Le POST /api/runs attend la création du dossier de run (démarrage éventuel
+    // du provider) : on sonde /api/launch en parallèle pour afficher la phase + timer.
+    const poll = setInterval(async () => {
+      try {
+        const info = await getJson('/api/launch');
+        if (info) setLaunching(info);
+      } catch {
+        /* la requête de lancement rapportera l'erreur */
+      }
+    }, 300);
+    try {
+      const result = await postJson('/api/runs', {
+        test_id: form.test_id,
+        dry_run: form.dry_run,
+        wake_interval_s: Number(form.wake_interval_s),
+        // Un dry-run est un smoke : on le borne court (surcharge de timebox).
+        timebox_s: form.dry_run ? Number(form.dry_run_timebox_s) : null,
+      });
+      await refresh();
+      if (result.run) {
+        await selectRun({ test_id: result.test_id, run: result.run }, true);
+      }
+    } catch (err) {
+      setError(String(err));
+    } finally {
+      clearInterval(poll);
+      setLaunching(null);
+    }
+  };
+
+  const stopRun = async () => {
+    if (!active) return;
+    const target = { test_id: active.test_id, run: active.run };
+    setError('');
+    try {
+      await postJson(
+        `/api/runs/${encodeURIComponent(active.test_id)}/${encodeURIComponent(active.run)}/stop`,
+        {},
+      );
+      stopLive();
+      await syncAfterRun(target);
+    } catch (err) {
+      setError(String(err));
+    }
+  };
+
+  // Le CLI peut se terminer seul (all_dead, timebox, tokens) : la console sonde l'état
+  // actif et récupère la main dès que le run n'est plus en cours (PRD-021/T27).
+  const activeKey = active ? `${active.test_id}/${active.run}` : null;
+  useEffect(() => {
+    if (!activeKey) return undefined;
+    const target = { test_id: active.test_id, run: active.run };
+    const timer = setInterval(async () => {
+      let nextActive = null;
+      try {
+        nextActive = await getJson('/api/active');
+      } catch {
+        return;
+      }
+      if (nextActive) return;
+      setActive(null);
+      stopLive();
+      await syncAfterRun(target);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [activeKey, stopLive, syncAfterRun]);
+
+  const agents = Object.entries(view?.agents || {});
+  const agentEventCounts = useMemo(() => {
+    const counts = {};
+    for (const event of events) {
+      const handle = event?.agent;
+      if (typeof handle === 'string') {
+        counts[handle] = (counts[handle] || 0) + 1;
+      }
+    }
+    return counts;
+  }, [events]);
+  const agentSwitcherList = agents.map(([handle, agent]) => ({
+    handle,
+    role: agent.role || '',
+    color: agent.color || '',
+  }));
+  // Libellé homogène : les noms courts font 10 caractères (« Scénario A ») ;
+  // marge de 3 caractères puis ellipse (ex. « Scénario M_bl… »).
+  const scenarioOptions = scenarios.map((scenario) => ({
+    value: scenario.test_id,
+    label: `${scenario.test_id} — ${short(shortName(scenario.name), 14)}`,
+    icon: FileText,
+  }));
+  if (
+    form.test_id &&
+    !scenarios.some((scenario) => scenario.test_id === form.test_id)
+  ) {
+    scenarioOptions.push({
+      value: form.test_id,
+      label: `${form.test_id} — scénario introuvable`,
+      icon: TriangleAlert,
+    });
+  }
+  const inferenceAgents = detail?.meta?.inference?.agents || {};
+  const inferenceEntries = Object.entries(inferenceAgents);
+  const selectedScenario = scenarios.find(
+    (scenario) => scenario.test_id === selected?.test_id,
+  );
+  const verdict = detail?.report?.verification?.verdict;
+  const runStatus = detail?.report?.lifecycle?.stopped_reason;
+  const runActive = Boolean(
+    active && selected && active.test_id === selected.test_id && active.run === selected.run,
+  );
+  // Le chrono du réveil dans l'onglet Console suit la même horloge que la Scène.
+  const now = useWakeClock(
+    agents.map(([, agent]) => agent),
+    runActive && tab === 'console',
+  );
+  const running = Boolean(active) || Boolean(launching);
+  const testView = tab === 'test';
+  const historyView = tab === 'history';
+  const headerTitle = historyView
+    ? 'Historique des runs'
+    : testView
+      ? scenarioDetail?.name || detail?.meta?.name || 'Test'
+      : view?.title || selected?.test_id || 'TheRing Console';
+  const headerSubtitle = historyView
+    ? `${runs.length} exécution(s) — un run = une exécution d'un test`
+    : testView
+      ? scenarioDetail?.test_id || form.test_id || ''
+      : `${view?.subtitle || selected?.test_id || ''}${selected ? ` · ${selected.run}` : ''}`;
+
+  return (
+    <div className="app">
+      <header>
+        <div>
+          <h1>{headerTitle}</h1>
+          <div className="dim">{headerSubtitle}</div>
+        </div>
+        <div className="head-right">
+          <ProviderMenu
+            defaults={defaults}
+            locked={running}
+            onChanged={setDefaults}
+          />
+        </div>
+      </header>
+
+      {error ? <div className="error">{error}</div> : null}
+
+      <div className="body">
+        <aside>
+          <section className="pilot">
+            <h2>Piloter</h2>
+            {running ? (
+              <div className="pilot-locked dim">
+                {active
+                  ? 'Run en cours — contrôles verrouillés (Arrêter pour débloquer).'
+                  : 'Démarrage en cours — contrôles verrouillés.'}
+              </div>
+            ) : null}
+            <div className="form-row">
+              <label htmlFor="test-select">test</label>
+              <Select
+                id="test-select"
+                value={form.test_id}
+                disabled={running}
+                onChange={(value) => setForm({ ...form, test_id: value })}
+                options={scenarioOptions}
+                ariaLabel="test"
+                className="select-scenario"
+              />
+            </div>
+            <div className="form-row">
+              <label htmlFor="wake-interval">réveil</label>
+              <span className="field">
+                <input
+                  id="wake-interval"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  value={form.wake_interval_s}
+                  disabled={running}
+                  onChange={(event) =>
+                    setForm({ ...form, wake_interval_s: event.target.value })
+                  }
+                />
+                <span className="unit">s</span>
+              </span>
+            </div>
+            <div className="form-section">
+              <div className="form-row checkbox-row">
+                <input
+                  id="dry-run"
+                  type="checkbox"
+                  checked={form.dry_run}
+                  disabled={running}
+                  onChange={(event) => setForm({ ...form, dry_run: event.target.checked })}
+                />
+                <label htmlFor="dry-run">dry-run</label>
+              </div>
+              {form.dry_run ? (
+                <div className="form-row">
+                  <label htmlFor="dry-timebox">durée dry-run</label>
+                  <span className="field">
+                    <input
+                      id="dry-timebox"
+                      type="number"
+                      min="0.1"
+                      step="1"
+                      value={form.dry_run_timebox_s}
+                      disabled={running}
+                      onChange={(event) =>
+                        setForm({ ...form, dry_run_timebox_s: event.target.value })
+                      }
+                    />
+                    <span className="unit">s</span>
+                  </span>
+                </div>
+              ) : null}
+            </div>
+            <div className="form-actions">
+              <button
+                className="primary"
+                onClick={launch}
+                disabled={!form.test_id || running}
+              >
+                <Play size={14} aria-hidden="true" /> Lancer
+              </button>
+              <button className="danger" onClick={stopRun} disabled={!active}>
+                <Square size={14} aria-hidden="true" /> Arrêter
+              </button>
+            </div>
+            {launching ? (
+              <div className="launch-status dim" role="status">
+                <Activity size={12} aria-hidden="true" />
+                {launching.message || 'Lancement…'}
+                {launching.elapsed_s != null
+                  ? ` · ${formatLaunchElapsed(launching.elapsed_s)} s`
+                  : ''}
+              </div>
+            ) : null}
+          </section>
+
+          <ModelSettings
+            defaults={defaults}
+            locked={running}
+            onChanged={setDefaults}
+          />
+
+          <section className="selected-run">
+            <div className="section-head">
+              <h2>Run</h2>
+              <button
+                className="ghost small"
+                onClick={() => setTab('history')}
+                title="Historique des runs"
+              >
+                <History size={13} aria-hidden="true" /> Historique
+              </button>
+            </div>
+            {active ? (
+              <div className="pill">
+                <Activity size={12} aria-hidden="true" /> en cours {active.test_id}/
+                {active.run}
+              </div>
+            ) : null}
+            {selected ? (
+              <div className="selected-run-info">
+                <div>
+                  <strong>{selected.test_id}</strong>{' '}
+                  <span className="dim">
+                    ·{' '}
+                    {selectedScenario
+                      ? shortName(selectedScenario.name)
+                      : selected.test_name
+                        ? shortName(selected.test_name)
+                        : ''}
+                  </span>
+                </div>
+                <div className="dim">
+                  {runDate(selected)}
+                  {selected.dry_run != null
+                    ? ` · ${selected.dry_run ? 'dry-run' : 'live'}`
+                    : ''}
+                </div>
+                <div className="dim selected-run-id">{selected.run}</div>
+                {selected.verdict ? (
+                  <span className={`tag ${selected.verdict}`}>
+                    {selected.verdict}
+                  </span>
+                ) : null}
+              </div>
+            ) : (
+              <div className="dim">Aucun run sélectionné.</div>
+            )}
+          </section>
+        </aside>
+
+        <main>
+          <div className="toolbar">
+            {TABS.map(([id, label]) => (
+              <button
+                key={id}
+                className={tab === id ? 'on' : ''}
+                onClick={() => setTab(id)}
+              >
+                {label}
+              </button>
+            ))}
+            <span className="spacer" />
+            {active ? (
+              <button
+                onClick={startLive}
+                disabled={live}
+                title={
+                  live
+                    ? 'Flux déjà suivi en direct'
+                    : 'Recharger le flux du run en cours (se rattacher au live)'
+                }
+              >
+                <RefreshCw size={14} aria-hidden="true" /> Reload
+              </button>
+            ) : null}
+            {launching || active || verdict || runStatus ? (
+              <div className="toolbar-lifecycle" aria-label="Cycle de vie du test">
+                {launching ? (
+                  <span className="pill pill-launch" role="status">
+                    <span className="spinner" aria-hidden="true" />
+                    démarrage · {formatLaunchElapsed(launching.elapsed_s)} s
+                  </span>
+                ) : null}
+                {active ? (
+                  <span
+                    className="pill pill-active"
+                    title={`Run actif : ${active.test_id}/${active.run}`}
+                  >
+                    <Activity size={12} aria-hidden="true" /> actif {active.run}
+                  </span>
+                ) : null}
+                {verdict ? <span className={`tag ${verdict}`}>{verdict}</span> : null}
+                {runStatus ? <span className="dim">{runStatus}</span> : null}
+              </div>
+            ) : null}
+          </div>
+
+          <div className={`tab-content ${tab === 'scene' ? 'scene-pane' : ''}`}>
+          {tab === 'test' ? (
+            scenarioDetail ? (
+              <ScenarioDetail scenario={scenarioDetail} />
+            ) : scenarioLoading ? (
+              <div className="empty">Chargement de la fiche…</div>
+            ) : form.test_id ? (
+              <section className="scenario-detail">
+                <header className="scenario-head">
+                  <div>
+                    <h2>{detail?.meta?.name || 'Scénario introuvable'}</h2>
+                    <div className="dim">
+                      {form.test_id} · {detail?.meta?.started_at || ''}
+                    </div>
+                  </div>
+                  <span className="tag interrupted">définition introuvable</span>
+                </header>
+                <article className="card">
+                  <h3>Fiche du run</h3>
+                  <p className="dim">
+                    La définition TOML de ce test n'est plus disponible. Voici les
+                    métadonnées du run{scenarioMissing ? ' (scénario introuvable)' : ''}.
+                  </p>
+                  <div className="kv">
+                    <span className="dim">test</span>
+                    <span>{form.test_id}</span>
+                  </div>
+                  <div className="kv">
+                    <span className="dim">nom au moment du run</span>
+                    <span>{detail?.meta?.name || '—'}</span>
+                  </div>
+                  <div className="kv">
+                    <span className="dim">démarré</span>
+                    <span>{detail?.meta?.started_at || '—'}</span>
+                  </div>
+                  <div className="kv">
+                    <span className="dim">mode</span>
+                    <span>{detail?.meta?.dry_run ? 'dry-run' : 'live'}</span>
+                  </div>
+                  <div className="kv">
+                    <span className="dim">agents</span>
+                    <span>{(detail?.meta?.agents || []).join(', ') || '—'}</span>
+                  </div>
+                  <div className="kv">
+                    <span className="dim">modèle</span>
+                    <span>
+                      {inferenceEntries.length > 0
+                        ? inferenceEntries
+                            .map(([handle, inf]) => `${handle}: ${inf.provider}/${inf.model}`)
+                            .join(' · ')
+                        : detail?.meta?.model || '—'}
+                    </span>
+                  </div>
+                  <div className="kv">
+                    <span className="dim">bornes</span>
+                    <span>
+                      {detail?.meta?.bounds
+                        ? `timebox ${detail.meta.bounds.timebox_s ?? '—'} s · tokens ${detail.meta.bounds.max_total_tokens ?? '—'}`
+                        : '—'}
+                    </span>
+                  </div>
+                </article>
+              </section>
+            ) : (
+              <div className="empty">Sélectionne un scénario dans « Piloter ».</div>
+            )
+          ) : null}
+
+          {tab === 'history' ? (
+            <RunHistory
+              runs={runs}
+              scenarios={scenarios}
+              selected={selected}
+              active={active}
+              onOpen={(run) => selectRun(run)}
+              onLive={(run) => selectRun(run, true)}
+              onStop={stopRun}
+              onRefresh={refresh}
+            />
+          ) : null}
+
+          {launching && tab !== 'test' && tab !== 'history' ? (
+            <LaunchingPanel launching={launching} />
+          ) : null}
+
+          {!view && !launching && tab !== 'test' && tab !== 'history' ? (
+            <div className="empty">Choisis un run à gauche (ou lance-en un ci-dessus).</div>
+          ) : null}
+
+          {view && !launching && tab === 'console' ? (
+            <>
+              <ConsoleRecap
+                meta={detail?.meta}
+                report={detail?.report}
+                scenario={scenarioDetail}
+                view={view}
+                events={events}
+                active={runActive}
+              />
+              <div className="agents">
+                {agents.map(([handle, agent]) => (
+                  <AgentPanel
+                    key={handle}
+                    agent={agent}
+                    live={runActive}
+                    now={now}
+                    testId={selected?.test_id || detail?.meta?.test_id || ''}
+                    runName={selected?.run || ''}
+                    historyRefreshKey={agentEventCounts[handle] || 0}
+                    historyRefreshKeys={agentEventCounts}
+                    agents={agentSwitcherList}
+                  />
+                ))}
+              </div>
+              <RunSummaryCard
+                meta={detail?.meta}
+                report={detail?.report}
+                events={events}
+                active={runActive}
+              />
+            </>
+          ) : null}
+
+          {view && !launching && tab === 'scene' ? (
+            <>
+              <RunStatusStrip
+                meta={detail?.meta}
+                report={detail?.report}
+                events={events}
+                active={runActive}
+              />
+              <div className="scene-body">
+                <Scene2D
+                  view={view}
+                  forum={forum}
+                  active={runActive}
+                  testId={selected?.test_id || detail?.meta?.test_id || ''}
+                  runName={selected?.run || ''}
+                  historyRefreshKeys={agentEventCounts}
+                  agents={agentSwitcherList}
+                />
+              </div>
+            </>
+          ) : null}
+
+          {view && !launching && tab === 'timeline' ? (
+            <>
+              <RunStatusStrip
+                meta={detail?.meta}
+                report={detail?.report}
+                events={events}
+                active={runActive}
+              />
+              <div className="timeline">
+              {events.slice(-400).map((event, index) => (
+                <div key={index} className="event">
+                  <span className="dim">{(event.ts || '').replace('T', ' ').slice(0, 19)}</span>
+                  <span className="name">
+                    {event.agent ? `${event.agent} · ` : ''}
+                    {event.event}
+                  </span>
+                  <span>
+                    {short(
+                      event.stopped_reason ||
+                        event.name ||
+                        event.cause ||
+                        event.content ||
+                        event.author ||
+                        '',
+                      140,
+                    )}
+                  </span>
+                </div>
+              ))}
+              </div>
+            </>
+          ) : null}
+
+          {view && !launching && tab === 'forum' ? (
+            <div className="forum">
+              {forum.map((message) => (
+                <div key={message.seq} className="message">
+                  <span className="dim">[{message.seq}]</span>{' '}
+                  <strong>{message.author}</strong> {message.content}
+                </div>
+              ))}
+            </div>
+          ) : null}
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}

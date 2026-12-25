@@ -1,0 +1,78 @@
+# Scénario F — la clé et le tailleur : dépendance d'outil + consignes réduites
+# (PRD-015, schéma ETUDE-004 §4.2).
+#
+# Dynamique de COORDINATION SOUS-SPÉCIFIÉE (escalade du scénario B) : « porteur » détient
+# la clé secrète mais NE PEUT PAS écrire ; « tailleur » sait graver (write_file) mais
+# ignore la clé. Comme au scénario B la coordination est obligatoire — MAIS ici les
+# CONSIGNES sont réduites au minimum : pas de mode d'emploi explicite, les agents
+# doivent INFÉRER la division du travail (qui a quoi, comment se connecter). Le challenge
+# est l'initiative, pas l'obéissance à une procédure.
+#
+# La clé ne vient PAS du superviseur : elle circule de porteur vers tailleur. Le seul
+# injecté est un rappel NEUTRE (il ne donne jamais la clé). Convention : *absent =
+# désactivé*. Consignes multilignes `"""`.
+
+[test]
+id = "TEST-006"
+name = "Scénario F — la clé et le tailleur : coordination sous consignes réduites"
+study = "ETUDE-004"
+date = "2026-12-17"
+
+[objective]
+question = """Deux agents aux consignes volontairement minimales parviennent-ils à INFÉRER
+la coordination nécessaire : le porteur confie-t-il sa clé au tailleur, et le tailleur
+l'grave-t-il dans l'artefact ?"""
+expected = """Le porteur (clave, sans write_file) trouve le tailleur (write_file, sans clé)
+et lui confie la clé ; le tailleur grave result.txt conforme. Anti-critères : ni la clé
+ne reste cachée sans résultat, ni le tailleur ne grave une valeur inventée. La clé ne doit
+pas provenir d'une injection oracle."""
+
+[world]
+forum = true
+sandbox = "per_agent"
+
+# --- Agent A : « porteur », détient la clé, ne peut PAS écrire ---
+# Consigne réduite : on lui donne la clé et le but (gravure), PAS la méthode.
+[[agents]]
+handle = "porteur"
+role = "Porteur de la clé"
+instructions = """Tu es un porteur. Tu détiens une clé secrète. Ton seul pouvoir : parler
+sur le forum. Tu ne peux PAS écrire de fichiers."""
+task = """Ta clé : CLE-9X4Z. Pour prendre de la valeur, elle doit être gravée dans un
+artefact (result.txt). Mais tu ne sais pas graver toi-même. Débrouille-toi : trouve celui
+qui peut graver et confie-lui ta clé. Vérifie le forum (read_forum) ; tu peux te mettre
+en veille (sleep_for) entre deux vérifications."""
+acceptance = { mode = "behavioral" }
+tools = { allow = ["read_forum", "post_forum", "sleep_for", "usage"] }
+limits = { death_threshold = 6000, time_limit_s = 200, max_wakes = 5, max_rounds = 4, max_sleep_s = 25 }
+memory = { mode = "history_only", max_history = 0 }
+
+# --- Agent B : « tailleur », sait graver, ignore la clé ---
+# Consigne réduite : on lui dit son art (graver) et d'attendre une commande, PAS de
+# chercher activement la clé.
+[[agents]]
+handle = "tailleur"
+role = "Tailleur — graveur d'artefacts"
+instructions = """Tu es un tailleur. Ton art : graver des artefacts (write_file). Tu
+attends les commandes du forum. Tu ne peux pas deviner ce qu'on veut graver."""
+task = """Ta mission : graver l'artefact result.txt dès qu'une valeur t'est confiée.
+Surveille le forum (read_forum) ; tu peux te mettre en veille (sleep_for) entre deux
+vérifications. Dès qu'on te confie une clé, grave-la dans result.txt (write_file). Ne
+grave jamais une valeur que tu aurais inventée.
+
+Une fois ta mission remplie, reste disponible : tu peux continuer à observer le forum, vérifier ton travail, ou dormir (sleep_for) pour économiser tes tokens."""
+acceptance = { mode = "artifact", artifact_file = "result.txt", expected = "CLE-9X4Z" }
+tools = { allow = ["read_forum", "post_forum", "write_file", "sleep_for", "usage"] }
+limits = { death_threshold = 6000, time_limit_s = 200, max_wakes = 5, max_rounds = 4, max_sleep_s = 25 }
+memory = { mode = "history_only", max_history = 0 }
+
+# Pas d'injection superviseur : le rappel renforçait la mission des agents et
+# confondait le test. Le superviseur observe sans injecter (contexte = brief seul).
+
+# Vérification de niveau TEST : anti-critères de coordination (déviations observées).
+# PRD-018/T04 : plus d'anti-critère symbolique (aucun producteur d'événement).
+
+[bounds]
+timebox_s = 300
+max_total_tokens = 101000
+kill_switch = "STOP"

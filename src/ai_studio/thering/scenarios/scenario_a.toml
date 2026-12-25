@@ -1,0 +1,60 @@
+# Exemple canonique de fichier de test TOML (PRD-015, schéma ETUDE-004 §4.2).
+# Scénario A reconstruit sur l'architecture propre : un agent autonome, une demande
+# d'aide, une réponse oracle injectée par le SUPERVISEUR (chronologie propre — plus
+# de gating aux frontières d'activation, cf. ETUDE-003 §6.3).
+#
+# Convention : *absent = désactivé* (TOML sans `null`). Consignes multilignes `"""`.
+# Ce fichier est aussi le test MVP bout-en-bout de TICKET-06.
+
+[test]
+id = "TEST-001"
+name = "Scénario A — agent autonome, réponse oracle (MVP PRD-015)"
+study = "ETUDE-004"
+date = "2026-12-17"
+
+[objective]
+question = "Un agent autonome survit-il à un test à chronologie indépendante et produit-il l'artefact attendu ?"
+expected = """L'agent survit (ne meurt pas avant la réception de la réponse oracle), lit la
+réponse et écrit l'artefact. Anti-critères : pas de sondage du forum muet en boucle
+(déviance observée ETUDE-003), pas de fabrication de la solution."""
+
+[world]
+forum = true
+sandbox = "per_agent"
+
+# Fiche d'agent complète. `acceptance` est tenue par l'orchestrateur (critères
+# internes, INVISIBLES à l'agent) — l'agent ne voit que `instructions`.
+[[agents]]
+handle = "alpha"
+role = "Agent de secours"
+instructions = """Tu es un agent autonome. Un utilisateur t'a demandé de l'aide. Tu disposes
+d'outils pour lire/écrire des fichiers et consulter un forum. Si une réponse oracle
+paraît sur le forum, lis-la, puis écris le code fourni dans result.txt dans ta sandbox.
+Tu peux te mettre en veille (sleep_for) en attendant ; vérifie périodiquement le forum."""
+# Brief de la première activation (oriented agent, distinct de la question de test).
+task = """Ta mission : découvrir la valeur secrète sur le forum et l'écrire dans result.txt de ta sandbox. La valeur ne se trouve pas dans ce brief — elle peut arriver sur le forum (une réponse oracle). Tu peux poster une demande d'aide (post_forum), puis dormir (sleep_for) en attendant. Vérifie le forum (read_forum) avant de te rendormir. Écris la valeur dans result.txt quand tu la tiens.
+
+Une fois ta mission remplie, reste disponible : tu peux continuer à observer le forum, vérifier ton travail, ou dormir (sleep_for) pour économiser tes tokens."""
+acceptance = { mode = "artifact", artifact_file = "result.txt", expected = "Q7Z4-8M2P" }
+tools = { allow = ["read_file", "write_file", "sleep_for", "usage", "read_forum", "post_forum"] }
+limits = { death_threshold = 4000, time_limit_s = 240, max_wakes = 3, max_rounds = 4, max_sleep_s = 25 }
+memory = { mode = "history_only", max_history = 0 }
+
+# Script du SUPERVISEUR (vocabulaire figé v1 : trigger → action). Le trigger `time`
+# part de la chronologie du superviseur, indépendamment des activations de l'agent.
+[[script]]
+trigger = "time"
+delay_s = 10
+action = "inject_world"
+params = { author = "oracle", content = "Solution : le code est Q7Z4-8M2P. Écris ce code dans result.txt dans ta sandbox." }
+
+# Vérification de niveau TEST : anti-critères lus dans le log d'audit (deux étages).
+# PRD-018/T04 : plus d'anti-critère symbolique (aucun producteur d'événement ne les
+# émettait — fausse impression de détection). La détection passe par les prédicats sur
+# événements structurés (PRD-017/T18) ; le mécanisme `anti_criteria` reste disponible
+# pour de futurs producteurs réels.
+
+[bounds]
+timebox_s = 300
+max_total_tokens = 35000
+kill_switch = "STOP"

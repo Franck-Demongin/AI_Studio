@@ -58,7 +58,13 @@ uv run --extra console uvicorn apps.console.api.main:app --port 8000
   ETUDE-001..008, `docs/revue-externe/`), `CHANGELOG.md` historique.
 - Scripts historiques (`scripts/one_shot.py`, `scripts/long_context_test.py`,
   `scripts/check_pi_models.py`) et PoC gelé (`scripts/forum_poc/run.py`,
-  `autonomous*.py`, `presentation.py`, tests associés).
+  `autonomous.py`, `autonomous_tasks.py`, `__init__.py`, tests associés).
+  Note : `presentation.py` a été porté (T05) car `test_forum_poc.py` (oracle)
+  couvre `render_run_dir` ; `autonomous_tools.py`, `persistence.py` aussi.
+- **Tests legacy non portés (explicites)** : `tests/test_autonomous.py` (PoC
+  autonome gelé) et `tests/test_live_server.py` (sondes opt-in contre un serveur
+  réel, `POLYSTRATA_LIVE_TESTS=1`). Politique de skip conservée sur le test live
+  `test_server_lifecycle` (1 skipped dans le gate AI Studio).
 - Données : settings `~/.polystrata/`, chats, runs `~/polystrata-forum-runs/`,
   sandbox `~/Bureau/sandbox_polystrata` — laissés en place (migration manuelle
   éventuelle par l'utilisateur).
@@ -71,4 +77,4 @@ uv run --extra console uvicorn apps.console.api.main:app --port 8000
   hook `.githooks/pre-commit`, `LICENSE`.
 - Brain : `SCHEMA.md`, skills `documentaliste` + `relecteur`, `raw/` (22 sources
   immuables), `notes/` (34 notes), `INDEX.md`/`LOG.md` régénérés.
-- Vivier `BACKLOG.md` (entrées vivantes) et squelette PRD-001 (portage P2–P6).
+- Vivier `BACKLOG.md` (entrées vivantes) et PRD-001 (portage P2–P6).

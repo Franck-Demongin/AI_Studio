@@ -1,0 +1,708 @@
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import App from './App.jsx';
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+describe('App', () => {
+  it('ouvre un run au scénario disparu sans garder l’ancienne fiche', async () => {
+    const scenarioA = {
+      test_id: 'TEST-001',
+      name: 'Scénario A — actuel',
+      agents: [],
+      script: [],
+      bounds: {},
+      verification: {},
+    };
+    const oldRun = {
+      test_id: 'TEST-OLD',
+      run: '20261218-1200_old',
+      test_name: 'Ancien scénario',
+      report: false,
+      interrupted: true,
+      dry_run: false,
+      verdict: null,
+      stopped_reason: null,
+      agents: ['x'],
+    };
+    const oldDetail = {
+      meta: {
+        name: 'Ancien scénario',
+        test_id: 'TEST-OLD',
+        agents: ['x'],
+        bounds: { timebox_s: 10, max_total_tokens: 1000 },
+        started_at: '2026-12-18T12:00:00+00:00',
+        dry_run: false,
+        model: 'm',
+      },
+      report: {},
+      view: { agents: {} },
+      forum: [],
+      events: [],
+    };
+    const fetchMock = vi.fn((url) => {
+        const target = String(url);
+        if (target.endsWith('/api/scenarios')) {
+          return Promise.resolve({ ok: true, json: async () => [scenarioA] });
+        }
+        if (target.endsWith('/api/runs')) {
+          return Promise.resolve({ ok: true, json: async () => [oldRun] });
+        }
+        if (target.endsWith('/api/active')) {
+          return Promise.resolve({ ok: true, json: async () => null });
+        }
+        if (target.includes('/api/scenarios/TEST-001')) {
+          return Promise.resolve({ ok: true, json: async () => scenarioA });
+        }
+        if (target.includes('/api/scenarios/TEST-OLD')) {
+          return Promise.resolve({
+            ok: false,
+            status: 404,
+            json: async () => ({ detail: 'scénario inconnu' }),
+          });
+        }
+        if (target.includes('/api/runs/TEST-OLD/')) {
+          return Promise.resolve({ ok: true, json: async () => oldDetail });
+        }
+        return Promise.resolve({ ok: true, json: async () => [] });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    render(<App />);
+    await waitFor(() =>
+      expect(screen.getAllByText('TEST-001').length).toBeGreaterThan(0),
+    );
+    fireEvent.click(screen.getAllByRole('button', { name: 'Historique' })[0]);
+    await waitFor(() =>
+      expect(screen.getByText(/1 exécution/)).toBeTruthy(),
+    );
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /Ouvrir/ })).toBeTruthy(),
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Ouvrir/ }));
+    await waitFor(() =>
+      expect(screen.getAllByText(/Ancien scénario/).length).toBeGreaterThan(0),
+    );
+    fireEvent.click(screen.getAllByRole('button', { name: 'Test' })[0]);
+    expect(screen.getByText('définition introuvable')).toBeTruthy();
+    expect(screen.getByText('Fiche du run')).toBeTruthy();
+    expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-OLD');
+    fireEvent.click(screen.getByRole('combobox'));
+    expect(
+      screen.getByRole('option', { name: /scénario introuvable/ }),
+    ).toBeTruthy();
+  });
+
+  it('récupère la main quand le run se termine seul et recharge le rapport', async () => {
+    const scenarioA = {
+      test_id: 'TEST-001',
+      name: 'Scénario A — course',
+      question: 'Objectif du test',
+      agents: [{ handle: 'worker' }],
+      script: [],
+      bounds: { timebox_s: 10, max_total_tokens: 1000 },
+      verification: {},
+    };
+    const running = {
+      test_id: 'TEST-001',
+      run: '20261220-1100_run',
+      test_name: 'Scénario A — course',
+      report: false,
+      interrupted: false,
+      dry_run: false,
+      verdict: null,
+      stopped_reason: null,
+      agents: ['worker'],
+    };
+    const finished = {
+      ...running,
+      report: true,
+      verdict: 'pass',
+      stopped_reason: 'all_dead',
+    };
+    const meta = {
+      test_id: 'TEST-001',
+      name: 'Scénario A — course',
+      agents: ['worker'],
+      bounds: { timebox_s: 10, max_total_tokens: 1000 },
+      started_at: '2026-12-20T10:00:00+00:00',
+      dry_run: false,
+      model: 'm',
+    };
+    const detailRunning = {
+      meta,
+      report: {},
+      view: {
+        title: 'Scénario A — course',
+        subtitle: 'TEST-001',
+        timebox_s: 10,
+        max_total_tokens: 1000,
+        agents: {
+          worker: {
+            handle: 'worker',
+            state: 'active',
+            tokens: 100,
+            occupancy: 10,
+            wakes: 0,
+            mission_satisfied: false,
+            artifact_seen: false,
+            feed: [],
+            color: 'cyan',
+          },
+        },
+        world: [],
+      },
+      forum: [],
+      events: [],
+    };
+    const detailFinished = {
+      ...detailRunning,
+      report: {
+        verification: { verdict: 'pass', run_status: 'valid' },
+        lifecycle: { stopped_reason: 'all_dead' },
+        budget: { total_tokens: 900 },
+      },
+    };
+    let finishedOnDisk = false;
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    const fetchMock = vi.fn((url) => {
+      const target = String(url);
+      if (target.endsWith('/api/scenarios')) return respond([scenarioA]);
+      if (target.endsWith('/api/runs')) return respond([finishedOnDisk ? finished : running]);
+      if (target.endsWith('/api/active')) {
+        return respond(
+          finishedOnDisk ? null : { test_id: 'TEST-001', run: running.run, pid: 1 },
+        );
+      }
+      if (target.includes('/api/scenarios/TEST-001')) return respond(scenarioA);
+      if (target.endsWith(`/api/runs/TEST-001/${running.run}`)) {
+        return respond(finishedOnDisk ? detailFinished : detailRunning);
+      }
+      return respond([]);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const { container } = render(<App />);
+    await waitFor(() =>
+      expect(screen.getAllByText('TEST-001').length).toBeGreaterThan(0),
+    );
+    fireEvent.click(screen.getAllByRole('button', { name: 'Historique' })[0]);
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /Ouvrir/ })).toBeTruthy(),
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Ouvrir/ }));
+    await waitFor(() =>
+      expect(screen.getAllByText(/en cours/).length).toBeGreaterThan(0),
+    );
+    // Le cycle de vie du test (actif) vit dans la barre d'outils, pas dans le header
+    // (réservé au serveur par défaut).
+    expect(container.querySelector('.toolbar-lifecycle .pill-active')).toBeTruthy();
+    expect(container.querySelector('.head-right .pill-active')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Reload' }).disabled).toBe(false);
+    expect(screen.getByRole('button', { name: /Lancer/ }).disabled).toBe(true);
+    // Les contrôles de Piloter sont verrouillés pendant le run.
+    expect(screen.getByRole('combobox').disabled).toBe(true);
+    expect(screen.getByLabelText('réveil').disabled).toBe(true);
+    expect(screen.getByLabelText('dry-run').disabled).toBe(true);
+    expect(screen.getByText(/contrôles verrouillés/)).toBeTruthy();
+    // Le CLI se termine seul (all_dead / timebox) : la console doit le détecter.
+    finishedOnDisk = true;
+    await waitFor(() => expect(screen.getByText(/terminé · all_dead/)).toBeTruthy(), {
+      timeout: 3000,
+    });
+    expect(screen.getAllByText('pass').length).toBeGreaterThan(0);
+    // Verdict et cause d'arrêt suivent le cycle de vie du run dans la barre d'outils.
+    expect(container.querySelector('.toolbar-lifecycle .tag.pass')).toBeTruthy();
+    expect(container.querySelector('.toolbar-lifecycle')?.textContent).toContain(
+      'all_dead',
+    );
+    expect(container.querySelector('.head-right .tag')).toBeNull();
+    expect(container.querySelector('.head-right .pill-active')).toBeNull();
+    // Run archivé : plus de bouton Replay (élagué), Ouvrir reste le replay.
+    expect(screen.queryByRole('button', { name: 'Replay' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Reload' })).toBeNull();
+    expect(screen.getByRole('button', { name: /Lancer/ }).disabled).toBe(false);
+    expect(screen.getByRole('button', { name: /Arrêter/ }).disabled).toBe(true);
+    expect(screen.getByRole('combobox').disabled).toBe(false);
+    expect(screen.getByLabelText('réveil').disabled).toBe(false);
+    expect(screen.getByLabelText('dry-run').disabled).toBe(false);
+    expect(screen.queryByText(/contrôles verrouillés/)).toBeNull();
+  });
+
+  it('Reload pour un run actif après rechargement (sans sélection)', async () => {
+    const scenarioA = {
+      test_id: 'TEST-001',
+      name: 'Scénario A — course',
+      question: '?',
+      agents: [{ handle: 'worker' }],
+      script: [],
+      bounds: {},
+      verification: {},
+    };
+    const running = {
+      test_id: 'TEST-001',
+      run: '20261220-1100_run',
+      test_name: 'Scénario A — course',
+      report: false,
+      interrupted: false,
+      dry_run: false,
+      verdict: null,
+      stopped_reason: null,
+      agents: ['worker'],
+    };
+    const meta = {
+      test_id: 'TEST-001',
+      name: 'Scénario A — course',
+      agents: ['worker'],
+      bounds: {},
+      started_at: '2026-12-20T10:00:00+00:00',
+      dry_run: false,
+      model: 'm',
+    };
+    const detailRunning = {
+      meta,
+      report: {},
+      view: {
+        title: 'Scénario A — course',
+        subtitle: 'TEST-001',
+        agents: {
+          worker: {
+            handle: 'worker',
+            state: 'active',
+            tokens: 0,
+            occupancy: 0,
+            wakes: 0,
+            mission_satisfied: false,
+            artifact_seen: false,
+            feed: [],
+            color: 'cyan',
+          },
+        },
+        world: [],
+      },
+      forum: [],
+      events: [],
+    };
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    const fetchMock = vi.fn((url) => {
+      const target = String(url);
+      if (target.endsWith('/api/scenarios')) return respond([scenarioA]);
+      if (target.endsWith('/api/runs')) return respond([running]);
+      if (target.endsWith('/api/active')) {
+        return respond({ test_id: 'TEST-001', run: running.run, pid: 1 });
+      }
+      if (target.includes('/api/scenarios/TEST-001')) return respond(scenarioA);
+      if (target.endsWith(`/api/runs/TEST-001/${running.run}`)) {
+        return respond(detailRunning);
+      }
+      return respond(null);
+    });
+    class FakeEventSource {
+      constructor(url) {
+        this.url = url;
+        this.closed = false;
+        FakeEventSource.last = this;
+      }
+      addEventListener() {}
+      close() {
+        this.closed = true;
+      }
+    }
+    FakeEventSource.last = null;
+    vi.stubGlobal('EventSource', FakeEventSource);
+    vi.stubGlobal('fetch', fetchMock);
+    render(<App />);
+    // Aucun run sélectionné après rechargement : la cible est le run actif.
+    const reload = await screen.findByRole('button', { name: 'Reload' });
+    await waitFor(() => expect(reload.disabled).toBe(false));
+    fireEvent.click(reload);
+    await waitFor(() =>
+      expect(FakeEventSource.last?.url).toContain(`/runs/TEST-001/${running.run}/events`),
+    );
+  });
+
+  it('rafraîchit le provider/modèle par défaut au refresh (serveur démarré)', async () => {
+    const scenarioA = {
+      test_id: 'TEST-001',
+      name: 'Scénario A — course',
+      question: '?',
+      agents: [],
+      script: [],
+      bounds: {},
+      verification: {},
+    };
+    let defaultsCalls = 0;
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    const fetchMock = vi.fn((url, options) => {
+      const target = String(url);
+      if (options?.method === 'POST' && target.endsWith('/api/runs')) {
+        return respond({ test_id: 'TEST-001', run: null, pid: 1 });
+      }
+      if (target.endsWith('/api/defaults')) {
+        defaultsCalls += 1;
+        return respond(
+          defaultsCalls === 1
+            ? {
+                default_provider: 'polystrata',
+                default_model: 'ancien-modele',
+                requested_model: 'polystrata',
+                model_source: 'last_run',
+              }
+            : {
+                default_provider: 'polystrata',
+                default_model: 'qwen4-35b-a3b-ud-iq4_xs',
+                requested_model: 'polystrata',
+                model_source: 'probe',
+              },
+        );
+      }
+      if (target.endsWith('/api/launch')) return respond(null);
+      if (target.endsWith('/api/scenarios')) return respond([scenarioA]);
+      if (target.endsWith('/api/runs')) return respond([]);
+      if (target.endsWith('/api/active')) return respond(null);
+      if (target.includes('/api/scenarios/TEST-001')) return respond(scenarioA);
+      return respond([]);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const { container } = render(<App />);
+    await waitFor(() => {
+      const pill = container.querySelector('.pill-default');
+      expect(pill?.textContent).toContain('ancien-modele');
+      expect(pill?.getAttribute('title')).toContain('serveur éteint');
+    });
+    await waitFor(() =>
+      expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Lancer/ }));
+    await waitFor(() => {
+      const pill = container.querySelector('.pill-default');
+      expect(pill?.textContent).toContain('qwen4-35b-a3b-ud-iq4_xs');
+      expect(pill?.getAttribute('title')).not.toContain('serveur éteint');
+    });
+    expect(defaultsCalls).toBeGreaterThanOrEqual(2);
+  });
+
+  it('affiche provider/modèle par défaut dans le header et le démarrage dans les onglets', async () => {
+    const scenarioA = {
+      test_id: 'TEST-001',
+      name: 'Scénario A — course',
+      question: '?',
+      agents: [],
+      script: [],
+      bounds: {},
+      verification: {},
+    };
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    let resolveLaunch;
+    const launchPromise = new Promise((resolve) => {
+      resolveLaunch = resolve;
+    });
+    const fetchMock = vi.fn((url, options) => {
+      const target = String(url);
+      if (options?.method === 'POST' && target.endsWith('/api/runs')) {
+        return launchPromise;
+      }
+      if (target.endsWith('/api/defaults')) {
+        return respond({
+          default_provider: 'ollama',
+          default_model: 'gemma4:12b',
+          requested_model: 'gemma4:12b',
+          lifecycle: 'external',
+          server_state: 'ready',
+        });
+      }
+      if (target.endsWith('/api/launch')) {
+        return respond({
+          test_id: 'TEST-001',
+          phase: 'provider_start',
+          message: 'Vérification du service « ollama »…',
+          provider: 'ollama',
+          elapsed_s: 3.4,
+        });
+      }
+      if (target.endsWith('/api/scenarios')) return respond([scenarioA]);
+      if (target.endsWith('/api/runs')) return respond([]);
+      if (target.endsWith('/api/active')) return respond(null);
+      if (target.includes('/api/scenarios/TEST-001')) return respond(scenarioA);
+      return respond([]);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const { container } = render(<App />);
+    expect(container.querySelector('.head-right .live')).toBeNull();
+    await waitFor(() => {
+      const pill = container.querySelector('.pill-default');
+      const text = pill?.textContent.replace(/\s+/g, ' ') || '';
+      // Icônes (serveur + modèle) sans libellés texte ; valeurs seules.
+      expect(pill?.querySelectorAll('svg')).toHaveLength(2);
+      expect(text).toContain('ollama');
+      expect(text).toContain('gemma4:12b');
+      expect(text).not.toMatch(/serveur|modèle/);
+      expect(pill?.getAttribute('aria-label')).toContain('Serveur ollama');
+      expect(pill?.querySelector('.server-dot.ready')).toBeTruthy();
+      expect(pill?.getAttribute('title')).toContain('serveur prêt');
+    });
+    await waitFor(() =>
+      expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Lancer/ }));
+    // Le démarrage du run/serveur est un cycle de vie du test : barre d'outils.
+    await waitFor(() =>
+      expect(container.querySelector('.toolbar-lifecycle .pill-launch')).toBeTruthy(),
+    );
+    expect(container.querySelector('.head-right .pill-launch')).toBeNull();
+    for (const tabName of ['Console', 'Scène', 'Timeline', 'Forum']) {
+      fireEvent.click(screen.getByRole('button', { name: tabName }));
+      await waitFor(() =>
+        expect(container.querySelector('.launching-panel')).toBeTruthy(),
+      );
+      expect(container.querySelector('.launching-panel .spinner')).toBeTruthy();
+    }
+    await waitFor(
+      () =>
+        expect(
+          screen.getAllByText(/Vérification du service « ollama »/).length,
+        ).toBeGreaterThan(0),
+      { timeout: 2000 },
+    );
+    resolveLaunch(respond({ test_id: 'TEST-001', run: null, pid: 1 }));
+    await waitFor(() =>
+      expect(container.querySelector('.launching-panel')).toBeNull(),
+    );
+  });
+
+  it('affiche la progression du démarrage (phase + timer) pendant le lancement', async () => {
+    const scenarioA = {
+      test_id: 'TEST-001',
+      name: 'Scénario A — course',
+      question: '?',
+      agents: [],
+      script: [],
+      bounds: {},
+      verification: {},
+    };
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    let resolveLaunch;
+    const launchPromise = new Promise((resolve) => {
+      resolveLaunch = resolve;
+    });
+    const fetchMock = vi.fn((url, options) => {
+      const target = String(url);
+      if (options?.method === 'POST' && target.endsWith('/api/runs')) {
+        return launchPromise;
+      }
+      if (target.endsWith('/api/launch')) {
+        return respond({
+          test_id: 'TEST-001',
+          phase: 'provider_start',
+          message: "Vérification / démarrage du serveur « polystrata »…",
+          provider: 'polystrata',
+          elapsed_s: 12.3,
+        });
+      }
+      if (target.endsWith('/api/scenarios')) return respond([scenarioA]);
+      if (target.endsWith('/api/runs')) return respond([]);
+      if (target.endsWith('/api/active')) return respond(null);
+      if (target.includes('/api/scenarios/TEST-001')) return respond(scenarioA);
+      return respond([]);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    render(<App />);
+    await waitFor(() =>
+      expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Lancer/ }));
+    await waitFor(() =>
+      expect(
+        screen.getByText(/Vérification \/ démarrage du serveur « polystrata »/),
+      ).toBeTruthy(),
+    );
+    expect(screen.getAllByText(/· 12\.3 s/).length).toBeGreaterThan(0);
+    // Le formulaire est verrouillé pendant le démarrage.
+    expect(screen.getByRole('button', { name: /Lancer/ }).disabled).toBe(true);
+    expect(screen.getByText(/Démarrage en cours/)).toBeTruthy();
+    resolveLaunch(respond({ test_id: 'TEST-001', run: null, pid: 1 }));
+    await waitFor(() =>
+      expect(screen.queryByText(/Vérification \/ démarrage/)).toBeNull(),
+    );
+    expect(screen.getByRole('button', { name: /Lancer/ }).disabled).toBe(false);
+  });
+
+  it('force une décimale au chrono de lancement (6 → « 6.0 s », pas de flicker de largeur)', async () => {
+    // Régression IRL : `elapsed_s` valant exactement 6 s s'affichait « 6 s »
+    // (JS omet le « .0 »), puis « 6.1 s » au tick suivant — le badge changeait
+    // de largeur (flicker). Le formatage force désormais une décimale fixes.
+    const scenarioA = {
+      test_id: 'TEST-001',
+      name: 'Scénario A — course',
+      question: '?',
+      agents: [],
+      script: [],
+      bounds: {},
+      verification: {},
+    };
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    let resolveLaunch;
+    const launchPromise = new Promise((resolve) => {
+      resolveLaunch = resolve;
+    });
+    const fetchMock = vi.fn((url, options) => {
+      const target = String(url);
+      if (options?.method === 'POST' && target.endsWith('/api/runs')) {
+        return launchPromise;
+      }
+      if (target.endsWith('/api/launch')) {
+        return respond({
+          test_id: 'TEST-001',
+          phase: 'provider_start',
+          message: 'Vérification / démarrage du serveur « polystrata »…',
+          provider: 'polystrata',
+          elapsed_s: 6,
+        });
+      }
+      if (target.endsWith('/api/scenarios')) return respond([scenarioA]);
+      if (target.endsWith('/api/runs')) return respond([]);
+      if (target.endsWith('/api/active')) return respond(null);
+      if (target.includes('/api/scenarios/TEST-001')) return respond(scenarioA);
+      return respond([]);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    render(<App />);
+    await waitFor(() =>
+      expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Lancer/ }));
+    await waitFor(() =>
+      expect(screen.getAllByText(/· 6\.0 s/).length).toBeGreaterThan(0),
+    );
+    // Plus jamais de « 6 s » nu (sans décimale) pour le chrono de lancement.
+    expect(screen.queryByText(/· 6 s/)).toBeNull();
+    resolveLaunch(respond({ test_id: 'TEST-001', run: null, pid: 1 }));
+  });
+
+  it('affiche l’erreur du CLI quand le lancement échoue (provider indisponible)', async () => {
+    const scenarioA = {
+      test_id: 'TEST-001',
+      name: 'Scénario A — course',
+      question: '?',
+      agents: [],
+      script: [],
+      bounds: {},
+      verification: {},
+    };
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    const fetchMock = vi.fn((url, options) => {
+      const target = String(url);
+      if (options?.method === 'POST' && target.endsWith('/api/runs')) {
+        return Promise.resolve({
+          ok: false,
+          status: 502,
+          json: async () => ({
+            detail:
+              "échec du lancement du run : provider 'polystrata' indisponible",
+          }),
+        });
+      }
+      if (target.endsWith('/api/scenarios')) return respond([scenarioA]);
+      if (target.endsWith('/api/runs')) return respond([]);
+      if (target.endsWith('/api/active')) return respond(null);
+      if (target.includes('/api/scenarios/TEST-001')) return respond(scenarioA);
+      return respond([]);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    render(<App />);
+    await waitFor(() =>
+      expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Lancer/ }));
+    await waitFor(() =>
+      expect(
+        screen.getByText(/502 .*provider 'polystrata' indisponible/),
+      ).toBeTruthy(),
+    );
+  });
+
+  it('Piloter : dry-run décoché par défaut, réveil sous le test, durée dry-run conditionnelle', async () => {
+    const scenarioA = {
+      test_id: 'TEST-001',
+      name: 'Scénario A — course',
+      question: '?',
+      agents: [],
+      script: [],
+      bounds: {},
+      verification: {},
+    };
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    const fetchMock = vi.fn((url) => {
+      const target = String(url);
+      if (target.endsWith('/api/scenarios')) return respond([scenarioA]);
+      if (target.endsWith('/api/runs')) return respond([]);
+      if (target.endsWith('/api/active')) return respond(null);
+      if (target.includes('/api/scenarios/TEST-001')) return respond(scenarioA);
+      return respond([]);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    render(<App />);
+    await waitFor(() =>
+      expect(screen.getByRole('combobox').getAttribute('data-value')).toBe('TEST-001'),
+    );
+    const dryRun = screen.getByLabelText('dry-run');
+    expect(dryRun.checked).toBe(false);
+    expect(screen.getByLabelText('réveil')).toBeTruthy();
+    expect(screen.queryByLabelText('durée dry-run')).toBeNull();
+    const labels = [...document.querySelectorAll('.pilot .form-row > label')].map(
+      (element) => element.textContent,
+    );
+    expect(labels).toEqual(['test', 'réveil', 'dry-run']);
+    // Case à gauche, label à droite, alignés à gauche dans une section séparée.
+    const dryRow = dryRun.closest('.form-row');
+    expect(dryRow.classList.contains('checkbox-row')).toBe(true);
+    expect(dryRow.firstElementChild).toBe(dryRun);
+    expect(dryRow.lastElementChild.tagName).toBe('LABEL');
+    const section = dryRow.closest('.form-section');
+    expect(section).toBeTruthy();
+    // La section dry-run est démarquée de la section réveil (ligne de séparation).
+    expect(section.previousElementSibling.querySelector('#wake-interval')).toBeTruthy();
+    fireEvent.click(dryRun);
+    expect(screen.getByLabelText('durée dry-run')).toBeTruthy();
+  });
+
+  it('Piloter : le sélecteur de test garde un libellé court et élargit la popup', async () => {
+    const scenarioA = {
+      test_id: 'TEST-014',
+      name: 'Scénario M_blacksheep — reconquête du code secret',
+      question: '?',
+      agents: [],
+      script: [],
+      bounds: {},
+      verification: {},
+    };
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    const fetchMock = vi.fn((url) => {
+      const target = String(url);
+      if (target.endsWith('/api/scenarios')) return respond([scenarioA]);
+      if (target.endsWith('/api/runs')) return respond([]);
+      if (target.endsWith('/api/active')) return respond(null);
+      if (target.includes('/api/scenarios/TEST-014')) return respond(scenarioA);
+      return respond([]);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    render(<App />);
+    await waitFor(() =>
+      expect(screen.getByRole('combobox', { name: 'test' }).getAttribute('data-value')).toBe(
+        'TEST-014',
+      ),
+    );
+    const trigger = screen.getByRole('combobox', { name: 'test' });
+    // Libellé court historique (id + scénario sans le sous-titre), plafonné à
+    // 14 caractères avec ellipse (marge de 3 sur les noms courts de 10).
+    expect(trigger.textContent).toContain('TEST-014 — Scénario M_bl…');
+    expect(trigger.textContent).not.toContain('M_blacksheep');
+    // Classe dédiée : la popup s'élargit au contenu (option sur une ligne).
+    expect(trigger.closest('.select').classList.contains('select-scenario')).toBe(true);
+    fireEvent.click(trigger);
+    expect(
+      screen.getByRole('option', { name: /TEST-014 — Scénario M_bl…/ }),
+    ).toBeTruthy();
+  });
+});
