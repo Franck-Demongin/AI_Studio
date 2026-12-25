@@ -2,7 +2,7 @@
 
 - PRD : PRD-001-portage-legacy
 - App / périmètre : KatIA
-- Statut : à faire
+- Statut : fait
 - Dépend de : TICKET-01, TICKET-02, TICKET-03
 - Dernière maj : 2026-12-25
 
@@ -38,4 +38,17 @@ Hors périmètre : webapp `katia/web/` (étage 2, backlog), TheRing (T05–T06).
 
 ## Notes / décisions
 
-- Journal de reprise à remplir.
+- Journal de reprise :
+  - Portés : `katia/chat.py` (façade de ré-exports) et `katia/cli.py` (ex-CLI
+    `polystrata`, `prog="ai-studio katia"`, sous-commandes `chat`/`models`/
+    `providers`), câblés via le dispatcher `ai-studio katia`.
+  - Tests portés : `tests/katia/test_chat.py`, `tests/katia/test_cli.py`,
+    `tests/core/test_filesystem_integration.py` (différé de T03) — 471 passed,
+    1 skipped ; `tests/test_cli.py` adapté (le stub P1 katia remplacé par le vrai
+    parseur).
+  - Seul écart d'assertion : l'User-Agent client `ai-studio/<version>`
+    (test `test_chat.py` aligné : `startswith("ai-studio/")`).
+  - Smoke borné : `uv run ai-studio katia providers` ✓ (valeurs + sources) ;
+    one-shot `chat --provider ollama --max-tokens 30` ✓ (réponse « Bonjour. »,
+    stats affichées) ; config absente (`XDG_CONFIG_HOME` vide) → erreur explicite
+    avec exemple minimal, aucun accès `~/.polystrata`.

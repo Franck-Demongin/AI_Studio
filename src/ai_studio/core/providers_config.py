@@ -468,10 +468,7 @@ def load_providers_config(
     try:
         path = require_settings_file(path)
     except SettingsError as exc:
-        raise ProviderConfigError(
-            f"{exc}\nla section [providers] est obligatoire, "
-            f"par exemple :\n{_providers_example()}"
-        ) from exc
+        raise ProviderConfigError(str(exc)) from exc
     try:
         with path.open("rb") as handle:
             data = tomllib.load(handle)
