@@ -11,7 +11,7 @@ import {
   TriangleAlert,
 } from 'lucide-react';
 import Select from './Select.jsx';
-import { runDate, short, shortName } from '../lib.js';
+import { runDate, runInferenceSummary, short, shortName } from '../lib.js';
 
 export default function RunHistory({
   runs,
@@ -120,6 +120,7 @@ export default function RunHistory({
               <th>Test · scénario</th>
               <th>Quand</th>
               <th>Mode</th>
+              <th>Provider / modèle</th>
               <th>Verdict / état</th>
               <th>Arrêt</th>
               <th>Agents</th>
@@ -132,6 +133,7 @@ export default function RunHistory({
               const selectedRow = selectedKey === key;
               const activeRow = isActive(run);
               const running = activeRow && !run.report;
+              const inference = runInferenceSummary(run);
               return (
                 <tr key={key} className={selectedRow ? 'selected' : ''}>
                   <td className="history-test">
@@ -145,6 +147,28 @@ export default function RunHistory({
                   <td>{runDate(run)}</td>
                   <td>
                     <span className="chip">{run.dry_run ? 'dry-run' : 'live'}</span>
+                  </td>
+                  <td className="history-provider">
+                    <div className="provider-cell">
+                      <span
+                        className="provider-name"
+                        title={
+                          inference.detail
+                            ? `${inference.principal}\n${inference.detail}`
+                            : inference.principal
+                        }
+                      >
+                        {inference.principal}
+                      </span>
+                      {inference.additional > 0 ? (
+                        <span
+                          className="provider-more dim"
+                          title={inference.detail}
+                        >
+                          +{inference.additional}
+                        </span>
+                      ) : null}
+                    </div>
                   </td>
                   <td>
                     {running ? (

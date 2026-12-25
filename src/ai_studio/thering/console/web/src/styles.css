@@ -540,8 +540,18 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 
 /* Historique des runs (onglet) */
 .history { display: flex; flex-direction: column; gap: 12px; }
-.history-toolbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-.history-filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.history-toolbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: nowrap; }
+.history-filters { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; flex: 1 1 auto; min-width: 0; }
+.history-filters > .dim { flex: none; white-space: nowrap; }
+.history-toolbar > button.ghost { width: auto; margin-bottom: 0; flex: none; white-space: nowrap; }
+.history-provider { max-width: 240px; }
+.provider-cell { display: flex; align-items: baseline; gap: 4px; min-width: 0; }
+.provider-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.provider-more { flex: none; }
+@media (max-width: 900px) {
+  .history-toolbar { flex-wrap: wrap; }
+  .history-filters { flex-wrap: wrap; }
+}
 .history-filters select {
   background: var(--bg);
   color: var(--text);
@@ -973,7 +983,7 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 /* PRD-029 — composant Select dédié (déclencheur + popup listbox). */
 .select { position: relative; min-width: 0; }
 .form-row .select { flex: 1; min-width: 0; }
-.history-filters .select { flex: 0 1 230px; min-width: 150px; }
+.history-filters .select { flex: 0 1 230px; min-width: 110px; }
 .agent-history-select-label .select { flex: 1; min-width: 0; }
 .select-trigger {
   display: flex;

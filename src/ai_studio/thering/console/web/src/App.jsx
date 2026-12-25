@@ -383,7 +383,7 @@ export default function App() {
       ? scenarioDetail?.name || detail?.meta?.name || 'Test'
       : view?.title || selected?.test_id || 'TheRing Console';
   const headerSubtitle = historyView
-    ? `${runs.length} exécution(s) — un run = une exécution d'un test`
+    ? `${runs.length} run(s) — un run = une exécution d'un test`
     : testView
       ? scenarioDetail?.test_id || form.test_id || ''
       : `${view?.subtitle || selected?.test_id || ''}${selected ? ` · ${selected.run}` : ''}`;

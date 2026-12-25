@@ -1,6 +1,10 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import RunHistory from './RunHistory.jsx';
+
+afterEach(() => {
+  cleanup();
+});
 
 const runs = [
   {
@@ -83,5 +87,58 @@ describe('RunHistory', () => {
     expect(onOpen).toHaveBeenCalledWith(runs[0]);
     fireEvent.click(screen.getAllByRole('button', { name: /Live/ })[0]);
     expect(onLive).toHaveBeenCalledWith(runs[0]);
+  });
+
+  it('affiche provider/modèle principal, +N et la date issue de started_at', () => {
+    const richRuns = [
+      {
+        ...runs[0],
+        started_at: '2026-12-21T10:05:00',
+        provider: 'polystrata',
+        model: 'qwen4-35b-a3b-ud-iq4_xs',
+        inference: {
+          default_provider: 'polystrata',
+          agents: {
+            worker: {
+              provider: 'polystrata',
+              model: 'qwen4-35b-a3b-ud-iq4_xs',
+              thinking: 'high',
+            },
+            ghost: {
+              provider: 'ollama',
+              model: 'deepseek-v4.1-flash:1214-cloud',
+            },
+          },
+        },
+      },
+      { ...runs[2], started_at: null, provider: null, model: null },
+    ];
+    const { container } = render(
+      <RunHistory
+        runs={richRuns}
+        scenarios={scenarios}
+        selected={null}
+        active={null}
+        onOpen={vi.fn()}
+        onLive={vi.fn()}
+        onStop={vi.fn()}
+        onRefresh={vi.fn()}
+      />,
+    );
+    const principal = screen.getByText('polystrata/qwen4-35b-a3b-ud-iq4_xs');
+    expect(principal).toBeTruthy();
+    expect(principal.getAttribute('title')).toContain(
+      'worker: polystrata/qwen4-35b-a3b-ud-iq4_xs · thinking high',
+    );
+    expect(principal.getAttribute('title')).toContain(
+      'ghost: ollama/deepseek-v4.1-flash:1214-cloud',
+    );
+    expect(screen.getByText('+1')).toBeTruthy();
+    expect(screen.getByText('21/12 10:05')).toBeTruthy();
+    const cells = Array.from(
+      container.querySelectorAll('.provider-name'),
+      (node) => node.textContent,
+    );
+    expect(cells).toContain('—');
   });
 });

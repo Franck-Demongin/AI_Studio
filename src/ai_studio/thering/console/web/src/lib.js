@@ -96,17 +96,59 @@ export const shortName = (name) =>
   (String(name || '').split(/[—–]/)[0] || '').trim();
 
 export function runDate(run) {
-  const match = /^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})/.exec(String(run.run || ''));
+  if (run?.started_at) {
+    const date = new Date(run.started_at);
+    if (!Number.isNaN(date.getTime())) {
+      const pad = (value) => String(value).padStart(2, '0');
+      return `${pad(date.getDate())}/${pad(date.getMonth() + 1)} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    }
+  }
+  const match = /^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})/.exec(String(run?.run || ''));
   if (match) {
     return `${match[3]}/${match[2]} ${match[4]}:${match[5]}`;
   }
-  if (run.started_at) {
-    const date = new Date(run.started_at);
-    if (!Number.isNaN(date.getTime())) {
-      return date.toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
-    }
-  }
-  return run.run || '—';
+  return run?.run || '—';
+}
+
+/** Résumé provider/modèle d'un run (principal + détail par agent pour infobulle). */
+export function runInferenceSummary(run) {
+  const agents = run?.inference?.agents || {};
+  const entries = Object.entries(agents).map(([handle, info]) => ({
+    handle,
+    provider: info?.provider || '',
+    model: info?.model || '',
+    requested_model: info?.requested_model || '',
+    thinking: info?.thinking ?? null,
+  }));
+  const pairs = [
+    ...new Set(
+      entries
+        .map((entry) => `${entry.provider}/${entry.model}`)
+        .filter((pair) => pair !== '/'),
+    ),
+  ];
+  const principal =
+    run?.provider && run?.model
+      ? `${run.provider}/${run.model}`
+      : run?.model || run?.provider || '—';
+  const additional = Math.max(
+    0,
+    pairs.length - (pairs.includes(principal) ? 1 : 0),
+  );
+  const detail = entries
+    .map((entry) => {
+      const requested =
+        entry.requested_model && entry.requested_model !== entry.model
+          ? ` (demandé ${entry.requested_model})`
+          : '';
+      const thinking =
+        entry.thinking != null && entry.thinking !== ''
+          ? ` · thinking ${entry.thinking}`
+          : '';
+      return `${entry.handle}: ${entry.provider || '—'}/${entry.model || '—'}${requested}${thinking}`;
+    })
+    .join('\n');
+  return { principal, additional, detail, entries };
 }
 
 export function formatDuration(seconds) {

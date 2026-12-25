@@ -87,7 +87,7 @@ describe('App', () => {
     expect(historyButton).toBeTruthy();
     fireEvent.click(historyButton);
     await waitFor(() =>
-      expect(screen.getByText(/1 exécution/)).toBeTruthy(),
+      expect(screen.getAllByText(/1 run\(s\)/).length).toBeGreaterThan(0),
     );
     expect(historyButton.className).toContain('on');
     expect(historyButton.getAttribute('aria-current')).toBe('page');
