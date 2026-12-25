@@ -47,6 +47,7 @@ main { padding: 14px 18px; overflow: auto; }
 .toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
 .toolbar .spacer { flex: 1; }
 .empty { color: var(--muted); padding: 24px; }
+.tab-empty { padding: 0; }
 .agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; }
 .agent { position: relative; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; }
 .agent h3 { display: flex; gap: 8px; align-items: center; margin: 0 0 10px; font-size: 14px; }
