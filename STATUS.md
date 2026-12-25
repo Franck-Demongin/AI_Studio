@@ -6,13 +6,14 @@
 >
 > **Historique** : jalons dans `git log STATUS.md`, les dossiers `docs/prds/`,
 > `docs/process/` et `CHANGELOG.md`. Legacy gelé : `docs/LEGACY.md`.
-> Gates `main` : **verts** — 909 pytest / 1 skipped, ruff/format/mypy ✓, 84 Vitest
+> Gates `main` : **verts** — 910 pytest / 1 skipped, ruff/format/mypy ✓, 84 Vitest
 > + build Vite ✓ ; version `0.1.0` (**non tagguée**, décision utilisateur).
 
 ## État courant
 
 **PRD-001 (portage legacy) clôturé — 10/10 tickets, validé IRL, mergé sur `main`.
-Version 0.1.0 opérationnelle (non tagguée).**
+Version 0.1.0 opérationnelle (non tagguée). Nettoyage d'identité effectué
+(références PolyStrata limitées à l'adaptateur/settings/moteur).**
 
 - **Dépôt AI Studio** (`/home/franck/Dev/python/AI_Studio`, paquet `ai-studio`) :
   structure cible remplie — `core/`, `katia/`, `thering/` (`runtime/`,

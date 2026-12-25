@@ -2395,7 +2395,7 @@ def test_switch_polystrata_model_http_et_erreurs(
     import io
     import urllib.error
 
-    from ai_studio.core import providers as providers_mod
+    from ai_studio.core import providers_upstream
 
     requetes: list[object] = []
 
@@ -2414,7 +2414,7 @@ def test_switch_polystrata_model_http_et_erreurs(
         return _Resp()
 
     monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
-    providers_mod.switch_polystrata_model(
+    providers_upstream.switch_polystrata_model(
         "http://127.0.0.1:8080/v1/chat/completions", "modele-B", "sk-tok"
     )
     req = requetes[0]
@@ -2436,19 +2436,19 @@ def test_switch_polystrata_model_http_et_erreurs(
         _http_err(404, b'{"error": {"message": "no model named \'x\'"}}'),
     )
     with pytest.raises(ProviderConfigError) as excinfo:
-        providers_mod.switch_polystrata_model("http://h/v1", "x")
+        providers_upstream.switch_polystrata_model("http://h/v1", "x")
     assert "no model named" in str(excinfo.value)
 
     monkeypatch.setattr(urllib.request, "urlopen", _http_err(503, b"{}"))
     with pytest.raises(ProviderUnavailableError):
-        providers_mod.switch_polystrata_model("http://h/v1", "x")
+        providers_upstream.switch_polystrata_model("http://h/v1", "x")
 
     def _boom(request: object, timeout: float = 180.0) -> object:
         raise urllib.error.URLError("down")
 
     monkeypatch.setattr(urllib.request, "urlopen", _boom)
     with pytest.raises(ProviderUnavailableError):
-        providers_mod.switch_polystrata_model("http://h/v1", "x")
+        providers_upstream.switch_polystrata_model("http://h/v1", "x")
 
 
 def test_ensure_ready_bascule_seulement_serveur_possede(
@@ -3452,7 +3452,6 @@ def test_facade_providers_expose_api_publique() -> None:
         "probe_thinking",
         "list_upstream_models",
         "select_upstream_model",
-        "switch_polystrata_model",
         "release_ollama_models",
     ]
     for name in attendus:

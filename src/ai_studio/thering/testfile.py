@@ -24,7 +24,7 @@ exceptions ; cette table est la **source unique** des valeurs par défaut :
 | `[world].resource_injection` | `true` | **activé par défaut** (état de ressources réinjecté à chaque réveil) ; opt-out `false` |
 | `[[agents]].handle` | — | **requis**, unique |
 | `[[agents]].role`, `.instructions`, `.task` | `""` | optionnels |
-| `[[agents]].provider` | `None` | absent → provider par défaut du catalogue (`polystrata`) ; sinon id déclaré dans `[providers]` |
+| `[[agents]].provider` | `None` | absent → provider par défaut du catalogue (`[providers].default`) ; sinon id déclaré dans `[providers]` |
 | `[[agents]].model` | `None` | absent → modèle par défaut du run ; sinon id littéral |
 | `[[agents]].acceptance` | `None` | absent → `not_evaluated` (jamais `pass` implicite) |
 | `[[agents]].acceptance.mode` | `artifact` | si `acceptance` présent sans `mode` |

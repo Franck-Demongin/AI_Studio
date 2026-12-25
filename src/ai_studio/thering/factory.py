@@ -181,7 +181,8 @@ class AgentFactory:
         providers: fabrique de providers (PRD-025) — résolution et sessions par
             agent ; c'est le chemin nominal.
         url: URL du serveur d'inférence (rétrocompatibilité : sans ``providers``,
-            construit une fabrique minimale sur un seul provider ``polystrata``).
+            construit une fabrique minimale sur un seul provider générique
+            ``openai-chat`` d'identifiant ``legacy``).
         model: nom du modèle (idem, avec ``url``).
         max_total_tokens: plafond global de tokens (agrégé par la fabrique).
         max_tokens: plafond de tokens générés par requête modèle (PRD-024/T09 ;

@@ -1,8 +1,8 @@
-"""Interface en ligne de commande de PolyStrata.
+"""Interface en ligne de commande de KatIA (AI Studio).
 
 Sous-commandes :
 
-- ``ai-studio katia chat [question]`` : chatbot PolyStrata. Question fournie →
+- ``ai-studio katia chat [question]`` : chatbot KatIA. Question fournie →
   one-shot (réponse streamée + métriques) ; sans question → REPL interactif.
   Provider et modèle viennent de ``[providers]`` (``settings.toml``), surchargeables
   par ``--provider``/``--model``/``--thinking``.
@@ -1762,7 +1762,7 @@ def build_parser() -> argparse.ArgumentParser:
     """
     parser = argparse.ArgumentParser(
         prog="ai-studio katia",
-        description="Chatbot PolyStrata — moteur d'inférence MoE pour qwen4-35B-A3B.",
+        description="KatIA — chatbot d'AI Studio (one-shot ou REPL).",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 

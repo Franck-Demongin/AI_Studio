@@ -3,8 +3,9 @@
 Types et helpers stables partagés par le client HTTP, les providers et les
 apps : ``ChatMessage``, ``ChatSession``, ``ChatStats``, ``ChatError``, helpers
 SSE (``sse_chunks``, ``extract_delta``, ``extract_message``, ``extract_usage``)
-et constantes par défaut de provider (``DEFAULT_URL``, ``DEFAULT_MODEL``,
-``DEFAULT_TIMEOUT_S``, ``DEFAULT_MAX_HISTORY``).
+et constantes de transport (``DEFAULT_URL``, ``DEFAULT_TIMEOUT_S``,
+``DEFAULT_MAX_HISTORY``). Le modèle par défaut ne vit pas ici : il est déclaré
+par provider dans les settings utilisateur (``[providers.<id>].default_model``).
 
 Implémentation de référence validée à l'étage 1 (stdlib uniquement, ``urllib``).
 """
@@ -23,7 +24,6 @@ from typing import Any
 from ai_studio import __version__
 
 DEFAULT_URL = "http://127.0.0.1:8080/v1/chat/completions"
-DEFAULT_MODEL = "polystrata"
 DEFAULT_TIMEOUT_S = 120.0
 DEFAULT_MAX_HISTORY = 20
 #: User-Agent identifiable du client (les gateways cloud peuvent refuser
@@ -194,7 +194,8 @@ class ChatSession:
 
     Attributes:
         url: URL du endpoint ``/v1/chat/completions``.
-        model: Identifiant de modèle envoyé au serveur.
+        model: Identifiant de modèle envoyé au serveur (``""`` = non renseigné :
+            le modèle vient des settings/provider, cf. ``default_model``).
         token: Jeton Bearer optionnel (serveur local sans auth par défaut).
         system_prompt: Instruction système placée en tête des messages.
         max_history: Nombre maximum de messages user/assistant conservés
@@ -232,7 +233,7 @@ class ChatSession:
     """
 
     url: str = DEFAULT_URL
-    model: str = DEFAULT_MODEL
+    model: str = ""
     token: str | None = None
     system_prompt: str | None = None
     max_history: int = DEFAULT_MAX_HISTORY
@@ -304,10 +305,11 @@ class ChatSession:
             Corps de requête ; les paramètres ``None`` sont omis (défauts serveur).
         """
         payload: dict[str, Any] = {
-            "model": self.model,
             "messages": self.messages_payload(),
             "stream": stream,
         }
+        if self.model:
+            payload["model"] = self.model
         if self.temperature is not None:
             payload["temperature"] = self.temperature
         if self.seed is not None:

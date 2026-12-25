@@ -140,7 +140,7 @@ def load_session(
         raise ChatError(f"format invalide ({path}) : « params » attendu (objet).")
 
     model = params.get("model", session.model)
-    if not isinstance(model, str) or not model:
+    if not isinstance(model, str):
         raise ChatError(f"paramètre invalide ({path}) : « model ».")
     system_prompt = params.get("system_prompt", session.system_prompt)
     if system_prompt is not None and not isinstance(system_prompt, str):

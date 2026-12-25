@@ -32,7 +32,6 @@ from typing import Any
 
 from ai_studio.core.client import PhaseStats, current_model_id
 from ai_studio.core.contracts import (
-    DEFAULT_MODEL,
     DEFAULT_URL,
     ChatError,
     ChatMessage,
@@ -63,7 +62,8 @@ class RunConfig:
 
     Attributes:
         url: URL du endpoint chat/completions du serveur.
-        model: identifiant de modèle.
+        model: identifiant de modèle (``""`` = non renseigné ; en usage TheRing,
+            il vient des providers/settings).
         budget_tokens_per_agent: plafond de tokens par agent.
         max_total_tokens: plafond de tokens global.
         max_turns_per_agent: plafond de tours par agent.
@@ -77,7 +77,7 @@ class RunConfig:
     """
 
     url: str = DEFAULT_URL
-    model: str = DEFAULT_MODEL
+    model: str = ""
     budget_tokens_per_agent: int = 200_000
     max_total_tokens: int = 800_000
     max_turns_per_agent: int = 40
@@ -282,11 +282,10 @@ def _log(run_dir: Path, name: str, payload: dict[str, Any]) -> None:
 def _resolve_model(config: RunConfig) -> str:
     """Résout le modèle **réellement servi** (nom réel, pas l'alias client).
 
-    Le PoC envoie par défaut l'alias ``polystrata`` (:data:`DEFAULT_MODEL`), mais
-    le serveur ne charge qu'un modèle nommé (ex. ``qwen4-35b-a3b-ud-iq4_xs``).
-    Pour un run live, on interroge le serveur (:func:`current_model_id`) afin de
-    journaliser le nom réel ; pour un dry-run (hors serveur) ou un serveur
-    injoignable, on retombe sur l'alias demandé.
+    Le serveur peut servir un modèle sous un identifiant différent de celui
+    demandé par le client. Pour un run live, on interroge le serveur
+    (:func:`current_model_id`) afin de journaliser le nom réel ; pour un dry-run
+    (hors serveur) ou un serveur injoignable, on retombe sur le modèle demandé.
 
     Args:
         config: configuration du run.
