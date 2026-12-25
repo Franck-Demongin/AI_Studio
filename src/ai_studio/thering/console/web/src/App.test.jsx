@@ -1,9 +1,11 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from './App.jsx';
+import { UI_PREFS_STORAGE_KEY } from './uiPrefs.js';
 
 afterEach(() => {
   cleanup();
+  window.localStorage.clear();
   vi.unstubAllGlobals();
 });
 
@@ -762,5 +764,83 @@ describe('App', () => {
     expect(
       screen.getByRole('option', { name: /TEST-014 — Scénario M_bl…/ }),
     ).toBeTruthy();
+  });
+
+  it('sidebar repliable : dépliée par défaut, état persisté et restauré', async () => {
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url) => {
+        const target = String(url);
+        if (target.endsWith('/api/scenarios')) return respond([]);
+        if (target.endsWith('/api/runs')) return respond([]);
+        if (target.endsWith('/api/active')) return respond(null);
+        return respond([]);
+      }),
+    );
+    const first = render(<App />);
+    const toggle = await screen.findByRole('button', {
+      name: 'Replier la barre latérale',
+    });
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(first.container.querySelector('.body.sidebar-collapsed')).toBeNull();
+    fireEvent.click(toggle);
+    expect(first.container.querySelector('.body.sidebar-collapsed')).toBeTruthy();
+    const expand = screen.getByRole('button', { name: 'Déplier la barre latérale' });
+    expect(expand.getAttribute('aria-expanded')).toBe('false');
+    expect(JSON.parse(window.localStorage.getItem(UI_PREFS_STORAGE_KEY))).toEqual({
+      sidebar: { collapsed: true },
+    });
+    first.unmount();
+    const second = render(<App />);
+    expect(second.container.querySelector('.body.sidebar-collapsed')).toBeTruthy();
+    expect(
+      screen.getByRole('button', { name: 'Déplier la barre latérale' }),
+    ).toBeTruthy();
+  });
+
+  it('sidebar repliable : JSON corrompu = dépliée, ≤ 900 px = dépliée sans bouton', async () => {
+    const respond = (data) => Promise.resolve({ ok: true, json: async () => data });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url) => {
+        const target = String(url);
+        if (target.endsWith('/api/scenarios')) return respond([]);
+        if (target.endsWith('/api/runs')) return respond([]);
+        if (target.endsWith('/api/active')) return respond(null);
+        return respond([]);
+      }),
+    );
+    window.localStorage.setItem(UI_PREFS_STORAGE_KEY, '{corrompu');
+    const first = render(<App />);
+    expect(
+      await screen.findByRole('button', { name: 'Replier la barre latérale' }),
+    ).toBeTruthy();
+    expect(first.container.querySelector('.body.sidebar-collapsed')).toBeNull();
+    first.unmount();
+    cleanup();
+    // Préférence repliée persistée, mais viewport étroit : rendue dépliée sans
+    // bouton de repli, sans écraser la préférence.
+    window.localStorage.setItem(
+      UI_PREFS_STORAGE_KEY,
+      JSON.stringify({ sidebar: { collapsed: true } }),
+    );
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({
+        matches: true,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      })),
+    );
+    const second = render(<App />);
+    await waitFor(() =>
+      expect(second.container.querySelector('.sidebar-head')).toBeNull(),
+    );
+    expect(second.container.querySelector('.body.sidebar-collapsed')).toBeNull();
+    expect(screen.queryByRole('button', { name: /barre latérale/ })).toBeNull();
+    expect(JSON.parse(window.localStorage.getItem(UI_PREFS_STORAGE_KEY))).toEqual({
+      sidebar: { collapsed: true },
+    });
   });
 });

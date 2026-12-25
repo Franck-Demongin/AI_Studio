@@ -353,13 +353,46 @@ button.danger:not(:disabled) { border-color: #7f1d1d; color: #fca5a5; }
 /* Layout viewport : la sidebar et le main scrollent indépendamment. */
 .app { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
 header { flex: none; }
-.body { flex: 1; min-height: 0; grid-template-columns: 300px 1fr; }
+.body {
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: 300px 1fr;
+  transition: grid-template-columns 0.2s ease-out;
+}
+.body.sidebar-collapsed { grid-template-columns: 52px 1fr; }
 aside {
   display: flex;
   flex-direction: column;
   gap: 0;
   overflow: hidden;
   padding: 0;
+}
+.sidebar-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 10px 14px 0;
+}
+.sidebar.collapsed .sidebar-head {
+  justify-content: center;
+  padding: 10px 0 0;
+}
+.sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+.sidebar.collapsed .sidebar-scroll { display: none; }
+@media (max-width: 900px) {
+  .body, .body.sidebar-collapsed { grid-template-columns: 1fr; }
+  aside.sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
+  .sidebar-toggle { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .body { transition: none; }
 }
 .sidebar-scroll {
   flex: 1;

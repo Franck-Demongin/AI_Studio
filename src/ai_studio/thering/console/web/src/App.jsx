@@ -20,6 +20,7 @@ import Scene2D from './components/Scene2D.jsx';
 import SidebarBottomBar from './components/SidebarBottomBar.jsx';
 import TestSelectionBar from './components/TestSelectionBar.jsx';
 import Tooltip from './components/Tooltip.jsx';
+import { PanelLeftClose, PanelLeftOpen } from './icons.js';
 import {
   formatLaunchElapsed,
   inferenceLabel,
@@ -28,6 +29,7 @@ import {
   short,
   shortName,
 } from './lib.js';
+import { readUiPrefs, writeUiPrefs } from './uiPrefs.js';
 import { useWakeClock } from './useWakeClock.js';
 
 const TABS = [
@@ -37,6 +39,28 @@ const TABS = [
   ['timeline', 'Timeline'],
   ['forum', 'Forum'],
 ];
+
+function useNarrowViewport() {
+  const query = '(max-width: 900px)';
+  const matches = () => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return false;
+    }
+    return window.matchMedia(query).matches;
+  };
+  const [narrow, setNarrow] = useState(matches);
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return undefined;
+    }
+    const media = window.matchMedia(query);
+    const onChange = (event) => setNarrow(event.matches);
+    setNarrow(media.matches);
+    media.addEventListener?.('change', onChange);
+    return () => media.removeEventListener?.('change', onChange);
+  }, []);
+  return narrow;
+}
 
 function LaunchingPanel({ launching }) {
   return (
@@ -66,6 +90,10 @@ export default function App() {
   const [events, setEvents] = useState([]);
   const [forum, setForum] = useState([]);
   const [tab, setTab] = useState('test');
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(
+    () => readUiPrefs().sidebar.collapsed,
+  );
+  const isNarrow = useNarrowViewport();
   const [scenarioDetail, setScenarioDetail] = useState(null);
   const [scenarioLoading, setScenarioLoading] = useState(false);
   const [scenarioMissing, setScenarioMissing] = useState(false);
@@ -308,6 +336,14 @@ export default function App() {
     }
   };
 
+  const toggleSidebar = () => {
+    setSidebarCollapsed((previous) => {
+      const next = !previous;
+      writeUiPrefs({ sidebar: { collapsed: next } });
+      return next;
+    });
+  };
+
   // Le CLI peut se terminer seul (all_dead, timebox, tokens) : la console sonde l'état
   // actif et récupère la main dès que le run n'est plus en cours (PRD-021/T27).
   const activeKey = active ? `${active.test_id}/${active.run}` : null;
@@ -391,6 +427,7 @@ export default function App() {
     runActive && tab === 'console',
   );
   const running = Boolean(active) || Boolean(launching);
+  const collapsed = sidebarCollapsed && !isNarrow;
   const testView = tab === 'test';
   const heroMode = testView && !selected && !launching;
   const selectionBar = (
@@ -427,8 +464,35 @@ export default function App() {
 
       {error ? <div className="error">{error}</div> : null}
 
-      <div className="body">
-        <aside>
+      <div className={`body ${collapsed ? 'sidebar-collapsed' : ''}`}>
+        <aside className={`sidebar ${collapsed ? 'collapsed' : ''}`}>
+          {!isNarrow ? (
+            <div className="sidebar-head">
+              <Tooltip
+                content={
+                  collapsed ? 'Déplier la barre latérale' : 'Replier la barre latérale'
+                }
+              >
+                <button
+                  type="button"
+                  className="sidebar-toggle"
+                  aria-label={
+                    collapsed
+                      ? 'Déplier la barre latérale'
+                      : 'Replier la barre latérale'
+                  }
+                  aria-expanded={!collapsed}
+                  onClick={toggleSidebar}
+                >
+                  {collapsed ? (
+                    <PanelLeftOpen size={18} aria-hidden="true" />
+                  ) : (
+                    <PanelLeftClose size={18} aria-hidden="true" />
+                  )}
+                </button>
+              </Tooltip>
+            </div>
+          ) : null}
           <div className="sidebar-scroll">
             {/* PRD-006/T04 : carte « Piloter » mise en commentaire (sans suppression) — le formulaire vit dans le Hero et la ligne d'options de la fiche Test.
             <section className="pilot">
