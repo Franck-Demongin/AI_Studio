@@ -129,6 +129,18 @@ def test_prd_brouillon_sans_tickets() -> None:
         )
 
 
+def test_status_minceur() -> None:
+    """C-009 : `STATUS.md` reste un point de reprise court, pas un historique."""
+    text = (ROOT / "STATUS.md").read_text(encoding="utf-8")
+    lines = text.splitlines()
+    assert len(lines) <= 80, (
+        f"STATUS.md gonflé ({len(lines)} lignes > 80) — C-009 : remplacer/synthétiser, "
+        "déplacer le détail vers `CHANGELOG.md`, les PRD et `git log`."
+    )
+    for heading in ("## État courant", "## Prochaine action"):
+        assert heading in text, f"section manquante dans STATUS.md : {heading}"
+
+
 def test_wheel_contient_les_ressources_sans_node_modules(tmp_path: Path) -> None:
     """Le wheel embarque `scenarios/` et `console/web/` (sources + dist), pas node_modules."""
     if shutil.which("uv") is None:

@@ -198,11 +198,15 @@ jugement ; l'historique des refinements vit dans git.
   ne conserve que ce qui vient d'être fait (« État courant ») et ce qui est prévu
   ensuite (« Prochaine action », qui peut valoir « RIEN » et renvoyer au vivier
   `BACKLOG.md`) ; l'historique vit dans `git log`, `CHANGELOG.md` et les dossiers
-  PRD (C-007).
+  PRD (C-007). **Mettre à jour = remplacer/synthétiser, jamais empiler** : un PRD
+  clos, le détail d'un ticket ou une suite de commits ne se recopie pas dans
+  `STATUS.md` ; seuls le dernier jalon marquant et l'état courant y figurent.
 - Bornes : un jalon sans changement d'état (ex. simple relecture) n'exige pas de
   mise à jour.
-- Vérification : relecture du diff `STATUS.md` avant le commit de clôture.
-- Origine : 2026-12-15 — oubli récurrent constaté en séance.
+- Vérification : test `tests/test_garde_fous.py::test_status_minceur` (≤ 80 lignes)
+  + relecture du diff `STATUS.md` avant le commit de clôture.
+- Origine : 2026-12-15 — oubli récurrent constaté en séance ; refinement
+  2026-12-26 — gonflement récurrent constaté (190 lignes, historique recopié).
 
 ## C-010 — Glossaire : source unique du vocabulaire
 
