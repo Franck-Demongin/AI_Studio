@@ -3,8 +3,8 @@
 > Exigences d'une initiative. Dossier : `PRD.md` (+ `tickets/` après validation).
 > Emplacement : `docs/prds/thering/PRD-009-possession-serveur-console/` (périmètre
 > `thering`, nature `tech`). Point de reprise global : `STATUS.md`.
-> État : **brouillon** (2026-12-26) — en attente de validation du demandeur
-> (C-013 : pas de dossier `tickets/` avant validation).
+> État : **validé** (2026-12-26) — points §5 tranchés ; tickets T01–T02 créés
+> (à faire).
 
 ## 1. Contexte et objectif
 
@@ -149,25 +149,23 @@ port concerné sans mélanger les ids de configuration.
 | Suivre les serveurs possédés par PID/port plutôt que par endpoint normalisé | différé | Complexité inutile pour ce correctif ; à réévaluer si les endpoints locaux multiples deviennent un cas d'usage. |
 | Empêcher la combinaison Mistral × `polystrata-4` | non retenue | La combinaison est légitime avec les réglages du provider (`--batch 4`) et a donné des résultats corrects IRL. |
 
-## 5. Points ouverts (validation du demandeur attendue)
+## 5. Points tranchés (validation du 2026-12-26)
 
 1. **Changement de provider sur un endpoint partagé possédé par l'app** —
-   *tranché au cadrage (choix A)* : aucune modale ; l'application arrête son
-   serveur possédé et le prochain run lance la config cible. La modale reste
-   réservée au vrai serveur externe non possédé.
-2. **Formulation du message pour un serveur externe** — *non bloquant*.
-   Proposition : « Un serveur local préexistant (`http://127.0.0.1:8080`) n'a
-   pas été démarré par l'application. Confirmer sa fermeture pour utiliser
+   *tranché (choix A)* : aucune modale ; l'application arrête son serveur
+   possédé et le prochain run lance la config cible. La modale reste réservée
+   au vrai serveur externe non possédé.
+2. **Formulation du message pour un serveur externe** — *tranché* :
+   « Un serveur local préexistant (`http://127.0.0.1:8080`) n'a pas été
+   démarré par l'application. Confirmer sa fermeture pour utiliser
    `provider / model` ? » ; conserver le titre actuel de la modale
-   (« Confirmation fermeture du serveur »). Défaut retenu : message par
-   endpoint/port, sans `provider_id` comme identité du serveur.
+   (« Confirmation fermeture du serveur »), sans `provider_id` comme identité
+   du serveur.
 3. **Portée de la détection externe avec plusieurs endpoints locaux** —
-   *arbitrage* : conserver le comportement actuel (premier serveur `managed`
+   *tranché* : conserver le comportement actuel (premier serveur `managed`
    non possédé qui sonde `ready`), en l'appliquant par endpoint lorsque
    plusieurs providers partagent le même ; ne pas élargir la chasse aux
    serveurs sur d'autres ports dans ce PRD.
-4. **Découpage en tickets après validation** — *arbitrage* : deux tickets
-   atomiques (T01 détection/plan/apply par endpoint + tests ; T02 message de
-   confirmation et recette Console), ou un seul ticket si le diff reste
-   compact. Défaut retenu : deux tickets pour séparer sémantique de possession
-   et message/recette.
+4. **Découpage en tickets** — *tranché* : deux tickets atomiques,
+   TICKET-01 (détection/plan/apply par endpoint + tests) et TICKET-02 (message
+   de confirmation et recette Console).

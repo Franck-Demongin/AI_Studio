@@ -14,11 +14,11 @@
 
 - **PRD-009 — Possession serveur et message de confirmation (Console TheRing)**
   (`docs/prds/thering/PRD-009-possession-serveur-console/`, nature `tech`,
-  périmètre `thering`) : **brouillon** (2026-12-26) — possession par endpoint
-  pour les providers `polystrata` qui partagent `127.0.0.1:8080`, suppression
-  des fausses modales « serveur préexistant » sur serveur possédé (choix A),
-  confirmation réservée au vrai serveur externe avec message par
-  endpoint/port — **validation du demandeur attendue** (C-013, pas de tickets).
+  périmètre `thering`) : **validé** (2026-12-26) — points §5 tranchés
+  (possession par endpoint pour les providers `polystrata` partageant
+  `127.0.0.1:8080`, aucune modale sur serveur possédé — choix A, confirmation
+  réservée au vrai serveur externe avec message par endpoint/port) ; tickets
+  **T01–T02 créés** (à faire).
 - **Étude ETUDE-001 — Portabilité Windows/Linux**
   (`docs/etudes/ETUDE-001-portabilite-windows-linux/ETUDE.md`) : **brouillon**
   (2026-12-26) — §1 rédigé ; **recherches brain/web reportées à demain** (§2
@@ -41,9 +41,10 @@
 
 ## Prochaine action
 
-1. **PRD-009 brouillon — validation du demandeur attendue** : trancher les
-   points §5 (`docs/prds/thering/PRD-009-possession-serveur-console/PRD.md`),
-   puis créer les tickets et implémenter.
+1. **PRD-009 en cours** — tickets T01–T02 à réaliser sur branche
+   `feat/possession-serveur-console` (possession par endpoint, message de
+   confirmation externe par endpoint/port, recette Console), puis validation
+   IRL et merge après accord explicite.
 2. **Reprendre ETUDE-001 (brouillon)** : recherches brain via
    `documentaliste` puis web/code, compléter §2–§4, laisser §5 ouvert pour
    arbitrage demandeur. Aucun chantier de code actif ; vivier : `BACKLOG.md`
@@ -56,7 +57,7 @@
 | --- | --- |
 | Socle AI Studio (portage legacy, cutover, `v0.1.0`) | **clôturé** — 10/10, validé IRL, mergé |
 | Console TheRing (Historique, tooltips, Biome, UI, sidebar, Hero, finitions) | **clôturé** — PRD-002→008 + finitions mergés, validés IRL |
-| Chantier actif | **PRD-009 possession serveur Console — brouillon** (validation attendue) ; **Étude ETUDE-001 portabilité Windows/Linux — brouillon** (recherches brain/web demain) |
+| Chantier actif | **PRD-009 possession serveur Console — validé, T01–T02 à faire** ; **Étude ETUDE-001 portabilité Windows/Linux — brouillon** (recherches brain/web demain) |
 
 ## Comment reprendre
 
