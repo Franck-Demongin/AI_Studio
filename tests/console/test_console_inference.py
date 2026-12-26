@@ -279,6 +279,7 @@ def test_run_manager_passe_provider_ready_s_et_phases(
             return 12.5
 
     commands: list[list[str]] = []
+    popen_kwargs: list[dict[str, object]] = []
 
     class _FakeProc:
         def __init__(self) -> None:
@@ -291,6 +292,7 @@ def test_run_manager_passe_provider_ready_s_et_phases(
 
     def fake_popen(command: list[str], **kwargs: object) -> _FakeProc:
         commands.append(list(command))
+        popen_kwargs.append(dict(kwargs))
         target = runs / "TEST-T08" / "20990101-0000_fake"
         target.mkdir(parents=True, exist_ok=True)
         return _FakeProc()
@@ -304,6 +306,9 @@ def test_run_manager_passe_provider_ready_s_et_phases(
     assert appels and appels[0][1] == 12.5
     assert "--provider-ready-s" in commands[0]
     assert commands[0][commands[0].index("--provider-ready-s") + 1] == "12.5"
+    # PRD-010/T01 : décodage explicite UTF-8 du stderr du run CLI.
+    assert popen_kwargs[0]["encoding"] == "utf-8"
+    assert popen_kwargs[0]["errors"] == "replace"
 
 
 def test_run_manager_erreur_preparation_remontee(
@@ -392,3 +397,23 @@ def test_prepare_ne_bloque_pas_stop_all_pendant_ensure_ready(
     worker.join(timeout=2.0)
     assert not errors
     assert etat["up"] is True
+
+
+def test_listening_pids_subprocess_encoding_utf8(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """PRD-010/T01 : `ss` est décodé explicitement en UTF-8."""
+    from ai_studio.thering.console.api.inference import _listening_pids
+
+    captured: dict[str, object] = {}
+
+    def fake_run(command: list[str], **kwargs: object) -> object:
+        captured.update(kwargs)
+        return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
+
+    monkeypatch.setattr(
+        "ai_studio.thering.console.api.inference.subprocess.run", fake_run
+    )
+    assert _listening_pids(8080) == set()
+    assert captured["encoding"] == "utf-8"
+    assert captured["errors"] == "replace"

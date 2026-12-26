@@ -2,7 +2,7 @@
 
 - PRD : `PRD-010-portabilite-windows-v1`
 - App / périmètre : Core (transverse)
-- Statut : à faire
+- Statut : validé
 - Dépend de : —
 - Dernière maj : 2026-12-26
 
@@ -46,3 +46,12 @@ inchangés), modification du comportement Linux (déjà UTF-8).
 PRD-010 §5 pt 2 validé : `errors="replace"` retenu pour les 4 sites (logs,
 stderr, `ss`, JSON — les JSON restent validés et une erreur de décodage donne
 le message d'erreur explicite déjà prévu).
+
+- Implémenté le 2026-12-26 : `encoding="utf-8", errors="replace"` ajouté aux
+  quatre appels (`providers_upstream.list_upstream_models`, `audit.git_commit`,
+  `run_manager` Popen stderr, `inference._listening_pids`). Tests ajoutés :
+  `test_inventaire_upstream_subprocess_encoding_utf8` (`tests/core/test_providers.py`),
+  `tests/thering/test_harness_audit.py::test_git_commit_subprocess_encoding_utf8`,
+  assertions kwargs dans `tests/console/test_console_inference.py`
+  (`test_run_manager...` + `test_listening_pids_subprocess_encoding_utf8`).
+  `./check.sh` vert (923 passed, 1 skipped, ruff/format/mypy, Biome/Vitest/build).

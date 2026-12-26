@@ -2138,6 +2138,36 @@ def test_inventaire_upstream_et_selection_run_config(
     assert "présents" in str(excinfo2.value)
 
 
+def test_inventaire_upstream_subprocess_encoding_utf8(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """PRD-010/T01 : l'inventaire upstream décode explicitement en UTF-8."""
+    import json
+    import subprocess
+
+    from ai_studio.core.providers import list_upstream_models
+
+    root = tmp_path / "PolyStrata"
+    terminal = root / "terminal"
+    (terminal / ".venv" / "bin").mkdir(parents=True)
+    (terminal / "strata.py").write_text("# fake", encoding="utf-8")
+    python = terminal / ".venv" / "bin" / "python"
+    python.write_text("#!/bin/sh\n", encoding="utf-8")
+    python.chmod(0o755)
+    captured: dict[str, object] = {}
+
+    def fake_run(command: list[str], **kwargs: object) -> object:
+        captured.update(kwargs)
+        return subprocess.CompletedProcess(
+            command, 0, stdout=json.dumps({"ok": True, "models": []}), stderr=""
+        )
+
+    monkeypatch.setattr("ai_studio.core.providers_upstream.subprocess.run", fake_run)
+    assert list_upstream_models(str(root)) == []
+    assert captured["encoding"] == "utf-8"
+    assert captured["errors"] == "replace"
+
+
 def test_inventaire_upstream_outil_indisponible(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
