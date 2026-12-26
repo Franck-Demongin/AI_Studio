@@ -180,3 +180,18 @@ références (`AGENTS.md`, `brain/`, `docs/`, hooks/gates éventuels, invocation
 `/skill:...`), sans casser le brain ni les conventions.
 **Suite suggérée** : PRD `process` court (ou ticket de housekeeping dédié), hors
 PRD-003.
+
+### CI GitHub Actions et diffusion des releases (wheel/sdist) — process — 2026-12-26
+
+Aujourd'hui : gate `./check.sh` lancé à la main, aucun `.github/`, aucun remote
+git, aucune procédure de release automatisée (version `pyproject.toml` + tag
+annoté + `uv build` ; wheel pure Python embarquant `console/web/dist`, `dist/`
+gitignoré → build frontend requis avant `uv build`). À mettre en place : CI
+GitHub multi-OS (Linux/Windows : ruff/format/mypy/pytest conditionnés
+`sys.platform`, frontend `npm lint/build/test`, `uv build` + smoke install de
+la wheel) ; workflow de release sur tag `v*` (tests → `uv build` → GitHub
+Release avec wheel + sdist, PyPI via Trusted Publishing plus tard si le nom est
+disponible) ; documentation d'installation/diffusion ; création du dépôt GitHub
+et du remote (prérequis). Contexte : ETUDE-001 §5 décision n°6 et §7 n°3.
+**Suite suggérée** : PRD `process` (outillage/release), après l'implémentation du
+PRD `core` portabilité Windows v1.

@@ -350,10 +350,11 @@ requise avant tickets, C-003/C-013) :
    implémentation légère : guide d'installation de PolyStrata sous Windows
    (moteur hors support) et conséquences pour AI Studio (ce qui fonctionne sans
    lui, WSL2, limites) ; documentation `check.sh`/hook WSL2-Git Bash et `.env`.
-3. **CI Windows minimale (décision §5 n°6)** — PRD `process` : workflow CI
-   Windows (lint + pytest conditionnés `sys.platform`), conditionnement des
-   tests POSIX actuels (faux `#!/bin/sh`, `chmod`, `/tmp`, `HOME`/`XDG`,
-   `SIGTERM`).
+3. **CI GitHub Actions et diffusion des releases** — reporté au `BACKLOG.md`
+   (« CI GitHub Actions et diffusion des releases (wheel/sdist) », 2026-12-26) :
+   CI multi-OS (dont Windows minimale, décision §5 n°6), workflow release sur
+   tag, GitHub Release/PyPI, conditionnement des tests POSIX (faux `#!/bin/sh`,
+   `chmod`, `/tmp`, `HOME`/`XDG`, `SIGTERM`).
 4. **Entrées `BACKLOG.md` possibles (hors v1)** : portage complet de la sandbox
    Windows (chemins + isolation OS) ; adaptateur processus Windows (WMI/PowerShell/
    Job Objects) ; `platformdirs`.
