@@ -20,12 +20,13 @@
   externe par endpoint/port, modale de chargement du modèle avec spinner.
 - **Étude ETUDE-001 — Portabilité Windows/Linux**
   (`docs/etudes/ETUDE-001-portabilite-windows-linux/ETUDE.md`) : **brouillon**
-  (2026-12-26) — §2–§4 rédigés (recherches brain/web/code, inventaire, matrice,
-  3 options). **§5 : décisions 1–3 actées** — option **A remote-first** ; moteur
-  local PolyStrata **hors support** avec documentation Windows dédiée à
-  constituer ; chemins settings conservés via `USERPROFILE`. Questions 4–8 en
-  attente (dont **sandbox fail-closed** expliquée, arbitrage demandeur requis) ;
-  aucune implémentation.
+  (2026-12-26) — **validée (v1 arbitrée)** : §2–§4 rédigés (recherches
+  brain/web/code, inventaire, matrice, 3 options) et **décisions 1–8 actées** —
+  option **A remote-first** ; moteur local PolyStrata **hors support** +
+  documentation Windows dédiée ; chemins settings via `USERPROFILE` ; sandbox
+  **désactivée fail-closed** hors Linux ; `.env` inchangé documenté ; CI Windows
+  minimale ; `tzdata` inconditionnel ; quick wins en PRD `core` court. Aucune
+  implémentation.
 - **Socle AI Studio opérationnel** : portage legacy PRD-001 clôturé (10/10,
   mergé, validé IRL) ; structure `core/` / `katia/` / `thering/` (Console
   incluse), dispatcher `ai-studio`, wheel (~0,5 Mo) avec scénarios et
@@ -43,9 +44,9 @@
 
 ## Prochaine action
 
-1. **Finir l'arbitrage ETUDE-001 (§5, questions 4–8)** : sandbox Windows
-   (désactivation fail-closed ou portage), `.env`, CI/outillage, `tzdata`,
-   découpage — puis suites §7. Aucun chantier de code actif ; vivier :
+1. **Lancer le PRD `core` — portabilité Windows v1** (quick wins + fail-closed,
+   suite §7 n°1 de l'étude validée) après feu vert ; puis documentation Windows
+   PolyStrata et CI Windows minimale. Aucun chantier de code actif ; vivier :
    `BACKLOG.md` (candidates immédiates : release `0.2.0` à couper, recette
    visuelle durable Hero/désélection).
 
@@ -55,7 +56,7 @@
 | --- | --- |
 | Socle AI Studio (portage legacy, cutover, `v0.1.0`) | **clôturé** — 10/10, validé IRL, mergé |
 | Console TheRing (Historique, tooltips, Biome, UI, sidebar, Hero, possession serveur, finitions) | **clôturé** — PRD-002→009 + finitions mergés, validés IRL |
-| Chantier actif | **Étude ETUDE-001 portabilité Windows/Linux — brouillon** (option A actée, §5 questions 4–8 en attente) ; aucun chantier code |
+| Chantier actif | **Étude ETUDE-001 portabilité Windows/Linux — validée** (v1 arbitrée, suites §7 à ouvrir en PRD) ; aucun chantier code |
 
 ## Comment reprendre
 
