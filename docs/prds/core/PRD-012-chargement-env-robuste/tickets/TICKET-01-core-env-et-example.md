@@ -2,7 +2,7 @@
 
 - PRD : `PRD-012-chargement-env-robuste`
 - App / périmètre : Core
-- Statut : à faire
+- Statut : validé
 - Dépend de : —
 - Dernière maj : 2026-12-26
 
@@ -84,3 +84,15 @@ utilisateur) ; `AI_STUDIO_ENV_FILE` invalide ignoré avec avertissement unique ;
 `.env.example` créé au premier lancement, jamais `.env`, best-effort ; contenu
 dynamique depuis settings (repli `TAVILY_API_KEY=`) ; permissions documentées
 seulement ; version `0.2.1`.
+
+- Implémenté le 2026-12-26 : `src/ai_studio/core/env.py` (`charger_env()` :
+  fusion ordonnée config utilisateur → parents du cwd → `AI_STUDIO_ENV_FILE`,
+  variables du processus jamais écrasées, `dotenv_values` UTF-8, aucune
+  référence à `__file__` ; avertissement unique par processus si
+  `AI_STUDIO_ENV_FILE` absent/illisible ; `assurer_env_example()` best-effort
+  avec variables `api_key_env` lues dans `settings.toml`, repli
+  `TAVILY_API_KEY=`). Tests `tests/core/test_env.py` (15) : cwd/parent/config,
+  précédences, explicite invalide (warning unique non bloquant), chemin home
+  par défaut, UTF-8/CRLF, non-lecture du `.env` du dépôt, création et
+  garde-fous `.env.example` (pas d'écrasement, pas de `.env`, échec écriture
+  toléré, settings illisible). `./check.sh` vert (951 passed, 2 skipped).

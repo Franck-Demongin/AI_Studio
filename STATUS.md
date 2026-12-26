@@ -15,7 +15,7 @@
 
 - **PRD-012 — Chargement robuste des secrets `.env`**
   (`docs/prds/core/PRD-012-chargement-env-robuste/`, nature `tech`) :
-  **validé** (2026-12-26, 3 tickets T01–T03 à implémenter) — bug découvert en
+  **en cours** (2026-12-26 — T01 validé, T02–T03 à faire) — bug découvert en
   validation IRL de la wheel `v0.2.0` : `load_dotenv()` cherche `.env` depuis
   `site-packages/` (pas le cwd) → clés Tavily/providers introuvables ;
   correctif centralisé (`core/env.py`), `.env` du dossier de config utilisateur
@@ -52,7 +52,7 @@
 | Socle, Console TheRing, outillage (PRD-001→009, PRD-011) | **clôturés** — mergés, validés IRL |
 | PRD-010 portabilité Windows v1 | **clôturé** — 6/6, mergé sur `main` |
 | Release `v0.2.0` | **publiée** (workflow vert, GitHub Release) — validation IRL en cours |
-| Chantier actif | **PRD-012 chargement `.env` robuste — validé** (T01–T03 à implémenter, release `v0.2.1`) |
+| Chantier actif | **PRD-012 chargement `.env` robuste — en cours** (T01 validé, T02–T03 à faire sur `feat/env-robuste`) |
 
 ## Comment reprendre
 
