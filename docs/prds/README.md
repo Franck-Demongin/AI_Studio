@@ -61,8 +61,9 @@ de périmètre** (C-008) :
     central `core/env.py` (cwd + `~/.config/ai-studio/.env` + `AI_STUDIO_ENV_FILE`
     ignoré avec avertissement, env processus prioritaire, jamais le venv),
     migration des 5 `load_dotenv()`, `.env.example` au premier lancement,
-    compatibilité Windows, doc, release `v0.2.1` — **validé** (2026-12-26,
-    3 tickets T01–T03).
+    compatibilité Windows, doc, release `v0.2.1` — **terminé** (2026-12-26,
+    3/3 tickets validés, branche `feat/env-robuste` non mergée ; release
+    `v0.2.1` à couper après merge).
   - **PRD-010-portabilite-windows-v1** — Portabilité Windows v1 : quick wins et
     garde-fous fail-closed (nature `tech`, depuis ETUDE-001 validée) : encodage
     UTF-8 explicite des sous-processus, dépendance `tzdata`, détection des

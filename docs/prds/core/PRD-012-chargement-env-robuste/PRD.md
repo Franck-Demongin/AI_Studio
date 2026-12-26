@@ -3,8 +3,9 @@
 > Exigences d'une initiative. Dossier : `PRD.md` (+ `tickets/` après validation).
 > Emplacement : `docs/prds/core/PRD-012-chargement-env-robuste/` (périmètre
 > `core`, nature `tech`). Point de reprise global : `STATUS.md`.
-> État : **validé** (2026-12-26 — PRD et points §5 validés par le demandeur ;
-> 3 tickets T01–T03 créés, C-013).
+> État : **terminé** (2026-12-26 — 3/3 tickets validés, gate `./check.sh` vert ;
+> branche `feat/env-robuste`, **pas encore mergée** sur `main` ; release
+> `v0.2.1` à couper après merge).
 
 ## 1. Contexte et objectif
 

@@ -15,12 +15,12 @@
 
 - **PRD-012 — Chargement robuste des secrets `.env`**
   (`docs/prds/core/PRD-012-chargement-env-robuste/`, nature `tech`) :
-  **validé** (2026-12-26 — 3/3 tickets validés, branche `feat/env-robuste` non mergée) — bug découvert en
-  validation IRL de la wheel `v0.2.0` : `load_dotenv()` cherche `.env` depuis
-  `site-packages/` (pas le cwd) → clés Tavily/providers introuvables ;
-  correctif centralisé (`core/env.py`), `.env` du dossier de config utilisateur
-  + cwd, `AI_STUDIO_ENV_FILE` ignoré avec avertissement, `.env.example` au
-  premier lancement, Windows, doc, release `v0.2.1`.
+  **terminé** (2026-12-26 — 3/3 tickets validés, branche `feat/env-robuste`
+  non mergée ; release `v0.2.1` à couper après merge) — bug découvert en
+  validation IRL de la wheel `v0.2.0` : `load_dotenv()` cherchait `.env` depuis
+  `site-packages/` (pas le cwd) ; correctif centralisé (`core/env.py`),
+  `.env` du dossier de config utilisateur + cwd, `AI_STUDIO_ENV_FILE` ignoré
+  avec avertissement, `.env.example` au premier lancement, Windows, doc.
 - **Release `v0.2.0` publiée** (PRD-011 terminé, mergé `2c92466`, 3/3 tickets,
   workflow réel vert) : wheel/sdist/`SHA256SUMS` sur GitHub Release ; validation
   IRL Linux par le demandeur en cours (install `pip` dans venv, chat OK avec
@@ -38,11 +38,11 @@
 
 ## Prochaine action
 
-1. **Implémenter PRD-012 (T01–T03)** : `core/env.py` + `.env.example`,
-   migration des 5 appelants, doc — puis merge sur `main`, version `0.2.1`,
-   tag `v0.2.1` (workflow + release auto). En parallèle : valider la wheel
-   `v0.2.0` sur le post Windows avec `pip` (contournement `.env` : exporter les
-   variables). Ensuite : documentation Windows PolyStrata + recette visuelle
+1. **Clore PRD-012** : merge de `feat/env-robuste` sur `main` (accord explicite),
+   préparation release `v0.2.1` (bump `pyproject.toml`, déplacer `[Unreleased]`
+   → `[0.2.1]` dans `CHANGELOG.md`), tag annoté `v0.2.1` poussé avec `main`
+   (workflow + release auto). Puis valider la wheel `v0.2.0`/`v0.2.1` sur le
+   post Windows avec `pip`, documentation Windows PolyStrata et recette visuelle
    durable Hero/désélection (vivier `BACKLOG.md`).
 
 ## Situation des chantiers
@@ -52,7 +52,7 @@
 | Socle, Console TheRing, outillage (PRD-001→009, PRD-011) | **clôturés** — mergés, validés IRL |
 | PRD-010 portabilité Windows v1 | **clôturé** — 6/6, mergé sur `main` |
 | Release `v0.2.0` | **publiée** (workflow vert, GitHub Release) — validation IRL en cours |
-| Chantier actif | **PRD-012 chargement `.env` robuste — terminé** (3/3 validés, branche `feat/env-robuste` à merger puis `v0.2.1`) |
+| Chantier actif | **PRD-012 chargement `.env` robuste — terminé** (3/3, branche `feat/env-robuste` à merger puis tag `v0.2.1`) |
 
 ## Comment reprendre
 
