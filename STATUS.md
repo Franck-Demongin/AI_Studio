@@ -28,9 +28,10 @@
   minimale (reportée au `BACKLOG.md`) ; `tzdata` inconditionnel ; quick wins en
   PRD `core` court. Aucune implémentation.
 - **PRD-010 — Portabilité Windows v1** (`docs/prds/core/PRD-010-portabilite-windows-v1/`,
-  nature `tech`) : **en cours** (2026-12-26 — T01–T05 validés, T06 à faire) —
-  quick wins issus d'ETUDE-001 (encoding sous-processus, `tzdata`, chemins
-  d'image Windows, sandbox et contrôle serveur fail-closed hors Linux).
+  nature `tech`) : **terminé** (2026-12-26 — 6/6 tickets validés, gate vert,
+  branche `feat/portabilite-windows-v1` **non mergée** ; validation IRL Windows
+  restant à faire) — encoding UTF-8 des sous-processus, `tzdata`, chemins
+  d'image Windows, sandbox et contrôle serveur fail-closed hors Linux.
 - **Socle AI Studio opérationnel** : portage legacy PRD-001 clôturé (10/10,
   mergé, validé IRL) ; structure `core/` / `katia/` / `thering/` (Console
   incluse), dispatcher `ai-studio`, wheel (~0,5 Mo) avec scénarios et
@@ -48,11 +49,11 @@
 
 ## Prochaine action
 
-1. **Implémenter PRD-010 (T01–T06)** — T01 encoding, T02 `tzdata`, T03
-   chemins d'image Windows, T04 sandbox fail-closed KatIA, T05 TheRing runtime
-   (dépend T04), T06 serveur préexistant ; puis documentation Windows PolyStrata
-   et CI GitHub (au `BACKLOG.md`). Vivier : `BACKLOG.md` (candidates immédiates :
-   release `0.2.0` à couper, recette visuelle durable Hero/désélection).
+1. **Clore PRD-010** : validation IRL Windows/WSL (ou revue) puis merge de
+   `feat/portabilite-windows-v1` sur `main` (accord explicite requis) ; ensuite
+   documentation Windows PolyStrata et CI GitHub (entrée `BACKLOG.md`). Vivier :
+   `BACKLOG.md` (candidates immédiates : release `0.2.0` à couper, recette
+   visuelle durable Hero/désélection).
 
 ## Situation des chantiers
 
@@ -60,7 +61,7 @@
 | --- | --- |
 | Socle AI Studio (portage legacy, cutover, `v0.1.0`) | **clôturé** — 10/10, validé IRL, mergé |
 | Console TheRing (Historique, tooltips, Biome, UI, sidebar, Hero, possession serveur, finitions) | **clôturé** — PRD-002→009 + finitions mergés, validés IRL |
-| Chantier actif | **PRD-010 portabilité Windows v1 — en cours** (T01–T05 validés, T06 à faire) |
+| Chantier actif | **PRD-010 portabilité Windows v1 — terminé** (branche `feat/portabilite-windows-v1`, à valider puis merger) |
 
 ## Comment reprendre
 
