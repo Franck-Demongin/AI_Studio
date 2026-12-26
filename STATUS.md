@@ -15,11 +15,10 @@
 - **PRD-012 — Chargement robuste des secrets `.env`**
   (`docs/prds/core/PRD-012-chargement-env-robuste/`, nature `tech`) :
   **terminé** (2026-12-26 — 3/3 tickets validés, **mergé sur `main`** (merge
-  `40b0068`, branche `feat/env-robuste`) ; release `v0.2.1` à couper) — bug découvert en
-  validation IRL de la wheel `v0.2.0` : `load_dotenv()` cherchait `.env` depuis
-  `site-packages/` (pas le cwd) ; correctif centralisé (`core/env.py`),
-  `.env` du dossier de config utilisateur + cwd, `AI_STUDIO_ENV_FILE` ignoré
-  avec avertissement, `.env.example` au premier lancement, Windows, doc.
+  `40b0068`, branche `feat/env-robuste`), release `v0.2.1` publiée, **validation
+  IRL Linux concluante** : install `pip`, `.env.example` créé dans
+  `~/.config/ai-studio/`, `.env` de config trouvé depuis tout cwd ; Windows
+  restant à valider) — correctif du chargement `.env` en wheel installée.
 - **Release `v0.2.0` publiée** (PRD-011 terminé, mergé `2c92466`, 3/3 tickets,
   workflow réel vert) : wheel/sdist/`SHA256SUMS` sur GitHub Release ; validation
   IRL Linux par le demandeur en cours (install `pip` dans venv, chat OK avec
@@ -37,9 +36,9 @@
 
 ## Prochaine action
 
-1. **Vérifier le workflow `v0.2.1`** (onglet Actions) et la Release auto, puis
-   valider la wheel `v0.2.1` sur le post Linux et Windows avec `pip` (`.env`
-   dans `~/.config/ai-studio/.env` ou cwd, sans export shell). Ensuite :
+1. **Valider la wheel `v0.2.1` sur le post Windows** avec `pip` (quand
+   l'occasion se présente) ; le workflow corrigé (actions Node 24 + notes de
+   release CHANGELOG/commits) sera exercé au prochain tag. Ensuite :
    documentation Windows PolyStrata et recette visuelle durable
    Hero/désélection (vivier `BACKLOG.md`).
 
@@ -50,7 +49,7 @@
 | Socle, Console TheRing, outillage (PRD-001→009, PRD-011) | **clôturés** — mergés, validés IRL |
 | PRD-010 portabilité Windows v1 | **clôturé** — 6/6, mergé sur `main` |
 | Release `v0.2.0` | **publiée** (workflow vert, GitHub Release) — validation IRL en cours |
-| Chantier actif | **Release `v0.2.1`** — tag poussé, workflow + Release auto à vérifier, validation wheel Linux/Windows |
+| Chantier actif | **Release `v0.2.1`** — publiée, validation IRL Linux ✓ ; validation Windows + doc Windows/recette visuelle en attente |
 
 ## Comment reprendre
 

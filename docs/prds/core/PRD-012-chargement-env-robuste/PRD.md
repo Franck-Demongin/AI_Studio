@@ -5,7 +5,10 @@
 > `core`, nature `tech`). Point de reprise global : `STATUS.md`.
 > État : **terminé** (2026-12-26 — 3/3 tickets validés, gate `./check.sh` vert ;
 > **mergé sur `main`** (merge `40b0068`, branche `feat/env-robuste`) ; release
-> `v0.2.1` à couper).
+> `v0.2.1` publiée — **validation IRL Linux concluante** le 2026-12-26 : install
+> `pip` wheel, `.env.example` créé dans `~/.config/ai-studio/`, `.env` de config
+> trouvé depuis n'importe quel cwd, plus besoin d'exporter les variables ;
+> validation IRL Windows restant à faire).
 
 ## 1. Contexte et objectif
 
