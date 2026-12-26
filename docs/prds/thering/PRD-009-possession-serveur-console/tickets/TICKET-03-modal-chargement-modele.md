@@ -77,4 +77,5 @@ inchangés.
   `/tmp/console-ui-probe/20261226-094035/provider-menu-1440-*.png`).
 - **Validation IRL (2026-12-26)** : tests IRL au vert confirmés par le
   demandeur (« Tests IRL au vert ») — clôture du PRD-009 sur la branche ;
-  merge vers `main` en attente d'accord explicite (C-003).
+  **merge vers `main` effectué le 2026-12-26 après accord explicite** (C-003)
+  — merge commit `1912d83`.

@@ -8,6 +8,14 @@ versionnage : [SemVer](https://semver.org/lang/fr/).
 
 ### Ajouté
 
+- **Console — possession serveur, confirmation externe et chargement du modèle
+  (PRD-009, T01–T03)** : suivi de possession des serveurs `polystrata` par
+  endpoint local (plus de fausse modale « serveur préexistant » quand plusieurs
+  providers partagent `127.0.0.1:8080` ; bascule à chaud sans modale ; changement
+  de provider frère sans modale) ; confirmation conservée pour un vrai serveur
+  externe avec message par endpoint/port et couple cible (sans `provider_id`
+  ambigu) ; modale dédiée avec spinner pendant le chargement d'un modèle
+  sélectionné.
 - **Console — désélection du test depuis la fiche Test** : icône discrète à
   droite du titre du test (`X`, 26×26, sans fond ni bordure, tooltip), qui
   désélectionne le test (et le run archivé éventuel) et ramène au Hero ;

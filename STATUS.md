@@ -6,21 +6,18 @@
 >
 > **Historique** : `git log`, `CHANGELOG.md`, `docs/prds/` (PRD + tickets), index
 > `docs/prds/README.md`. Legacy gelé : `docs/LEGACY.md`.
-> Gates `main` : **verts** — 914 pytest / 1 skipped, ruff/format/mypy `--strict` ✓,
-> lint Biome ✓, 127 Vitest + build Vite ✓ ; version `0.1.0` **tagguée `v0.1.0`**
+> Gates `main` : **verts** — 920 pytest / 1 skipped, ruff/format/mypy `--strict` ✓,
+> lint Biome ✓, 128 Vitest + build Vite ✓ ; version `0.1.0` **tagguée `v0.1.0`**
 > (annoté, `main`).
 
 ## État courant
 
 - **PRD-009 — Possession serveur et message de confirmation (Console TheRing)**
   (`docs/prds/thering/PRD-009-possession-serveur-console/`, nature `tech`,
-  périmètre `thering`) : **validé** (2026-12-26) — points §5 tranchés
-  (possession par endpoint pour les providers `polystrata` partageant
-  `127.0.0.1:8080`, aucune modale sur serveur possédé — choix A, confirmation
-  réservée au vrai serveur externe avec message par endpoint/port) ;
-  **terminé** (2026-12-26 — 3/3 tickets validés, validé IRL ; possession/plan
-  par endpoint, message externe par endpoint/port, modale de chargement du
-  modèle avec spinner) — **merge sur `main` en attente d'accord explicite**.
+  périmètre `thering`) : **terminé** (2026-12-26 — 3/3 tickets validés, validé
+  IRL, **mergé sur `main`** (merge `1912d83`, branche
+  `feat/possession-serveur-console`)) — possession par endpoint, message
+  externe par endpoint/port, modale de chargement du modèle avec spinner.
 - **Étude ETUDE-001 — Portabilité Windows/Linux**
   (`docs/etudes/ETUDE-001-portabilite-windows-linux/ETUDE.md`) : **brouillon**
   (2026-12-26) — §1 rédigé ; **recherches brain/web reportées à demain** (§2
@@ -30,9 +27,9 @@
   mergé, validé IRL) ; structure `core/` / `katia/` / `thering/` (Console
   incluse), dispatcher `ai-studio`, wheel (~0,5 Mo) avec scénarios et
   `console/web/dist`.
-- **Console TheRing** : refonte UI livrée et validée IRL (PRD-002, 004, 005,
-  006, 007, 008 clôturés et mergés) + finitions désélection test/fiche Test et
-  placeholders adaptés (merge `1d8a8d6`, 2026-12-25) ; état stable.
+- **Console TheRing** : refonte UI livrée et validée IRL (PRD-002→009
+  clôturés et mergés) + finitions désélection test/fiche Test et placeholders
+  adaptés (merge `1d8a8d6`, 2026-12-25) ; état stable.
 - **Procédures et savoir** : `CONVENTIONS.md` (C-001…C-013), `GLOSSARY.md`,
   `docs/ARCHITECTURE.md`, `docs/LEGACY.md`, templates PRD/TICKET/ETUDE,
   `.githooks/pre-commit`, brain (`brain/`, `INDEX.md`, `LOG.md`), skills
@@ -43,10 +40,7 @@
 
 ## Prochaine action
 
-1. **PRD-009 clôturé — merge en attente** (branche
-   `feat/possession-serveur-console`, T01–T03 validés, validé IRL 2026-12-26) :
-   après accord explicite du demandeur, merge sur `main` puis acter le merge.
-2. **Reprendre ETUDE-001 (brouillon)** : recherches brain via
+1. **Reprendre ETUDE-001 (brouillon)** : recherches brain via
    `documentaliste` puis web/code, compléter §2–§4, laisser §5 ouvert pour
    arbitrage demandeur. Aucun chantier de code actif ; vivier : `BACKLOG.md`
    (candidates immédiates : release `0.2.0` à couper, recette visuelle durable
@@ -57,8 +51,8 @@
 | Chantier | État |
 | --- | --- |
 | Socle AI Studio (portage legacy, cutover, `v0.1.0`) | **clôturé** — 10/10, validé IRL, mergé |
-| Console TheRing (Historique, tooltips, Biome, UI, sidebar, Hero, finitions) | **clôturé** — PRD-002→008 + finitions mergés, validés IRL |
-| Chantier actif | **PRD-009 possession serveur Console — clôturé 3/3, validé IRL, merge en attente** ; **Étude ETUDE-001 portabilité Windows/Linux — brouillon** (recherches brain/web demain) |
+| Console TheRing (Historique, tooltips, Biome, UI, sidebar, Hero, possession serveur, finitions) | **clôturé** — PRD-002→009 + finitions mergés, validés IRL |
+| Chantier actif | **Étude ETUDE-001 portabilité Windows/Linux — brouillon** (recherches brain/web demain) ; aucun chantier code |
 
 ## Comment reprendre
 
