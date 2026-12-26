@@ -7,8 +7,9 @@
 > **Historique** : `git log`, `CHANGELOG.md`, `docs/prds/` (PRD + tickets), index
 > `docs/prds/README.md`. Legacy gelé : `docs/LEGACY.md`.
 > Gates `main` : **verts** — 936 pytest passed / 2 skipped, ruff/format/mypy
-> `--strict` ✓, lint Biome ✓, Vitest + build Vite ✓ ; version `0.2.0`
-> **release `v0.2.0`** (tag annoté poussé avec `main` → workflow GitHub Actions).
+> `--strict` ✓, lint Biome ✓, Vitest + build Vite ✓ ; **v0.2.0 publiée** —
+> GitHub Release `v0.2.0` (run Actions `51958782755` vert : gate Linux + Windows,
+> build, smoke `pip`, assets wheel/sdist/`SHA256SUMS`).
 
 ## État courant
 
@@ -26,9 +27,10 @@
 - **PRD-011 — CI GitHub Actions et diffusion des releases**
   (`docs/prds/process/PRD-011-ci-github-actions-releases/`, nature `process`) :
   **terminé** (2026-12-26 — 3/3 tickets validés, **mergé sur `main`** (merge
-  `2c92466`, branche `feat/ci-github-actions-releases`)) — workflow sur tag `v*`
-  poussé sur `main`, gate Linux + Windows, build frontend + wheel/sdist, GitHub
-  Release, smoke install `pip`, notes auto (commits) sauf 1re release
+  `2c92466`, branche `feat/ci-github-actions-releases`), **workflow réel vert**
+  au tag `v0.2.0` : run `51958782755`, GitHub Release publiée) — workflow sur
+  tag `v*` poussé sur `main`, gate Linux + Windows, build frontend + wheel/sdist,
+  GitHub Release, smoke install `pip`, notes auto (commits) sauf 1re release
   descriptive (`docs/releases/v0.2.0.md`).
 - **Étude ETUDE-001 — Portabilité Windows/Linux**
   (`docs/etudes/ETUDE-001-portabilite-windows-linux/ETUDE.md`) : **validée**
@@ -46,13 +48,12 @@
 
 ## Prochaine action
 
-1. **Vérifier le run GitHub Actions du tag `v0.2.0` relancé** après correctifs
-   (tests isolés de la config locale, lint frontend cross-platform, résumés
-   d'échec) : gate Linux + Windows, build wheel/sdist, smoke `pip`, GitHub
-   Release ; consigner le résultat dans PRD-011/STATUS et valider la wheel sur
-   le post Windows (`pip install ai_studio-0.2.0-py3-none-any.whl[console]`).
-   Vivier : `BACKLOG.md` (recette visuelle durable Hero/désélection,
-   documentation Windows PolyStrata).
+1. **Valider la wheel `v0.2.0` sur le post Windows** (sans `uv`) :
+   `pip install ai_studio-0.2.0-py3-none-any.whl[console]` depuis la GitHub
+   Release, puis `ai-studio --help` / `ai-studio katia chat` (message sandbox
+   WSL2) / `ai-studio thering ... --dry-run` (refus explicite WSL2). Ensuite :
+   documentation Windows PolyStrata + recette visuelle durable
+   Hero/désélection (vivier `BACKLOG.md`).
 
 ## Situation des chantiers
 
@@ -61,7 +62,7 @@
 | Socle AI Studio (portage legacy, cutover, `v0.1.0`) | **clôturé** — 10/10, validé IRL, mergé |
 | Console TheRing (Historique, tooltips, Biome, UI, sidebar, Hero, possession serveur, finitions) | **clôturé** — PRD-002→009 + finitions mergés, validés IRL |
 | PRD-010 portabilité Windows v1 | **clôturé** — 6/6, mergé sur `main` |
-| Chantier actif | **Release `v0.2.0`** — tag poussé, premier workflow GitHub Actions + GitHub Release à vérifier |
+| Chantier actif | **Release `v0.2.0` publiée** (workflow vert, GitHub Release avec wheel/sdist/`SHA256SUMS`) — validation Windows via `pip` à faire |
 
 ## Comment reprendre
 

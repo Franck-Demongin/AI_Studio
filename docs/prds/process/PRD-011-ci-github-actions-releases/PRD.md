@@ -5,7 +5,9 @@
 > `process`, nature `process`). Point de reprise global : `STATUS.md`.
 > État : **terminé** (2026-12-26 — 3/3 tickets validés, gate `./check.sh` vert ;
 > **mergé sur `main`** (merge `2c92466`, branche `feat/ci-github-actions-releases`) ;
-> exécution réelle du workflow à consigner au premier tag `v0.2.0`).
+> **exécution réelle validée** : run `51958782755` vert (gate Ubuntu + Windows, build,
+> smoke `pip` Ubuntu + Windows, GitHub Release `v0.2.0` publiée avec wheel,
+> sdist et `SHA256SUMS`)).
 
 ## 1. Contexte et objectif
 
