@@ -417,3 +417,25 @@ def test_listening_pids_subprocess_encoding_utf8(
     assert _listening_pids(8080) == set()
     assert captured["encoding"] == "utf-8"
     assert captured["errors"] == "replace"
+
+
+def test_stop_preexisting_server_non_supporte_hors_linux(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """PRD-010/T06 : hors Linux, erreur claire sans lancer `ss`/`/proc`."""
+    from ai_studio.core.providers import ProviderUnavailableError
+    from ai_studio.thering.console.api import inference as inference_mod
+    from ai_studio.thering.console.api.inference import stop_preexisting_server
+
+    monkeypatch.setattr(inference_mod.sys, "platform", "win32")
+    monkeypatch.setattr(
+        inference_mod.subprocess,
+        "run",
+        lambda *a, **k: pytest.fail("ss ne doit pas être lancé hors Linux"),
+    )
+    with pytest.raises(ProviderUnavailableError) as excinfo:
+        stop_preexisting_server("http://127.0.0.1:8080/v1/chat/completions")
+    msg = str(excinfo.value)
+    assert "non supportée" in msg
+    assert "plateforme" in msg
+    assert "WSL2" in msg

@@ -2,7 +2,7 @@
 
 - PRD : `PRD-010-portabilite-windows-v1`
 - App / périmètre : Console (TheRing)
-- Statut : à faire
+- Statut : validé
 - Dépend de : —
 - Dernière maj : 2026-12-26
 
@@ -58,3 +58,12 @@ ETUDE-001 §2.3 / PRD-010 §2.5 : `_listening_pids` utilise
 `OSError` est actuellement avalé en `set()` → message trompeur ou timeout via
 `Path(f"/proc/{pid}").exists()`. Le contrôle serveur local est hors support
 natif (ETUDE-001 §5 n°1–2) ; seule l'erreur explicite est traitée ici.
+
+- Implémenté le 2026-12-26 : `_preexisting_stop_supported()` (`sys.platform ==
+  "linux"`) dans `thering/console/api/inference.py` ; `stop_preexisting_server`
+  lève `ProviderUnavailableError` (« fermeture d'un serveur préexistant non
+  supportée sur cette plateforme — utiliser WSL2 ») avant tout `ss`/`/proc` ;
+  `_listening_pids` documenté Linux-only. Test ajouté
+  `test_stop_preexisting_server_non_supporte_hors_linux`
+  (`tests/console/test_console_inference.py`) : refus sans lancer `ss`.
+  `./check.sh` vert (936 passed, 2 skipped).
