@@ -67,6 +67,15 @@ def _spec_endpoint(spec: ProviderSpec) -> Endpoint | None:
     return _endpoint_key(spec.probe_url or health_url(spec.chat_url))
 
 
+def _endpoint_label(endpoint: Endpoint) -> str:
+    """Libellé lisible d'un endpoint normalisé (origine + port non implicite)."""
+    scheme, host, port = endpoint
+    authority = f"[{host}]" if ":" in host else host
+    if port != (443 if scheme == "https" else 80):
+        authority = f"{authority}:{port}"
+    return f"{scheme}://{authority}"
+
+
 def _listening_pids(port: int) -> set[int]:
     """PIDs qui écoutent sur ``port`` (``ss``), best-effort sans exception."""
     try:
@@ -209,12 +218,18 @@ class InferenceManager:
             return {"requires_confirmation": False, "model_changed": changed}
         preexisting = self.preexisting_managed_running()
         if preexisting is not None:
-            running_id, _spec = preexisting
+            _running_id, spec = preexisting
+            endpoint = _spec_endpoint(spec)
+            label = (
+                _endpoint_label(endpoint)
+                if endpoint is not None
+                else (spec.probe_url or health_url(spec.chat_url))
+            )
             return {
                 "requires_confirmation": True,
                 "message": (
-                    f"Le serveur « {running_id} » n'a pas été démarré par "
-                    "l'application. Confirmer sa fermeture pour utiliser "
+                    f"Un serveur local préexistant ({label}) n'a pas été démarré "
+                    "par l'application. Confirmer sa fermeture pour utiliser "
                     f"« {provider_id} / {model_id} »."
                 ),
                 "model_changed": changed,

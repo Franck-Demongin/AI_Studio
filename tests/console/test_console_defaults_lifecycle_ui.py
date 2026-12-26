@@ -248,6 +248,36 @@ def test_post_defaults_provider_frere_possede_sans_modale_et_arret(
     assert manager.owned_ids() == []
 
 
+def test_post_defaults_modal_message_endpoint_cible_deux_providers(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    """Message externe : endpoint/port + couple cible, sans provider ambigu."""
+    settings, _manager = _setup_multi(tmp_path, monkeypatch)
+    _stub_upstream_models(monkeypatch)
+    monkeypatch.setattr(
+        "ai_studio.thering.console.api.inference.probe_ready",
+        lambda url, timeout=0.5: True,
+    )
+    body = {"provider": "polystrata", "model": "modele-A"}
+    original = settings.read_text(encoding="utf-8")
+    first = client.post("/api/defaults", json=body)
+    assert first.status_code == 200
+    payload = first.json()
+    assert payload["requires_confirmation"] is True
+    assert "Un serveur local préexistant (http://127.0.0.1:8080)" in payload["message"]
+    assert "polystrata / modele-A" in payload["message"]
+    assert "Le serveur «" not in payload["message"]
+    assert settings.read_text(encoding="utf-8") == original
+
+    second = client.post(
+        "/api/defaults",
+        json={**body, "confirm_close_preexisting": True},
+    )
+    assert second.status_code == 200, second.text
+    assert len(stopped) == 1
+    assert "8080" in stopped[0]
+
+
 def test_post_defaults_modal_serveur_preexistant(
     tmp_path: Path, monkeypatch: Any
 ) -> None:
@@ -282,7 +312,11 @@ def test_post_defaults_modal_serveur_preexistant(
     original = settings.read_text(encoding="utf-8")
     first = client.post("/api/defaults", json=body)
     assert first.status_code == 200
-    assert first.json()["requires_confirmation"] is True
+    payload = first.json()
+    assert payload["requires_confirmation"] is True
+    assert "http://127.0.0.1:8080" in payload["message"]
+    assert "ollama / gemma4:12b" in payload["message"]
+    assert "Le serveur «" not in payload["message"]
     assert stopped == []
     assert settings.read_text(encoding="utf-8") == original
 

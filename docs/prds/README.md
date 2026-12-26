@@ -66,7 +66,8 @@ de périmètre** (C-008) :
     des providers `polystrata` partageant `127.0.0.1:8080`, suppression des
     fausses modales « serveur préexistant » quand le serveur est possédé par
     l'application, confirmation réservée au vrai serveur externe avec message
-    par endpoint/port — **validé** (2026-12-26), T01–T02 à faire.
+    par endpoint/port — **en cours** (2026-12-26), T01–T02 validés, validation
+    IRL attendue.
   - **PRD-008-hero-ecran-accueil** — Hero en écran d'accueil hors onglets de la
     Console TheRing (nature `feat`) : Hero affiché uniquement au
     chargement/rechargement, sans onglets ni Lancer redondant, lien discret

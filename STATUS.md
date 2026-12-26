@@ -18,7 +18,9 @@
   (possession par endpoint pour les providers `polystrata` partageant
   `127.0.0.1:8080`, aucune modale sur serveur possédé — choix A, confirmation
   réservée au vrai serveur externe avec message par endpoint/port) ;
-  **T01 validé** (possession/plan par endpoint + tests) ; T02 à faire.
+  **T01–T02 validés** (possession/plan par endpoint + message externe par
+  endpoint/port + tests/recette) — **validation IRL du demandeur attendue**,
+  aucun merge.
 - **Étude ETUDE-001 — Portabilité Windows/Linux**
   (`docs/etudes/ETUDE-001-portabilite-windows-linux/ETUDE.md`) : **brouillon**
   (2026-12-26) — §1 rédigé ; **recherches brain/web reportées à demain** (§2
@@ -41,10 +43,10 @@
 
 ## Prochaine action
 
-1. **PRD-009 en cours** — T01 validé ; T02 à réaliser sur branche
-   `feat/possession-serveur-console` (message de confirmation externe par
-   endpoint/port, recette Console), puis validation IRL et merge après accord
-   explicite.
+1. **PRD-009 en attente de validation IRL** (branche
+   `feat/possession-serveur-console`, T01–T02 validés, gate et recette visuelle
+   verts) : après retour du demandeur, clôture puis merge sur `main` (accord
+   explicite C-003 requis).
 2. **Reprendre ETUDE-001 (brouillon)** : recherches brain via
    `documentaliste` puis web/code, compléter §2–§4, laisser §5 ouvert pour
    arbitrage demandeur. Aucun chantier de code actif ; vivier : `BACKLOG.md`
@@ -57,7 +59,7 @@
 | --- | --- |
 | Socle AI Studio (portage legacy, cutover, `v0.1.0`) | **clôturé** — 10/10, validé IRL, mergé |
 | Console TheRing (Historique, tooltips, Biome, UI, sidebar, Hero, finitions) | **clôturé** — PRD-002→008 + finitions mergés, validés IRL |
-| Chantier actif | **PRD-009 possession serveur Console — T01 validé, T02 à faire** ; **Étude ETUDE-001 portabilité Windows/Linux — brouillon** (recherches brain/web demain) |
+| Chantier actif | **PRD-009 possession serveur Console — T01–T02 validés, validation IRL attendue** ; **Étude ETUDE-001 portabilité Windows/Linux — brouillon** (recherches brain/web demain) |
 
 ## Comment reprendre
 

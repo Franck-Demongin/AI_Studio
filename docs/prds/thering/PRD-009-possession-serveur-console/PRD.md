@@ -3,8 +3,9 @@
 > Exigences d'une initiative. Dossier : `PRD.md` (+ `tickets/` après validation).
 > Emplacement : `docs/prds/thering/PRD-009-possession-serveur-console/` (périmètre
 > `thering`, nature `tech`). Point de reprise global : `STATUS.md`.
-> État : **validé** (2026-12-26) — points §5 tranchés ; tickets T01–T02 créés
-> (à faire).
+> État : **en cours** (2026-12-26) — points §5 tranchés ; T01–T02 validés ;
+> validation IRL du demandeur attendue (C-003 : aucun merge sans accord
+> explicite).
 
 ## 1. Contexte et objectif
 
