@@ -12,6 +12,7 @@ import sys
 from collections.abc import Sequence
 
 from ai_studio import __version__
+from ai_studio.core.env import assurer_env_example, charger_env
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -40,6 +41,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Point d'entrée `ai-studio` : route vers l'app demandée."""
+    charger_env()
+    assurer_env_example()
     args = list(sys.argv[1:] if argv is None else argv)
     if not args or args[0] in ("-h", "--help"):
         build_parser().print_help()

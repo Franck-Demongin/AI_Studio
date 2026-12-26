@@ -14,8 +14,7 @@ from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any
 
-from dotenv import load_dotenv
-
+from ai_studio.core.env import charger_env
 from ai_studio.core.providers import (
     PROVIDERS_SETTINGS_PATH,
     CapabilitiesSpec,
@@ -37,7 +36,7 @@ from ai_studio.thering.console.api.config import console_thinking_descriptor
 def _get_env(env: Mapping[str, str] | None) -> Mapping[str, str]:
     if env is not None:
         return env
-    load_dotenv()
+    charger_env()
     return os.environ
 
 

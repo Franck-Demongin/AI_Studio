@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+from ai_studio.core.env import charger_env
 from ai_studio.core.providers import (
     PROVIDERS_SETTINGS_PATH,
     CachedThinkingResolver,
@@ -57,9 +58,7 @@ def _provider_token(spec: ProviderSpec) -> str | None:
         return None
     token = os.environ.get(spec.api_key_env) or None
     if token is None:
-        from dotenv import load_dotenv
-
-        load_dotenv()
+        charger_env()
         token = os.environ.get(spec.api_key_env) or None
     return (token or "").strip() or None
 

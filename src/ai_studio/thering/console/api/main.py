@@ -23,6 +23,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from ai_studio import __version__
+from ai_studio.core.env import assurer_env_example, charger_env
 from ai_studio.core.providers import (
     ProviderConfigError,
     ProviderUnavailableError,
@@ -54,7 +55,9 @@ _inference_manager = InferenceManager()
 
 @asynccontextmanager
 async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
-    """Arrêt des serveurs d'inférence possédés à la fermeture de la console."""
+    """Chargement env au démarrage ; arrêt des serveurs possédés à la fermeture."""
+    charger_env()
+    assurer_env_example()
     try:
         yield
     finally:

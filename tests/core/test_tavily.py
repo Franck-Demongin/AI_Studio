@@ -1,6 +1,6 @@
 """Tests du client Tavily (PRD-011/TICKET-01).
 
-Hermeticité : ``load_dotenv`` est neutralisé dans chaque test (le ``.env``
+Hermeticité : ``charger_env`` est neutralisé dans chaque test (le ``.env``
 réel de l'utilisateur existe à la racine du dépôt — jamais lu ni utilisé en
 test) ; la clé d'essai est injectée via monkeypatch d'environnement. La
 couture HTTP est ``urllib.request.urlopen`` (pattern ``test_client.py``).
@@ -26,8 +26,8 @@ from ai_studio.core.tools import (
 
 @pytest.fixture
 def hermetique(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Neutralise ``load_dotenv`` et vide l'environnement de la clé."""
-    monkeypatch.setattr(tavily, "load_dotenv", lambda *args, **kwargs: False)
+    """Neutralise ``charger_env`` et vide l'environnement de la clé."""
+    monkeypatch.setattr(tavily, "charger_env", lambda: None)
     monkeypatch.delenv(tavily.API_KEY_ENV, raising=False)
 
 
@@ -88,8 +88,8 @@ def test_load_api_key_absente(hermetique: None) -> None:
 
 
 def test_load_api_key_presente(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Variable d'environnement définie → clé lue (load_dotenv neutralisé)."""
-    monkeypatch.setattr(tavily, "load_dotenv", lambda *args, **kwargs: False)
+    """Variable d'environnement définie → clé lue (charger_env neutralisé)."""
+    monkeypatch.setattr(tavily, "charger_env", lambda: None)
     monkeypatch.setenv(tavily.API_KEY_ENV, _cle_test())
     assert tavily.load_api_key() == _cle_test()
 

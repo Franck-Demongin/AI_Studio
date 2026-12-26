@@ -1,7 +1,11 @@
 # Configuration utilisateur — guide (création et migration depuis le legacy)
 
 > La config est **hors dépôt** : `~/.config/ai-studio/settings.toml` (settings,
-> XDG) et `.env` à la racine d'AI Studio (secrets, ignoré par Git).
+> XDG) et secrets `.env` — **emplacement recommandé**
+> `~/.config/ai-studio/.env` (dossier de config utilisateur, indépendant du lieu
+> d'installation et du répertoire de lancement ; Windows
+> `%USERPROFILE%\.config\ai-studio\.env`), avec repli `.env` du dossier
+> courant et `AI_STUDIO_ENV_FILE` (voir §2).
 > **Aucun fallback** vers `~/.polystrata/` : si le fichier manque, l'erreur est
 > explicite. La migration est **manuelle** (à la main de l'utilisateur).
 
@@ -53,22 +57,51 @@ noms** changent :
 Voir [`docs/exemples/settings.toml`](exemples/settings.toml) (trois providers :
 `ollama`, `polystrata` (moteur), `opencode-go`, + `[sandbox]`).
 
-## 2. Secrets — `.env` (racine d'AI Studio)
+## 2. Secrets — `.env` (emplacement recommandé : `~/.config/ai-studio/.env`)
+
+Les clés API vivent dans des fichiers `.env` (`CLE=valeur`, UTF-8). Ordre de
+recherche / précédence (du plus fort au plus faible) :
+
+1. variables déjà présentes dans le processus (`export ...`, CI) — **jamais
+   écrasées** ;
+2. `AI_STUDIO_ENV_FILE` s'il est défini et lisible (sinon **ignoré avec un
+   avertissement** non bloquant, une fois par processus) ;
+3. `.env` trouvé en remontant depuis le dossier courant (le plus proche gagne)
+   — pratique en développement / par projet ;
+4. `.env` du **dossier de config utilisateur** :
+   - Linux : `~/.config/ai-studio/.env` (ou `$XDG_CONFIG_HOME/ai-studio/.env`) ;
+   - Windows : `%USERPROFILE%\.config\ai-studio\.env`.
+
+Le module ne cherche **jamais** de `.env` dans le venv ni dans le dossier du
+paquet (wheel installée) : le comportement est identique en dev et en
+installation `pip`.
+
+Au premier lancement, un modèle `~/.config/ai-studio/.env.example` est créé
+s'il n'existe ni `.env` ni `.env.example` (jamais de `.env` automatique) ; il
+liste `TAVILY_API_KEY` et les variables `api_key_env` des providers de
+`settings.toml` quand il est lisible :
 
 ```bash
-cd /home/franck/Dev/python/AI_Studio
-# recopier/inspirer du legacy (non versionné) :
-# cat /home/franck/Dev/python/PolyStrata/.env
-cat > .env <<'EOF'
-OPENCODE_API_KEY=...
-TAVILY_API_KEY=...
-EOF
-chmod 600 .env
+# Linux / macOS (emplacement recommandé)
+cp ~/.config/ai-studio/.env.example ~/.config/ai-studio/.env
+chmod 600 ~/.config/ai-studio/.env      # recommandé (non contrôlé par l'app)
+
+# Windows (PowerShell)
+Copy-Item "$env:USERPROFILE\.config\ai-studio\.env.example" "$env:USERPROFILE\.config\ai-studio\.env"
 ```
 
-`.env` est listé dans `.gitignore` — ne jamais le committer. Les providers
-référencent le **nom** de la variable (`api_key_env = "OPENCODE_API_KEY"`), jamais
-la clé en clair dans `settings.toml`.
+Renseigner ensuite les variables :
+
+```bash
+OPENCODE_API_KEY=...
+TAVILY_API_KEY=...
+```
+
+En développement dans le dépôt, un `.env` à la racine reste lu (recherche depuis
+le cwd) ; il est listé dans `.gitignore` — ne jamais le committer. Les
+providers référencent le **nom** de la variable
+(`api_key_env = "OPENCODE_API_KEY"`), jamais la clé en clair dans
+`settings.toml`.
 
 ## 3. Données legacy (laissées en place)
 

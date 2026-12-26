@@ -7,9 +7,9 @@ avec un timeout HTTP explicite (30 s, PRD §3.1) et une traduction
 déterministe des erreurs HTTP (400/401/429/432/433/500, réseau, JSON
 invalide) en :class:`TavilyError`.
 
-La clé API est chargée depuis ``.env`` (racine du projet) via
-:mod:`python_dotenv` (décision utilisateur 2026-12-15, PRD §3.2) puis lue
-dans :data:`os.environ`. **Aucune valeur de clé n'apparaît dans les messages,
+La clé API est chargée depuis les fichiers ``.env`` via
+:func:`ai_studio.core.env.charger_env` (PRD-012 AI Studio) puis lue dans
+:data:`os.environ`. **Aucune valeur de clé n'apparaît dans les messages,
 les logs ou les sorties** (PRD §3.2) : les erreurs sont traduites sans jamais
 répéter la clé.
 
@@ -29,8 +29,7 @@ import urllib.parse
 import urllib.request
 from typing import Any
 
-from dotenv import load_dotenv
-
+from ai_studio.core.env import charger_env
 from ai_studio.core.tools import ToolRegistry, ToolSpec
 
 #: URL de base de l'API Tavily.
@@ -67,15 +66,15 @@ class TavilyError(Exception):
 def load_api_key() -> str | None:
     """Charge la clé Tavily depuis ``.env`` puis l'environnement.
 
-    :func:`dotenv.load_dotenv` résout le chemin de ``.env`` (remontée
-    depuis l'emplacement de l'appelant) et injecte les variables dans
-    :data:`os.environ` sans écraser les valeurs déjà présentes ; la clé est
-    ensuite lue dans l'environnement.
+    Le chargement passe par :func:`ai_studio.core.env.charger_env` (recherche
+    indépendante du lieu d'installation du module, sans écraser les variables
+    déjà présentes dans le processus) ; la clé est ensuite lue dans
+    l'environnement.
 
     Returns:
         La clé API (chaîne non vide), ou `None` si absente/vide.
     """
-    load_dotenv()
+    charger_env()
     cle = os.environ.get(API_KEY_ENV, "").strip()
     return cle or None
 

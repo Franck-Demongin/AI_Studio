@@ -2,7 +2,7 @@
 
 - PRD : `PRD-012-chargement-env-robuste`
 - App / périmètre : Core + KatIA/TheRing/Console (transverse)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-01
 - Dernière maj : 2026-12-26
 
@@ -68,3 +68,17 @@ PRD-012 §5 pt 6 validé : helper appelé aux entrées (CLI/Console) et dans les
 chargeurs (idempotent) ; priorité absolue des variables du processus ; le test
 de non-régression doit utiliser un vrai script (le mode `python -c` simule
 l'interactif et masquait le bug).
+
+- Implémenté le 2026-12-26 : 5 appels `load_dotenv()` remplacés par
+  `core.env.charger_env()` (`core/tavily.py`, `core/providers.py`,
+  `console/api/config.py`, `console/api/providers_api.py`,
+  `console/api/inference.py` — plus aucun `load_dotenv` dans `src/`) ;
+  `charger_env()` + `assurer_env_example()` appelés au démarrage du dispatcher
+  `ai-studio` (`cli.py::main`) et du lifespan de la Console API
+  (`console/api/main.py`). Tests ajoutés
+  (`tests/core/test_env_integration.py`) : `load_api_key` depuis `.env` du cwd,
+  token provider via `.env` du cwd, **régression script non interactif**
+  (sous-processus avec script, cwd `.env`, config isolée → clé du cwd),
+  chargement aux entrées CLI/Console, garde-fou aucun `load_dotenv` dans `src/`.
+  Tests existants adaptés (`test_tavily`, `test_console_providers_ui` :
+  neutralisation de `charger_env`). `./check.sh` vert (957 passed, 2 skipped).

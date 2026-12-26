@@ -121,8 +121,8 @@ def test_provider_models_cle_absente_et_hors_ligne(
     monkeypatch.delenv("GO_KEY", raising=False)
     monkeypatch.setattr(
         providers_api,
-        "load_dotenv",
-        lambda *args, **kwargs: False,
+        "charger_env",
+        lambda: None,
     )
     data = client.get("/api/providers/opencode-go/models").json()
     assert data["models"] == []
@@ -220,7 +220,7 @@ def test_post_defaults_refuse_et_ne_modifie_pas(
     assert settings.read_text(encoding="utf-8") == original
 
     monkeypatch.delenv("GO_KEY", raising=False)
-    monkeypatch.setattr(providers_api, "load_dotenv", lambda *a, **k: False)
+    monkeypatch.setattr(providers_api, "charger_env", lambda: None)
     response = client.post(
         "/api/defaults",
         json={"provider": "opencode-go", "model": "deepseek-v4.1-flash"},
