@@ -91,13 +91,25 @@ class _ConsoleMarge(Console):
     marge (N → N − 4), le rendu des tests largeurs larges étant inchangé.
     """
 
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        # rich retire legacy_windows (1) de COLUMNS dès l'init sur Windows ;
+        # on restaure la largeur réellement demandée pour un calcul de marge
+        # identique Linux/Windows (PRD-011).
+        if self.legacy_windows and self._width is not None:
+            columns = self._environ.get("COLUMNS")
+            if (
+                columns is not None
+                and columns.isdigit()
+                and self._width == int(columns) - 1
+            ):
+                self._width = int(columns)
+
     @property
     def size(self) -> ConsoleDimensions:
         base = super().size
-        # rich retire 1 colonne en legacy Windows (detect_legacy_windows) quand
-        # la largeur vient du terminal/COLUMNS ; on neutralise ce retrait pour
-        # que la marge soit calculée sur la largeur réellement détectée
-        # (PRD-011, comportement identique Linux/Windows).
+        # Même neutralisation quand la largeur est détectée dynamiquement
+        # (terminal) et non issue de COLUMNS.
         if self._width is None and self.legacy_windows:
             base = ConsoleDimensions(base.width + 1, base.height)
         if base.width <= _LARGEUR_MIN_MARGE:
