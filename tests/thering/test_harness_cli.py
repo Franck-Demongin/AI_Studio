@@ -37,6 +37,23 @@ def _short_scenario(tmp_path: Path, seconds: float = SHORT_TIMEOUT) -> Path:
     return path
 
 
+_MINIMAL_SETTINGS = """[providers]
+default = "ollama"
+
+[providers.ollama]
+kind = "ollama-native"
+default_model = "gemma4:e4b"
+"""
+
+
+@pytest.fixture(autouse=True)
+def _settings_isoles(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """PRD-011 : settings hermétiques (pas de dépendance à ~/.config local)."""
+    settings = tmp_path / "settings.toml"
+    settings.write_text(_MINIMAL_SETTINGS, encoding="utf-8")
+    monkeypatch.setattr("ai_studio.thering.cli.PROVIDERS_SETTINGS_PATH", settings)
+
+
 def test_dry_run_ne_sonde_jamais_le_thinking(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

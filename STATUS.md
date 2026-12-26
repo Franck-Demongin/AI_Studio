@@ -46,12 +46,13 @@
 
 ## Prochaine action
 
-1. **Vérifier le run GitHub Actions du tag `v0.2.0`** (onglet Actions) : gate
-   Linux + Windows, build wheel/sdist, smoke `pip`, GitHub Release ; consigner
-   le résultat dans PRD-011/STATUS et valider la wheel sur le post Windows
-   (`pip install ai_studio-0.2.0-py3-none-any.whl[console]`). Vivier :
-   `BACKLOG.md` (recette visuelle durable Hero/désélection, documentation
-   Windows PolyStrata).
+1. **Vérifier le run GitHub Actions du tag `v0.2.0` relancé** après correctifs
+   (tests isolés de la config locale, lint frontend cross-platform, résumés
+   d'échec) : gate Linux + Windows, build wheel/sdist, smoke `pip`, GitHub
+   Release ; consigner le résultat dans PRD-011/STATUS et valider la wheel sur
+   le post Windows (`pip install ai_studio-0.2.0-py3-none-any.whl[console]`).
+   Vivier : `BACKLOG.md` (recette visuelle durable Hero/désélection,
+   documentation Windows PolyStrata).
 
 ## Situation des chantiers
 

@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import io
+import sys
 import threading
 import time
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 from ai_studio.thering.console.api.main import app
@@ -28,18 +30,39 @@ timebox_s = 0.3
 """
 
 
+_MINIMAL_SETTINGS = """[providers]
+default = "ollama"
+
+[providers.ollama]
+kind = "ollama-native"
+default_model = "gemma4:e4b"
+"""
+
+
 def _setup(tmp_path: Path, monkeypatch) -> Path:
     scenarios = tmp_path / "scenarios"
     scenarios.mkdir()
     (scenarios / "scenario_t04.toml").write_text(_SCENARIO, encoding="utf-8")
     runs = tmp_path / "runs"
     runs.mkdir()
+    home = tmp_path / "home"
+    (home / ".config" / "ai-studio").mkdir(parents=True)
+    (home / ".config" / "ai-studio" / "settings.toml").write_text(
+        _MINIMAL_SETTINGS, encoding="utf-8"
+    )
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("USERPROFILE", str(home))
+    monkeypatch.delenv("XDG_CONFIG_HOME", raising=False)
     monkeypatch.setenv("AI_STUDIO_SCENARIOS_DIR", str(scenarios))
     monkeypatch.setenv("AI_STUDIO_RUNS_DIR", str(runs))
     monkeypatch.setattr("ai_studio.thering.console.api.main._manager", RunManager())
     return runs
 
 
+@pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="run TheRing sandbox Linux uniquement (PRD-010 fail-closed)",
+)
 def test_start_stop_dry_run(tmp_path: Path, monkeypatch) -> None:
     runs = _setup(tmp_path, monkeypatch)
     response = client.post(
@@ -79,6 +102,10 @@ def test_stop_run_inconnu(tmp_path: Path, monkeypatch) -> None:
     assert response.status_code == 404
 
 
+@pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="run TheRing sandbox Linux uniquement (PRD-010 fail-closed)",
+)
 def test_un_seul_run_a_la_fois(tmp_path: Path, monkeypatch) -> None:
     _setup(tmp_path, monkeypatch)
     first = client.post(

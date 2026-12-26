@@ -75,16 +75,41 @@ jobs:
         run: uv run mypy --strict src/ai_studio
 
       - name: Frontend Console (lint, build, tests)
+        id: frontend
         shell: bash
         working-directory: src/ai_studio/thering/console/web
         run: |
-          npm ci
-          npm run lint
-          npm run build
-          npm test
+          set -o pipefail
+          { npm ci && npm run lint && npm run build && npm test; } 2>&1 | tee "$RUNNER_TEMP/frontend.log"
+
+      - name: Résumé d'échec (frontend)
+        if: failure() && steps.frontend.outcome == 'failure'
+        shell: bash
+        run: |
+          {
+            echo "## Échec frontend"
+            echo '```'
+            tail -n 60 "$RUNNER_TEMP/frontend.log" || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Pytest
-        run: uv run pytest
+        id: pytest
+        shell: bash
+        run: |
+          set -o pipefail
+          uv run pytest 2>&1 | tee "$RUNNER_TEMP/pytest.log"
+
+      - name: Résumé d'échec (pytest)
+        if: failure() && steps.pytest.outcome == 'failure'
+        shell: bash
+        run: |
+          {
+            echo "## Échec pytest"
+            echo '```'
+            tail -n 80 "$RUNNER_TEMP/pytest.log" || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
   build:
     name: Build distribution

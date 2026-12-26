@@ -8,8 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "lint": "cd ../../../../.. && src/ai_studio/thering/console/web/node_modules/.bin/biome check .",
-    "lint:fix": "cd ../../../../.. && src/ai_studio/thering/console/web/node_modules/.bin/biome check --write ."
+    "lint": "cd ../../../../.. && biome check .",
+    "lint:fix": "cd ../../../../.. && biome check --write ."
   },
   "dependencies": {
     "lucide-react": "^1.94.0",

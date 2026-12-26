@@ -68,6 +68,10 @@ def test_katia_config_absente_erreur_explicite(tmp_path: Path) -> None:
     assert not (tmp_path / "home" / ".polystrata").exists()
 
 
+@pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="sandbox TheRing Linux uniquement (PRD-010 fail-closed)",
+)
 def test_thering_config_absente_erreur_explicite(tmp_path: Path) -> None:
     """TheRing : config absente → erreur explicite avec exemple minimal."""
     from ai_studio.thering.scenarios import scenarios_dir
