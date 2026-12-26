@@ -1,0 +1,3 @@
+# Normalisation des fins de ligne : LF partout (évite les échecs Biome sous
+# Windows où Git convertible en CRLF au checkout).
+* text=auto eol=lf

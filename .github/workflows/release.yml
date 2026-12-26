@@ -210,7 +210,6 @@ jobs:
           fi
           "$PY" -m pip install --upgrade pip
           WHEEL="$(ls dist/ai_studio-*.whl | head -n 1)"
-          WHEEL="$(cd "$(dirname "$WHEEL")" && pwd)/$(basename "$WHEEL")"
           "$PY" -m pip install "${WHEEL}[console]"
           "$PY" -c "import ai_studio; print('ai-studio', ai_studio.__version__)"
           "$PY" -c "from ai_studio.thering.console.api import main; print('console api OK')"
