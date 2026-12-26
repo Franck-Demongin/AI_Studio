@@ -3,8 +3,8 @@
 > Exigences d'une initiative. Dossier : `PRD.md` (+ `tickets/` après validation).
 > Emplacement : `docs/prds/core/PRD-010-portabilite-windows-v1/` (périmètre
 > `core`, nature `tech`). Point de reprise global : `STATUS.md`.
-> État : **brouillon** (2026-12-26 — rédigé depuis ETUDE-001 validée, **sans
-> tickets** ; en attente de validation demandeur, C-013).
+> État : **validé** (2026-12-26 — PRD et points §5 validés par le demandeur ;
+> 6 tickets T01–T06 créés, C-013).
 > Source : [ETUDE-001 — Portabilité Windows/Linux](../../../etudes/ETUDE-001-portabilite-windows-linux/ETUDE.md)
 > (validée 2026-12-26, décisions §5 1–8).
 
@@ -205,5 +205,8 @@ tickets ; propositions de l'agent) :
    `sys.platform == "linux"` strict (macOS également fail-closed, seule
    plateforme validée en Linux).
 
-La validation de ce PRD et des points ci-dessus par le demandeur fait passer
-l'état à **`validé`** et autorise la création des tickets (C-013).
+**Validation (2026-12-26, demandeur)** : PRD **validé** ; points 1–5 confirmés
+tels que proposés (refus explicite au lancement d'un run TheRing hors Linux ;
+`encoding="utf-8", errors="replace"` ; `sandbox_supported()` dans
+`core/filesystem.py` ; message KatIA dédié + WSL2 ; gate strict
+`sys.platform == "linux"`). Tickets créés : TICKET-01 à TICKET-06 (C-013).
