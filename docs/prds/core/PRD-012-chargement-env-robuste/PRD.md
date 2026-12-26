@@ -3,8 +3,8 @@
 > Exigences d'une initiative. Dossier : `PRD.md` (+ `tickets/` après validation).
 > Emplacement : `docs/prds/core/PRD-012-chargement-env-robuste/` (périmètre
 > `core`, nature `tech`). Point de reprise global : `STATUS.md`.
-> État : **brouillon** (2026-12-26 — rédigé après la validation IRL de la wheel
-> `v0.2.0`, **sans tickets** ; en attente de validation demandeur, C-013).
+> État : **validé** (2026-12-26 — PRD et points §5 validés par le demandeur ;
+> 3 tickets T01–T03 créés, C-013).
 
 ## 1. Contexte et objectif
 
@@ -185,5 +185,9 @@ n'empêche la rédaction des tickets) :
    et dans les chargeurs (`load_providers_config`/`load_api_key`) de façon
    idempotente — couvre aussi les appels bibliothèque/tests.
 
-La validation de ce PRD et des points ci-dessus par le demandeur fait passer
-l'état à **`validé`** et autorise la création des tickets (C-013).
+**Validation (2026-12-26, demandeur)** : PRD **validé** ; points 1–6 confirmés
+tels que proposés (recherche `cwd` conservée en surcouche ; `.env.example`
+best-effort au démarrage même sans settings ; warning `AI_STUDIO_ENV_FILE` une
+fois par processus ; contenu dynamique depuis settings ; permissions documentées
+seulement ; helper appelé aux entrées + chargeurs, idempotent). Tickets créés :
+TICKET-01 à TICKET-03 (C-013).

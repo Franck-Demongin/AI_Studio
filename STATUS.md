@@ -15,12 +15,12 @@
 
 - **PRD-012 — Chargement robuste des secrets `.env`**
   (`docs/prds/core/PRD-012-chargement-env-robuste/`, nature `tech`) :
-  **brouillon** (2026-12-26, sans tickets) — bug découvert en validation IRL de
-  la wheel `v0.2.0` : `load_dotenv()` cherche `.env` depuis `site-packages/`
-  (pas le cwd) → clés Tavily/providers introuvables ; correctif centralisé
-  (`core/env.py`), `.env` du dossier de config utilisateur + cwd,
-  `AI_STUDIO_ENV_FILE` ignoré avec avertissement, `.env.example` au premier
-  lancement, Windows, doc, release `v0.2.1` ; §5 à valider.
+  **validé** (2026-12-26, 3 tickets T01–T03 à implémenter) — bug découvert en
+  validation IRL de la wheel `v0.2.0` : `load_dotenv()` cherche `.env` depuis
+  `site-packages/` (pas le cwd) → clés Tavily/providers introuvables ;
+  correctif centralisé (`core/env.py`), `.env` du dossier de config utilisateur
+  + cwd, `AI_STUDIO_ENV_FILE` ignoré avec avertissement, `.env.example` au
+  premier lancement, Windows, doc, release `v0.2.1`.
 - **Release `v0.2.0` publiée** (PRD-011 terminé, mergé `2c92466`, 3/3 tickets,
   workflow réel vert) : wheel/sdist/`SHA256SUMS` sur GitHub Release ; validation
   IRL Linux par le demandeur en cours (install `pip` dans venv, chat OK avec
@@ -38,8 +38,9 @@
 
 ## Prochaine action
 
-1. **Valider PRD-012 (§5)** puis créer les tickets (chargement `.env` robuste
-   + `.env.example`) et livrer `v0.2.1` ; en parallèle, valider la wheel
+1. **Implémenter PRD-012 (T01–T03)** : `core/env.py` + `.env.example`,
+   migration des 5 appelants, doc — puis merge sur `main`, version `0.2.1`,
+   tag `v0.2.1` (workflow + release auto). En parallèle : valider la wheel
    `v0.2.0` sur le post Windows avec `pip` (contournement `.env` : exporter les
    variables). Ensuite : documentation Windows PolyStrata + recette visuelle
    durable Hero/désélection (vivier `BACKLOG.md`).
@@ -51,7 +52,7 @@
 | Socle, Console TheRing, outillage (PRD-001→009, PRD-011) | **clôturés** — mergés, validés IRL |
 | PRD-010 portabilité Windows v1 | **clôturé** — 6/6, mergé sur `main` |
 | Release `v0.2.0` | **publiée** (workflow vert, GitHub Release) — validation IRL en cours |
-| Chantier actif | **PRD-012 chargement `.env` robuste — brouillon** (§5 à valider) |
+| Chantier actif | **PRD-012 chargement `.env` robuste — validé** (T01–T03 à implémenter, release `v0.2.1`) |
 
 ## Comment reprendre
 
