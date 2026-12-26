@@ -13,56 +13,45 @@
 
 ## État courant
 
-- **PRD-009 — Possession serveur et message de confirmation (Console TheRing)**
-  (`docs/prds/thering/PRD-009-possession-serveur-console/`, nature `tech`,
-  périmètre `thering`) : **terminé** (2026-12-26 — 3/3 tickets validés, validé
-  IRL, **mergé sur `main`** (merge `1912d83`, branche
-  `feat/possession-serveur-console`)).
-- **PRD-010 — Portabilité Windows v1** (`docs/prds/core/PRD-010-portabilite-windows-v1/`,
-  nature `tech`) : **terminé** (2026-12-26 — 6/6 tickets validés, gate vert,
-  **mergé sur `main`** (merge `9013038`, branche `feat/portabilite-windows-v1`)) — encoding UTF-8
-  des sous-processus, `tzdata`, chemins d'image Windows, sandbox et contrôle
-  serveur fail-closed hors Linux ; validation IRL Windows restant à faire via
-  la future release.
-- **PRD-011 — CI GitHub Actions et diffusion des releases**
-  (`docs/prds/process/PRD-011-ci-github-actions-releases/`, nature `process`) :
-  **terminé** (2026-12-26 — 3/3 tickets validés, **mergé sur `main`** (merge
-  `2c92466`, branche `feat/ci-github-actions-releases`), **workflow réel vert**
-  au tag `v0.2.0` : run `51958782755`, GitHub Release publiée) — workflow sur
-  tag `v*` poussé sur `main`, gate Linux + Windows, build frontend + wheel/sdist,
-  GitHub Release, smoke install `pip`, notes auto (commits) sauf 1re release
-  descriptive (`docs/releases/v0.2.0.md`).
-- **Étude ETUDE-001 — Portabilité Windows/Linux**
-  (`docs/etudes/ETUDE-001-portabilite-windows-linux/ETUDE.md`) : **validée**
-  (v1 arbitrée — option A remote-first ; moteur local PolyStrata hors support
-  + documentation Windows dédiée ; `USERPROFILE` conservé ; sandbox fail-closed
-  hors Linux ; `tzdata` inconditionnel).
-- **Socle AI Studio opérationnel** : portage legacy PRD-001 clôturé (10/10,
-  mergé, validé IRL) ; structure `core/` / `katia/` / `thering/` (Console
-  incluse), dispatcher `ai-studio`, wheel (~0,5 Mo) avec scénarios et
-  `console/web/dist`.
-- **Console TheRing** : refonte UI livrée et validée IRL (PRD-002→009
-  clôturés et mergés) + finitions ; état stable.
+- **PRD-012 — Chargement robuste des secrets `.env`**
+  (`docs/prds/core/PRD-012-chargement-env-robuste/`, nature `tech`) :
+  **brouillon** (2026-12-26, sans tickets) — bug découvert en validation IRL de
+  la wheel `v0.2.0` : `load_dotenv()` cherche `.env` depuis `site-packages/`
+  (pas le cwd) → clés Tavily/providers introuvables ; correctif centralisé
+  (`core/env.py`), `.env` du dossier de config utilisateur + cwd,
+  `AI_STUDIO_ENV_FILE` ignoré avec avertissement, `.env.example` au premier
+  lancement, Windows, doc, release `v0.2.1` ; §5 à valider.
+- **Release `v0.2.0` publiée** (PRD-011 terminé, mergé `2c92466`, 3/3 tickets,
+  workflow réel vert) : wheel/sdist/`SHA256SUMS` sur GitHub Release ; validation
+  IRL Linux par le demandeur en cours (install `pip` dans venv, chat OK avec
+  workaround `set -a; source .env; set +a` ; `v0.2.0` à valider aussi sur le
+  post Windows avec `pip`).
+- **PRD-010 — Portabilité Windows v1** : terminé, mergé (`9013038`, 6/6) —
+  encoding UTF-8, `tzdata`, chemins d'image Windows, sandbox et contrôle
+  serveur fail-closed hors Linux.
+- **PRD-001→009 + finitions** : clôturés et mergés (socle, Console TheRing,
+  outillage) ; **ETUDE-001** portabilité Windows/Linux **validée** (option A
+  remote-first ; moteur local hors support + doc Windows dédiée ; USERPROFILE
+  conservé ; sandbox fail-closed hors Linux ; `tzdata`).
 - **Environnement** : `~/.config/ai-studio/settings.toml` + `.env` en place
-  (3 providers validés IRL) ; dépôt GitHub `origin` (branches : `main` seule).
+  (3 providers validés IRL) ; dépôt GitHub `origin` (`main` + tags uniquement).
 
 ## Prochaine action
 
-1. **Valider la wheel `v0.2.0` sur le post Windows** (sans `uv`) :
-   `pip install ai_studio-0.2.0-py3-none-any.whl[console]` depuis la GitHub
-   Release, puis `ai-studio --help` / `ai-studio katia chat` (message sandbox
-   WSL2) / `ai-studio thering ... --dry-run` (refus explicite WSL2). Ensuite :
-   documentation Windows PolyStrata + recette visuelle durable
-   Hero/désélection (vivier `BACKLOG.md`).
+1. **Valider PRD-012 (§5)** puis créer les tickets (chargement `.env` robuste
+   + `.env.example`) et livrer `v0.2.1` ; en parallèle, valider la wheel
+   `v0.2.0` sur le post Windows avec `pip` (contournement `.env` : exporter les
+   variables). Ensuite : documentation Windows PolyStrata + recette visuelle
+   durable Hero/désélection (vivier `BACKLOG.md`).
 
 ## Situation des chantiers
 
 | Chantier | État |
 | --- | --- |
-| Socle AI Studio (portage legacy, cutover, `v0.1.0`) | **clôturé** — 10/10, validé IRL, mergé |
-| Console TheRing (Historique, tooltips, Biome, UI, sidebar, Hero, possession serveur, finitions) | **clôturé** — PRD-002→009 + finitions mergés, validés IRL |
+| Socle, Console TheRing, outillage (PRD-001→009, PRD-011) | **clôturés** — mergés, validés IRL |
 | PRD-010 portabilité Windows v1 | **clôturé** — 6/6, mergé sur `main` |
-| Chantier actif | **Release `v0.2.0` publiée** (workflow vert, GitHub Release avec wheel/sdist/`SHA256SUMS`) — validation Windows via `pip` à faire |
+| Release `v0.2.0` | **publiée** (workflow vert, GitHub Release) — validation IRL en cours |
+| Chantier actif | **PRD-012 chargement `.env` robuste — brouillon** (§5 à valider) |
 
 ## Comment reprendre
 
