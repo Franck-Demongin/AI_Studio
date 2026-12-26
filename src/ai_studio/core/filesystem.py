@@ -42,6 +42,7 @@ from __future__ import annotations
 import difflib
 import hashlib
 import os
+import sys
 import tomllib
 from collections.abc import Iterator
 from pathlib import Path
@@ -1334,12 +1335,28 @@ def _fs_specs(racine: Path) -> list[ToolSpec]:
     ]
 
 
+def sandbox_supported() -> bool:
+    """Indique si la sandbox fichiers est supportée sur cette plateforme.
+
+    Fail-closed (PRD-010 AI Studio, décision ETUDE-001 §5 n°4) : seule la
+    plateforme Linux est supportée en v1 (le confinement applicatif repose sur
+    des hypothèses POSIX, non auditées pour les chemins Windows : lecteurs, UNC,
+    device, noms réservés, ADS, jonctions). Hors Linux, les tools fichiers ne
+    doivent pas être exposés.
+
+    Returns:
+        `True` sur Linux, `False` sur les autres plateformes.
+    """
+    return sys.platform == "linux"
+
+
 def enregistrer_fs(registre: ToolRegistry) -> bool:
-    """Enregistre les tools filesystem si la racine sandbox est valide.
+    """Enregistre les tools filesystem si la plateforme et la racine sont valides.
 
     Enregistrement conditionnel fail-closed (gabarit
-    :func:`ai_studio.core.tavily.enregistrer_web`) : racine absente ou invalide
-    → **aucun tool enregistré** (retour `False`, indication discrète au REPL
+    :func:`ai_studio.core.tavily.enregistrer_web`) : hors Linux (plateforme non
+    supportée, cf. :func:`sandbox_supported`), racine absente ou invalide →
+    **aucun tool enregistré** (retour `False`, indication discrète au REPL
     laissée à l'appelant) ; racine valide → les specs :func:`_fs_specs` sont
     enregistrées (retour `True`). La décision est prise une fois au démarrage
     (le tableau ``tools`` d'une session reste stable — règle du cache préfixe).
@@ -1348,8 +1365,11 @@ def enregistrer_fs(registre: ToolRegistry) -> bool:
         registre: registre cible (instance de :class:`ToolRegistry`).
 
     Returns:
-        `True` si la racine est valide (tools enregistrés), `False` sinon.
+        `True` si la plateforme est supportée et la racine valide (tools
+        enregistrés), `False` sinon.
     """
+    if not sandbox_supported():
+        return False
     raw = charger_racine_sandbox()
     if raw is None:
         return False

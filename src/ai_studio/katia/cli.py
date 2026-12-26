@@ -24,6 +24,7 @@ import argparse
 import json
 import math
 import re
+import sys
 import time
 from collections.abc import Callable, Iterator, Sequence
 from typing import Any
@@ -1439,6 +1440,28 @@ def _cmd_tavily() -> None:
         _console.print(Text("  " + " · ".join(details), style="dim"))
 
 
+def _message_fs_indispo() -> str:
+    """Message discret affiché au REPL quand les tools filesystem sont absents.
+
+    Distingue la plateforme non supportée (fail-closed, PRD-010 AI Studio) de la
+    sandbox non configurée ou invalide sous Linux.
+
+    Returns:
+        Ligne de message destinée au REPL.
+    """
+    if not filesystem.sandbox_supported():
+        plateforme = "Windows" if sys.platform == "win32" else sys.platform
+        return (
+            f"  filesystem : sandbox non supportée sur cette plateforme ({plateforme}) "
+            "— utiliser WSL2 — tools filesystem indisponibles"
+        )
+    return (
+        "  filesystem : sandbox non configurée ou invalide "
+        "([sandbox] root dans ~/.config/ai-studio/settings.toml) — tools "
+        "filesystem indisponibles"
+    )
+
+
 def _repl(
     session: ChatSession,
     *,
@@ -1479,14 +1502,7 @@ def _repl(
         )
     if not _fs_actifs:
         # Mention discrète (PRD-013 §3.5) : juste l'indispo, jamais la racine.
-        _console.print(
-            Text(
-                "  filesystem : sandbox non configurée ou invalide "
-                "([sandbox] root dans ~/.config/ai-studio/settings.toml) — tools "
-                "filesystem indisponibles",
-                style="dim",
-            )
-        )
+        _console.print(Text(_message_fs_indispo(), style="dim"))
     # prompt_toolkit gère l'édition de ligne et l'historique ↑/↓ ; l'invite est
     # rendue par prompt_toolkit (couleur + largeur correctes), contrairement à
     # readline qui écrasait une invite imprimée séparément par rich. Multiligne

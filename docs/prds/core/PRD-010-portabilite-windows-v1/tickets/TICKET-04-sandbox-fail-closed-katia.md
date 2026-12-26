@@ -2,7 +2,7 @@
 
 - PRD : `PRD-010-portabilite-windows-v1`
 - App / périmètre : Core + KatIA
-- Statut : à faire
+- Statut : validé
 - Dépend de : —
 - Dernière maj : 2026-12-26
 
@@ -67,3 +67,14 @@ PRD-010 §5 pts 3–5 validés : fonction publique monkeypatchable dans
 `core/filesystem.py` ; gate strict `sys.platform == "linux"` (macOS aussi
 fail-closed) ; libellé du message CLI retenu tel que proposé. Décision
 ETUDE-001 §5 n°4 : aucune exposition des tools fichiers hors Linux.
+
+- Implémenté le 2026-12-26 : `sandbox_supported()` (`core/filesystem.py`,
+  `sys.platform == "linux"`) ; `enregistrer_fs` court-circuite (retour `False`,
+  aucune lecture config/validation) hors Linux ; `katia/cli.py` :
+  `_message_fs_indispo()` (message dédié « sandbox non supportée sur cette
+  plateforme (Windows) — utiliser WSL2 ») utilisé par `_repl`. Tests ajoutés :
+  `test_sandbox_supported_selon_plateforme`,
+  `test_enregistrer_fs_plateforme_non_supportee_aucun_tool` (core) et
+  `test_message_fs_indispo_plateforme_non_supportee`,
+  `test_message_fs_indispo_linux_sans_config` (katia). `./check.sh` vert
+  (931 passed, 2 skipped).

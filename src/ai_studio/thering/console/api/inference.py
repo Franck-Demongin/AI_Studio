@@ -14,6 +14,7 @@ import os
 import re
 import signal
 import subprocess
+import sys
 import threading
 import time
 from collections.abc import Callable
@@ -76,13 +77,28 @@ def _endpoint_label(endpoint: Endpoint) -> str:
     return f"{scheme}://{authority}"
 
 
+def _preexisting_stop_supported() -> bool:
+    """Indique si l'arrêt d'un serveur préexistant est supporté (Linux only).
+
+    Fail-closed (PRD-010 AI Studio) : l'identification et l'arrêt d'un serveur
+    préexistant reposent sur ``ss``, ``/proc`` et les signaux POSIX,
+    indisponibles hors Linux.
+
+    Returns:
+        `True` sur Linux, `False` sur les autres plateformes.
+    """
+    return sys.platform == "linux"
+
+
 def _listening_pids(port: int) -> set[int]:
-    """PIDs qui écoutent sur ``port`` (``ss``), best-effort sans exception."""
+    """PIDs qui écoutent sur ``port`` (``ss``), best-effort — Linux uniquement."""
     try:
         result = subprocess.run(
             ["ss", "-ltnpH", f"sport = :{port}"],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=2.0,
             check=False,
         )
@@ -96,8 +112,19 @@ def stop_preexisting_server(chat_url: str, *, timeout: float = 5.0) -> None:
 
     Refuse si le processus n'est pas reconnaissable comme serveur PolyStrata/llama
     ou si plusieurs processus écoutent sur le port. N'est appelé qu'après
-    confirmation explicite de l'opérateur (PRD-026/TICKET-04).
+    confirmation explicite de l'opérateur (PRD-026/TICKET-04). Hors Linux
+    (fail-closed, PRD-010 AI Studio), échoue immédiatement avec un message
+    explicite avant toute tentative ``ss``/``/proc``.
+
+    Raises:
+        ProviderUnavailableError: plateforme non supportée (hors Linux), ou
+            serveur introuvable / non identifiable / non arrêté.
     """
+    if not _preexisting_stop_supported():
+        raise ProviderUnavailableError(
+            "fermeture d'un serveur préexistant non supportée sur cette plateforme "
+            "— utiliser WSL2"
+        )
     parts = urlsplit(chat_url)
     port = parts.port or (443 if parts.scheme == "https" else 80)
     pids = _listening_pids(port)

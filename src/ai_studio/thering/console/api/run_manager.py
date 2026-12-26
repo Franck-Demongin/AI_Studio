@@ -222,6 +222,8 @@ class RunManager:
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.PIPE,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
             )
             stderr_lines: list[str] = []
             stderr_lock = threading.Lock()

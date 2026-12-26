@@ -41,6 +41,12 @@ _EXT_ANY_RE = re.compile(
 #: Tokens (runs de caractères non espaces) d'une question.
 _TOKEN_RE = re.compile(r"\S+")
 
+#: Préfixe d'un chemin absolu Windows (lecteur ``X:\``/``X:/`` ou UNC ``\\``).
+_WIN_ABS_RE = re.compile(r"^(?:[A-Za-z]:[\\/]|\\\\)")
+
+#: Lettre de lecteur Windows (``C:``), y compris chemin relatif au lecteur.
+_WIN_DRIVE_RE = re.compile(r"^[A-Za-z]:")
+
 
 @dataclass(frozen=True)
 class ImageRef:
@@ -73,8 +79,13 @@ class ImageFailure:
 
 
 def _is_pathish(token: str) -> bool:
-    """Vrai si le token ressemble à un chemin (séparateur ou ``~`` initial)."""
-    return "/" in token or token.startswith("~")
+    """Vrai si le token ressemble à un chemin (séparateur, lecteur ou ``~``)."""
+    return (
+        "/" in token
+        or token.startswith("~")
+        or "\\" in token
+        or _WIN_DRIVE_RE.match(token) is not None
+    )
 
 
 def _inspect_candidate(candidate: str) -> ImageRef | ImageFailure:
@@ -123,8 +134,9 @@ def detect_images(question: str) -> list[ImageRef | ImageFailure]:
     Deux règles, dans cet ordre :
 
     1. La question entière (espaces et guillemets retirés) **commence** par
-       ``/``, ``~`` ou ``.`` et se termine par une extension image — couvre les
-       chemins contenant des espaces collés tels quels ;
+       ``/``, ``~``, ``.`` ou un chemin absolu Windows (lecteur ``X:\\`` ou UNC
+       ``\\\\``) et se termine par une extension image — couvre les chemins
+       contenant des espaces collés tels quels ;
     2. Sinon, balayage des occurrences d'extension : pour chaque occurrence,
        le plus court candidat (du token terminal vers le début) qui **existe
        sur disque** est retenu — cela reconstruit les chemins à espaces noyés
@@ -145,7 +157,10 @@ def detect_images(question: str) -> list[ImageRef | ImageFailure]:
         (PRD-003).
     """
     stripped = question.strip().strip("'\"")
-    if stripped.startswith(("/", "~", ".")) and _IMAGE_EXT_RE.search(stripped):
+    is_absolute = stripped.startswith(("/", "~", ".")) or (
+        _WIN_ABS_RE.match(stripped) is not None
+    )
+    if is_absolute and _IMAGE_EXT_RE.search(stripped):
         return [_inspect_candidate(stripped)]
     results: list[ImageRef | ImageFailure] = []
     tokens = [(m.start(), m.end()) for m in _TOKEN_RE.finditer(question)]

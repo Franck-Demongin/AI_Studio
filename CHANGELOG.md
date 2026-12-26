@@ -113,6 +113,15 @@ versionnage : [SemVer](https://semver.org/lang/fr/).
 
 ### Modifié
 
+- **Portabilité Windows v1 (PRD-010, T01–T06)** — quick wins et garde-fous
+  fail-closed issus d'ETUDE-001 : encodage UTF-8 explicite (`encoding="utf-8",
+  errors="replace"`) des sous-processus (`providers_upstream`, `audit`,
+  `run_manager`, `inference`) ; dépendance `tzdata` inconditionnelle ; détection
+  des chemins d'image Windows (lecteurs, UNC, séparateur `\`, espaces) ;
+  sandbox fichiers désactivée fail-closed hors Linux (`sandbox_supported()` —
+  KatIA sans tools fichiers + message WSL2, TheRing runtime sans tools
+  workspace et run refusé explicitement au lancement) ; fermeture d'un serveur
+  préexistant refusée explicitement hors Linux (sans `ss`/`/proc`).
 - `CONVENTIONS.md` C-001…C-012 consolidées (format Application / Déclencheur /
   Règle / Bornes / Vérification / Origine), `AGENTS.md`, templates et `BACKLOG.md`
   alignés.

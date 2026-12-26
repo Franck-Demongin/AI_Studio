@@ -12,6 +12,7 @@ import json
 import math
 import os
 import re
+import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -516,6 +517,43 @@ def test_detect_images_path_with_spaces(tmp_path: Path) -> None:
     dossier = tmp_path / "Captures d'écran"
     dossier.mkdir()
     img = _write_png(dossier / "Capture 2026-12-13 13-52-23.png")
+    refs = detect_images(str(img))
+    assert refs == [ImageRef(path=img, format="png")]
+
+
+def test_detect_images_chemin_windows_lecteur_absent_pathish() -> None:
+    """PRD-010/T03 : un chemin Windows à lecteur est pathish même absent."""
+    refs = detect_images(r"mon image C:\dossier\absente.png")
+    assert len(refs) == 1
+    failure = refs[0]
+    assert isinstance(failure, ImageFailure)
+    assert failure.reason.startswith("image introuvable")
+    assert failure.candidate == r"C:\dossier\absente.png"
+
+
+def test_detect_images_chemin_windows_unc_absent_pathish() -> None:
+    """PRD-010/T03 : un chemin UNC Windows est pathish même absent."""
+    refs = detect_images(r"partage \\serveur\partage\absente.png")
+    assert len(refs) == 1
+    failure = refs[0]
+    assert isinstance(failure, ImageFailure)
+    assert failure.reason.startswith("image introuvable")
+
+
+def test_detect_images_chemin_windows_absolu_avec_espaces() -> None:
+    """PRD-010/T03 : la règle 1 reconnaît un chemin absolu Windows à espaces."""
+    refs = detect_images(r"C:\My Images\photo absente.png")
+    assert len(refs) == 1
+    assert isinstance(refs[0], ImageFailure)
+    assert refs[0].candidate == r"C:\My Images\photo absente.png"
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="chemin réel Windows")
+def test_detect_images_chemin_windows_reel(tmp_path: Path) -> None:
+    """PRD-010/T03 : un chemin Windows réel (espaces inclus) est détecté."""
+    dossier = tmp_path / "My Images"
+    dossier.mkdir()
+    img = _write_png(dossier / "photo.png")
     refs = detect_images(str(img))
     assert refs == [ImageRef(path=img, format="png")]
 

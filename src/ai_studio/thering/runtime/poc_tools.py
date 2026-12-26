@@ -24,6 +24,7 @@ from ai_studio.core.filesystem import (
     is_binary_path,
     read_text_bounded,
     safe_resolve,
+    sandbox_supported,
 )
 from ai_studio.core.tools import ToolRegistry, ToolSpec
 from ai_studio.thering.runtime.journal import MAX_CONTENT_CHARS, ForumJournal
@@ -365,13 +366,16 @@ def build_registry(
         extra_specs: tools additionnels éventuels (ex. démo).
 
     Returns:
-        Un :class:`ToolRegistry` peuplé (forum + workspace + extras).
+        Un :class:`ToolRegistry` peuplé (forum + workspace si plateforme
+        supportée + extras) ; hors Linux (fail-closed, PRD-010 AI Studio), les
+        tools workspace ne sont pas enregistrés.
     """
     registre = ToolRegistry()
     for spec in forum_specs(access):
         registre.register(spec)
-    for spec in workspace_specs(racine):
-        registre.register(spec)
+    if sandbox_supported():
+        for spec in workspace_specs(racine):
+            registre.register(spec)
     for spec in extra_specs or []:
         registre.register(spec)
     return registre

@@ -60,8 +60,9 @@ de périmètre** (C-008) :
     garde-fous fail-closed (nature `tech`, depuis ETUDE-001 validée) : encodage
     UTF-8 explicite des sous-processus, dépendance `tzdata`, détection des
     chemins d'image Windows, sandbox fichiers désactivée fail-closed hors Linux,
-    contrôle des serveurs préexistants fail-closed hors Linux — **validé**
-    (2026-12-26, 6 tickets T01–T06).
+    contrôle des serveurs préexistants fail-closed hors Linux — **terminé**
+    (2026-12-26, 6/6 tickets validés, branche `feat/portabilite-windows-v1`,
+    pas encore mergée ; validation IRL Windows restant à faire).
   - **PRD-001-portage-legacy** — Portage du legacy PolyStrata vers AI Studio
     (nature `tech`) : core, KatIA, TheRing, Console, cutover — 10 tickets T01–T10.
     Clos le 2026-12-25.

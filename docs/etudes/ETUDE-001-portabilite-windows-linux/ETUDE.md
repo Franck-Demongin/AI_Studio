@@ -335,7 +335,8 @@ Décisions v1 actées (§5) — suites à ouvrir en PRD (validation demandeur
 requise avant tickets, C-003/C-013) :
 
 1. **PRD `core` — portabilité Windows v1 (quick wins + fail-closed)** —
-   **rédigé en brouillon** : [PRD-010](../../prds/core/PRD-010-portabilite-windows-v1/PRD.md) :
+   [PRD-010](../../prds/core/PRD-010-portabilite-windows-v1/PRD.md) **terminé**
+   (6/6 tickets validés, branche `feat/portabilite-windows-v1`) :
    - `encoding="utf-8"` explicite sur les 4 `subprocess(..., text=True)`
      (`providers_upstream`, `console/api/inference`, `console/api/run_manager`,
      `runtime/audit`) ;

@@ -828,6 +828,28 @@ def test_format_stats_nan_rates_show_na() -> None:
     assert "n/a" in out
 
 
+def test_message_fs_indispo_plateforme_non_supportee(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """PRD-010/T04 : message dédié hors Linux (WSL2), distinct de config invalide."""
+    monkeypatch.setattr(cli.filesystem, "sandbox_supported", lambda: False)
+    monkeypatch.setattr(cli.sys, "platform", "win32")
+    message = cli._message_fs_indispo()
+    assert "sandbox non supportée sur cette plateforme (Windows)" in message
+    assert "WSL2" in message
+    assert "non configurée ou invalide" not in message
+
+
+def test_message_fs_indispo_linux_sans_config(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Sous Linux, le message existant « non configurée ou invalide » reste."""
+    monkeypatch.setattr(cli.filesystem, "sandbox_supported", lambda: True)
+    message = cli._message_fs_indispo()
+    assert "sandbox non configurée ou invalide" in message
+    assert "WSL2" not in message
+
+
 def test_intro_panel_structure() -> None:
     """PRD-004 : panneau d'intro — titre version, subtitle /help, cadre cyan, art."""
     from io import StringIO

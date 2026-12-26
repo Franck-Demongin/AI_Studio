@@ -6,9 +6,9 @@
 >
 > **Historique** : `git log`, `CHANGELOG.md`, `docs/prds/` (PRD + tickets), index
 > `docs/prds/README.md`. Legacy gelé : `docs/LEGACY.md`.
-> Gates `main` : **verts** — 920 pytest / 1 skipped, ruff/format/mypy `--strict` ✓,
-> lint Biome ✓, 128 Vitest + build Vite ✓ ; version `0.1.0` **tagguée `v0.1.0`**
-> (annoté, `main`).
+> Gates `main` : **verts** — 936 pytest passed / 2 skipped, ruff/format/mypy
+> `--strict` ✓, lint Biome ✓, Vitest + build Vite ✓ ; version `0.1.0` **tagguée
+> `v0.1.0`** (annoté, `main`).
 
 ## État courant
 
@@ -16,49 +16,42 @@
   (`docs/prds/thering/PRD-009-possession-serveur-console/`, nature `tech`,
   périmètre `thering`) : **terminé** (2026-12-26 — 3/3 tickets validés, validé
   IRL, **mergé sur `main`** (merge `1912d83`, branche
-  `feat/possession-serveur-console`)) — possession par endpoint, message
-  externe par endpoint/port, modale de chargement du modèle avec spinner.
-- **Étude ETUDE-001 — Portabilité Windows/Linux**
-  (`docs/etudes/ETUDE-001-portabilite-windows-linux/ETUDE.md`) : **brouillon**
-  (2026-12-26) — **validée (v1 arbitrée)** : §2–§4 rédigés (recherches
-  brain/web/code, inventaire, matrice, 3 options) et **décisions 1–8 actées** —
-  option **A remote-first** ; moteur local PolyStrata **hors support** +
-  documentation Windows dédiée ; chemins settings via `USERPROFILE` ; sandbox
-  **désactivée fail-closed** hors Linux ; `.env` inchangé documenté ; CI Windows
-  minimale (reportée au `BACKLOG.md`) ; `tzdata` inconditionnel ; quick wins en
-  PRD `core` court. Aucune implémentation.
+  `feat/possession-serveur-console`)).
 - **PRD-010 — Portabilité Windows v1** (`docs/prds/core/PRD-010-portabilite-windows-v1/`,
-  nature `tech`) : **validé** (2026-12-26, 6 tickets T01–T06 créés) — quick
-  wins issus d'ETUDE-001 (encoding sous-processus, `tzdata`, chemins d'image
-  Windows, sandbox et contrôle serveur fail-closed hors Linux).
+  nature `tech`) : **terminé** (2026-12-26 — 6/6 tickets validés, gate vert,
+  **mergé sur `main`**, branche `feat/portabilite-windows-v1`) — encoding UTF-8
+  des sous-processus, `tzdata`, chemins d'image Windows, sandbox et contrôle
+  serveur fail-closed hors Linux ; validation IRL Windows restant à faire via
+  la future release.
 - **PRD-011 — CI GitHub Actions et diffusion des releases**
   (`docs/prds/process/PRD-011-ci-github-actions-releases/`, nature `process`) :
-  **validé** (2026-12-26, 3 tickets T01–T03) — workflow sur tag `v*` poussé sur
-  `main`, gate Linux + Windows, build frontend + wheel/sdist, GitHub Release,
-  smoke install `pip`, notes auto (commits) sauf 1re release descriptive.
+  **validé** (2026-12-26, 3 tickets T01–T03 à implémenter) — workflow sur tag
+  `v*` poussé sur `main`, gate Linux + Windows, build frontend + wheel/sdist,
+  GitHub Release, smoke install `pip`, notes auto (commits) sauf 1re release
+  descriptive.
+- **Étude ETUDE-001 — Portabilité Windows/Linux**
+  (`docs/etudes/ETUDE-001-portabilite-windows-linux/ETUDE.md`) : **validée**
+  (v1 arbitrée — option A remote-first ; moteur local PolyStrata hors support
+  + documentation Windows dédiée ; `USERPROFILE` conservé ; sandbox fail-closed
+  hors Linux ; `tzdata` inconditionnel).
 - **Socle AI Studio opérationnel** : portage legacy PRD-001 clôturé (10/10,
   mergé, validé IRL) ; structure `core/` / `katia/` / `thering/` (Console
   incluse), dispatcher `ai-studio`, wheel (~0,5 Mo) avec scénarios et
   `console/web/dist`.
 - **Console TheRing** : refonte UI livrée et validée IRL (PRD-002→009
-  clôturés et mergés) + finitions désélection test/fiche Test et placeholders
-  adaptés (merge `1d8a8d6`, 2026-12-25) ; état stable.
-- **Procédures et savoir** : `CONVENTIONS.md` (C-001…C-013), `GLOSSARY.md`,
-  `docs/ARCHITECTURE.md`, `docs/LEGACY.md`, templates PRD/TICKET/ETUDE,
-  `.githooks/pre-commit`, brain (`brain/`, `INDEX.md`, `LOG.md`), skills
-  `console-ui-check`, `documentaliste`, `relecteur`.
+  clôturés et mergés) + finitions ; état stable.
 - **Environnement** : `~/.config/ai-studio/settings.toml` + `.env` en place
-  (3 providers validés IRL) ; legacy `~/.polystrata/` intact en consultation,
-  dépôt moteur `~/Dev/PolyStrata` gelé (`legacy-final`, lecture seule).
+  (3 providers validés IRL) ; dépôt GitHub `origin` (branches : `main` seule).
 
 ## Prochaine action
 
-1. **Implémenter PRD-011 (T01–T03)** : conditionnement tests Windows, workflow
+1. **Implémenter PRD-011 (T01–T03)** sur la branche locale
+   `feat/ci-github-actions-releases` : conditionnement tests Windows, workflow
    CI sur tag `v*` (Linux+Windows, build, smoke `pip`), GitHub Release + notes
-   (1re release descriptive) + doc. **PRD-010** est implémenté 6/6 sur la
-   branche locale `feat/portabilite-windows-v1` : à merger sur `main` (accord
-   explicite) pour couper `v0.2.0`. Vivier : `BACKLOG.md` (release `0.2.0`,
-   recette visuelle durable Hero/désélection).
+   (1re release descriptive) + doc. Ensuite merge sur `main`, bump `0.2.0`,
+   tag annoté `v0.2.0` poussé avec `main` (déclenche le premier workflow).
+   Vivier : `BACKLOG.md` (recette visuelle durable Hero/désélection,
+   documentation Windows PolyStrata).
 
 ## Situation des chantiers
 
@@ -66,7 +59,8 @@
 | --- | --- |
 | Socle AI Studio (portage legacy, cutover, `v0.1.0`) | **clôturé** — 10/10, validé IRL, mergé |
 | Console TheRing (Historique, tooltips, Biome, UI, sidebar, Hero, possession serveur, finitions) | **clôturé** — PRD-002→009 + finitions mergés, validés IRL |
-| Chantier actif | **PRD-010 terminé** (branche locale `feat/portabilite-windows-v1`, à merger) + **PRD-011 CI GitHub — validé** (T01–T03 à faire) |
+| PRD-010 portabilité Windows v1 | **clôturé** — 6/6, mergé sur `main` |
+| Chantier actif | **PRD-011 CI GitHub Actions — validé** (T01–T03 à faire sur `feat/ci-github-actions-releases`) |
 
 ## Comment reprendre
 
