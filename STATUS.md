@@ -25,8 +25,12 @@
   option **A remote-first** ; moteur local PolyStrata **hors support** +
   documentation Windows dédiée ; chemins settings via `USERPROFILE` ; sandbox
   **désactivée fail-closed** hors Linux ; `.env` inchangé documenté ; CI Windows
-  minimale ; `tzdata` inconditionnel ; quick wins en PRD `core` court. Aucune
-  implémentation.
+  minimale (reportée au `BACKLOG.md`) ; `tzdata` inconditionnel ; quick wins en
+  PRD `core` court. Aucune implémentation.
+- **PRD-010 — Portabilité Windows v1** (`docs/prds/core/PRD-010-portabilite-windows-v1/`,
+  nature `tech`) : **brouillon** (2026-12-26, sans tickets) — quick wins issus
+  d'ETUDE-001 (encoding sous-processus, `tzdata`, chemins d'image Windows,
+  sandbox et contrôle serveur fail-closed hors Linux) ; §5 à valider.
 - **Socle AI Studio opérationnel** : portage legacy PRD-001 clôturé (10/10,
   mergé, validé IRL) ; structure `core/` / `katia/` / `thering/` (Console
   incluse), dispatcher `ai-studio`, wheel (~0,5 Mo) avec scénarios et
@@ -44,11 +48,11 @@
 
 ## Prochaine action
 
-1. **Lancer le PRD `core` — portabilité Windows v1** (quick wins + fail-closed,
-   suite §7 n°1 de l'étude validée) après feu vert ; puis documentation Windows
-   PolyStrata et CI Windows minimale. Aucun chantier de code actif ; vivier :
-   `BACKLOG.md` (candidates immédiates : release `0.2.0` à couper, recette
-   visuelle durable Hero/désélection).
+1. **Valider PRD-010 (brouillon)** — trancher les points ouverts §5 puis créer
+   les tickets (C-013) ; ensuite documentation Windows PolyStrata et CI GitHub
+   (au `BACKLOG.md`). Aucun chantier de code actif ; vivier : `BACKLOG.md`
+   (candidates immédiates : release `0.2.0` à couper, recette visuelle durable
+   Hero/désélection).
 
 ## Situation des chantiers
 
@@ -56,7 +60,7 @@
 | --- | --- |
 | Socle AI Studio (portage legacy, cutover, `v0.1.0`) | **clôturé** — 10/10, validé IRL, mergé |
 | Console TheRing (Historique, tooltips, Biome, UI, sidebar, Hero, possession serveur, finitions) | **clôturé** — PRD-002→009 + finitions mergés, validés IRL |
-| Chantier actif | **Étude ETUDE-001 portabilité Windows/Linux — validée** (v1 arbitrée, suites §7 à ouvrir en PRD) ; aucun chantier code |
+| Chantier actif | **PRD-010 portabilité Windows v1 — brouillon** (en attente de validation, sans tickets) ; aucun chantier code |
 
 ## Comment reprendre
 

@@ -56,6 +56,12 @@ de périmètre** (C-008) :
 ## Initiatives
 
 - **`core/`**
+  - **PRD-010-portabilite-windows-v1** — Portabilité Windows v1 : quick wins et
+    garde-fous fail-closed (nature `tech`, depuis ETUDE-001 validée) : encodage
+    UTF-8 explicite des sous-processus, dépendance `tzdata`, détection des
+    chemins d'image Windows, sandbox fichiers désactivée fail-closed hors Linux,
+    contrôle des serveurs préexistants fail-closed hors Linux — **brouillon**
+    (2026-12-26, sans tickets ; en attente de validation demandeur).
   - **PRD-001-portage-legacy** — Portage du legacy PolyStrata vers AI Studio
     (nature `tech`) : core, KatIA, TheRing, Console, cutover — 10 tickets T01–T10.
     Clos le 2026-12-25.
