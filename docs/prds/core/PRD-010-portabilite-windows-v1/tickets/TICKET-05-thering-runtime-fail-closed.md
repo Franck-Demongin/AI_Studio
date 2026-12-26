@@ -2,7 +2,7 @@
 
 - PRD : `PRD-010-portabilite-windows-v1`
 - App / périmètre : TheRing (runtime)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-04
 - Dernière maj : 2026-12-26
 
@@ -64,3 +64,13 @@ PRD-010 §5 pt 1 validé : hors Linux, **refus explicite au lancement** du run
 (pas d'échec en cours) ; les commandes TheRing hors exécution d'agents (replay,
 rapport, calibration) restent disponibles. Dépendance TICKET-04 : utilise
 `sandbox_supported()` de `core/filesystem.py`.
+
+- Implémenté le 2026-12-26 : `build_registry` (`poc_tools.py`) n'enregistre les
+  workspace specs que si `core.filesystem.sandbox_supported()` est vrai (forum
+  conservé) ; `orchestrator.py` ajoute `require_sandbox_supported()` et
+  `SANDBOX_UNSUPPORTED_MESSAGE` (refus au point d'entrée `run`, dry-run inclus) ;
+  `thering/cli.py` appelle le garde en tête de `run_test_file` et au démarrage
+  de `main` (message stderr lisible + code 1, sans traceback). Tests ajoutés
+  (`tests/thering/test_runtime.py` : registre sans workspace hors Linux, refus
+  avant création ; `tests/thering/test_harness_cli.py` : refus API + message
+  CLI). `./check.sh` vert (935 passed, 2 skipped).

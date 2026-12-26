@@ -37,6 +37,7 @@ from ai_studio.core.contracts import (
     ChatMessage,
     ChatSession,
 )
+from ai_studio.core.filesystem import sandbox_supported
 from ai_studio.thering.runtime.agent_loop import (
     AgentResult,
     SendFn,
@@ -792,6 +793,26 @@ def run_stage2(task: Task, config: RunConfig) -> dict[str, Any]:
     return report
 
 
+#: Message explicite du refus fail-closed hors Linux (PRD-010 AI Studio).
+SANDBOX_UNSUPPORTED_MESSAGE = (
+    "sandbox fichiers non supportée sur cette plateforme — utiliser WSL2"
+)
+
+
+def require_sandbox_supported() -> None:
+    """Refuse l'exécution si la sandbox fichiers n'est pas supportée.
+
+    Fail-closed (PRD-010 AI Studio) : les tools workspace d'un agent reposent
+    sur la sandbox fichiers, indisponible hors Linux ; un run d'agents est
+    refusé explicitement au lancement plutôt que d'échouer en cours.
+
+    Raises:
+        RuntimeError: hors Linux (message explicite, renvoi WSL2).
+    """
+    if not sandbox_supported():
+        raise RuntimeError(SANDBOX_UNSUPPORTED_MESSAGE)
+
+
 def run(task_name: str, config: RunConfig) -> dict[str, Any]:
     """Point d'entrée d'exécution : étape 1 ou tâche bi-agent par nom.
 
@@ -804,7 +825,9 @@ def run(task_name: str, config: RunConfig) -> dict[str, Any]:
 
     Raises:
         KeyError: nom de tâche inconnu.
+        RuntimeError: sandbox fichiers non supportée (hors Linux).
     """
+    require_sandbox_supported()
     if task_name == "stage1":
         return run_stage1(config)
     task = task_by_name(task_name)

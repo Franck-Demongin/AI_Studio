@@ -64,7 +64,10 @@ from ai_studio.thering.runtime.audit import (
     write_test_card,
 )
 from ai_studio.thering.runtime.journal import ForumJournal
-from ai_studio.thering.runtime.orchestrator import setup_run_dir
+from ai_studio.thering.runtime.orchestrator import (
+    require_sandbox_supported,
+    setup_run_dir,
+)
 from ai_studio.thering.supervisor import Supervisor
 from ai_studio.thering.testfile import load_test_file
 from ai_studio.thering.verification import (
@@ -244,6 +247,7 @@ def run_test_file(
             run se termine par timebox pure (PRD-019/T02), un run non borné n'est pas
             accepté.
     """
+    require_sandbox_supported()
     test_file = load_test_file(test_path)
     declared_timebox = test_file.bounds.timebox_s
     effective_timebox = timebox_s if timebox_s is not None else declared_timebox
@@ -820,6 +824,11 @@ def main(argv: list[str] | None = None) -> int:
     max_tokens = args.max_tokens if args.max_tokens > 0 else None
     request_timeout_s = args.request_timeout if args.request_timeout > 0 else None
     max_inflight: int | None = args.max_concurrent if args.max_concurrent > 0 else None
+    try:
+        require_sandbox_supported()
+    except RuntimeError as exc:
+        print(f"Erreur : {exc}", file=sys.stderr)
+        return 1
     if args.repeat > 1:
         # Répétitions bornées (PRD-017/TICKET-21) : agrégat honnête, pas de moyenne.
         _, aggregate = run_repeats(
