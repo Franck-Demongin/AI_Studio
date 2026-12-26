@@ -116,12 +116,15 @@ jobs:
             tail -n 80 "$RUNNER_TEMP/pytest.log" || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+          FAILED="$(grep -E '^(FAILED|ERROR)' "$RUNNER_TEMP/pytest.log" | head -n 40 | tr '\n' '; ' || true)"
+          FAILED="${FAILED//%/%25}"
+          echo "::error title=pytest-failures::${FAILED}"
           while IFS= read -r line; do
             line="${line//%/%25}"
             line="${line//$'\r'/%0D}"
             line="${line//$'\n'/%0A}"
             echo "::error title=pytest::${line}"
-          done < <(tail -n 10 "$RUNNER_TEMP/pytest.log" || true)
+          done < <(tail -n 8 "$RUNNER_TEMP/pytest.log" || true)
 
   build:
     name: Build distribution

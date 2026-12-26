@@ -2224,7 +2224,7 @@ def test_ensure_ready_polystrata_par_run_config(
         tmp_path,
         "[providers.polystrata]\nkind = 'polystrata'\n"
         'base_url = "http://127.0.0.1:9099/v1"\n'
-        'directory = "' + str(root) + '"\n'
+        "directory = '" + str(root) + "'\n"
         f'default_model = "{target}"\n'
         "local = true\n"
         "parallel = 4\n",
@@ -2299,7 +2299,7 @@ def test_ensure_ready_polystrata_modele_absent_alerte(
         tmp_path,
         "[providers.polystrata]\nkind = 'polystrata'\n"
         'base_url = "http://127.0.0.1:8080/v1"\n'
-        'directory = "' + str(root) + '"\n'
+        "directory = '" + str(root) + "'\n"
         f'default_model = "{target}"\n',
     )
     catalog = load_providers_config(settings_path, env={})
@@ -2387,7 +2387,7 @@ def test_ensure_ready_polystrata_incoherence_apres_lancement(
         tmp_path,
         "[providers.polystrata]\nkind = 'polystrata'\n"
         'base_url = "http://127.0.0.1:8080/v1"\n'
-        'directory = "' + str(root) + '"\n'
+        "directory = '" + str(root) + "'\n"
         f'default_model = "{target}"\n',
     )
     catalog = load_providers_config(settings_path, env={})

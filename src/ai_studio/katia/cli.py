@@ -94,6 +94,12 @@ class _ConsoleMarge(Console):
     @property
     def size(self) -> ConsoleDimensions:
         base = super().size
+        # rich retire 1 colonne en legacy Windows (detect_legacy_windows) quand
+        # la largeur vient du terminal/COLUMNS ; on neutralise ce retrait pour
+        # que la marge soit calculée sur la largeur réellement détectée
+        # (PRD-011, comportement identique Linux/Windows).
+        if self._width is None and self.legacy_windows:
+            base = ConsoleDimensions(base.width + 1, base.height)
         if base.width <= _LARGEUR_MIN_MARGE:
             return base
         return ConsoleDimensions(base.width - _MARGE_DROITE, base.height)

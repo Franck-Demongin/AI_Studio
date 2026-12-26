@@ -85,7 +85,7 @@ def _settings(tmp_path: Path, *, root: Path, default_model: str) -> Path:
         '[providers]\ndefault = "polystrata"\n\n'
         "[providers.polystrata]\nkind = 'polystrata'\n"
         'base_url = "http://127.0.0.1:8080/v1"\n'
-        f'directory = "{root}"\n'
+        f"directory = '{root}'\n"
         f'default_model = "{default_model}"\n'
         "[providers.cloud]\nkind = 'openai-chat'\n"
         'base_url = "https://cloud/v1"\n'

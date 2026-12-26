@@ -1304,6 +1304,7 @@ def test_cmd_chat_transport_et_header_provider_modele(
     """PRD-031/T02 : header provider/modèle (et modèle chargé), transport runtime."""
     from ai_studio.core.providers import ProviderFactory, load_providers_config
 
+    monkeypatch.setattr(cli._console, "width", 200)  # pas de wrapping lié à COLUMNS
     path = _chat_settings(tmp_path)
     monkeypatch.setattr(
         cli, "load_providers_config", lambda **kw: load_providers_config(path, env={})
