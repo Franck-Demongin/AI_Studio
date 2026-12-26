@@ -20,9 +20,10 @@
   externe par endpoint/port, modale de chargement du modèle avec spinner.
 - **Étude ETUDE-001 — Portabilité Windows/Linux**
   (`docs/etudes/ETUDE-001-portabilite-windows-linux/ETUDE.md`) : **brouillon**
-  (2026-12-26) — §1 rédigé ; **recherches brain/web reportées à demain** (§2
-  prévoit l'ordre brain → web → code, amorce statique consignée) ; aucune
-  décision ni implémentation.
+  (2026-12-26) — §2–§4 rédigés : recherches brain/web/code (5 sources ingérées
+  dans `brain/raw/`, 3 notes créées), inventaire statique des surfaces, matrice
+  de faisabilité, 3 options (remote-first, natif complet, WSL2). **§5 ouvert** :
+  8 questions à arbitrer par le demandeur ; aucune décision ni implémentation.
 - **Socle AI Studio opérationnel** : portage legacy PRD-001 clôturé (10/10,
   mergé, validé IRL) ; structure `core/` / `katia/` / `thering/` (Console
   incluse), dispatcher `ai-studio`, wheel (~0,5 Mo) avec scénarios et
@@ -40,9 +41,9 @@
 
 ## Prochaine action
 
-1. **Reprendre ETUDE-001 (brouillon)** : recherches brain via
-   `documentaliste` puis web/code, compléter §2–§4, laisser §5 ouvert pour
-   arbitrage demandeur. Aucun chantier de code actif ; vivier : `BACKLOG.md`
+1. **Arbitrer ETUDE-001 (§5)** : niveau de support Windows, moteur local
+   PolyStrata, chemins config/état, sandbox, CI/outillage — puis suites §7
+   (PRD éventuels). Aucun chantier de code actif ; vivier : `BACKLOG.md`
    (candidates immédiates : release `0.2.0` à couper, recette visuelle durable
    Hero/désélection).
 
@@ -52,7 +53,7 @@
 | --- | --- |
 | Socle AI Studio (portage legacy, cutover, `v0.1.0`) | **clôturé** — 10/10, validé IRL, mergé |
 | Console TheRing (Historique, tooltips, Biome, UI, sidebar, Hero, possession serveur, finitions) | **clôturé** — PRD-002→009 + finitions mergés, validés IRL |
-| Chantier actif | **Étude ETUDE-001 portabilité Windows/Linux — brouillon** (recherches brain/web demain) ; aucun chantier code |
+| Chantier actif | **Étude ETUDE-001 portabilité Windows/Linux — brouillon** (§2–§4 rédigés, §5 en attente d'arbitrage) ; aucun chantier code |
 
 ## Comment reprendre
 
