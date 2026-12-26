@@ -46,7 +46,7 @@ jobs:
             exit 1
           fi
           TAG="${GITHUB_REF_NAME}"
-          VERSION="$(uv run python - <<'PY'
+          VERSION="$(python - <<'PY'
           import pathlib, tomllib
           data = tomllib.loads(pathlib.Path("pyproject.toml").read_text(encoding="utf-8"))
           print(data["project"]["version"])
