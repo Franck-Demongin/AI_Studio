@@ -6,6 +6,8 @@ versionnage : [SemVer](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-26
+
 ### Ajouté
 
 - **Outillage — CI GitHub Actions et diffusion des releases (PRD-011, T01–T03)** :

@@ -7,8 +7,8 @@
 > **Historique** : `git log`, `CHANGELOG.md`, `docs/prds/` (PRD + tickets), index
 > `docs/prds/README.md`. Legacy gelé : `docs/LEGACY.md`.
 > Gates `main` : **verts** — 936 pytest passed / 2 skipped, ruff/format/mypy
-> `--strict` ✓, lint Biome ✓, Vitest + build Vite ✓ ; version `0.1.0` **tagguée
-> `v0.1.0`** (annoté, `main`).
+> `--strict` ✓, lint Biome ✓, Vitest + build Vite ✓ ; version `0.2.0`
+> **release `v0.2.0`** (tag annoté poussé avec `main` → workflow GitHub Actions).
 
 ## État courant
 
@@ -46,9 +46,10 @@
 
 ## Prochaine action
 
-1. **Préparer et pousser la release `v0.2.0`** : bump `pyproject.toml` `0.2.0`,
-   section `[0.2.0]` CHANGELOG, tag annoté `v0.2.0` poussé avec `main`
-   (déclenche le premier workflow + la première GitHub Release). Vivier :
+1. **Vérifier le run GitHub Actions du tag `v0.2.0`** (onglet Actions) : gate
+   Linux + Windows, build wheel/sdist, smoke `pip`, GitHub Release ; consigner
+   le résultat dans PRD-011/STATUS et valider la wheel sur le post Windows
+   (`pip install ai_studio-0.2.0-py3-none-any.whl[console]`). Vivier :
    `BACKLOG.md` (recette visuelle durable Hero/désélection, documentation
    Windows PolyStrata).
 
@@ -59,7 +60,7 @@
 | Socle AI Studio (portage legacy, cutover, `v0.1.0`) | **clôturé** — 10/10, validé IRL, mergé |
 | Console TheRing (Historique, tooltips, Biome, UI, sidebar, Hero, possession serveur, finitions) | **clôturé** — PRD-002→009 + finitions mergés, validés IRL |
 | PRD-010 portabilité Windows v1 | **clôturé** — 6/6, mergé sur `main` |
-| Chantier actif | **PRD-011 CI GitHub Actions — terminé et mergé** (préparation release `v0.2.0`) |
+| Chantier actif | **Release `v0.2.0`** — tag poussé, premier workflow GitHub Actions + GitHub Release à vérifier |
 
 ## Comment reprendre
 

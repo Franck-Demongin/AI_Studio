@@ -22,6 +22,7 @@ from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from ai_studio import __version__
 from ai_studio.core.providers import (
     ProviderConfigError,
     ProviderUnavailableError,
@@ -60,7 +61,7 @@ async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
         _inference_manager.stop_all()
 
 
-app = FastAPI(title="TheRing Console API", version="0.1.0", lifespan=_lifespan)
+app = FastAPI(title="TheRing Console API", version=__version__, lifespan=_lifespan)
 _manager = RunManager(inference=_inference_manager)
 
 

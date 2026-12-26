@@ -1,6 +1,6 @@
 [project]
 name = "ai-studio"
-version = "0.1.0"
+version = "0.2.0"
 description = "AI Studio — socle commun et deux apps produit : KatIA (chatbot) et TheRing (harness)."
 readme = "README.md"
 authors = [

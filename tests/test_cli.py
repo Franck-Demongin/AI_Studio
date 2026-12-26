@@ -2,15 +2,21 @@
 
 from __future__ import annotations
 
+import tomllib
+from pathlib import Path
+
 import pytest
 
 import ai_studio
 from ai_studio.cli import main
 
+_ROOT = Path(__file__).resolve().parents[1]
+
 
 def test_version_rapportee(capsys: pytest.CaptureFixture[str]) -> None:
     """La version du paquet est lisible et correspond au pyproject."""
-    assert ai_studio.__version__ == "0.1.0"
+    pyproject = tomllib.loads((_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert ai_studio.__version__ == pyproject["project"]["version"]
     assert main(["--version"]) == 0
     assert capsys.readouterr().out.strip() == f"ai-studio {ai_studio.__version__}"
 
