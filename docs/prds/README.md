@@ -110,6 +110,13 @@ de périmètre** (C-008) :
     **mergé sur `main`** (branche `feat/infobulles-unifiees-console`, merge
     `24239b0`).
 - **`process/`**
+  - **PRD-011-ci-github-actions-releases** — CI GitHub Actions et diffusion des
+    releases (nature `process`) : workflow déclenché sur tag `v*` poussé sur
+    `main` (aucune branche de dev sur le remote), gate Linux + Windows
+    (ruff/format/mypy/frontend/pytest, tests POSIX conditionnés), build
+    frontend + wheel/sdist, GitHub Release avec assets, smoke install `pip`,
+    documentation release/installation — **brouillon** (2026-12-26, sans
+    tickets ; en attente de validation demandeur).
   - **PRD-005-lint-format-js-biome** — Lint et format JS de la Console avec
     Biome (nature `process`) : `@biomejs/biome` en devDependency, `biome.json`
     racine (Console + scripts `.cjs` des skills), scripts `lint`/`lint:fix`,
