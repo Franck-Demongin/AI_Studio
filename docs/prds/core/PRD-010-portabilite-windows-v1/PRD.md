@@ -4,9 +4,8 @@
 > Emplacement : `docs/prds/core/PRD-010-portabilite-windows-v1/` (périmètre
 > `core`, nature `tech`). Point de reprise global : `STATUS.md`.
 > État : **terminé** (2026-12-26 — 6/6 tickets validés, gate `./check.sh` vert ;
-> branche `feat/portabilite-windows-v1`, **pas encore mergée** sur `main` ;
-> validation IRL Windows restant à faire sur une machine Windows/WSL non
-> disponible ici).
+> **mergé sur `main`** (merge `9013038`, branche `feat/portabilite-windows-v1`) ;
+> validation IRL Windows restant à faire via la future release).
 > Source : [ETUDE-001 — Portabilité Windows/Linux](../../../etudes/ETUDE-001-portabilite-windows-linux/ETUDE.md)
 > (validée 2026-12-26, décisions §5 1–8).
 

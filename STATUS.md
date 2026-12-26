@@ -19,7 +19,7 @@
   `feat/possession-serveur-console`)).
 - **PRD-010 — Portabilité Windows v1** (`docs/prds/core/PRD-010-portabilite-windows-v1/`,
   nature `tech`) : **terminé** (2026-12-26 — 6/6 tickets validés, gate vert,
-  **mergé sur `main`**, branche `feat/portabilite-windows-v1`) — encoding UTF-8
+  **mergé sur `main`** (merge `9013038`, branche `feat/portabilite-windows-v1`)) — encoding UTF-8
   des sous-processus, `tzdata`, chemins d'image Windows, sandbox et contrôle
   serveur fail-closed hors Linux ; validation IRL Windows restant à faire via
   la future release.

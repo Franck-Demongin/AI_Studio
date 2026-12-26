@@ -336,7 +336,7 @@ requise avant tickets, C-003/C-013) :
 
 1. **PRD `core` — portabilité Windows v1 (quick wins + fail-closed)** —
    [PRD-010](../../prds/core/PRD-010-portabilite-windows-v1/PRD.md) **terminé**
-   (6/6 tickets validés, branche `feat/portabilite-windows-v1`) :
+   (6/6 tickets validés, **mergé sur `main`** — merge `9013038`) :
    - `encoding="utf-8"` explicite sur les 4 `subprocess(..., text=True)`
      (`providers_upstream`, `console/api/inference`, `console/api/run_manager`,
      `runtime/audit`) ;
