@@ -24,16 +24,16 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
 
@@ -131,14 +131,14 @@ jobs:
     needs: gate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
 
@@ -174,7 +174,7 @@ jobs:
           cat SHA256SUMS
 
       - name: Publier les artefacts de build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dist
           path: |
@@ -191,10 +191,10 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     steps:
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist
@@ -225,8 +225,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist
@@ -238,19 +240,49 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          VERSION="${TAG#v}"
           NOTES_FILE="docs/releases/${TAG}.md"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            if [ -f "$NOTES_FILE" ]; then
-              gh release edit "$TAG" --notes-file "$NOTES_FILE"
-            else
-              BODY="$(gh api "repos/${GITHUB_REPOSITORY}/releases/generate-notes" -f tag_name="$TAG" --jq .body)"
-              gh release edit "$TAG" --notes "$BODY"
+          NOTES_OUT="$RUNNER_TEMP/release-notes.md"
+          PREV_TAG="$(git tag --merged "${TAG}" --sort=-creatordate | grep -vx "${TAG}" | head -n 1 || true)"
+
+          if [ -f "$NOTES_FILE" ]; then
+            # Note rédigée à la main (première release descriptive, release majeure…)
+            cp "$NOTES_FILE" "$NOTES_OUT"
+          else
+            # 1) section [VERSION] du CHANGELOG.md
+            python3 - "$VERSION" > "$NOTES_OUT" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          version = sys.argv[1]
+          text = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          match = re.search(
+              rf"^## \[{re.escape(version)}\][^\n]*\n(.*?)(?=^## \[|\Z)",
+              text,
+              re.MULTILINE | re.DOTALL,
+          )
+          print(match.group(1).strip() if match else "")
+          PY
+            # 2) repli : commits depuis le tag précédent
+            if ! grep -q '[^[:space:]]' "$NOTES_OUT"; then
+              if [ -n "$PREV_TAG" ]; then
+                RANGE="${PREV_TAG}..${TAG}"
+              else
+                RANGE="${TAG}"
+              fi
+              git log --no-merges --pretty=format:'- %s (`%h`)' "$RANGE" > "$NOTES_OUT"
+              printf '\n' >> "$NOTES_OUT"
             fi
+            if [ -n "$PREV_TAG" ]; then
+              printf '\n\n**Full Changelog**: https://github.com/%s/compare/%s...%s\n' \
+                "$GITHUB_REPOSITORY" "$PREV_TAG" "$TAG" >> "$NOTES_OUT"
+            fi
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --notes-file "$NOTES_OUT"
             gh release upload "$TAG" dist/ai_studio-* dist/SHA256SUMS --clobber
           else
-            if [ -f "$NOTES_FILE" ]; then
-              gh release create "$TAG" dist/ai_studio-* dist/SHA256SUMS --title "$TAG" --notes-file "$NOTES_FILE"
-            else
-              gh release create "$TAG" dist/ai_studio-* dist/SHA256SUMS --title "$TAG" --generate-notes
-            fi
+            gh release create "$TAG" dist/ai_studio-* dist/SHA256SUMS --title "$TAG" --notes-file "$NOTES_OUT"
           fi

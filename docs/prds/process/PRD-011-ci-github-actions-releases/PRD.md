@@ -79,8 +79,10 @@ branche de développement sur le remote.
      (convention proposée, notamment pour la **première release** descriptive
      des packages : wheel, contenu — KatIA/TheRing/Console `dist`, scénarios,
      extra `[console]`, installation `pip`/`uv`, limites Windows/WSL), il est
-     utilisé comme corps ; sinon les notes sont **auto-générées depuis les
-     messages de commit** (`--generate-notes` / notes auto GitHub).
+     utilisé comme corps ; sinon la section `[X.Y.Z]` du `CHANGELOG.md` ; à
+     défaut la liste des commits depuis le tag précédent (lien `Full
+     Changelog`). `--generate-notes` de GitHub a été abandonné (note vide sans
+     PR fusionnée).
    - La Release n'est publiée que si tous les jobs de validation/build
      réussissent.
 5. **Documentation d'installation et de release**

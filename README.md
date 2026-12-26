@@ -395,10 +395,10 @@ Les providers référencent le **nom** de la variable (`api_key_env =
   Windows, extra `[console]`) ; `release` (GitHub Release + assets).
 - **Vérifications bloquantes** : la `version` de `pyproject.toml` doit égaler le
   tag (`v0.2.0` ↔ `0.2.0`) et le tag doit être un ancêtre de `origin/main`.
-- **Notes de release** : si `docs/releases/<tag>.md` existe, il fournit le corps
-  de la note (première release : description des packages) ; sinon les notes
-  sont générées automatiquement depuis les messages de commit
-  (`--generate-notes` / API GitHub).
+- **Notes de release** : `docs/releases/<tag>.md` s'il existe (première release
+  descriptive des packages / releases majeures) ; sinon la section `[X.Y.Z]` du
+  `CHANGELOG.md` ; à défaut la liste des commits depuis le tag précédent (lien
+  `Full Changelog` ajouté).
 - **Procédure** :
   1. mettre à jour `CHANGELOG.md` (section `[X.Y.Z]`) et la version dans
      `pyproject.toml` (SemVer strict) ;

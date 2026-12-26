@@ -6,6 +6,16 @@ versionnage : [SemVer](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Modifié
+
+- **CI — actions GitHub passées à Node 24 et notes de release robustes** :
+  `actions/checkout@v7`, `actions/setup-python@v7`, `actions/setup-node@v7`,
+  `actions/upload-artifact@v7`, `actions/download-artifact@v8`,
+  `astral-sh/setup-uv@v10.4.2` (fin du warning Node.js 20) ; corps de la Release
+  = `docs/releases/<tag>.md` s'il existe, sinon section `[X.Y.Z]` du
+  `CHANGELOG.md`, sinon commits depuis le tag précédent + lien `Full Changelog`
+  (`gh --generate-notes` produisait une note vide sans PR).
+
 ## [0.2.1] — 2026-12-26
 
 ### Corrigé
