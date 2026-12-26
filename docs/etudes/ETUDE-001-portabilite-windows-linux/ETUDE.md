@@ -352,11 +352,12 @@ requise avant tickets, C-003/C-013) :
    implémentation légère : guide d'installation de PolyStrata sous Windows
    (moteur hors support) et conséquences pour AI Studio (ce qui fonctionne sans
    lui, WSL2, limites) ; documentation `check.sh`/hook WSL2-Git Bash et `.env`.
-3. **CI GitHub Actions et diffusion des releases** — lancé en **PRD-011**
-   (`docs/prds/process/PRD-011-ci-github-actions-releases/`, brouillon) : CI
-   multi-OS (dont Windows minimale, décision §5 n°6), workflow release déclenché
-   sur tag `v*` poussé sur `main` (aucune branche de dev sur le remote),
-   GitHub Release, conditionnement des tests POSIX.
+3. **CI GitHub Actions et diffusion des releases** — **PRD-011 terminé**
+   (`docs/prds/process/PRD-011-ci-github-actions-releases/`, 3/3 tickets
+   validés, branche `feat/ci-github-actions-releases`) : CI multi-OS (dont
+   Windows minimale, décision §5 n°6), workflow release déclenché sur tag `v*`
+   poussé sur `main` (aucune branche de dev sur le remote), GitHub Release,
+   conditionnement des tests POSIX.
 4. **Entrées `BACKLOG.md` possibles (hors v1)** : portage complet de la sandbox
    Windows (chemins + isolation OS) ; adaptateur processus Windows (WMI/PowerShell/
    Job Objects) ; `platformdirs`.

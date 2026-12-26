@@ -118,8 +118,9 @@ de périmètre** (C-008) :
     (ruff/format/mypy/frontend/pytest, tests POSIX conditionnés), build
     frontend + wheel/sdist, GitHub Release avec assets, smoke install `pip`,
     documentation release/installation, notes de release auto-générées depuis
-    les commits sauf la première release (descriptive des packages) — **validé**
-    (2026-12-26, 3 tickets T01–T03).
+    les commits sauf la première release (descriptive des packages) — **terminé**
+    (2026-12-26, 3/3 tickets validés, branche `feat/ci-github-actions-releases`,
+    pas encore mergée ; exécution réelle au tag `v0.2.0` à consigner).
   - **PRD-005-lint-format-js-biome** — Lint et format JS de la Console avec
     Biome (nature `process`) : `@biomejs/biome` en devDependency, `biome.json`
     racine (Console + scripts `.cjs` des skills), scripts `lint`/`lint:fix`,

@@ -25,10 +25,11 @@
   la future release.
 - **PRD-011 — CI GitHub Actions et diffusion des releases**
   (`docs/prds/process/PRD-011-ci-github-actions-releases/`, nature `process`) :
-  **validé** (2026-12-26 — 3/3 tickets validés, branche `feat/ci-github-actions-releases` non mergée) — workflow sur tag
-  `v*` poussé sur `main`, gate Linux + Windows, build frontend + wheel/sdist,
-  GitHub Release, smoke install `pip`, notes auto (commits) sauf 1re release
-  descriptive.
+  **terminé** (2026-12-26 — 3/3 tickets validés, branche
+  `feat/ci-github-actions-releases` non mergée) — workflow sur tag `v*` poussé
+  sur `main`, gate Linux + Windows, build frontend + wheel/sdist, GitHub
+  Release, smoke install `pip`, notes auto (commits) sauf 1re release
+  descriptive (`docs/releases/v0.2.0.md`).
 - **Étude ETUDE-001 — Portabilité Windows/Linux**
   (`docs/etudes/ETUDE-001-portabilite-windows-linux/ETUDE.md`) : **validée**
   (v1 arbitrée — option A remote-first ; moteur local PolyStrata hors support
@@ -45,13 +46,12 @@
 
 ## Prochaine action
 
-1. **Implémenter PRD-011 (T01–T03)** sur la branche locale
-   `feat/ci-github-actions-releases` : conditionnement tests Windows, workflow
-   CI sur tag `v*` (Linux+Windows, build, smoke `pip`), GitHub Release + notes
-   (1re release descriptive) + doc. Ensuite merge sur `main`, bump `0.2.0`,
-   tag annoté `v0.2.0` poussé avec `main` (déclenche le premier workflow).
-   Vivier : `BACKLOG.md` (recette visuelle durable Hero/désélection,
-   documentation Windows PolyStrata).
+1. **Clore PRD-011** : revue/merge de `feat/ci-github-actions-releases` sur
+   `main` (accord explicite), puis préparation release `v0.2.0` (bump
+   `pyproject.toml` `0.2.0`, section `[0.2.0]` CHANGELOG, `docs/releases/v0.2.0.md`
+   déjà présent) → tag annoté `v0.2.0` poussé avec `main` (déclenche le premier
+   workflow et la première GitHub Release). Vivier : `BACKLOG.md` (recette
+   visuelle durable Hero/désélection, documentation Windows PolyStrata).
 
 ## Situation des chantiers
 
@@ -60,7 +60,7 @@
 | Socle AI Studio (portage legacy, cutover, `v0.1.0`) | **clôturé** — 10/10, validé IRL, mergé |
 | Console TheRing (Historique, tooltips, Biome, UI, sidebar, Hero, possession serveur, finitions) | **clôturé** — PRD-002→009 + finitions mergés, validés IRL |
 | PRD-010 portabilité Windows v1 | **clôturé** — 6/6, mergé sur `main` |
-| Chantier actif | **PRD-011 CI GitHub Actions — terminé** (3/3 validés, branche `feat/ci-github-actions-releases` à merger) |
+| Chantier actif | **PRD-011 CI GitHub Actions — terminé** (3/3 validés, branche `feat/ci-github-actions-releases` à merger puis tag `v0.2.0`) |
 
 ## Comment reprendre
 

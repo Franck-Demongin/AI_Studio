@@ -3,9 +3,9 @@
 > Exigences d'une initiative. Dossier : `PRD.md` (+ `tickets/` après validation).
 > Emplacement : `docs/prds/process/PRD-011-ci-github-actions-releases/` (périmètre
 > `process`, nature `process`). Point de reprise global : `STATUS.md`.
-> État : **validé** (2026-12-26 — PRD et points §5 validés par le demandeur ;
-> exigence ajoutée : notes de release auto-générées depuis les commits sauf la
-> première release, descriptive des packages ; 3 tickets T01–T03 créés, C-013).
+> État : **terminé** (2026-12-26 — 3/3 tickets validés, gate `./check.sh` vert ;
+> branche `feat/ci-github-actions-releases`, **pas encore mergée** sur `main` ;
+> exécution réelle du workflow à consigner au premier tag `v0.2.0`).
 
 ## 1. Contexte et objectif
 

@@ -8,6 +8,18 @@ versionnage : [SemVer](https://semver.org/lang/fr/).
 
 ### Ajouté
 
+- **Outillage — CI GitHub Actions et diffusion des releases (PRD-011, T01–T03)** :
+  workflow `.github/workflows/release.yml` déclenché **uniquement sur tag `v*`**
+  poussé sur `main` (aucune branche de dev sur le remote ; `workflow_dispatch`
+  sur tag) — gate Linux + Windows (ruff, format, mypy `--strict`, frontend
+  `npm lint/build/test`, pytest avec tests POSIX conditionnés `sys.platform`),
+  vérifications version `pyproject.toml` == tag et tag ancêtre de `main`, build
+  frontend puis `uv build` (wheel + sdist + `SHA256SUMS`, contrôle du frontend
+  embarqué), smoke install `pip` dans un venv propre (Linux + Windows, extra
+  `[console]`), GitHub Release automatique avec assets et notes
+  (`docs/releases/<tag>.md` prioritaire — `v0.2.0` descriptif des packages —
+  sinon notes auto-générées depuis les commits) ; README : installation depuis
+  une release avec `pip` (sans `uv`) + section « Release ».
 - **Console — possession serveur, confirmation externe et chargement du modèle
   (PRD-009, T01–T03)** : suivi de possession des serveurs `polystrata` par
   endpoint local (plus de fausse modale « serveur préexistant » quand plusieurs
