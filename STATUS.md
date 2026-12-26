@@ -33,9 +33,9 @@
   Windows, sandbox et contrôle serveur fail-closed hors Linux).
 - **PRD-011 — CI GitHub Actions et diffusion des releases**
   (`docs/prds/process/PRD-011-ci-github-actions-releases/`, nature `process`) :
-  **brouillon** (2026-12-26, sans tickets) — workflow sur tag `v*` poussé sur
-  `main` (aucune branche de dev sur le remote), gate Linux + Windows, build
-  frontend + wheel/sdist, GitHub Release, smoke install `pip` ; §5 à valider.
+  **validé** (2026-12-26, 3 tickets T01–T03) — workflow sur tag `v*` poussé sur
+  `main`, gate Linux + Windows, build frontend + wheel/sdist, GitHub Release,
+  smoke install `pip`, notes auto (commits) sauf 1re release descriptive.
 - **Socle AI Studio opérationnel** : portage legacy PRD-001 clôturé (10/10,
   mergé, validé IRL) ; structure `core/` / `katia/` / `thering/` (Console
   incluse), dispatcher `ai-studio`, wheel (~0,5 Mo) avec scénarios et
@@ -53,12 +53,12 @@
 
 ## Prochaine action
 
-1. **Valider PRD-011 (§5)** puis créer ses tickets (CI GitHub Actions sur tag
-   `v*`, release wheel/sdist, doc `pip`). **PRD-010** est implémenté 6/6 sur la
-   branche locale `feat/portabilite-windows-v1` (retirée du remote) : à merger
-   sur `main` après validation/accord explicite, puis couper `v0.2.0`. Vivier :
-   `BACKLOG.md` (candidates immédiates : release `0.2.0`, recette visuelle
-   durable Hero/désélection).
+1. **Implémenter PRD-011 (T01–T03)** : conditionnement tests Windows, workflow
+   CI sur tag `v*` (Linux+Windows, build, smoke `pip`), GitHub Release + notes
+   (1re release descriptive) + doc. **PRD-010** est implémenté 6/6 sur la
+   branche locale `feat/portabilite-windows-v1` : à merger sur `main` (accord
+   explicite) pour couper `v0.2.0`. Vivier : `BACKLOG.md` (release `0.2.0`,
+   recette visuelle durable Hero/désélection).
 
 ## Situation des chantiers
 
@@ -66,7 +66,7 @@
 | --- | --- |
 | Socle AI Studio (portage legacy, cutover, `v0.1.0`) | **clôturé** — 10/10, validé IRL, mergé |
 | Console TheRing (Historique, tooltips, Biome, UI, sidebar, Hero, possession serveur, finitions) | **clôturé** — PRD-002→009 + finitions mergés, validés IRL |
-| Chantier actif | **PRD-010 terminé** (branche locale `feat/portabilite-windows-v1`, à merger) + **PRD-011 CI GitHub — brouillon** ; aucun chantier code en cours |
+| Chantier actif | **PRD-010 terminé** (branche locale `feat/portabilite-windows-v1`, à merger) + **PRD-011 CI GitHub — validé** (T01–T03 à faire) |
 
 ## Comment reprendre
 

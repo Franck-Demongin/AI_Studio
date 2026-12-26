@@ -3,8 +3,9 @@
 > Exigences d'une initiative. Dossier : `PRD.md` (+ `tickets/` après validation).
 > Emplacement : `docs/prds/process/PRD-011-ci-github-actions-releases/` (périmètre
 > `process`, nature `process`). Point de reprise global : `STATUS.md`.
-> État : **brouillon** (2026-12-26 — rédigé depuis l'entrée `BACKLOG.md` du
-> 2026-12-26, **sans tickets** ; en attente de validation demandeur, C-013).
+> État : **validé** (2026-12-26 — PRD et points §5 validés par le demandeur ;
+> exigence ajoutée : notes de release auto-générées depuis les commits sauf la
+> première release, descriptive des packages ; 3 tickets T01–T03 créés, C-013).
 
 ## 1. Contexte et objectif
 
@@ -70,9 +71,14 @@ branche de développement sur le remote.
      l'extra Console si applicable).
 4. **GitHub Release sur le tag**
    - Création/mise à jour de la Release GitHub pour le tag `vX.Y.Z` avec les
-     assets (wheel, sdist, `SHA256SUMS`) et des notes issues de `CHANGELOG.md`
-     (`permissions: contents: write` via `GITHUB_TOKEN`, aucun secret
-     supplémentaire).
+     assets (wheel, sdist, `SHA256SUMS`) (`permissions: contents: write` via
+     `GITHUB_TOKEN`, aucun secret supplémentaire).
+   - **Notes de release** : si un fichier `docs/releases/<tag>.md` existe
+     (convention proposée, notamment pour la **première release** descriptive
+     des packages : wheel, contenu — KatIA/TheRing/Console `dist`, scénarios,
+     extra `[console]`, installation `pip`/`uv`, limites Windows/WSL), il est
+     utilisé comme corps ; sinon les notes sont **auto-générées depuis les
+     messages de commit** (`--generate-notes` / notes auto GitHub).
    - La Release n'est publiée que si tous les jobs de validation/build
      réussissent.
 5. **Documentation d'installation et de release**
@@ -164,5 +170,9 @@ Questions à trancher avant implémentation (propositions de l'agent) :
    GitHub Release ; `uv` reste optionnel pour le développement ; note rapide
    `pip install uv` pour tester depuis les sources.
 
-La validation de ce PRD et des points ci-dessus par le demandeur fait passer
-l'état à **`validé`** et autorise la création des tickets (C-013).
+**Validation (2026-12-26, demandeur)** : PRD **validé** ; points 1–7 confirmés
+tels que proposés. **Exigence ajoutée** : notes de release auto-générées depuis
+les messages de commit (releases suivantes), sauf la première release qui porte
+une description descriptive des packages (wheel/contenu/installation).
+Convention retenue pour l'implémentation : `docs/releases/<tag>.md` prioritaire,
+sinon `--generate-notes`. Tickets créés : TICKET-01 à TICKET-03 (C-013).
