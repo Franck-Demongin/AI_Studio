@@ -48,10 +48,33 @@ local = true
 default_model = "gemma4:12b"
 """
 
+_MULTI_SETTINGS = """
+[providers]
+default = "polystrata-4"
 
-def _setup(tmp_path: Path, monkeypatch: Any) -> tuple[Path, InferenceManager]:
+[providers.polystrata]
+kind = "polystrata"
+base_url = "http://localhost:8080/v1/"
+lifecycle = "managed"
+directory = "/tmp/upstream"
+default_model = "modele-A"
+parallel = 1
+
+[providers."polystrata-4"]
+kind = "polystrata"
+base_url = "http://127.0.0.1:8080/v1"
+lifecycle = "managed"
+directory = "/tmp/upstream"
+default_model = "modele-B"
+parallel = 4
+"""
+
+
+def _setup_settings(
+    tmp_path: Path, monkeypatch: Any, text: str
+) -> tuple[Path, InferenceManager]:
     path = tmp_path / "settings.toml"
-    path.write_text(_SETTINGS, encoding="utf-8")
+    path.write_text(text, encoding="utf-8")
     monkeypatch.setattr(providers_api, "PROVIDERS_SETTINGS_PATH", path)
     monkeypatch.setattr(
         "ai_studio.thering.console.api.config.PROVIDERS_SETTINGS_PATH", path
@@ -72,6 +95,27 @@ def _setup(tmp_path: Path, monkeypatch: Any) -> tuple[Path, InferenceManager]:
         "ai_studio.thering.console.api.main._inference_manager", manager
     )
     return path, manager
+
+
+def _setup(tmp_path: Path, monkeypatch: Any) -> tuple[Path, InferenceManager]:
+    stopped.clear()
+    return _setup_settings(tmp_path, monkeypatch, _SETTINGS)
+
+
+def _setup_multi(tmp_path: Path, monkeypatch: Any) -> tuple[Path, InferenceManager]:
+    stopped.clear()
+    return _setup_settings(tmp_path, monkeypatch, _MULTI_SETTINGS)
+
+
+def _stub_upstream_models(monkeypatch: Any) -> None:
+    monkeypatch.setattr(
+        providers_api,
+        "list_upstream_models",
+        lambda directory: [
+            {"id": "a", "name": "modele-A", "component_status": "present"},
+            {"id": "b", "name": "modele-B", "component_status": "present"},
+        ],
+    )
 
 
 stopped: list[str] = []
@@ -111,6 +155,97 @@ def test_default_change_bascule_chaud_serveur_possede(
     manager.apply_default_change("polystrata", "modele-B")
     assert calls == [("http://127.0.0.1:8080/v1/chat/completions", "modele-B")]
     assert manager.owned_ids() == ["polystrata"]
+
+
+def test_possession_par_endpoint_ignore_provider_frere(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    """Un provider frère sur le même endpoint n'est pas un serveur préexistant."""
+    _settings_path, manager = _setup_multi(tmp_path, monkeypatch)
+    monkeypatch.setattr(
+        "ai_studio.thering.console.api.inference.probe_ready",
+        lambda url, timeout=0.5: True,
+    )
+    manager._owned["polystrata-4"] = object()
+    assert manager.preexisting_managed_running() is None
+    assert manager.default_change_plan("polystrata", "modele-B") == {
+        "requires_confirmation": False,
+        "model_changed": True,
+    }
+
+
+def test_prexistant_externe_detecte_sans_possession(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    """Sans serveur possédé, un serveur externe sur l'endpoint reste détecté."""
+    _settings_path, manager = _setup_multi(tmp_path, monkeypatch)
+    monkeypatch.setattr(
+        "ai_studio.thering.console.api.inference.probe_ready",
+        lambda url, timeout=0.5: True,
+    )
+    preexisting = manager.preexisting_managed_running()
+    assert preexisting is not None
+    assert preexisting[0] == "polystrata"
+    plan = manager.default_change_plan("polystrata-4", "modele-A")
+    assert plan["requires_confirmation"] is True
+
+
+def test_post_defaults_modele_change_provider_possede_sans_modale(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    """Changement de modèle sous provider possédé : bascule chaude, sans modal."""
+    _settings_path, manager = _setup_multi(tmp_path, monkeypatch)
+    _stub_upstream_models(monkeypatch)
+    monkeypatch.setattr(
+        "ai_studio.thering.console.api.inference.probe_ready",
+        lambda url, timeout=0.5: True,
+    )
+    calls: list[tuple[str, str]] = []
+    monkeypatch.setattr(
+        "ai_studio.core.providers_adapters.switch_polystrata_model",
+        lambda chat_url, model, token=None: calls.append((chat_url, model)),
+    )
+    manager._owned["polystrata-4"] = object()
+    response = client.post(
+        "/api/defaults",
+        json={"provider": "polystrata-4", "model": "modele-A"},
+    )
+    assert response.status_code == 200, response.text
+    assert "requires_confirmation" not in response.json()
+    assert calls == [("http://127.0.0.1:8080/v1/chat/completions", "modele-A")]
+    assert manager.owned_ids() == ["polystrata-4"]
+
+
+def test_post_defaults_provider_frere_possede_sans_modale_et_arret(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    """Changement vers le provider frère : arrêt du possédé, sans modal."""
+    _settings_path, manager = _setup_multi(tmp_path, monkeypatch)
+    _stub_upstream_models(monkeypatch)
+    monkeypatch.setattr(
+        "ai_studio.thering.console.api.inference.probe_ready",
+        lambda url, timeout=0.5: True,
+    )
+    stops: list[int] = []
+
+    class _Owned:
+        def stop(self) -> None:
+            stops.append(1)
+
+    monkeypatch.setattr(
+        "ai_studio.core.providers_adapters.switch_polystrata_model",
+        lambda *args, **kwargs: pytest.fail("bascule à chaud inattendue"),
+    )
+    manager._owned["polystrata-4"] = _Owned()
+    response = client.post(
+        "/api/defaults",
+        json={"provider": "polystrata", "model": "modele-B"},
+    )
+    assert response.status_code == 200, response.text
+    assert "requires_confirmation" not in response.json()
+    assert stops == [1]
+    assert stopped == []
+    assert manager.owned_ids() == []
 
 
 def test_post_defaults_modal_serveur_preexistant(

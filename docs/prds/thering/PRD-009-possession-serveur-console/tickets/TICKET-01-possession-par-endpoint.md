@@ -2,7 +2,7 @@
 
 - PRD : `PRD-009-possession-serveur-console`
 - App / périmètre : Console (TheRing)
-- Statut : à faire
+- Statut : validé
 - Dépend de : —
 - Dernière maj : 2026-12-26
 
@@ -72,3 +72,13 @@ tranché au cadrage ; détection externe limitée au comportement actuel, mais
 raisonnée par endpoint quand plusieurs providers partagent le même. La
 combinaison Mistral × `polystrata-4` reste légitime avec le `parallel` du
 provider (`--batch 4`).
+
+- Implémenté le 2026-12-26 : helpers `_endpoint_key`/`_spec_endpoint`
+  (normalisation `localhost`/`127.0.0.1`, slash final, chemin ignoré) et
+  `_owned_state` (ids possédés + endpoints couverts) ; `preexisting_managed_running`
+  ignore les providers partageant l'endpoint possédé ; `default_change_plan`
+  court-circuite la confirmation pour un provider possédé ou son endpoint
+  partagé. Tests ajoutés : provider frère ignoré, externe détecté sans
+  possession, changement de modèle possédé sans modale + bascule chaude,
+  provider frère possédé sans modale + arrêt. `./check.sh` vert (919 pytest /
+  1 skipped, 127 Vitest, ruff/format/mypy `--strict`, Biome + build).
