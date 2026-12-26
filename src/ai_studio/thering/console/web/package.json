@@ -8,8 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "lint": "cd ../../../../.. && biome check .",
-    "lint:fix": "cd ../../../../.. && biome check --write ."
+    "lint": "node scripts/biome-root.mjs",
+    "lint:fix": "node scripts/biome-root.mjs --write"
   },
   "dependencies": {
     "lucide-react": "^1.94.0",

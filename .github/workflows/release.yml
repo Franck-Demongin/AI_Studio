@@ -92,6 +92,12 @@ jobs:
             tail -n 60 "$RUNNER_TEMP/frontend.log" || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+          while IFS= read -r line; do
+            line="${line//%/%25}"
+            line="${line//$'\r'/%0D}"
+            line="${line//$'\n'/%0A}"
+            echo "::error title=frontend::${line}"
+          done < <(tail -n 10 "$RUNNER_TEMP/frontend.log" || true)
 
       - name: Pytest
         id: pytest
@@ -110,6 +116,12 @@ jobs:
             tail -n 80 "$RUNNER_TEMP/pytest.log" || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+          while IFS= read -r line; do
+            line="${line//%/%25}"
+            line="${line//$'\r'/%0D}"
+            line="${line//$'\n'/%0A}"
+            echo "::error title=pytest::${line}"
+          done < <(tail -n 10 "$RUNNER_TEMP/pytest.log" || true)
 
   build:
     name: Build distribution
