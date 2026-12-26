@@ -52,6 +52,7 @@ export default function ProviderMenu({ defaults, locked = false, onChanged }) {
   const [submitting, setSubmitting] = useState(false);
   const [actionError, setActionError] = useState('');
   const [confirm, setConfirm] = useState(null);
+  const [loadingModel, setLoadingModel] = useState(null);
   const rootRef = useRef(null);
 
   useEffect(() => {
@@ -132,6 +133,7 @@ export default function ProviderMenu({ defaults, locked = false, onChanged }) {
     if (locked || submitting) return;
     setSubmitting(true);
     setActionError('');
+    setLoadingModel({ provider: providerId, model: modelId });
     try {
       const updated = await postJson('/api/defaults', {
         provider: providerId,
@@ -150,8 +152,10 @@ export default function ProviderMenu({ defaults, locked = false, onChanged }) {
       onChanged?.(updated);
       setOpen(false);
     } catch (err) {
+      setConfirm(null);
       setActionError(String(err).replace(/^Error:\s*/, ''));
     } finally {
+      setLoadingModel(null);
       setSubmitting(false);
     }
   };
@@ -316,7 +320,7 @@ export default function ProviderMenu({ defaults, locked = false, onChanged }) {
           </div>
         </div>
       ) : null}
-      {confirm ? (
+      {confirm && !loadingModel ? (
         <div className="modal-overlay">
           <div
             className="modal"
@@ -341,6 +345,25 @@ export default function ProviderMenu({ defaults, locked = false, onChanged }) {
               >
                 Fermer et utiliser
               </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+      {loadingModel ? (
+        <div className="modal-overlay">
+          <div
+            className="modal loading-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-busy="true"
+            aria-label="Chargement du modèle"
+          >
+            <span className="spinner large" aria-hidden="true" />
+            <div className="loading-modal-text">
+              <p className="loading-modal-title">Chargement du modèle…</p>
+              <p className="loading-modal-target">
+                {loadingModel.provider} · {loadingModel.model}
+              </p>
             </div>
           </div>
         </div>

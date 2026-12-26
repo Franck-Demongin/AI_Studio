@@ -25,6 +25,7 @@ from dotenv import load_dotenv
 
 from ai_studio.core.providers import (
     PROVIDERS_SETTINGS_PATH,
+    ProviderCatalog,
     ProviderConfigError,
     ProviderFactory,
     ProviderSpec,
@@ -38,6 +39,41 @@ from ai_studio.thering.testfile import load_test_file
 
 #: Callback de progression : ``(phase, message, provider_id)``.
 PhaseFn = Callable[[str, str, str | None], None]
+
+#: Endpoint normalisé d'un serveur local (schéma, hôte, port).
+Endpoint = tuple[str, str, int]
+
+
+def _endpoint_key(url: str) -> Endpoint | None:
+    """Normalise l'endpoint d'une URL (schéma, hôte, port) ou ``None``."""
+    try:
+        parts = urlsplit(url)
+        scheme = parts.scheme.lower()
+        host = (parts.hostname or "").strip().lower()
+        if not scheme or not host:
+            return None
+        port = parts.port
+    except ValueError:
+        return None
+    if host in {"localhost", "127.0.0.1", "::1"}:
+        host = "127.0.0.1"
+    if port is None:
+        port = 443 if scheme == "https" else 80
+    return scheme, host, port
+
+
+def _spec_endpoint(spec: ProviderSpec) -> Endpoint | None:
+    """Endpoint normalisé sondé pour un provider."""
+    return _endpoint_key(spec.probe_url or health_url(spec.chat_url))
+
+
+def _endpoint_label(endpoint: Endpoint) -> str:
+    """Libellé lisible d'un endpoint normalisé (origine + port non implicite)."""
+    scheme, host, port = endpoint
+    authority = f"[{host}]" if ":" in host else host
+    if port != (443 if scheme == "https" else 80):
+        authority = f"{authority}:{port}"
+    return f"{scheme}://{authority}"
 
 
 def _listening_pids(port: int) -> set[int]:
@@ -123,18 +159,38 @@ class InferenceManager:
         if lifecycle is not None:
             lifecycle.stop()
 
+    def _owned_state(self, catalog: ProviderCatalog) -> tuple[set[str], set[Endpoint]]:
+        """Identifiants possédés et endpoints locaux couverts par ces serveurs."""
+        with self._lock:
+            owned_ids = set(self._owned)
+        endpoints: set[Endpoint] = set()
+        for provider_id in owned_ids:
+            spec = catalog.providers.get(provider_id)
+            if spec is None:
+                continue
+            endpoint = _spec_endpoint(spec)
+            if endpoint is not None:
+                endpoints.add(endpoint)
+        return owned_ids, endpoints
+
     def preexisting_managed_running(
         self,
     ) -> tuple[str, ProviderSpec] | None:
-        """Premier serveur ``managed`` qui répond sans être possédé par l'app."""
+        """Premier serveur ``managed`` qui répond sans être possédé par l'app.
+
+        Un provider partageant l'endpoint d'un serveur possédé par l'application
+        n'est pas un serveur préexistant : c'est le même processus local.
+        """
         try:
             catalog = load_providers_config(PROVIDERS_SETTINGS_PATH)
         except ProviderConfigError:
             return None
-        with self._lock:
-            owned = set(self._owned)
+        owned_ids, owned_endpoints = self._owned_state(catalog)
         for provider_id, spec in catalog.providers.items():
-            if spec.lifecycle != "managed" or provider_id in owned:
+            if spec.lifecycle != "managed" or provider_id in owned_ids:
+                continue
+            endpoint = _spec_endpoint(spec)
+            if endpoint is not None and endpoint in owned_endpoints:
                 continue
             probe = spec.probe_url or health_url(spec.chat_url)
             if probe_ready(probe, timeout=0.5):
@@ -151,14 +207,29 @@ class InferenceManager:
         changed = provider_id != current.provider_id or model_id != (
             current.default_model or ""
         )
-        preexisting = self.preexisting_managed_running() if changed else None
+        if not changed:
+            return {"requires_confirmation": False, "model_changed": changed}
+        owned_ids, owned_endpoints = self._owned_state(catalog)
+        target = catalog.providers.get(provider_id)
+        if provider_id in owned_ids:
+            return {"requires_confirmation": False, "model_changed": changed}
+        target_endpoint = _spec_endpoint(target) if target is not None else None
+        if target_endpoint is not None and target_endpoint in owned_endpoints:
+            return {"requires_confirmation": False, "model_changed": changed}
+        preexisting = self.preexisting_managed_running()
         if preexisting is not None:
-            running_id, _spec = preexisting
+            _running_id, spec = preexisting
+            endpoint = _spec_endpoint(spec)
+            label = (
+                _endpoint_label(endpoint)
+                if endpoint is not None
+                else (spec.probe_url or health_url(spec.chat_url))
+            )
             return {
                 "requires_confirmation": True,
                 "message": (
-                    f"Le serveur « {running_id} » n'a pas été démarré par "
-                    "l'application. Confirmer sa fermeture pour utiliser "
+                    f"Un serveur local préexistant ({label}) n'a pas été démarré "
+                    "par l'application. Confirmer sa fermeture pour utiliser "
                     f"« {provider_id} / {model_id} »."
                 ),
                 "model_changed": changed,

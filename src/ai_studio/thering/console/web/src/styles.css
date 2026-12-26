@@ -989,6 +989,16 @@ button.ghost.small { padding: 4px 8px; font-size: 12px; }
 }
 .modal p { margin: 0 0 14px; white-space: pre-wrap; }
 .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.modal.loading-modal {
+  width: min(380px, 90vw); display: flex; align-items: center; gap: 12px;
+}
+.modal.loading-modal p { margin: 0; }
+.loading-modal-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.loading-modal-title { font-weight: 600; }
+.loading-modal-target {
+  color: var(--muted); font-size: 12px; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap;
+}
 
 /* PRD-027/T04 — section Modèle (sidebar, sous Piloter, avant Run). */
 .model-settings {

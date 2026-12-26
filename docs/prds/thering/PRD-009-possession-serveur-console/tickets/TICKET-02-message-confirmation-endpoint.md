@@ -2,7 +2,7 @@
 
 - PRD : `PRD-009-possession-serveur-console`
 - App / périmètre : Console (TheRing)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-01
 - Dernière maj : 2026-12-26
 
@@ -62,3 +62,17 @@ serveur possédé, changement de l'API `/api/defaults`.
 Décision PRD-009 §5.2 : message par endpoint/port, sans `provider_id` comme
 identité du serveur ; titre de modale conservé. Dépend de TICKET-01 pour la
 sémantique de possession par endpoint.
+
+- Implémenté le 2026-12-26 : `_endpoint_label` + message
+  « Un serveur local préexistant (`http://127.0.0.1:8080`) n'a pas été démarré
+  par l'application. Confirmer sa fermeture pour utiliser
+  `provider / model` » ; plus de `running_id` dans le message. Tests ajoutés :
+  message par endpoint + couple cible pour un serveur externe avec deux
+  providers `polystrata` partageant l'endpoint (sans attribution ambiguë),
+  non-régression confirmation/arrêt unique, rollback et thinking seul.
+  `./check.sh` vert (920 pytest / 1 skipped, 127 Vitest, ruff/format/mypy
+  `--strict`, Biome + build) ; recette visuelle `console-ui-check
+  --recipe provider-menu --widths 1440 --no-build` : PASS 7 checks, captures
+  `/tmp/console-ui-probe/20261226-093206/provider-menu-1440-*.png` (la modale
+  elle-même reste couverte par les tests API + Vitest ProviderMenu/ModelSettings,
+  aucun fixture ne déclenchant un serveur externe).
