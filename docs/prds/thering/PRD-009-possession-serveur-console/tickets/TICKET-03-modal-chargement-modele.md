@@ -75,3 +75,6 @@ inchangés.
   `console-ui-check --recipe provider-menu --widths 1440 --no-build` : PASS
   (7 checks, aucune régression du menu ; captures
   `/tmp/console-ui-probe/20261226-094035/provider-menu-1440-*.png`).
+- **Validation IRL (2026-12-26)** : tests IRL au vert confirmés par le
+  demandeur (« Tests IRL au vert ») — clôture du PRD-009 sur la branche ;
+  merge vers `main` en attente d'accord explicite (C-003).
