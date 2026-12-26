@@ -15,8 +15,8 @@
 
 - **PRD-012 — Chargement robuste des secrets `.env`**
   (`docs/prds/core/PRD-012-chargement-env-robuste/`, nature `tech`) :
-  **terminé** (2026-12-26 — 3/3 tickets validés, branche `feat/env-robuste`
-  non mergée ; release `v0.2.1` à couper après merge) — bug découvert en
+  **terminé** (2026-12-26 — 3/3 tickets validés, **mergé sur `main`** (merge
+  `40b0068`, branche `feat/env-robuste`) ; release `v0.2.1` à couper) — bug découvert en
   validation IRL de la wheel `v0.2.0` : `load_dotenv()` cherchait `.env` depuis
   `site-packages/` (pas le cwd) ; correctif centralisé (`core/env.py`),
   `.env` du dossier de config utilisateur + cwd, `AI_STUDIO_ENV_FILE` ignoré
@@ -38,12 +38,11 @@
 
 ## Prochaine action
 
-1. **Clore PRD-012** : merge de `feat/env-robuste` sur `main` (accord explicite),
-   préparation release `v0.2.1` (bump `pyproject.toml`, déplacer `[Unreleased]`
-   → `[0.2.1]` dans `CHANGELOG.md`), tag annoté `v0.2.1` poussé avec `main`
-   (workflow + release auto). Puis valider la wheel `v0.2.0`/`v0.2.1` sur le
-   post Windows avec `pip`, documentation Windows PolyStrata et recette visuelle
-   durable Hero/désélection (vivier `BACKLOG.md`).
+1. **Préparer et pousser la release `v0.2.1`** : bump `pyproject.toml` `0.2.1`,
+   déplacer `[Unreleased]` → `[0.2.1]` dans `CHANGELOG.md`, tag annoté `v0.2.1`
+   poussé avec `main` (workflow + release auto). Puis valider la wheel `v0.2.1`
+   sur le post Windows avec `pip`, documentation Windows PolyStrata et recette
+   visuelle durable Hero/désélection (vivier `BACKLOG.md`).
 
 ## Situation des chantiers
 
@@ -52,7 +51,7 @@
 | Socle, Console TheRing, outillage (PRD-001→009, PRD-011) | **clôturés** — mergés, validés IRL |
 | PRD-010 portabilité Windows v1 | **clôturé** — 6/6, mergé sur `main` |
 | Release `v0.2.0` | **publiée** (workflow vert, GitHub Release) — validation IRL en cours |
-| Chantier actif | **PRD-012 chargement `.env` robuste — terminé** (3/3, branche `feat/env-robuste` à merger puis tag `v0.2.1`) |
+| Chantier actif | **PRD-012 chargement `.env` robuste — terminé et mergé** (release `v0.2.1` à couper) |
 
 ## Comment reprendre
 

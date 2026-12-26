@@ -62,8 +62,8 @@ de périmètre** (C-008) :
     ignoré avec avertissement, env processus prioritaire, jamais le venv),
     migration des 5 `load_dotenv()`, `.env.example` au premier lancement,
     compatibilité Windows, doc, release `v0.2.1` — **terminé** (2026-12-26,
-    3/3 tickets validés, branche `feat/env-robuste` non mergée ; release
-    `v0.2.1` à couper après merge).
+    3/3 tickets validés, **mergé sur `main`** (merge `40b0068`, branche
+    `feat/env-robuste`) ; release `v0.2.1` à couper).
   - **PRD-010-portabilite-windows-v1** — Portabilité Windows v1 : quick wins et
     garde-fous fail-closed (nature `tech`, depuis ETUDE-001 validée) : encodage
     UTF-8 explicite des sous-processus, dépendance `tzdata`, détection des
