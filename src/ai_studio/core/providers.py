@@ -13,9 +13,8 @@ from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from dotenv import load_dotenv
-
 from ai_studio.core.contracts import DEFAULT_MAX_HISTORY, ChatSession
+from ai_studio.core.env import charger_env
 from ai_studio.core.providers_adapters import (
     AdapterContext,
     InventoryError,
@@ -690,7 +689,7 @@ class ProviderFactory:
     def _get_env(self) -> Mapping[str, str]:
         if self._env is not None:
             return self._env
-        load_dotenv()
+        charger_env()
         return os.environ
 
     def _token_for(self, spec: ProviderSpec) -> str | None:

@@ -22,8 +22,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
-from dotenv import load_dotenv
-
+from ai_studio.core.env import charger_env
 from ai_studio.core.providers import (
     PROVIDERS_SETTINGS_PATH,
     ProviderCatalog,
@@ -300,7 +299,7 @@ class InferenceManager:
                 if adapter.can_hot_switch:
                     token: str | None = None
                     if spec.api_key_env:
-                        load_dotenv()
+                        charger_env()
                         raw = os.environ.get(spec.api_key_env, "").strip()
                         token = raw or None
                     adapter.switch_model(spec, model_id, token)
