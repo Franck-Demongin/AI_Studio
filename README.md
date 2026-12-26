@@ -71,10 +71,25 @@ Règles de dépendance : `core ← katia`, `core ← thering`, `thering ← ther
 
 ### Installer
 
+Depuis les sources (développement) :
+
 ```bash
 uv sync                    # Python seul
 uv sync --all-extras       # + extra console (FastAPI/uvicorn)
 ```
+
+Depuis une **release GitHub** (wheel pure Python, sans `uv` — `pip` suffit) :
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows PowerShell : .venv\Scripts\Activate.ps1
+pip install ai_studio-X.Y.Z-py3-none-any.whl            # cœur
+pip install "ai_studio-X.Y.Z-py3-none-any.whl[console]" # + Console (FastAPI/uvicorn)
+ai-studio --help
+```
+
+Les assets (wheel, sdist, `SHA256SUMS`) sont attachés à la Release GitHub du tag
+`vX.Y.Z` (voir « Release »).
 
 ### Lancer
 
@@ -322,6 +337,33 @@ TAVILY_API_KEY=...
 | Chats | `~/.local/share/ai-studio/chats/` | — |
 | Runs TheRing | `~/thering-runs/` | `AI_STUDIO_RUNS_DIR` |
 | Scénarios TheRing | `ai_studio/thering/scenarios/` (paquet) | `AI_STUDIO_SCENARIOS_DIR` |
+
+## Release
+
+- **Déclencheur** : workflow GitHub Actions `.github/workflows/release.yml`,
+  exécuté **uniquement sur push d'un tag `v*`** (sur `main`) ou par
+  `workflow_dispatch` sur un tag. **Aucune branche de développement n'est
+  poussée** sur le remote (`main` + tags uniquement).
+- **Jobs** : `gate` (matrice `ubuntu-latest` + `windows-latest` : ruff, format,
+  mypy `--strict`, frontend `npm lint/build/test`, pytest) ; `build` (frontend
+  Vite puis `uv build` → wheel + sdist + `SHA256SUMS`, vérification de la wheel) ;
+  `smoke-pip` (installation de la wheel avec `pip` dans un venv propre, Linux et
+  Windows, extra `[console]`) ; `release` (GitHub Release + assets).
+- **Vérifications bloquantes** : la `version` de `pyproject.toml` doit égaler le
+  tag (`v0.2.0` ↔ `0.2.0`) et le tag doit être un ancêtre de `origin/main`.
+- **Notes de release** : si `docs/releases/<tag>.md` existe, il fournit le corps
+  de la note (première release : description des packages) ; sinon les notes
+  sont générées automatiquement depuis les messages de commit
+  (`--generate-notes` / API GitHub).
+- **Procédure** :
+  1. mettre à jour `CHANGELOG.md` (section `[X.Y.Z]`) et la version dans
+     `pyproject.toml` (SemVer strict) ;
+  2. pour la première release (ou une release à décrire), ajouter
+     `docs/releases/vX.Y.Z.md` ;
+  3. commiter sur `main`, taguer `git tag -a vX.Y.Z -m "vX.Y.Z"`, pousser
+     `git push origin main --follow-tags` ;
+  4. le workflow valide, construit et publie la GitHub Release avec wheel,
+     sdist et `SHA256SUMS` ; l'échec d'un job annule la release.
 
 ## Qualité et gouvernance
 

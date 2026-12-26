@@ -178,3 +178,40 @@ jobs:
           "$PY" -c "import ai_studio; print('ai-studio', ai_studio.__version__)"
           "$PY" -c "from ai_studio.thering.console.api import main; print('console api OK')"
           "$BIN" --help
+
+  release:
+    name: GitHub Release
+    needs: [build, smoke-pip]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Publier la GitHub Release et ses assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          NOTES_FILE="docs/releases/${TAG}.md"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            if [ -f "$NOTES_FILE" ]; then
+              gh release edit "$TAG" --notes-file "$NOTES_FILE"
+            else
+              BODY="$(gh api "repos/${GITHUB_REPOSITORY}/releases/generate-notes" -f tag_name="$TAG" --jq .body)"
+              gh release edit "$TAG" --notes "$BODY"
+            fi
+            gh release upload "$TAG" dist/ai_studio-* dist/SHA256SUMS --clobber
+          else
+            if [ -f "$NOTES_FILE" ]; then
+              gh release create "$TAG" dist/ai_studio-* dist/SHA256SUMS --title "$TAG" --notes-file "$NOTES_FILE"
+            else
+              gh release create "$TAG" dist/ai_studio-* dist/SHA256SUMS --title "$TAG" --generate-notes
+            fi
+          fi

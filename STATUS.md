@@ -25,7 +25,7 @@
   la future release.
 - **PRD-011 — CI GitHub Actions et diffusion des releases**
   (`docs/prds/process/PRD-011-ci-github-actions-releases/`, nature `process`) :
-  **en cours** (2026-12-26 — T01–T02 validés, T03 à faire) — workflow sur tag
+  **validé** (2026-12-26 — 3/3 tickets validés, branche `feat/ci-github-actions-releases` non mergée) — workflow sur tag
   `v*` poussé sur `main`, gate Linux + Windows, build frontend + wheel/sdist,
   GitHub Release, smoke install `pip`, notes auto (commits) sauf 1re release
   descriptive.
@@ -60,7 +60,7 @@
 | Socle AI Studio (portage legacy, cutover, `v0.1.0`) | **clôturé** — 10/10, validé IRL, mergé |
 | Console TheRing (Historique, tooltips, Biome, UI, sidebar, Hero, possession serveur, finitions) | **clôturé** — PRD-002→009 + finitions mergés, validés IRL |
 | PRD-010 portabilité Windows v1 | **clôturé** — 6/6, mergé sur `main` |
-| Chantier actif | **PRD-011 CI GitHub Actions — en cours** (T01–T02 validés, T03 à faire sur `feat/ci-github-actions-releases`) |
+| Chantier actif | **PRD-011 CI GitHub Actions — terminé** (3/3 validés, branche `feat/ci-github-actions-releases` à merger) |
 
 ## Comment reprendre
 

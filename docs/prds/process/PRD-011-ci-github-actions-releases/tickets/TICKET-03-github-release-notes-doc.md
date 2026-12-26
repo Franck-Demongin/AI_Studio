@@ -2,7 +2,7 @@
 
 - PRD : `PRD-011-ci-github-actions-releases`
 - App / périmètre : process (release/docs)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-02
 - Dernière maj : 2026-12-26
 
@@ -75,3 +75,17 @@ les commits pour les releases suivantes, **première release descriptive des
 packages** ; convention retenue `docs/releases/<tag>.md` prioritaire sinon
 auto-notes ; pas de `docs/RELEASE.md` (section dans `README.md`) ; installation
 `pip` prioritaire pour Windows sans `uv`.
+
+- Implémenté le 2026-12-26 : job `release` ajouté à
+  `.github/workflows/release.yml` (`needs: [build, smoke-pip]`,
+  `permissions: contents: write`, checkout + download-artifact, corps de note
+  `docs/releases/<tag>.md` s'il existe sinon `gh release create
+  --generate-notes` / API `generate-notes` en rejeu, upload `--clobber` des
+  assets `dist/ai_studio-*` + `SHA256SUMS`). `docs/releases/v0.2.0.md` créé
+  (description des packages : wheel/contenu/extra console/installation/limites
+  Windows). `README.md` : installer depuis une release avec `pip` (sans `uv`)
+  + section « Release » (déclencheur tag `v*`, jobs, vérifs version/tag/main,
+  notes, procédure). Validation locale : YAML parsé (jobs `build`, `gate`,
+  `release`, `smoke-pip` ; trigger `push.tags: ["v*"]` + `workflow_dispatch`) ;
+  exécution GitHub réelle au premier tag `v0.2.0` à consigner. `./check.sh`
+  vert.
