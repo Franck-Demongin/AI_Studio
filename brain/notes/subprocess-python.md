@@ -4,7 +4,7 @@ title: Gestion des sous-processus en Python — signaux et groupes
 summary: SIGINT hérité (SIG_IGN) dans les shells non interactifs, isolation par session/process group, leçons TICKET-09.
 tags: [python, subprocess, signaux, unix, tests]
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-26
 sources: []
 ---
 
@@ -39,6 +39,10 @@ quatre méthodologies de test successives avant d'analyser cette sémantique
 
 - Applic à [serveur-polystrata](serveur-polystrata.md) (lancement/arrêt des
   instances de test, PRD-005).
+- Contrepartie Windows (pas de SIGTERM système, TerminateProcess, Job Objects) :
+  [sous-processus-signaux-windows](sous-processus-signaux-windows.md).
+- Environnement Python Windows (encodage, chemins) :
+  [environnement-windows-python](environnement-windows-python.md).
 - Méthodologie associée : CONVENTIONS C-004 (analyse avant code).
 
 ## Historique

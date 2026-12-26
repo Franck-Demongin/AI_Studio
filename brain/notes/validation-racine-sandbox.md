@@ -4,7 +4,7 @@ title: Validation de la racine d'une sandbox filesystem au lancement
 summary: Allowlist positive, recouvrement bidirectionnel, fail-closed, pas de hot-reload, bug pathlib à tester en premier.
 tags: [securite, sandbox, validation, configuration, filesystem, tests]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-26
 sources: [raw/2026-12-15-discussion-etude-sandbox-fichiers.md]
 ---
 
@@ -14,6 +14,9 @@ sources: [raw/2026-12-15-discussion-etude-sandbox-fichiers.md]
 > [étude sandbox](../raw/2026-12-15-discussion-etude-sandbox-fichiers.md).
 > Auto-modification et zones : [auto-modification-et-zones-app](auto-modification-et-zones-app.md).
 > Containment runtime : [sandboxing-fichiers-agents](sandboxing-fichiers-agents.md).
+> Pièges de chemins Windows (UNC, ADS, noms réservés, jonctions) :
+> [chemins-fichiers-windows](chemins-fichiers-windows.md) ; dossiers
+> utilisateur Windows : [environnement-windows-python](environnement-windows-python.md).
 
 La racine de la sandbox est déclarée (settings/config) et **validée au
 lancement, fail-closed**. C'est la porte la plus importante du système : elle doit

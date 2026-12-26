@@ -1,7 +1,7 @@
 # INDEX — second cerveau (brain/)
 
 > Catalogue généré par `scripts/index.py` — ne pas éditer à la main.
-> Généré le 2026-12-25 12:21 — 34 note(s).
+> Généré le 2026-12-26 14:00 — 37 note(s).
 
 ## Sources
 
@@ -34,9 +34,12 @@
 - [Approbation humaine liée au contenu (HITL) — approuver le diff, pas l'intention](notes/approbation-liee-contenu.md) — Approuver le diff (hash + chemin canonique), pas l'intention ; recalculé et comparé à l'exécution. — securite · hitl · approbation · agents · injection · filesystem
 - [Auto-modification et zones de l'application — la sandbox ne doit pas toucher le harness](notes/auto-modification-et-zones-app.md) — Auto-modification, quatre zones (venv/app/workspace/settings), règle des ancêtres, workspace dédié hors du dépôt. — securite · sandbox · agents · auto-modification · architecture · filesystem
 - [BM25 — ranking documentaire par mots-clés](notes/bm25.md) — Scoreur probabiliste (TF saturée, IDF, normalisation longueur) standard des moteurs de recherche ; évolutif. — recherche · bm25 · ranking · information-retrieval · index
+- [Chemins de fichiers Windows — pièges (UNC, ADS, noms réservés, symlinks/jonctions)](notes/chemins-fichiers-windows.md) — Chemins Windows : UNC, ADS, noms réservés, symlinks/jonctions — le confinement POSIX ne se transpose pas. — windows · chemins · filesystem · securite · sandbox · portabilite
+- [Environnement Python sous Windows — dossiers utilisateur, encodage texte, fuseaux](notes/environnement-windows-python.md) — Windows : AppData/Known Folders (pas XDG), encodage locale avant 3.15, tzdata requis pour zoneinfo. — windows · python · platformdirs · appdata · encodage · utf-8 · tzdata · portabilite
 - [Gestion des sous-processus en Python — signaux et groupes](notes/subprocess-python.md) — SIGINT hérité (SIG_IGN) dans les shells non interactifs, isolation par session/process group, leçons TICKET-09. — python · subprocess · signaux · unix · tests
 - [Le paradoxe du log d'audit — la preuve que l'agent peut écrire](notes/paradoxe-log-audit.md) — Le registre qui juge l'agent est réécrivable par l'agent (HF) ; log d'approbation hors sandbox, corrélation externe. — securite · audit · forensique · tamper-resistance · agents · incident
 - [Sandboxing des outils filesystem pour agents — confinement applicatif vs isolation OS](notes/sandboxing-fichiers-agents.md) — Encadrement des tools fichier — containment, deny-lists, bornes, HITL, guardrail ≠ isolation, sandboxing OS natif. — securite · sandbox · filesystem · tools · agents · os · prompt-injection
+- [Sous-processus et signaux sous Windows — TerminateProcess, groupes console, Job Objects](notes/sous-processus-signaux-windows.md) — Pas de SIGTERM système : TerminateProcess brutal, Job Objects pour l'arbre, CTRL_BREAK pour la console. — windows · subprocess · signaux · processus · job-objects · portabilite
 - [Validation de la racine d'une sandbox filesystem au lancement](notes/validation-racine-sandbox.md) — Allowlist positive, recouvrement bidirectionnel, fail-closed, pas de hot-reload, bug pathlib à tester en premier. — securite · sandbox · validation · configuration · filesystem · tests
 
 ## Synthèses

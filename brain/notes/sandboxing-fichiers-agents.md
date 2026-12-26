@@ -4,7 +4,7 @@ title: Sandboxing des outils filesystem pour agents — confinement applicatif v
 summary: Encadrement des tools fichier — containment, deny-lists, bornes, HITL, guardrail ≠ isolation, sandboxing OS natif.
 tags: [securite, sandbox, filesystem, tools, agents, os, prompt-injection]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-26
 sources: [raw/2026-12-15-sandboxing-outils-fichiers-agents.md, raw/2026-12-15-discussion-etude-sandbox-fichiers.md]
 ---
 
@@ -17,6 +17,8 @@ sources: [raw/2026-12-15-sandboxing-outils-fichiers-agents.md, raw/2026-12-15-di
 > de menace agent-sandbox, liaison `procage`. Source archivée :
 > [2026-12-15-sandboxing-outils-fichiers-agents](../raw/2026-12-15-sandboxing-outils-fichiers-agents.md).
 > Application au projet : [integration-fichiers-polystrata](integration-fichiers-polystrata.md).
+> Spécificités de chemins Windows (UNC, ADS, noms réservés, jonctions) :
+> [chemins-fichiers-windows](chemins-fichiers-windows.md).
 
 ## Les deux étages
 
