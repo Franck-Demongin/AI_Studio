@@ -10,7 +10,7 @@
 - Référence : ETUDE-001
 - État : brouillon
 - Date : 2026-12-26 (recherches brain/web/code et §2–§4 rédigés le même jour ;
-  §5 ouvert pour arbitrage demandeur)
+  §5 : décisions 1–3 tranchées par le demandeur, questions 4–8 en attente)
 
 ## 1. Demande
 
@@ -37,6 +37,11 @@ lendemain.
 **Séance du 2026-12-26 (reprise)** : recherches brain, web (4 sources + 1
 complément, ingérées dans `brain/raw/` et 3 notes créées) et analyse statique du
 code effectuées ; §2–§4 rédigés ; §5 laissé ouvert (questions à trancher).
+
+**Séance du 2026-12-26 (arbitrage)** : décisions 1–3 tranchées par le demandeur
+(option A remote-first ; moteur local hors support avec documentation Windows
+dédiée ; chemins settings conservés via `USERPROFILE`). Question 5 (sandbox)
+expliquée et en attente d'arbitrage ; 4, 6, 7, 8 en attente.
 
 ## 2. Recherches
 
@@ -281,16 +286,31 @@ dédié si un besoin IRL de moteur local Windows émerge.
 
 ## 5. Décisions
 
-Aucune décision prise — **arbitrage demandeur requis** (triage C-003) :
+### Décisions actées (2026-12-26, demandeur)
+
+1. **Niveau de support Windows = option A (remote-first)** :
+   - **Tier 1** : `core` + providers distants, CLI KatIA, Console web + API
+     (sans le contrôle de serveur local), CLI/harness TheRing ;
+   - **hors support natif** : moteur local PolyStrata, contrôle des serveurs
+     préexistants (`ss`/`/proc`/`SIGTERM`) ;
+   - **WSL2 / Git Bash** documenté pour le développement, les tests et le moteur
+     local (équivalent fonctionnel au Linux) ;
+   - quick wins portables inclus dans le périmètre (cf. §7).
+2. **Moteur local PolyStrata sous Windows** : **hors support**, mais avec une
+   **documentation spécifique à constituer** — installation de PolyStrata sous
+   Windows et conséquences pour AI Studio (cf. §7).
+3. **Chemins settings/config/état sous Windows** : conserver les chemins
+   actuels basés sur `USERPROFILE` (`~/.config/ai-studio/settings.toml`,
+   `~/.local/share/ai-studio/chats/`, `~/thering-runs`) — **pas de migration
+   vers `platformdirs`/Known Folders**.
+
+### Questions ouvertes
 
 | # | Question | Type | Proposition agent |
 | --- | --- | --- | --- |
-| 1 | Niveau de support Windows visé : remote-first (A), natif complet (B), WSL2 seulement (C), hors support ? | **bloquant** (périmètre) | A |
-| 2 | Moteur local PolyStrata sous Windows : hors support, WSL2 uniquement, ou requis (adaptation moteur hors dépôt) ? | **bloquant** (périmètre) | hors support natif, WSL2 documenté |
-| 3 | Chemins config/état Windows : garder `~/.config` & `~/.local/share` via `USERPROFILE` (comportement actuel) ou adopter `platformdirs`/Known Folders (`%LOCALAPPDATA%`/`%APPDATA%`) ? | **bloquant** si A/B retenu (impact config, migration, `_chemins_proteges`) | `platformdirs` (ou équivalent léger) pour les nouveaux chemins Windows, compatibilité à définir |
+| 5 | **Sandbox fichiers sous Windows** : la **désactiver fail-closed** hors Linux (tools non enregistrés, message explicite) ou la **porter** (refonte chemins Windows + isolation OS) ? | **bloquant** | désactivation fail-closed dans un premier temps (explication faite au demandeur le 2026-12-26, en attente d'arbitrage) |
 | 4 | Politique `.env` sous Windows (recherche remontante `python-dotenv` depuis le cwd) ? | non bloquant | conserver la sémantique actuelle, documenter |
-| 5 | Sandbox fichiers sous Windows : support (refonte chemins + ACL/AppContainer) ou désactivation fail-closed hors Linux ? | **bloquant** si A/B | désactivation explicite fail-closed dans un premier temps |
-| 6 | CI/tests/outillage : ajouter une CI Windows, porter `check.sh` (ex. tâche `uv`/PowerShell/Make), conditionner les tests POSIX (`sys.platform`) ? | non bloquant (à planifier) | CI Windows minimale (lint + pytest unitaires conditionnés) ; WSL2 pour le reste |
+| 6 | CI/tests/outillage : ajouter une CI Windows, porter `check.sh`/hook (tâche `uv`/PowerShell/Make), conditionner les tests POSIX (`sys.platform`) ? | non bloquant (à planifier) | CI Windows minimale (lint + pytest unitaires conditionnés) ; WSL2 pour le reste |
 | 7 | `tzdata` : dépendance inconditionnelle ou marqueur `platform_system == "Windows"` ? | arbitrage | inconditionnelle (simple, pure données) |
 | 8 | Découpage : quick wins séparés des PRD de portabilité ? | arbitrage | quick wins groupés dans un PRD `core` court |
 
@@ -309,7 +329,10 @@ Aucune implémentation (étude en brouillon, aucune décision prise).
   serveur local non supportées.
 - **PRD `process` — outillage/CI/docs Windows** : portage `check.sh`/hook,
   conditionnement des tests POSIX, CI Windows minimale, documentation WSL2.
-- **Entrées `BACKLOG.md` possibles** : `platformdirs` ; sandbox Windows ;
-  adaptateur processus Windows.
+- **Documentation Windows (décision §5 n°2)** : guide d'installation de
+  PolyStrata sous Windows (moteur hors support) et conséquences pour AI Studio
+  (ce qui fonctionne sans lui, WSL2, limites).
+- **Entrées `BACKLOG.md` possibles** : sandbox Windows ; adaptateur processus
+  Windows ; CI Windows minimale.
 - **Brain à compléter si le sujet avance** : moteur PolyStrata sous Windows,
   isolation OS Windows (ACL/AppContainer/Job Objects), CI Windows/`uv_build`.
