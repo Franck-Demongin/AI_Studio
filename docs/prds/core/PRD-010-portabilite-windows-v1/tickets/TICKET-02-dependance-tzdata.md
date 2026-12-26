@@ -2,7 +2,7 @@
 
 - PRD : `PRD-010-portabilite-windows-v1`
 - App / périmètre : Core
-- Statut : à faire
+- Statut : validé
 - Dépend de : —
 - Dernière maj : 2026-12-26
 
@@ -42,3 +42,9 @@ existante conservée).
 
 Décision ETUDE-001 §5 n°7 (reprise PRD-010 §5) : dépendance **inconditionnelle**
 (paquet purement données), pas de marqueur `platform_system == "Windows"`.
+
+- Implémenté le 2026-12-26 : `uv add tzdata` (`tzdata>=2026.6` dans
+  `pyproject.toml`, `uv.lock` mis à jour) ; test
+  `test_heure_locale_fuseau_iana_sans_base_systeme` (`tests/core/test_tools.py`)
+  force `zoneinfo.reset_tzpath([])` puis vérifie `heure_locale` Europe/Paris via
+  le fallback `tzdata`. `./check.sh` vert (924 passed, 1 skipped).

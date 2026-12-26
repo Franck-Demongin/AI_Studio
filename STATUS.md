@@ -28,7 +28,7 @@
   minimale (reportée au `BACKLOG.md`) ; `tzdata` inconditionnel ; quick wins en
   PRD `core` court. Aucune implémentation.
 - **PRD-010 — Portabilité Windows v1** (`docs/prds/core/PRD-010-portabilite-windows-v1/`,
-  nature `tech`) : **en cours** (2026-12-26 — T01 validé, T02–T06 à faire) —
+  nature `tech`) : **en cours** (2026-12-26 — T01–T02 validés, T03–T06 à faire) —
   quick wins issus d'ETUDE-001 (encoding sous-processus, `tzdata`, chemins
   d'image Windows, sandbox et contrôle serveur fail-closed hors Linux).
 - **Socle AI Studio opérationnel** : portage legacy PRD-001 clôturé (10/10,
@@ -60,7 +60,7 @@
 | --- | --- |
 | Socle AI Studio (portage legacy, cutover, `v0.1.0`) | **clôturé** — 10/10, validé IRL, mergé |
 | Console TheRing (Historique, tooltips, Biome, UI, sidebar, Hero, possession serveur, finitions) | **clôturé** — PRD-002→009 + finitions mergés, validés IRL |
-| Chantier actif | **PRD-010 portabilité Windows v1 — en cours** (T01 validé, T02–T06 à faire) |
+| Chantier actif | **PRD-010 portabilité Windows v1 — en cours** (T01–T02 validés, T03–T06 à faire) |
 
 ## Comment reprendre
 

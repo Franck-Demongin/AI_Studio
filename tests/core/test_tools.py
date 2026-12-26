@@ -259,6 +259,24 @@ def test_heure_locale_avec_fuseau() -> None:
     assert _HORODATAGE.match(resultat)
 
 
+def test_heure_locale_fuseau_iana_sans_base_systeme(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """PRD-010/T02 : tzdata fournit le fallback IANA (Windows sans base système)."""
+    import zoneinfo
+
+    original = zoneinfo.TZPATH
+    zoneinfo.reset_tzpath([])
+    try:
+        resultat = default_registry().execute(
+            "heure_locale", {"fuseau": "Europe/Paris"}
+        )
+    finally:
+        zoneinfo.reset_tzpath(original)
+    assert not resultat.startswith("Erreur")
+    assert resultat.endswith("(Europe/Paris)")
+
+
 def test_heure_locale_fuseau_inconnu() -> None:
     registre = default_registry()
     resultat = registre.execute("heure_locale", {"fuseau": "Gotham/Nothing"})
