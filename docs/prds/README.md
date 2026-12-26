@@ -61,6 +61,13 @@ de périmètre** (C-008) :
     Clos le 2026-12-25.
 - **`katia/`** — _aucune initiative au 2026-12-25._
 - **`thering/`**
+  - **PRD-009-possession-serveur-console** — Possession serveur et message de
+    confirmation de la Console TheRing (nature `tech`) : détection par endpoint
+    des providers `polystrata` partageant `127.0.0.1:8080`, suppression des
+    fausses modales « serveur préexistant » quand le serveur est possédé par
+    l'application, confirmation réservée au vrai serveur externe avec message
+    par endpoint/port — **brouillon** (2026-12-26), validation du demandeur
+    attendue.
   - **PRD-008-hero-ecran-accueil** — Hero en écran d'accueil hors onglets de la
     Console TheRing (nature `feat`) : Hero affiché uniquement au
     chargement/rechargement, sans onglets ni Lancer redondant, lien discret
