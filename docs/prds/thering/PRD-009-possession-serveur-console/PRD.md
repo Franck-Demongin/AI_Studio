@@ -3,9 +3,9 @@
 > Exigences d'une initiative. Dossier : `PRD.md` (+ `tickets/` après validation).
 > Emplacement : `docs/prds/thering/PRD-009-possession-serveur-console/` (périmètre
 > `thering`, nature `tech`). Point de reprise global : `STATUS.md`.
-> État : **en cours** (2026-12-26) — points §5 tranchés ; T01–T02 validés ;
-> validation IRL du demandeur attendue (C-003 : aucun merge sans accord
-> explicite).
+> État : **en cours** (2026-12-26) — points §5 tranchés ; T01–T03 validés
+> (T03 = retour IRL) ; validation IRL du demandeur attendue (C-003 : aucun
+> merge sans accord explicite).
 
 ## 1. Contexte et objectif
 
@@ -101,6 +101,12 @@ port concerné sans mélanger les ids de configuration.
      provider/modèle par la Console.
    - Tests backend/API et, si le message le nécessite, tests/mocks Console mis à
      jour ; pas de régression visuelle de la modale.
+6. **Retour visuel de chargement du modèle (retour IRL TICKET-03)**
+   - Pendant un changement de modèle depuis le sélecteur de la Console, une
+     modale dédiée avec un petit spinner indique le chargement du modèle cible
+     (`provider · model`) jusqu'à la fin de la requête `POST /api/defaults`
+     (succès ou erreur) ; aucune superposition avec la modale de confirmation
+     d'un serveur externe ; aucun changement pour un thinking seul.
 
 ### Exclus (hors périmètre)
 
@@ -108,8 +114,10 @@ port concerné sans mélanger les ids de configuration.
   ou une éventuelle restriction « Mistral interdit sous `polystrata-4` » : la
   combinaison reste permise avec `--batch 4` selon le provider choisi.
 - Changer le schéma de `settings.toml` ou l'API publique des providers.
-- Ajouter une modale informative de redémarrage pour un serveur possédé
-  (choix A validé au cadrage : aucune modale dans ce cas).
+- Ajouter une modale informative de redémarrage ou de confirmation pour un
+  serveur possédé (choix A validé au cadrage : aucune modale dans ce cas) ; le
+  seul retour ajouté est la modale de **chargement** du modèle (spinner,
+  TICKET-03), sans confirmation.
 - Refondre le cycle de vie des serveurs `managed` ou ajouter une journalisation
   applicative persistante.
 - Toute modification du moteur PolyStrata ou de ses run configs.
@@ -149,6 +157,7 @@ port concerné sans mélanger les ids de configuration.
 | Résoudre le provider externe en interrogeant `/v1/models` et en le rapprochant des `default_model` | non retenue | Ambigu avec deux providers partageant le même serveur ; le message par endpoint/port est plus sûr et suffit à l'action. |
 | Suivre les serveurs possédés par PID/port plutôt que par endpoint normalisé | différé | Complexité inutile pour ce correctif ; à réévaluer si les endpoints locaux multiples deviennent un cas d'usage. |
 | Empêcher la combinaison Mistral × `polystrata-4` | non retenue | La combinaison est légitime avec les réglages du provider (`--batch 4`) et a donné des résultats corrects IRL. |
+| Indicateur de chargement inline dans le menu (sans modale) | non retenue | Retour IRL 2026-12-26 : une modale dédiée avec spinner rend la latence de bascule perceptible sans ambiguïté (TICKET-03). |
 
 ## 5. Points tranchés (validation du 2026-12-26)
 
@@ -169,4 +178,5 @@ port concerné sans mélanger les ids de configuration.
    serveurs sur d'autres ports dans ce PRD.
 4. **Découpage en tickets** — *tranché* : deux tickets atomiques,
    TICKET-01 (détection/plan/apply par endpoint + tests) et TICKET-02 (message
-   de confirmation et recette Console).
+   de confirmation et recette Console) ; extension IRL : TICKET-03 (modale de
+   chargement du modèle avec spinner, retour du 2026-12-26).

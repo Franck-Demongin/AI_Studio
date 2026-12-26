@@ -162,6 +162,83 @@ describe('ProviderMenu', () => {
     fireEvent.keyDown(document, { key: 'Escape' });
   });
 
+  it('affiche une modal de chargement avec spinner pendant le changement de modèle', async () => {
+    const onChanged = vi.fn();
+    let resolvePost;
+    const postPromise = new Promise((resolve) => {
+      resolvePost = resolve;
+    });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url, options) => {
+        const target = String(url);
+        if (target.endsWith('/api/providers')) {
+          return respond({
+            providers: [
+              { id: 'ollama', is_default: true, lifecycle: 'external', local: true },
+            ],
+            default_provider: 'ollama',
+            error: null,
+          });
+        }
+        if (target.endsWith('/api/providers/ollama/models')) {
+          return respond({
+            provider: 'ollama',
+            models: [
+              {
+                id: 'gemma4:12b',
+                name: 'gemma4:12b',
+                local: true,
+                capabilities: {},
+              },
+              {
+                id: 'gemma4:27b',
+                name: 'gemma4:27b',
+                local: true,
+                capabilities: {},
+              },
+            ],
+            error: null,
+          });
+        }
+        if (target.endsWith('/api/defaults') && options?.method === 'POST') {
+          return postPromise;
+        }
+        return respond([]);
+      }),
+    );
+    const { container } = render(
+      <ProviderMenu defaults={defaults} onChanged={onChanged} />,
+    );
+    fireEvent.click(
+      screen.getByRole('button', { name: /Changer le serveur et le modèle/ }),
+    );
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /gemma4:27b/ })).toBeTruthy(),
+    );
+    fireEvent.click(screen.getByRole('button', { name: /gemma4:27b/ }));
+    await waitFor(() =>
+      expect(screen.getByRole('dialog', { name: 'Chargement du modèle' })).toBeTruthy(),
+    );
+    expect(
+      container.querySelector('.loading-modal[aria-busy="true"] .spinner'),
+    ).toBeTruthy();
+    expect(screen.getByText('Chargement du modèle…')).toBeTruthy();
+    expect(screen.getByText('ollama · gemma4:27b')).toBeTruthy();
+    expect(onChanged).not.toHaveBeenCalled();
+
+    resolvePost({
+      ok: true,
+      json: async () => ({
+        default_provider: 'ollama',
+        default_model: 'gemma4:27b',
+        server_state: 'ready',
+      }),
+    });
+    await waitFor(() => expect(onChanged).toHaveBeenCalled());
+    expect(screen.queryByRole('dialog', { name: 'Chargement du modèle' })).toBeNull();
+  });
+
   it('demande confirmation (modal) pour fermer un Polystrata préexistant', async () => {
     const onChanged = vi.fn();
     const postBodies = [];
