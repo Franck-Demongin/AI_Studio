@@ -2,7 +2,7 @@
 
 - PRD : `PRD-010-portabilite-windows-v1`
 - App / périmètre : Core (KatIA — détection d'images)
-- Statut : à faire
+- Statut : validé
 - Dépend de : —
 - Dernière maj : 2026-12-26
 
@@ -56,3 +56,10 @@ Constat ETUDE-001 §2.3 : `_is_pathish` actuel = `"/" in token or
 token.startswith("~")` ; règle 1 = `startswith(("/", "~", "."))`. Aucune
 détection Windows spécifique n'existait. PRD-010 §2.3 : détection seule, pas
 de refonte de l'accessibilité (`os.access`).
+
+- Implémenté le 2026-12-26 : `_WIN_ABS_RE` (lecteur `X:\`/`X:/` ou UNC `\\`)
+  et `_WIN_DRIVE_RE` dans `core/images.py` ; `_is_pathish` reconnaît `\`,
+  lecteur et UNC ; règle 1 reconnaît un chemin absolu Windows (espaces inclus).
+  Tests ajoutés dans `tests/katia/test_chat.py` : lecteur absent pathish, UNC
+  absent pathish, absolu Windows à espaces (règle 1), chemin Windows réel
+  (skipif non-Windows). `./check.sh` vert (927 passed, 2 skipped).
