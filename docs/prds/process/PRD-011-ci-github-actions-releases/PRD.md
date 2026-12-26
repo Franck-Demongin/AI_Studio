@@ -4,7 +4,7 @@
 > Emplacement : `docs/prds/process/PRD-011-ci-github-actions-releases/` (périmètre
 > `process`, nature `process`). Point de reprise global : `STATUS.md`.
 > État : **terminé** (2026-12-26 — 3/3 tickets validés, gate `./check.sh` vert ;
-> branche `feat/ci-github-actions-releases`, **pas encore mergée** sur `main` ;
+> **mergé sur `main`** (merge `2c92466`, branche `feat/ci-github-actions-releases`) ;
 > exécution réelle du workflow à consigner au premier tag `v0.2.0`).
 
 ## 1. Contexte et objectif

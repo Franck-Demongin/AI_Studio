@@ -119,8 +119,9 @@ de périmètre** (C-008) :
     frontend + wheel/sdist, GitHub Release avec assets, smoke install `pip`,
     documentation release/installation, notes de release auto-générées depuis
     les commits sauf la première release (descriptive des packages) — **terminé**
-    (2026-12-26, 3/3 tickets validés, branche `feat/ci-github-actions-releases`,
-    pas encore mergée ; exécution réelle au tag `v0.2.0` à consigner).
+    (2026-12-26, 3/3 tickets validés, **mergé sur `main`** (merge `2c92466`,
+    branche `feat/ci-github-actions-releases`) ; exécution réelle au tag
+    `v0.2.0` à consigner).
   - **PRD-005-lint-format-js-biome** — Lint et format JS de la Console avec
     Biome (nature `process`) : `@biomejs/biome` en devDependency, `biome.json`
     racine (Console + scripts `.cjs` des skills), scripts `lint`/`lint:fix`,

@@ -354,7 +354,7 @@ requise avant tickets, C-003/C-013) :
    lui, WSL2, limites) ; documentation `check.sh`/hook WSL2-Git Bash et `.env`.
 3. **CI GitHub Actions et diffusion des releases** — **PRD-011 terminé**
    (`docs/prds/process/PRD-011-ci-github-actions-releases/`, 3/3 tickets
-   validés, branche `feat/ci-github-actions-releases`) : CI multi-OS (dont
+   validés, **mergé sur `main`** — merge `2c92466`) : CI multi-OS (dont
    Windows minimale, décision §5 n°6), workflow release déclenché sur tag `v*`
    poussé sur `main` (aucune branche de dev sur le remote), GitHub Release,
    conditionnement des tests POSIX.

@@ -25,9 +25,9 @@
   la future release.
 - **PRD-011 — CI GitHub Actions et diffusion des releases**
   (`docs/prds/process/PRD-011-ci-github-actions-releases/`, nature `process`) :
-  **terminé** (2026-12-26 — 3/3 tickets validés, branche
-  `feat/ci-github-actions-releases` non mergée) — workflow sur tag `v*` poussé
-  sur `main`, gate Linux + Windows, build frontend + wheel/sdist, GitHub
+  **terminé** (2026-12-26 — 3/3 tickets validés, **mergé sur `main`** (merge
+  `2c92466`, branche `feat/ci-github-actions-releases`)) — workflow sur tag `v*`
+  poussé sur `main`, gate Linux + Windows, build frontend + wheel/sdist, GitHub
   Release, smoke install `pip`, notes auto (commits) sauf 1re release
   descriptive (`docs/releases/v0.2.0.md`).
 - **Étude ETUDE-001 — Portabilité Windows/Linux**
@@ -46,12 +46,11 @@
 
 ## Prochaine action
 
-1. **Clore PRD-011** : revue/merge de `feat/ci-github-actions-releases` sur
-   `main` (accord explicite), puis préparation release `v0.2.0` (bump
-   `pyproject.toml` `0.2.0`, section `[0.2.0]` CHANGELOG, `docs/releases/v0.2.0.md`
-   déjà présent) → tag annoté `v0.2.0` poussé avec `main` (déclenche le premier
-   workflow et la première GitHub Release). Vivier : `BACKLOG.md` (recette
-   visuelle durable Hero/désélection, documentation Windows PolyStrata).
+1. **Préparer et pousser la release `v0.2.0`** : bump `pyproject.toml` `0.2.0`,
+   section `[0.2.0]` CHANGELOG, tag annoté `v0.2.0` poussé avec `main`
+   (déclenche le premier workflow + la première GitHub Release). Vivier :
+   `BACKLOG.md` (recette visuelle durable Hero/désélection, documentation
+   Windows PolyStrata).
 
 ## Situation des chantiers
 
@@ -60,7 +59,7 @@
 | Socle AI Studio (portage legacy, cutover, `v0.1.0`) | **clôturé** — 10/10, validé IRL, mergé |
 | Console TheRing (Historique, tooltips, Biome, UI, sidebar, Hero, possession serveur, finitions) | **clôturé** — PRD-002→009 + finitions mergés, validés IRL |
 | PRD-010 portabilité Windows v1 | **clôturé** — 6/6, mergé sur `main` |
-| Chantier actif | **PRD-011 CI GitHub Actions — terminé** (3/3 validés, branche `feat/ci-github-actions-releases` à merger puis tag `v0.2.0`) |
+| Chantier actif | **PRD-011 CI GitHub Actions — terminé et mergé** (préparation release `v0.2.0`) |
 
 ## Comment reprendre
 
