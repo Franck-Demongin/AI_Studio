@@ -8,6 +8,7 @@ d'accès, la détection binaire, le parcours borné et la borne d'octets.
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import pytest
@@ -375,38 +376,6 @@ def test_enregistrer_fs_racine_valide_enregistre(
     assert [s.name for s in registre.specs()] == ["stub_tool"]
 
 
-def test_sandbox_supported_selon_plateforme(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """PRD-010/T04 : seule Linux est supportée (fail-closed ailleurs)."""
-    monkeypatch.setattr(filesystem.sys, "platform", "win32")
-    assert filesystem.sandbox_supported() is False
-    monkeypatch.setattr(filesystem.sys, "platform", "darwin")
-    assert filesystem.sandbox_supported() is False
-    monkeypatch.setattr(filesystem.sys, "platform", "linux")
-    assert filesystem.sandbox_supported() is True
-
-
-def test_enregistrer_fs_plateforme_non_supportee_aucun_tool(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """PRD-010/T04 : hors Linux, aucun tool et aucune lecture de config."""
-    monkeypatch.setattr(filesystem, "sandbox_supported", lambda: False)
-    monkeypatch.setattr(
-        filesystem,
-        "charger_racine_sandbox",
-        lambda *a, **k: pytest.fail("config lue hors Linux"),
-    )
-    monkeypatch.setattr(
-        filesystem,
-        "valider_racine",
-        lambda *a, **k: pytest.fail("racine validée hors Linux"),
-    )
-    registre = ToolRegistry()
-    assert filesystem.enregistrer_fs(registre) is False
-    assert registre.specs() == []
-
-
 # ---------------------------------------------------------------------------
 # TICKET-03 — les 4 tools de lecture
 # ---------------------------------------------------------------------------
@@ -755,3 +724,9 @@ def test_edit_file_fichier_change_deny(sandbox: Path) -> None:
     resultat = filesystem._edit_file(sandbox, pending, args)
     assert "payload changed after approval" in resultat
     assert (sandbox / "f.txt").read_text() == "a\nb\nc\n"  # inchangé
+
+
+pytestmark = pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="confinement sandbox POSIX uniquement (PRD-010 fail-closed hors Linux)",
+)

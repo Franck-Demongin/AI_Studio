@@ -16,8 +16,11 @@ verrouillent les **coutures** de bout en bout.
 
 from __future__ import annotations
 
+import sys
 import time
 from pathlib import Path
+
+import pytest
 
 from ai_studio.core.client import PhaseStats
 from ai_studio.core.contracts import ChatMessage
@@ -366,3 +369,9 @@ def _transitions(events: list[dict[str, object]]) -> list[bool]:
         for e in events
         if e.get("event") in ("mission_satisfied", "mission_unsatisfied")
     ]
+
+
+pytestmark = pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="runtime sandbox Linux uniquement (PRD-010 fail-closed hors Linux)",
+)

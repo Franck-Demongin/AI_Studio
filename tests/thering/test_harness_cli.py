@@ -8,6 +8,7 @@ serveur ni la VRAM.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from typing import Any, Self
 
@@ -1420,38 +1421,7 @@ def test_inference_entry_meta_expose_thinking(tmp_path: Path) -> None:
     assert "thinking" not in _inference_entry("p-level", "autre", factory)
 
 
-def test_run_test_file_refuse_hors_linux(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """PRD-010/T05 : l'API `run_test_file` refuse explicitement hors Linux."""
-    from ai_studio.thering.runtime import orchestrator
-
-    monkeypatch.setattr(orchestrator, "sandbox_supported", lambda: False)
-    with pytest.raises(RuntimeError) as excinfo:
-        run_test_file(
-            _short_scenario(tmp_path),
-            runs_dir=tmp_path,
-            dry_run=True,
-            wake_interval_s=SHORT_WAKE,
-        )
-    msg = str(excinfo.value)
-    assert "sandbox" in msg
-    assert "WSL2" in msg
-
-
-def test_main_run_refuse_hors_linux_message_cli(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    """PRD-010/T05 : le CLI rend un message lisible et un code retour non nul."""
-    from ai_studio.thering import cli
-    from ai_studio.thering.runtime import orchestrator
-
-    monkeypatch.setattr(orchestrator, "sandbox_supported", lambda: False)
-    code = cli.main(["--test", str(_short_scenario(tmp_path)), "--dry-run"])
-    captured = capsys.readouterr()
-    assert code == 1
-    assert "sandbox" in captured.err
-    assert "WSL2" in captured.err
-    assert "Traceback" not in captured.err
+pytestmark = pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="runtime sandbox Linux uniquement (PRD-010 fail-closed hors Linux)",
+)

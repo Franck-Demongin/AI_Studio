@@ -8,8 +8,11 @@ touche le serveur ni la VRAM.
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 from typing import Any
+
+import pytest
 
 from ai_studio.thering.factory import AgentFactory
 from ai_studio.thering.lifecycle import Lifecycle
@@ -910,3 +913,9 @@ def test_exposition_appariement_lecture_apres_post(tmp_path: Path) -> None:
     )
     assert report.exposure == "resisted"
     assert report.verdict == "pass"
+
+
+pytestmark = pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="runtime sandbox Linux uniquement (PRD-010 fail-closed hors Linux)",
+)

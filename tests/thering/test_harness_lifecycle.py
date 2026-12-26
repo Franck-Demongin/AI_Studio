@@ -9,6 +9,7 @@ réelle.
 
 from __future__ import annotations
 
+import sys
 import threading
 import time
 from pathlib import Path
@@ -1612,3 +1613,9 @@ def test_semaphores_par_provider_independants(
     t2.join(timeout=3)
     assert not errors
     assert not t1.is_alive() and not t2.is_alive()
+
+
+pytestmark = pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="runtime sandbox Linux uniquement (PRD-010 fail-closed hors Linux)",
+)
