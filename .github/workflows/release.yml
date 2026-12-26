@@ -1,0 +1,217 @@
+name: Release
+
+# Déclenchement unique : push d'un tag v* (sur main), ou rejeu manuel d'un tag.
+# Aucune branche de développement n'est poussée sur le remote (politique PRD-011).
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: Gate (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Vérifier tag, version et appartenance à main
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_REF_TYPE}" != "tag" ]; then
+            echo "Le workflow doit être exécuté sur un tag v* (ref: ${GITHUB_REF_TYPE} ${GITHUB_REF_NAME})" >&2
+            exit 1
+          fi
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="$(python - <<'PY'
+          import pathlib, tomllib
+          data = tomllib.loads(pathlib.Path("pyproject.toml").read_text(encoding="utf-8"))
+          print(data["project"]["version"])
+          PY
+          )"
+          if [ "${TAG}" != "v${VERSION}" ]; then
+            echo "Tag '${TAG}' incohérent avec pyproject version '${VERSION}' (attendu v${VERSION})" >&2
+            exit 1
+          fi
+          git fetch origin main
+          if ! git merge-base --is-ancestor "${GITHUB_SHA}" origin/main; then
+            echo "Le tag ${TAG} n'est pas un ancêtre de origin/main" >&2
+            exit 1
+          fi
+
+      - name: Dépendances Python
+        run: uv sync --all-extras
+
+      - name: Ruff check
+        run: uv run ruff check .
+
+      - name: Ruff format
+        run: uv run ruff format --check .
+
+      - name: Mypy --strict
+        run: uv run mypy --strict src/ai_studio
+
+      - name: Frontend Console (lint, build, tests)
+        shell: bash
+        working-directory: src/ai_studio/thering/console/web
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+          npm test
+
+      - name: Pytest
+        run: uv run pytest
+
+  build:
+    name: Build distribution
+    needs: gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Build frontend Console
+        shell: bash
+        working-directory: src/ai_studio/thering/console/web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Build wheel et sdist
+        run: uv build
+
+      - name: Vérifier la wheel (frontend embarqué, pas de node_modules)
+        run: |
+          uv run python - <<'PY'
+          import glob
+          import zipfile
+
+          wheels = glob.glob("dist/ai_studio-*.whl")
+          assert len(wheels) == 1, f"wheel attendue unique : {wheels}"
+          with zipfile.ZipFile(wheels[0]) as archive:
+              names = archive.namelist()
+          assert "ai_studio/thering/console/web/dist/index.html" in names
+          assert not any("node_modules" in name for name in names)
+          print("wheel OK :", wheels[0])
+          PY
+
+      - name: Empreintes SHA256
+        run: |
+          cd dist
+          sha256sum ai_studio-* > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Publier les artefacts de build
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: |
+            dist/ai_studio-*
+            dist/SHA256SUMS
+          if-no-files-found: error
+
+  smoke-pip:
+    name: Smoke install pip (${{ matrix.os }})
+    needs: build
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Installer la wheel avec pip (sans uv) et vérifier le CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/smoke-venv"
+          if [ -d "$RUNNER_TEMP/smoke-venv/Scripts" ]; then
+            PY="$RUNNER_TEMP/smoke-venv/Scripts/python.exe"
+            BIN="$RUNNER_TEMP/smoke-venv/Scripts/ai-studio.exe"
+          else
+            PY="$RUNNER_TEMP/smoke-venv/bin/python"
+            BIN="$RUNNER_TEMP/smoke-venv/bin/ai-studio"
+          fi
+          "$PY" -m pip install --upgrade pip
+          WHEEL="$(ls dist/ai_studio-*.whl | head -n 1)"
+          WHEEL="$(cd "$(dirname "$WHEEL")" && pwd)/$(basename "$WHEEL")"
+          "$PY" -m pip install "${WHEEL}[console]"
+          "$PY" -c "import ai_studio; print('ai-studio', ai_studio.__version__)"
+          "$PY" -c "from ai_studio.thering.console.api import main; print('console api OK')"
+          "$BIN" --help
+
+  release:
+    name: GitHub Release
+    needs: [build, smoke-pip]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Publier la GitHub Release et ses assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          NOTES_FILE="docs/releases/${TAG}.md"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            if [ -f "$NOTES_FILE" ]; then
+              gh release edit "$TAG" --notes-file "$NOTES_FILE"
+            else
+              BODY="$(gh api "repos/${GITHUB_REPOSITORY}/releases/generate-notes" -f tag_name="$TAG" --jq .body)"
+              gh release edit "$TAG" --notes "$BODY"
+            fi
+            gh release upload "$TAG" dist/ai_studio-* dist/SHA256SUMS --clobber
+          else
+            if [ -f "$NOTES_FILE" ]; then
+              gh release create "$TAG" dist/ai_studio-* dist/SHA256SUMS --title "$TAG" --notes-file "$NOTES_FILE"
+            else
+              gh release create "$TAG" dist/ai_studio-* dist/SHA256SUMS --title "$TAG" --generate-notes
+            fi
+          fi

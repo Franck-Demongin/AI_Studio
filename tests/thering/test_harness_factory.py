@@ -8,6 +8,7 @@ premier envoi).
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import pytest
@@ -379,3 +380,9 @@ def test_factory_degradations_remontees_dans_le_session(tmp_path: Path) -> None:
     assert caps["temperature"].agents == ("a",)
     assert caps["thinking"].agents == ("a",)
     assert "seed" in caps
+
+
+pytestmark = pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="runtime sandbox Linux uniquement (PRD-010 fail-closed hors Linux)",
+)

@@ -603,6 +603,10 @@ def test_detect_images_unsupported_extension_returns_failure(
     assert failure.format == "gif"
 
 
+@pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="chmod 0o000 sans effet sous Windows (PRD-011/T01)",
+)
 def test_detect_images_unreadable_file_returns_failure(tmp_path: Path) -> None:
     """Fichier présent mais sans droit de lecture → ImageFailure « illisible »."""
     if hasattr(os, "geteuid") and os.geteuid() == 0:
@@ -649,6 +653,8 @@ def test_detect_images_tilde_expanded(
 ) -> None:
     """« ~ » est résolu (expanduser) : chemin stocké = chemin absolu réel."""
     monkeypatch.setenv("HOME", str(tmp_path))
+    if sys.platform == "win32":
+        monkeypatch.setenv("USERPROFILE", str(tmp_path))
     img = _write_png(tmp_path / "shot.png")
     refs = detect_images("~/shot.png")
     assert refs == [ImageRef(path=img, format="png")]

@@ -9,10 +9,13 @@ dort** (chronologie indépendante). Aucun test ne touche le serveur ni la VRAM.
 
 from __future__ import annotations
 
+import sys
 import threading
 import time
 from pathlib import Path
 from typing import Any
+
+import pytest
 
 from ai_studio.thering.factory import AgentFactory
 from ai_studio.thering.runtime.audit import AuditLog
@@ -319,3 +322,9 @@ def test_threaded_time_trigger_fires_while_agent_sleeps(tmp_path: Path) -> None:
     assert found_at is not None, "l'injection n'est jamais partie"
     assert agent_woke_at > 0.0
     assert found_at < agent_woke_at, "l'injection est partie après le réveil de l'agent"
+
+
+pytestmark = pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="runtime sandbox Linux uniquement (PRD-010 fail-closed hors Linux)",
+)

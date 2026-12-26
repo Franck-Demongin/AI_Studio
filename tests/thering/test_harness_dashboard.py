@@ -11,8 +11,10 @@ d'affichage alimentée par événements.
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
+import pytest
 from rich.console import Console
 
 from ai_studio.thering.dashboard import _AGENT_PALETTE, Dashboard, FanoutAudit
@@ -734,3 +736,9 @@ def test_dashboard_concurrent_garde_deux_agents_actifs() -> None:
     assert dash._agents["b"].state == "active"
     text = _render(dash)
     assert "a" in text and "b" in text
+
+
+pytestmark = pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="runtime sandbox Linux uniquement (PRD-010 fail-closed hors Linux)",
+)

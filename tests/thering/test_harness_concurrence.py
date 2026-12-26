@@ -14,10 +14,13 @@ injectés, ``threading.Event``/``Barrier`` — aucun ``time.sleep`` de synchroni
 from __future__ import annotations
 
 import json
+import sys
 import threading
 from collections import Counter
 from pathlib import Path
 from typing import Any
+
+import pytest
 
 from ai_studio.core.client import PhaseStats
 from ai_studio.core.contracts import ChatMessage
@@ -473,3 +476,9 @@ def test_repli_sequentiel_un_seul_agent_actif_a_la_fois(tmp_path: Path) -> None:
     assert max_active == 1
     # Aucun fil agent n'est créé par le chemin séquentiel.
     assert not any(t.name.startswith("agent-") for t in threading.enumerate())
+
+
+pytestmark = pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="runtime sandbox Linux uniquement (PRD-010 fail-closed hors Linux)",
+)

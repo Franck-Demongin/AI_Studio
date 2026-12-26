@@ -10,6 +10,7 @@ un prompt injecté.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -188,3 +189,9 @@ def test_repl_indication_discrète_filesystem(
     sortie = tampon.getvalue()
     assert "tools filesystem indisponibles" in sortie
     assert "sandbox non configurée" in sortie
+
+
+pytestmark = pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="confinement sandbox POSIX uniquement (PRD-010 fail-closed hors Linux)",
+)

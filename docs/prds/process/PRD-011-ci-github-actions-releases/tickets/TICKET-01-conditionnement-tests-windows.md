@@ -2,7 +2,7 @@
 
 - PRD : `PRD-011-ci-github-actions-releases`
 - App / périmètre : transverse (tests)
-- Statut : à faire
+- Statut : validé
 - Dépend de : —
 - Dernière maj : 2026-12-26
 
@@ -54,3 +54,13 @@ pour les porter sous Windows, `check.sh` (reste Linux), moteur local.
 PRD-011 §5 pt 5 validé : conditionnement `sys.platform != "linux"` des tests
 POSIX uniquement (aucun test multi-plateforme skippé). Nécessaire à la matrice
 `windows-latest` de TICKET-02.
+
+- Implémenté le 2026-12-26 : tests PRD-010 multi-plateformes déplacés dans
+  `tests/core/test_sandbox_platform.py`, `tests/thering/test_portability_runtime.py`
+  et `tests/thering/test_portability_cli.py` ; `import sys` + `pytestmark
+  skipif(sys.platform != "linux")` ajoutés aux modules intrinsèquement Linux
+  (`tests/core/test_filesystem*.py`, `tests/thering/test_runtime.py`,
+  `test_harness_cli/concurrence/contrat/dashboard/factory/lifecycle/supervisor/verification.py`) ;
+  `tests/katia/test_chat.py` : test `chmod 0o000` skippé hors Linux, test `~`
+  adapté Windows (`USERPROFILE`). `./check.sh` vert (936 passed, 2 skipped —
+  décompte Linux inchangé).

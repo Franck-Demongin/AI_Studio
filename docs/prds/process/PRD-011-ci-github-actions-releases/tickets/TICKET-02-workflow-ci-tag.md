@@ -2,7 +2,7 @@
 
 - PRD : `PRD-011-ci-github-actions-releases`
 - App / périmètre : process (CI)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-01
 - Dernière maj : 2026-12-26
 
@@ -69,3 +69,14 @@ PRD-011 §5 pts 1–4, 7 validés : déclencheur `tags: ["v*"]` + `workflow_disp
 matrice `ubuntu-latest` + `windows-latest` ; échec si version ≠ tag ou tag hors
 `main` ; build frontend avant `uv build` ; smoke install avec `pip` (le post
 Windows du demandeur n'a pas `uv`). Dépend de TICKET-01 pour la matrice Windows.
+
+- Implémenté le 2026-12-26 : `.github/workflows/release.yml` (jobs `gate`
+  matrice ubuntu/windows, `build`, `smoke-pip` matrice ubuntu/windows ;
+  déclencheur unique `push.tags: ["v*"]` + `workflow_dispatch` ; vérif
+  ref=tag, version pyproject == tag, tag ancêtre de `origin/main` ; build
+  frontend puis `uv build` ; vérif wheel `console/web/dist/index.html` sans
+  `node_modules` ; `SHA256SUMS` ; smoke install venv propre `pip install
+  "${WHEEL}[console]"` + import console API + `ai-studio --help`). Validation
+  locale : YAML parsé, `uv build` réel, wheel vérifiée, `sha256sum`, smoke pip
+  Linux OK (installation `[console]` comprise) ; exécution GitHub réelle au
+  premier tag `v0.2.0` (à consigner). `./check.sh` vert.
