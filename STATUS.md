@@ -6,10 +6,9 @@
 >
 > **Historique** : `git log`, `CHANGELOG.md`, `docs/prds/` (PRD + tickets), index
 > `docs/prds/README.md`. Legacy gelé : `docs/LEGACY.md`.
-> Gates `main` : **verts** — 936 pytest passed / 2 skipped, ruff/format/mypy
-> `--strict` ✓, lint Biome ✓, Vitest + build Vite ✓ ; **v0.2.0 publiée** —
-> GitHub Release `v0.2.0` (run Actions `51958782755` vert : gate Linux + Windows,
-> build, smoke `pip`, assets wheel/sdist/`SHA256SUMS`).
+> Gates `main` : **verts** — 957 pytest passed / 2 skipped, ruff/format/mypy
+> `--strict` ✓, lint Biome ✓, Vitest + build Vite ✓ ; **v0.2.1** (tag annoté
+> poussé avec `main` → workflow GitHub Actions + Release auto, notes commits).
 
 ## État courant
 
@@ -38,11 +37,11 @@
 
 ## Prochaine action
 
-1. **Préparer et pousser la release `v0.2.1`** : bump `pyproject.toml` `0.2.1`,
-   déplacer `[Unreleased]` → `[0.2.1]` dans `CHANGELOG.md`, tag annoté `v0.2.1`
-   poussé avec `main` (workflow + release auto). Puis valider la wheel `v0.2.1`
-   sur le post Windows avec `pip`, documentation Windows PolyStrata et recette
-   visuelle durable Hero/désélection (vivier `BACKLOG.md`).
+1. **Vérifier le workflow `v0.2.1`** (onglet Actions) et la Release auto, puis
+   valider la wheel `v0.2.1` sur le post Linux et Windows avec `pip` (`.env`
+   dans `~/.config/ai-studio/.env` ou cwd, sans export shell). Ensuite :
+   documentation Windows PolyStrata et recette visuelle durable
+   Hero/désélection (vivier `BACKLOG.md`).
 
 ## Situation des chantiers
 
@@ -51,7 +50,7 @@
 | Socle, Console TheRing, outillage (PRD-001→009, PRD-011) | **clôturés** — mergés, validés IRL |
 | PRD-010 portabilité Windows v1 | **clôturé** — 6/6, mergé sur `main` |
 | Release `v0.2.0` | **publiée** (workflow vert, GitHub Release) — validation IRL en cours |
-| Chantier actif | **PRD-012 chargement `.env` robuste — terminé et mergé** (release `v0.2.1` à couper) |
+| Chantier actif | **Release `v0.2.1`** — tag poussé, workflow + Release auto à vérifier, validation wheel Linux/Windows |
 
 ## Comment reprendre
 

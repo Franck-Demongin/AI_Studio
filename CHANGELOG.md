@@ -6,6 +6,8 @@ versionnage : [SemVer](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [0.2.1] — 2026-12-26
+
 ### Corrigé
 
 - **Chargement des secrets `.env` en wheel installée (PRD-012, T01–T03)** : les
