@@ -6,6 +6,20 @@ versionnage : [SemVer](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Corrigé
+
+- **Chargement des secrets `.env` en wheel installée (PRD-012, T01–T03)** : les
+  `load_dotenv()` cherchaient `.env` depuis le fichier du module (`site-packages`
+  en wheel installée) au lieu du dossier courant → clés Tavily/providers
+  introuvables hors dépôt. Chargement centralisé (`core/env.py`) indépendant du
+  lieu d'installation : précédence variables du processus >
+  `AI_STUDIO_ENV_FILE` (invalide → avertissement non bloquant unique) > `.env`
+  du cwd le plus proche > `.env` du dossier de config utilisateur
+  (`~/.config/ai-studio/.env`, Windows `%USERPROFILE%\.config\ai-studio\.env`) ;
+  migration des 5 appelants et chargement aux entrées CLI/Console ; création
+  best-effort de `~/.config/ai-studio/.env.example` au premier lancement (jamais
+  de `.env` automatique) ; documentation README/`docs/CONFIG.md`.
+
 ## [0.2.0] — 2026-12-26
 
 ### Ajouté

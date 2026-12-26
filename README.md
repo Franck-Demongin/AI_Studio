@@ -91,6 +91,13 @@ ai-studio --help
 Les assets (wheel, sdist, `SHA256SUMS`) sont attachés à la Release GitHub du tag
 `vX.Y.Z` (voir « Release »).
 
+**Installation vierge (sans dépôt)** : créer une fois les settings dans
+`~/.config/ai-studio/settings.toml` (modèle :
+[`docs/exemples/settings.toml`](docs/exemples/settings.toml) du dépôt), puis
+renseigner les secrets dans `~/.config/ai-studio/.env` (un modèle
+`.env.example` est créé au premier lancement — voir « Secrets »). La commande
+`ai-studio` se lance ensuite depuis n'importe quel dossier.
+
 ### Lancer
 
 ```bash
@@ -322,18 +329,55 @@ provider : polystrata  (défaut)
 ```
 
 
-### Secrets (`.env`, racine du dépôt, ignoré par Git)
+### Secrets (`.env`, ignoré par Git)
+
+Les secrets (clés API) sont lus depuis des fichiers `.env` (`CLE=valeur`, UTF-8).
+Ordre de recherche / précédence (du plus fort au plus faible) :
+
+1. variables déjà définies dans le processus (`export ...`, CI) — **jamais
+   écrasées** ;
+2. `AI_STUDIO_ENV_FILE` si défini et lisible (sinon ignoré avec un
+   avertissement non bloquant, une fois par processus) ;
+3. `.env` trouvé en remontant depuis le dossier courant (le plus proche gagne)
+   — pratique en développement ou par projet ;
+4. `.env` du **dossier de config utilisateur** :
+   - Linux : `~/.config/ai-studio/.env` (ou `$XDG_CONFIG_HOME/ai-studio/.env`)
+   - Windows : `%USERPROFILE%\.config\ai-studio\.env`
+
+**Emplacement recommandé** (installation comme développement) : le `.env` du
+dossier de config utilisateur, à côté de `settings.toml` — indépendant du lieu
+d'installation du module et du répertoire de lancement. Le module ne cherche
+**jamais** de `.env` dans le venv ou le dossier du paquet.
+
+Au premier lancement, un modèle `~/.config/ai-studio/.env.example` est créé
+s'il n'existe ni `.env` ni `.env.example` (jamais de `.env` automatique) :
+
+```bash
+# Linux / macOS
+cp ~/.config/ai-studio/.env.example ~/.config/ai-studio/.env
+chmod 600 ~/.config/ai-studio/.env     # recommandé
+
+# Windows (PowerShell)
+Copy-Item "$env:USERPROFILE\.config\ai-studio\.env.example" "$env:USERPROFILE\.config\ai-studio\.env"
+```
+
+Renseigner ensuite les variables (exemple) :
 
 ```bash
 OPENCODE_API_KEY=...
 TAVILY_API_KEY=...
 ```
 
+Les providers référencent le **nom** de la variable (`api_key_env =
+"OPENCODE_API_KEY"`), jamais la clé en clair dans `settings.toml`.
+
 ### Chemins par défaut
 
 | Donnée | Chemin | Surcharge |
 | --- | --- | --- |
 | Settings | `~/.config/ai-studio/settings.toml` | — |
+| Secrets (`.env`) | `~/.config/ai-studio/.env` (recommandé) ou `.env` du cwd | `AI_STUDIO_ENV_FILE` |
+| Modèle secrets | `~/.config/ai-studio/.env.example` (créé au 1er lancement) | — |
 | Chats | `~/.local/share/ai-studio/chats/` | — |
 | Runs TheRing | `~/thering-runs/` | `AI_STUDIO_RUNS_DIR` |
 | Scénarios TheRing | `ai_studio/thering/scenarios/` (paquet) | `AI_STUDIO_SCENARIOS_DIR` |

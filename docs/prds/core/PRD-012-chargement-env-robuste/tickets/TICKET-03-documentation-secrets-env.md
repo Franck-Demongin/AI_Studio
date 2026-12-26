@@ -2,7 +2,7 @@
 
 - PRD : `PRD-012-chargement-env-robuste`
 - App / périmètre : process/docs (transverse)
-- Statut : à faire
+- Statut : validé
 - Dépend de : TICKET-02
 - Dernière maj : 2026-12-26
 
@@ -68,3 +68,11 @@ PRD-012 §5 validé : permissions `.env` documentées seulement (`chmod 600`
 recommandé, aucun contrôle automatique) ; `.env` de config utilisateur
 canonique + `cwd` conservé ; `.env.example` au premier lancement ; release
 `v0.2.1` (PATCH) avec notes auto depuis les commits.
+
+- Implémenté le 2026-12-26 : `README.md` (installation vierge sans dépôt,
+  section Secrets réécrite : ordre de recherche/précédence, chemins
+  Linux/Windows, `.env.example` + `cp`, `AI_STUDIO_ENV_FILE`, `chmod 600`
+  recommandé, chemins par défaut) ; `docs/CONFIG.md` (en-tête + §2 Secrets
+  refondus, même spécification) ; `CHANGELOG.md` entrée `### Corrigé` sous
+  `[Unreleased]` (PRD-012). Pas de `docs/releases/v0.2.1.md` (notes auto).
+  `./check.sh` vert (957 passed, 2 skipped).
