@@ -12,6 +12,11 @@
 
 ## État courant
 
+- **Étude ETUDE-001 — Portabilité Windows/Linux**
+  (`docs/etudes/ETUDE-001-portabilite-windows-linux/ETUDE.md`) : **brouillon**
+  (2026-12-26) — §1 rédigé ; **recherches brain/web reportées à demain** (§2
+  prévoit l'ordre brain → web → code, amorce statique consignée) ; aucune
+  décision ni implémentation.
 - **Socle AI Studio opérationnel** : portage legacy PRD-001 clôturé (10/10,
   mergé, validé IRL) ; structure `core/` / `katia/` / `thering/` (Console
   incluse), dispatcher `ai-studio`, wheel (~0,5 Mo) avec scénarios et
@@ -29,11 +34,11 @@
 
 ## Prochaine action
 
-1. **Rien d'engagé** — aucun chantier actif. Vivier : `BACKLOG.md` (option
-   onglet de destination au lancement, renommage des skills, Scène 2D,
-   performance des agents parallèles, UI Web KatIA, outils shell sandbox, etc.).
-   Candidates immédiates : couper une release `0.2.0` (contenu `[Unreleased]`
-   du `CHANGELOG.md`) et ajouter une recette visuelle durable Hero/désélection.
+1. **Reprendre ETUDE-001 (brouillon)** : recherches brain via
+   `documentaliste` puis web/code, compléter §2–§4, laisser §5 ouvert pour
+   arbitrage demandeur. Aucun chantier de code actif ; vivier : `BACKLOG.md`
+   (candidates immédiates : release `0.2.0` à couper, recette visuelle durable
+   Hero/désélection).
 
 ## Situation des chantiers
 
@@ -41,7 +46,7 @@
 | --- | --- |
 | Socle AI Studio (portage legacy, cutover, `v0.1.0`) | **clôturé** — 10/10, validé IRL, mergé |
 | Console TheRing (Historique, tooltips, Biome, UI, sidebar, Hero, finitions) | **clôturé** — PRD-002→008 + finitions mergés, validés IRL |
-| Chantier actif | **aucun** — voir `BACKLOG.md` pour la suite |
+| Chantier actif | **Étude ETUDE-001 portabilité Windows/Linux — brouillon** (recherches brain/web demain) |
 
 ## Comment reprendre
 
